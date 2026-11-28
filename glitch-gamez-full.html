@@ -339,6 +339,11 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
    <svg viewBox="0 0 128 128" role="img" aria-label="Glitch Game X icon"><use href="#gg-logo"/></svg>
   </div>
  </section>
+ <section class="sect hide" id="recSect" aria-label="Recommended for you">
+  <div class="sh"><h2>RECOMMENDED <span>//</span> FOR YOU</h2><div class="filters"><button class="btn sm" id="recRefresh" type="button">↻ Refresh</button></div></div>
+  <p class="hint" id="recHint"></p>
+  <div class="grid" id="recGrid"></div>
+ </section>
  <section class="sect" id="games">
   <div class="sh"><h2>ARCADE <span>//</span> PUBLISHED GAMES</h2>
    <div class="filters" id="filters"></div>
@@ -352,7 +357,7 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
 <script>
 /* Glitch Game X app */
 (()=>{'use strict';
-const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"fNoVmpriseCp3SAkP7ZV+w==","ct":"Vr4roRbr0/WU3tmSNiuE2KpLJ7ePEnq68QQgfh8Qrmg=","mac":"8rAe9gpPxtuGwb2960RrESTcaxyK/JdFpmvJoJwKZ7A="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"9hoFma8R99m81bIITdlxug==","ct":"eBz1LH5bFWs=","mac":"ZMGIjhNtDL7KmyKzrLM80CESpw+pzt3005fD+dbn3ZM="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"d4vkFO2PYSxX+XJX/xpN6A==","ct":"occDIAHHIDM+DXyJNPQ=","mac":"j9q2G8j0NKuaO2KYisji4QhXmoSAI8F+j09JCZkAOow="}},"SKY2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/sky","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"7S6nDv94BrhJ69JdLqLWVw==","ct":"eQa2bs9EDsqqloiBHQr13fcG6OtQ+YIAQe1m5EbddUJyZNOsv/V87x+eGr/cb9D5GwYPAzI=","mac":"jQjkOh58c2EjA3ePNl7TL+WcmU0UXfBMCTa/gfabIlc="},{"iv":"iQBx56EhhoLS68jZFQg/0w==","ct":"7MZuHjcsVVmKQ/h0xyOSgfTOHQFRxmWLZhmWlGSQ3gzyXblV4caOrEA61MFHSvhLhVO8Y4c=","mac":"B7P6VT/hbTovz+8Cm+qcqn4TRnr9CJ2CbS7CJGjNhtU="}],"rec":[{"iv":"hGD7u2JcJgZJx/3xRJSvkA==","ct":"8Tqh81lg4hyvSUgj1m/Rnuj99YfmoJmSQ5uFglGW634Bp1/+iFGV9BYDe1iVL4q8ALCPygw=","mac":"6MESTj7E5A+X7ML8uJ9bpNg839K/i/taL6eUWt9Wm04="},{"iv":"APVnCpW1V+Uz7+mv1tG+FQ==","ct":"sh7s2GqYcPiR+LDtecC7ZvFTb4pmK24h+DSMb/mmcb3hQRKXhJVNIC3QVWlIv96WaI0c1lQ=","mac":"vdsG7eg/y0KdxNvAeD/4MiKS/SlYnIOf6eQjcJuc2bI="}],"mod":[{"iv":"LXcw7yRadPcesbu5GJOLxw==","ct":"CzO2YExxJfI7Yo+IqkBRDndoACi7gBjwMDuESSUfEI5v0ViLmC30G+ZxIkW/v5JnRHg5gAE=","mac":"Ap2kKY0me2l1Z50zBDRNj+0y2V3REr1nYapj8cqhu+4="},{"iv":"KkXBFYbpYZ8ANkKauWqwFg==","ct":"1bSBIHiXBAszqqLDb2mAx9jQ68XXGs+9iU6Snln+uJAQYNQ6wayUAye9bLYQcYJf6YnA0OY=","mac":"IRVrOlHfroRtVUnkKMDC1i/Z+ntk8neR40j94YO6RQk="}],"abl":[{"iv":"/qQfZ7h8DKdGzgIwTDe4dw==","ct":"67xcCZOveFUFBttYNf8ZA2ktqRYCy8FQvcaBbqA63PFCDiBisbl9LZ7Qpehj1qo6D2iKfdA=","mac":"ALh8q9jMOJ+sRqFrYVoKf2eaObbiQ8XBA15aYjU1cSg="},{"iv":"UsJZv+EB0EXd2a2rmiTFqw==","ct":"/rTi4ex76qixc0glSQIwxcavVV3V/I62C05SjBf30osUhiVaxLK6xtmFQ2cfcYOLXIxxSkI=","mac":"PJHah3tC/KpcVkU1u1tF9NSXxOX8UrPmdriQIG4czpc="}]},"BK":[],"SCANK":null,"RECK":null};
+const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"N+nW9NtYGLyaLvpAK320jQ==","ct":"JP38/lgjAiyUzva4XoazYshUkDMG2Lk9sno+NGxveC4=","mac":"mtTd+nb9fSMQpd0MtB/7kImSRKwFRJcAzVYHOWVkEx0="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"MgCegAyyrfYbbPTZqnhQiQ==","ct":"WCkgBAuCR9o=","mac":"rWNHyOsjLREO9UkB0QzlosttpFLjApOCXchxi2aSfRI="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"dOI2DpsusYb4pAHu0/lOrw==","ct":"Ujyi6Gpkza9eOV8Hiwk=","mac":"yTiifNMzWTQ/sO+KjMY3swjTo77fd/KD4XyjYb9Hhxs="}},"SKY2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/sky","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"VgkANXYlZmXflF8ISKpcRQ==","ct":"K8gesiiYL8Tk4Zx8zLfL7/mnZ5hx0hDP5LGosWH5feuheExJCvgUxgPEYltbxGv+Txpy24Y=","mac":"n0SoOJP8Hz1cj89bOI8O4TpCkeTpFKQjM0MgmqcNbq0="},{"iv":"lMhyHz4J7pbkIPhrHibmug==","ct":"x8eo9jvB6S2l3QPv3NMU2nSuB7DiwnWMV3ZSbE3uRNAuqcgEfNTOOdEF7n1F746F01WcH5Y=","mac":"s7p/9y40OSo4HWp1rimd/WyovcPRZty3FsaK/q/P7cw="}],"rec":[{"iv":"aXTU8vLfF5e8/NWXdSQmAQ==","ct":"/Z48dkoFlFcHKoJo1omM8ZB/aQWpmgRn3QtPmDRzvpztZcVzTHhtj5gXc/q5one9qW0J9lk=","mac":"VXnPPlgm4NAVVPNJjX23piWsOovpEGJAHFr2Uf13fWA="},{"iv":"Teh4dkpRlptjT3wXPjloVQ==","ct":"uFi0jvrZmyJ3SgodPS2HIl6NF5j7B8Y55Q3Q/rVQlLIIS9k1h5nHLoQTEtH4hzZTvLsRJyo=","mac":"DHF864RN4nF1ERsg+xu+HfNz8WAAu6ki5vcA5Xqdyrg="}],"mod":[{"iv":"tIPdzgPBbn0W6GITlQU91w==","ct":"L3auK+Zi/j0oON7JPFdDqNmqw1FblKuxiyhJZbkcHFkf1DLDZYpSOeDO1Gl6jWtqm/drbKA=","mac":"kH62O5Cu/xfKM4W8EyzW34ebK7l5//yAYnbGyYuRuMU="},{"iv":"gRFHke0SNqj91A5dlymmtA==","ct":"CbjFA260+HsHo/zm9vYcn3mB6Xvm5hY7tjIqpZMJsR2/FYqMHN2mfBAGLun9pK+yva9v01I=","mac":"zRV05uZ7c0qC7Nri5aE0KDEELnZlnOnKwMqwx7TXKlc="}],"abl":[{"iv":"3VKFxDAD9WVS4g2XdqY5pQ==","ct":"M5+Xu9c2pU1zsBVa52ZSxEzOTAPp+5TBLmluMEnVLq/104dlXbk/w2xaOwDn+lOAZWiaRzE=","mac":"kG7n7XEnk4v0uQWY2STy1daUevQZKVtIDmENtwXjBY4="},{"iv":"2oWpZ/Q9+qRMO9DgXlKZRw==","ct":"zJBdJKA951mB3RneYJj6G5rLDaqSKX7xHJI0jYejCfJLlY1RJbfwKemPqSz04q2S6YG0vNQ=","mac":"UAKZgOWqMi+1T7dxv7ci62o4GfCG0lxkJ96e/oEHAaE="}]},"BK":[],"SCANK":null,"RECK":null};
 /* ============ CORE: utils, storage, crypto ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1239,6 +1244,14 @@ function renderFilters() {
   f.append(h('button', { class: 'btn sm mg', onclick: () => { view.sort = { new: 'top', top: 'hot', hot: 'new' }[view.sort]; renderFilters(); renderGames(); } }, 'Sort: ' + ({ new: 'NEWEST', top: 'TOP', hot: 'TRENDING' })[view.sort]));
   if (view.tag) f.append(h('button', { class: 'btn sm amb', title: 'Clear tag filter', onclick: () => { view.tag = ''; renderFilters(); renderGames(); } }, '#' + view.tag + ' \u2715'));
 }
+function gameCard(g, i) {
+    const tl = tally(g.id), cover = h('div', { class: 'cover' }, h('span', { class: 'lang ' + g.l }, LANGS[g.l] === 'AI' ? 'AI' : g.l === 'cpp' ? 'C++' : g.l.toUpperCase()));
+    if (g.th) cover.prepend(h('img', { class: 'thumb', src: g.th, alt: g.ti + ' thumbnail', loading: 'lazy' })); else cover.insertAdjacentHTML('afterbegin', coverSVG(g));
+    return (h('article', { class: 'card' + (FRESH.has(g.id) ? ' fresh' : '') + (blockedFor(g) ? ' locked' : ''), 'data-id': g.id, style: 'animation-delay:' + Math.min(i, 12) * 40 + 'ms' }, cover,
+      h('div', { class: 'cb' }, h('h3', {}, g.ti), (g.tg && g.tg.length) ? h('div', { class: 'tags' }, g.tg.slice(0, 4).map(x => h('button', { class: 'tagc', type: 'button', title: 'Show games tagged ' + x, onclick: () => { view.tag = x; renderFilters(); renderGames(); } }, '#' + x))) : null,
+        h('div', { class: 'meta' }, h('button', { class: 'by', type: 'button', title: 'View profile', onclick: () => openProfile(g.a) }, 'by @' + g.an), g.ng ? h('span', { class: 'ar', title: 'Scanned as not a game: no likes or dislikes' }, 'NOT A GAME') : null, h('span', { title: 'plays // comments' }, '\u25B6 ' + playsOf(g.id) + ' \u00B7 \u{1F4AC} ' + commentsOf(g.id).length), h('span', {}, g.a === 'glitch_gamez' ? 'OFFICIAL' : timeAgo(g.t)), ratingOf(g) ? h('span', { class: 'ar' }, ratingOf(g) + '+') : (ratingOf(g) == null && AGE != null && AGE < 18 ? h('span', { class: 'ar', title: 'Not scanned yet' }, 'UNSCANNED') : null), h('span', { class: 'sc' + (tl.net < 0 ? ' neg' : '') }, (tl.net >= 0 ? '▲ ' : '▼ ') + Math.abs(tl.net))),
+        h('div', { class: 'cact' }, blockedFor(g) ? h('button', { class: 'btn red', disabled: true, title: 'Not suitable for your age' }, '🔒 ' + ratingOf(g) + '+') : h('button', { class: 'btn lime', onclick: () => openPlay(g) }, '▶ Play'), h('button', { class: 'btn', onclick: () => openOptions(g.id) }, '⋯ Options')))));
+}
 function renderGames() {
   const grid = $('#grid'); let list = Object.values(DB.games);
   const total = list.length;
@@ -1250,14 +1263,7 @@ function renderGames() {
   list.sort((a, b) => view.sort === 'top' ? (tally(b.id).net - tally(a.id).net) || b.t - a.t : view.sort === 'hot' ? hot(b) - hot(a) : b.t - a.t);
   grid.replaceChildren();
   if (!list.length) grid.append(h('div', { class: 'empty' }, h('b', {}, total ? 'NO MATCHES' : 'NO GAMES YET'), total ? 'Try another filter.' : 'Hit the + button and post the first game.'));
-  list.forEach((g, i) => {
-    const tl = tally(g.id), cover = h('div', { class: 'cover' }, h('span', { class: 'lang ' + g.l }, LANGS[g.l] === 'AI' ? 'AI' : g.l === 'cpp' ? 'C++' : g.l.toUpperCase()));
-    if (g.th) cover.prepend(h('img', { class: 'thumb', src: g.th, alt: g.ti + ' thumbnail', loading: 'lazy' })); else cover.insertAdjacentHTML('afterbegin', coverSVG(g));
-    grid.append(h('article', { class: 'card' + (FRESH.has(g.id) ? ' fresh' : '') + (blockedFor(g) ? ' locked' : ''), 'data-id': g.id, style: 'animation-delay:' + Math.min(i, 12) * 40 + 'ms' }, cover,
-      h('div', { class: 'cb' }, h('h3', {}, g.ti), (g.tg && g.tg.length) ? h('div', { class: 'tags' }, g.tg.slice(0, 4).map(x => h('button', { class: 'tagc', type: 'button', title: 'Show games tagged ' + x, onclick: () => { view.tag = x; renderFilters(); renderGames(); } }, '#' + x))) : null,
-        h('div', { class: 'meta' }, h('button', { class: 'by', type: 'button', title: 'View profile', onclick: () => openProfile(g.a) }, 'by @' + g.an), g.ng ? h('span', { class: 'ar', title: 'Scanned as not a game: no likes or dislikes' }, 'NOT A GAME') : null, h('span', { title: 'plays // comments' }, '\u25B6 ' + playsOf(g.id) + ' \u00B7 \u{1F4AC} ' + commentsOf(g.id).length), h('span', {}, g.a === 'glitch_gamez' ? 'OFFICIAL' : timeAgo(g.t)), ratingOf(g) ? h('span', { class: 'ar' }, ratingOf(g) + '+') : (ratingOf(g) == null && AGE != null && AGE < 18 ? h('span', { class: 'ar', title: 'Not scanned yet' }, 'UNSCANNED') : null), h('span', { class: 'sc' + (tl.net < 0 ? ' neg' : '') }, (tl.net >= 0 ? '▲ ' : '▼ ') + Math.abs(tl.net))),
-        h('div', { class: 'cact' }, blockedFor(g) ? h('button', { class: 'btn red', disabled: true, title: 'Not suitable for your age' }, '🔒 ' + ratingOf(g) + '+') : h('button', { class: 'btn lime', onclick: () => openPlay(g) }, '▶ Play'), h('button', { class: 'btn', onclick: () => openOptions(g.id) }, '⋯ Options')))));
-  });
+  list.forEach((g, i) => grid.append(gameCard(g, i)));
   $('#stGames').textContent = total; $('#stUsers').textContent = Object.keys(DB.users).length;
 }
 function openOptions(gid) {
@@ -1380,7 +1386,7 @@ const UI = {
     $('#sysBtn').classList.toggle('hide', !(m && m.staff)); refreshStat();
     const nk = m ? (m.staff ? 's' : 'u') : 'g'; if (nk !== UI._nk) { UI._nk = nk; setTimeout(() => fitUI(true), 30); }
   },
-  refresh() { UI.nav(); renderGames(); rateUnrated(); if (typeof SYSDRAW !== 'undefined' && SYSDRAW) SYSDRAW();
+  refresh() { UI.nav(); renderGames(); renderRecs(); rateUnrated(); if (typeof SYSDRAW !== 'undefined' && SYSDRAW) SYSDRAW();
   if (typeof Chat !== 'undefined') { Chat.applySys(); if (Chat.win && Chat.win.refresh) Chat.win.refresh(); } }
 };
 CHANGE = () => UI.refresh();
@@ -2585,6 +2591,24 @@ const Rec = {
   }
 };
 
+/* ---- "Recommended for you" on the home page: private to the signed-in account (kept under that account's key), never shown to anyone else ---- */
+let RECBUSY = false, RECSIG = '';
+async function renderRecs(force) {
+  const sect = $('#recSect'); if (!sect) return;
+  const m = me(); if (!m || m.staff) { sect.classList.add('hide'); RECSIG = ''; return; }
+  sect.classList.remove('hide'); if (RECBUSY) return; RECBUSY = true;
+  try {
+    if (force) Store.del('gg.recs.' + m.key);
+    const r = await Rec.get(force), picks = (r.picks || []).map(pk => DB.games[pk.id] ? [DB.games[pk.id], pk.why] : null).filter(Boolean).slice(0, 6);
+    const sig = m.key + '|' + r.via + '|' + picks.map(x => x[0].id + x[1]).join();
+    if (sig === RECSIG && !force) return; RECSIG = sig;
+    const liked = likedBy(m.key).length, played = Object.keys(Store.get('gg.play.' + m.key, {})).length;
+    $('#recHint').textContent = 'Only you can see this, and it is saved for your account. ' + (r.via === 'AI' ? 'Picked by AI from the games you liked and played the longest.' : (liked || played ? 'Based on what you liked and played.' : 'Like a few games or play them for a bit and these get better.'));
+    const grid = $('#recGrid'); grid.replaceChildren();
+    if (!picks.length) grid.append(h('div', { class: 'empty' }, h('b', {}, 'NOTHING TO RECOMMEND YET'), 'When more games are posted, picks for you will show up here.'));
+    picks.forEach(([g, why], i) => { const c = gameCard(g, i); const cb = c.querySelector('.cb'); if (cb && why) cb.append(h('div', { class: 'hint', style: 'margin-top:6px' }, '✨ ' + why)); grid.append(c); });
+  } catch (e) { /* the section just stays as it was */ } finally { RECBUSY = false; }
+}
 /* ---- profile window ---- */
 function gameRow(g) {
   return h('div', { class: 'tog' }, h('span', {}, h('b', {}, g.ti), ' // ' + (LANGS[g.l] === 'AI' ? 'AI' : g.l === 'cpp' ? 'C++' : g.l.toUpperCase()) + ' // @' + g.an),
@@ -2700,6 +2724,7 @@ async function openMuteDialog(name) {
   if (v) { blockUser(name, v); toast((v === 'b' ? 'BLOCKED ' : 'MUTED ') + name.toUpperCase(), 'ok'); }
 }
 function wireSocial() {
+  const rr = $('#recRefresh'); if (rr) rr.addEventListener('click', () => { rr.disabled = true; renderRecs(true).finally(() => { rr.disabled = false; }); });
   const inp = $('#srchIn'); let tm = 0;
   inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => runSearch(inp.value), 120); });
   inp.addEventListener('focus', () => { if (inp.value.trim()) runSearch(inp.value); });
@@ -2907,7 +2932,7 @@ function openSystemStatus() {
       } }, '⚠ EMERGENCY SHUTDOWN');
   };
   const draw = () => {
-    const rows = MS.map(md => {
+    const rows = MS.filter(md => !(res[md.id] && res[md.id].na && !modOff(md.id))).map(md => {   /* a module with nothing linked to it (no key, no database) is not shown */
       const off = modOff(md.id), r = res[md.id], sc = off ? 0 : r && !r.na ? r.score : 0, hasData = off || r;
       const label = off ? 'SHUT DOWN' : !r ? 'CHECKING...' : r.na ? r.na : healthWord(r.score) + (r.ms != null ? ' // ' + r.ms + ' ms' : '') + (r.note && r.score ? ' // ' + r.note : r.note ? ' // ' + r.note : '');
       const bar = h('div', { class: 'hbar', role: 'img', 'aria-label': md.name + ': ' + label }, h('i', { style: 'width:' + (hasData && !(r && r.na && !off) ? sc : 0) + '%;background:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) + ';color:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) }));
@@ -2926,6 +2951,8 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['5.9', 'New RECOMMENDED FOR YOU section under the hero on the home page. It is private to your account: picks come from the games you liked and played longest (AI when available), with a Refresh button and a reason under each game.'],
+  ['5.8', 'System panel hides any module that has nothing linked to it (no key or database set up), so only working modules show.'],
   ['5.7', 'System panel: the games and Sky now share one backup row, BACKUP MAIN (one shared 5 GB backup database). The separate Sky backup row is gone; shutting BACKUP MAIN down turns off the fallback for both.'],
   ['5.6', 'The keyboard no longer pops up by itself: text boxes only get the cursor when you tap them (login, signup, chat, studio and Sky chat).'],
   ['5.5', 'The Staff Sign In button is gone. Staff now use the normal Login window (username and password, or Sign in with Google with their staff email). The Login button turns into Log out for everyone, staff included.'],
