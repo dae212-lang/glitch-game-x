@@ -299,6 +299,10 @@ function start(){for(var ri=0;ri<RN;ri++)buildRealm(ri);buildCloud();buildAtmos(
  setInterval(pushMe,450);setInterval(pullOthers,800);setInterval(pollCtl,3000);chatStart();pollSys();setInterval(pollSys,20000);addEventListener('pagehide',function(){fbs('players/'+ME.key,'DELETE')});pushMe();pullOthers();pollCtl();
  if(ME.staff){var need=ABIL.filter(function(a){return a.btn&&!S.keys[a.id]});if(need.length&&!touch){(function nx(i){if(i>=need.length)return;msg('Staff setup','You have every ability already. Choose your keys now.',[['Choose key for '+need[i].name,function(){close('#msg');askKey(need[i].id,function(){nx(i+1)})}]])})(0)}}
  if(TEST)window.__sky={S:S,P:P,ME:ME,lights:lights,candles:candlesArr,tpTo:tpTo,unlock:unlockRandom,hud:hud,save:saveNow,useAbility:useAbility,islands:islands,toast:toast,dress:dress,shop:shop,KEYS:KEYS,ABIL:ABIL,groundAt:groundAt,blocks:blocks,NET:NET,startHole:startHole,resetMap:resetMap,pushMe:pushMe,pullOthers:pullOthers,pollCtl:pollCtl,lightsArr:lights}}
-loadAll(function(){if(localStorage.getItem('sky.disc')!=='1'){open('#disc');$('#disc-ok').onclick=function(){localStorage.setItem('sky.disc','1');close('#disc')}}start()});
+/* first launch on this account: the disclaimer shows straight away (before anything loads); the game starts after Continue */
+var discKey='sky.disc.'+ME.key,discOK=false,loaded=false,started=false;try{discOK=localStorage.getItem(discKey)==='1'||(TEST&&localStorage.getItem('sky.disc')==='1')}catch(e){}
+function maybeStart(){if(loaded&&discOK&&!started){started=true;start()}}
+if(!discOK){open('#disc');$('#disc-ok').onclick=function(){try{localStorage.setItem(discKey,'1')}catch(e){}discOK=true;close('#disc');maybeStart()}}
+loadAll(function(){loaded=true;maybeStart()});
 })();
 </script></body></html>
