@@ -44,7 +44,8 @@
 <script>
 window.leaveSite=function(){location.href=/\/sky\/?$/.test(location.pathname)?'../':'./'};
 (function(){'use strict';
-var SWIDS=["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"];var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYDB='https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com';
+var SWIDS=["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"];var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYDB='https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com',SKYDB2='';
+function dbBases(){var a=[];if(!off('skydb'))a.push(SKYDB);if(SKYDB2&&!off('skydb2'))a.push(SKYDB2);return a}
 var touch=matchMedia('(pointer:coarse)').matches;
 /* ---------- account (Sky needs one) ---------- */
 function sess(){try{var s=JSON.parse(localStorage.getItem('gg.sess')||'null');if(s&&s.t==='user'&&s.n)return{key:String(s.k||s.n).toLowerCase().replace(/[^a-z0-9_]/g,'_'),name:s.n,staff:false};}catch(e){}try{var st=JSON.parse(localStorage.getItem('gg.staff')||'null');if(st&&st.id&&st.exp>Date.now())return{key:'staff_'+String(st.id).replace(/[^a-z0-9]/gi,'').slice(0,12),name:'STAFF',staff:true,sw:(SWIDS.indexOf(st.id)>=0)}}catch(e){}return null}
@@ -62,9 +63,9 @@ var S=D0(),keyName='sky.save.'+ME.key;
 function norm(x){var d=D0();if(!x||typeof x!=='object')return d;['candles','wedges','t','realm'].forEach(function(k){if(isFinite(x[k]))d[k]=x[k]});['lights','done','ab'].forEach(function(k){if(Array.isArray(x[k]))d[k]=x[k].slice(0,200)});if(x.keys&&typeof x.keys==='object')d.keys=x.keys;if(x.own){['w','m','h'].forEach(function(k){if(Array.isArray(x.own[k]))d.own[k]=x.own[k].slice(0,50)})}if(x.eq){['w','m','h'].forEach(function(k){if(isFinite(x.eq[k]))d.eq[k]=x.eq[k]})}return d}
 function loadLocal(){try{return norm(JSON.parse(localStorage.getItem(keyName)))}catch(e){return D0()}}
 function saveNow(){S.t=Date.now();try{localStorage.setItem(keyName,JSON.stringify(S))}catch(e){}
- if(typeof off==='function'&&off('skydb'))return;try{fetch(SKYDB+'/skysave/'+encodeURIComponent(ME.key)+'.json',{method:'PUT',body:JSON.stringify(S),keepalive:true}).catch(function(){})}catch(e){}}
+ try{dbBases().forEach(function(b){fetch(b+'/skysave/'+encodeURIComponent(ME.key)+'.json',{method:'PUT',body:JSON.stringify(S),keepalive:true}).catch(function(){})})}catch(e){}}
 function loadAll(done){S=loadLocal();var fin=false;function go(){if(!fin){fin=true;done()}}setTimeout(go,3500);
- try{fetch(SKYDB+'/skysave/'+encodeURIComponent(ME.key)+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.t>S.t){S=norm(j);try{localStorage.setItem(keyName,JSON.stringify(S))}catch(e){}}go()}).catch(go)}catch(e){go()}}
+ var bs=dbBases();if(!bs.length)return go();var left=bs.length;bs.forEach(function(b){fetch(b+'/skysave/'+encodeURIComponent(ME.key)+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.t>S.t){S=norm(j);try{localStorage.setItem(keyName,JSON.stringify(S))}catch(e){}}}).catch(function(){}).then(function(){if(--left===0)go()})})}
 /* ---------- 3D world ---------- */
 var cv=$('#c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
 var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(65,1,.1,1400);sc.add(new THREE.HemisphereLight(0xffe6cc,0xb08aa8,1.05));var sun=new THREE.DirectionalLight(0xffd8a0,.8);sun.position.set(-80,60,-120);sc.add(sun);
@@ -199,9 +200,11 @@ function frame(t){requestAnimationFrame(frame);var dt=Math.min(.05,(t-last)/1000
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var SYSURL='https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez/sys.json',SYS={};function off(id){return !!(SYS.emerg&&SYS.emerg.off)||!!(SYS[id]&&SYS[id].off)}
 var NET={others:{},last:{},start:Date.now(),ban:false,chat:[],holeId:0,hole:null,chatT:0,sent:0};
-function fbu(p,q){return SKYDB+'/'+p+'.json'+(q||'')}
-function fbj(p,q){if(off('skydb'))return Promise.resolve(null);return fetch(fbu(p,q),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
-function fbs(p,m,b){if(off('skydb'))return Promise.resolve();return fetch(fbu(p),{method:m,body:b===undefined?undefined:JSON.stringify(b),keepalive:true}).catch(function(){})}
+function fbu(p,q,b){return (b||SKYDB)+'/'+p+'.json'+(q||'')}
+/* reads: main database first, backup database if the main one fails. writes: both. */
+function fbj(p,q){var bs=dbBases();if(!bs.length)return Promise.resolve(null);var i=0;function next(){if(i>=bs.length)return Promise.resolve(null);var b=bs[i++];return fetch(fbu(p,q,b),{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).catch(next)}return next()}
+function fbs(p,m,b){return Promise.all(dbBases().map(function(base){return fetch(fbu(p,'',base),{method:m,body:b===undefined?undefined:JSON.stringify(b),keepalive:true}).catch(function(){})}))}
+function fbPost(p,b){return Promise.all(dbBases().map(function(base){return fetch(fbu(p,'',base),{method:'POST',body:JSON.stringify(b)}).catch(function(){})}))}
 function pushMe(){if(NET.ban)return;fbs('players/'+ME.key,'PUT',{n:ME.name,s:ME.staff?1:0,x:+P.x.toFixed(1),y:+P.y.toFixed(1),z:+P.z.toFixed(1),r:P.realm,w:S.eq.w,h:S.eq.h,a:+P.face.toFixed(2),f:P.fly?1:0,t:Date.now()})}
 function nameTag(txt,staff){var k=document.createElement('canvas');k.width=256;k.height=64;var x=k.getContext('2d');x.font='700 30px Trebuchet MS,Verdana,sans-serif';x.textAlign='center';x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,8,256,48);x.fillStyle=staff?'#ffe28a':'#fff';x.fillText((staff?'★ ':'')+txt.slice(0,16),128,44);var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),depthTest:false,transparent:true}));sp.scale.set(5,1.25,1);sp.position.y=3.6;sp.renderOrder=9;return sp}
 function makeRemote(r){var g=new THREE.Group(),rb=new THREE.Mesh(new THREE.CylinderGeometry(.38,.82,1.7,14),bodyM),hd=new THREE.Mesh(new THREE.SphereGeometry(.62,14,10),skinM),cm=new THREE.MeshBasicMaterial({color:WINGS[r.w|0]?WINGS[r.w|0][1]:0x6fb8ff,side:THREE.DoubleSide}),cp=new THREE.Mesh(new THREE.PlaneGeometry(1.9,3.0),cm),hm=new THREE.MeshLambertMaterial({color:HAIR[r.h|0]?HAIR[r.h|0][1]:0xe8d8c8}),hc=new THREE.Mesh(new THREE.SphereGeometry(.66,10,8,0,6.283,0,1.4),hm),au=new THREE.Sprite(new THREE.SpriteMaterial({map:gWarm,blending:THREE.AdditiveBlending,depthWrite:false}));
@@ -247,8 +250,8 @@ function adminPanel(){if(!ME.staff)return;var sw=!!ME.sw,h='<p style="font-size:
  document.querySelectorAll('#admbody [data-pit]').forEach(function(b){b.onclick=function(){fbs('events/pit','PUT',{id:Date.now().toString(36),t:Date.now(),target:b.dataset.pit,by:ME.name});toast('Hole opened under the player')}});
  if(sw){document.querySelectorAll('#admbody [data-kick]').forEach(function(b){b.onclick=function(){fbs('kicks/'+b.dataset.kick,'PUT',Date.now());toast('Kicked')}});
  document.querySelectorAll('#admbody [data-ban]').forEach(function(b){b.onclick=function(){var d=dur();fbs('bans/'+b.dataset.ban,'PUT',{until:d?Date.now()+d:0,by:ME.name,t:Date.now()});fbs('kicks/'+b.dataset.ban,'PUT',Date.now());toast('Banned')}});
- document.querySelectorAll('#admbody [data-give]').forEach(function(b){b.onclick=function(){fetch(fbu('gifts/'+b.dataset.give),{method:'POST',body:JSON.stringify({c:cn()})});toast('Gave '+cn()+' candles')}});
- document.querySelectorAll('#admbody [data-take]').forEach(function(b){b.onclick=function(){fetch(fbu('gifts/'+b.dataset.take),{method:'POST',body:JSON.stringify({c:-cn()})});toast('Took '+cn()+' candles')}});
+ document.querySelectorAll('#admbody [data-give]').forEach(function(b){b.onclick=function(){fbPost('gifts/'+b.dataset.give,{c:cn()});toast('Gave '+cn()+' candles')}});
+ document.querySelectorAll('#admbody [data-take]').forEach(function(b){b.onclick=function(){fbPost('gifts/'+b.dataset.take,{c:-cn()});toast('Took '+cn()+' candles')}});
  $('#banlist').onclick=function(){fbj('bans').then(function(j){var o=$('#banout');o.innerHTML='';var ks=Object.keys(j||{});if(!ks.length){o.textContent='No bans.';return}ks.forEach(function(k){var r=document.createElement('div');r.className='row';r.innerHTML='<span>'+esc(k)+' ('+(j[k].until?new Date(j[k].until).toLocaleString():'forever')+')</span>';var u=document.createElement('button');u.className='b lime';u.textContent='Unban';u.onclick=function(){fbs('bans/'+k,'DELETE');r.remove()};r.appendChild(u);o.appendChild(r)})})}}
  $('#holeb').onclick=function(){fbs('events/hole','PUT',{id:Date.now().toString(36),t:Date.now(),by:ME.name});toast('Black hole requested')};
  open('#admov')}
