@@ -1,6 +1,6 @@
 /* Glitch Game X app */
 (()=>{'use strict';
-const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":null,"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"RxbItbNBb73BnUS3H6Luog==","ct":"J9Hyb0ueYDoLtYoVmb1dVpT38pWHQHY/CQU2mMhIfrE=","mac":"AX2PwZSAgwNHMJ5jOFUd2glqZpSP691Zz3JummJiPQw="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GK":{"bot":[{"iv":"v5DD6zBVF7aqE3zf9qYfSw==","ct":"WLCB2b2xc5ojFGQf0ZU9EX3N7kdgMC2M2AUJ99Fs54KU7H4qvcroz7xTVV+ijMK0aBDxrLM=","mac":"dabaol3vNdVEHhaPQ1Aqay60yku4Cqwqo7q7SyFFXwQ="},{"iv":"hF6N1R5yafiWktYq9cbbJQ==","ct":"lO5PfSgdrtrJXwVjXlknSIsBQb4ODEp1uiXbpCujiurYtcHYulnn0/uN5xUe/Ioj71pyp4w=","mac":"YER/94dk04bEaPPO7X28uYPBf/BA36Ci3T0S/oPzpG8="}],"rec":[{"iv":"+WnmkTB/Xnxd2iY1BZXFng==","ct":"TokhEJbYa+4/aQZN2BGvrK2GYwN80eBnG9LqCdEM4Rry5z1PWLSCk9zd0Qe3DQlJm0RflwU=","mac":"XLrEZey8FMdifK2xfkwkJbE1F8XnZq7BGK+Q/xS4iJU="},{"iv":"Rj1slYiNqPYCBosXq/ptsg==","ct":"9xOm0Oe2HKik6zPfLWdGI9cIi2C4K6O7M3aQkCwMnD21wM1wZdKE2rk6L0tdhXUyIMUTAqg=","mac":"XPqZ8Qdp8J3H4lA0m2KwkFz7DoO58pgW9h69TiEPCfI="}],"mod":[{"iv":"ZizQFgc3Hzd29yv7IAnp4Q==","ct":"6DD+TzYnWqHqF7reYeIfy4M9KfA6jjTMSwT9QIrgF7kTkqNetcmSzmZLylU6iefMbB5zt8Y=","mac":"hhBYvdTZsu9LSgWxRCITrz5/Bq71ujkidknnPdA1IZg="},{"iv":"8YyABcMSXBEFDVnYM1xiVg==","ct":"0Lm9jB91ySdZnjhaxg/TicbWD7Ev1lFaSPcKfX2nBb7We3mL3UTrWJ9C1wQT/Vo/KPwCdM8=","mac":"nLRRPvNJk3S6XuuGvWNMlJ9LDEqRhWHmKFC7Olste5c="}],"abl":[{"iv":"nxx9V5p7K6hPhCe0YGoRgw==","ct":"cnWxibdLxdx6tLx+usbX3xRVW7J8Wj7WMvlyOPZz6wt50WykOX4IzItI0VxkMrb0Ecjm8Pk=","mac":"T6KXHPB/BPw5NM/oehx7pJHKo723zVGj/+qJWdct4x8="},{"iv":"igV+4iKwdq2az1fsKtaYNQ==","ct":"pOtNjXSIW00+nloxuOBLFVkhpnNPwtsVvzJVLT4zynYa5Mw4obCx+1IkjV44MCM3ZEnQhko=","mac":"KHTJ7WQaXnHDBX3PhmKfIaVxr6Zq+HqKVsdgJCgFL6g="}]},"BK":[],"SCANK":null,"RECK":null};
+const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":null,"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"uKnkBATewxN35U6FeuqDug==","ct":"/gjmEEVGlO5fFNHT1K5NBR/ir9VttmUFSYJ0Gr2c+G0=","mac":"KpKQevvVAadkzVwFoxGpphAsmN7IDkwTLoa6zQYxMnk="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"g/+iWxotKiifBl5E//djWw==","ct":"ISGiJbrgOjOKK4c9pFKlfLUopH1Zh8YLpfkOfdt86rMx5qIZfL9DW3qGzjaHsRI29aqxdZ4=","mac":"9GALgtRGdhMkNS6ioSLxlIzXzsTio3aan+JaiL8BFjY="},{"iv":"ogXtGPbfJ9iVPMwx9jpm0Q==","ct":"FgnkWsSg9ppnOQGuRVaZj8U3G74UGDUjLkmQ7/VpfCJilM3E/umgqVs/rQy12TmxxapXnUs=","mac":"Wsfjm+9t23t9f1p33PXNBE1cYBj09ls6zIAcOHzkM9M="}],"rec":[{"iv":"hDZGhGtFOo4t4pMXNjGBYw==","ct":"HqlFPdMxojk5nyqCff4oKygm6qc4Th9bxao4Ooq9wvymGeXodx43PuCYJqNjfpwo1NwKkH0=","mac":"oRBO4T8Ju8Lc6iJpiRZ/RPaOSjJmSfAuYNgpGdCZOik="},{"iv":"4stOs7W6TlE9xsCeHfqeXA==","ct":"3Ov/mR2nZOrPjrpIaB2UjogfcpcJVg1VmQtUygCCcKa61lnFaKyPpi97mIz9VuvqwzZGEFA=","mac":"0z0ldOoTset6du2nKD2NEbFc+ytEYo5t7gl8dM/Qsxo="}],"mod":[{"iv":"iZcxXyPvU+VHTiCdIQt1wQ==","ct":"LUlratD7W0uM3rf8x4oguOz1IlTfq7NlsfHvdOjpRJRhuMd2R+CVaAe6fiVhQnzdb7YMh5g=","mac":"GgZGtAjxAbhfvVdZ3/RJMw54dau0sQsg1g5pPC/sNOA="},{"iv":"VXqr8miuXKHzZ5Yb6kQ8Nw==","ct":"HskWodlJbWhokena9jQHfjhjFFtxr+YK8QP0+xDMaVSlaYdG10PhXu2nEnaj8xBT/oxrsfw=","mac":"taq4amqW+GezYsOyDCYixCt88G51/Hr9E5LElOjcWZM="}],"abl":[{"iv":"k5QiZNpTjsp7Q+ZonM4tPg==","ct":"FAE3ql/H1BD7HO8qi/5dq7hFBs5f6YagEMuyxHccDXD2mVqrPKTtCX2TX69IWE3MtDyeKKA=","mac":"ymXO4HZZ9tNRJCyJ1p5jrCiy9pMPW1cHZ91CLfqtHbw="},{"iv":"4doMSDrgFF+uOj1XRwtC7Q==","ct":"yaQp4ZQLDnXXvQdt6mXCpc/vGBXyGWx97uy4EO9G/V0D9lQZpaDrgs7vKjRVCgrOTsDR7ks=","mac":"x9C0x91RyjYyk10fC2zGf9yUy6mpF4jqYMVEW50Lzu0="}]},"BK":[],"SCANK":null,"RECK":null};
 /* ============ CORE: utils, storage, crypto ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -499,11 +499,12 @@ const ratingOf = g => g.ma != null ? g.ma : (RATE[g.id] != null ? RATE[g.id] : n
 const blockedFor = g => !isStaff() && AGE != null && ratingOf(g) != null && ratingOf(g) > AGE;
 /* the System panel (module switches, emergency shutdown) belongs to one staff account only: SW */
 /* SW-level staff are recognised by scrambled id, so their names are not readable in the page */
+const isGH = () => { const m = me(); return !!(m && m.staff && (CFG.GH || []).includes(staffId(m.name))); }; /* GIPHY admin: may only use the GIPHY row of the System panel */
 const isSW = () => { const m = me(); return !!(m && m.staff && (CFG.SW || []).includes(staffId(m.name))); };
 const modOff = id => !!(DB.sys[id] && DB.sys[id].off);
 /* staff: switch modules off / on (shared through the database; also pushed to every server even when those servers are switched off) */
 function setMods(ids, off, emerg) {
-  if (!isSW()) throw new Error('Only SW can do that.');
+  if (!isSW() && !(isGH() && ids.length === 1 && ids[0] === 'giphy')) throw new Error('Only SW can do that.');
   let t = now(); ids.forEach(id => { if (DB.sys[id] && DB.sys[id].t >= t) t = DB.sys[id].t + 1; });
   ids.forEach(id => { DB.sys[id] = { off: off ? 1 : 0, t }; }); if (emerg !== undefined) DB.sys.emerg = { off: emerg ? 1 : 0, t };
   saveLocal(); CHANGE(); Sync.pushSys(); Sync.kick();
@@ -2499,10 +2500,12 @@ async function probeMod(m) {
 
 let SYSDRAW = null;
 function openSystemStatus() {
-  if (!isSW()) return openDenied('glitchgamex --system-status', 'SW only');
+  if (!isSW() && !isGH()) return openDenied('glitchgamex --system-status', 'SW only');
+  const MS = isSW() ? MODS : MODS.filter(x => x.id === 'giphy'), full = isSW();
   const res = {}; let timer = 0, gen = 0;
   const m = openModal({ title: 'SYSTEM STATUS', wide: true, cls: 'sysm', body: [], onClose: () => { clearInterval(timer); SYSDRAW = null; } });
   const bigBtn = () => {
+    if (!full) return h('span', {});
     const em = DB.sys.emerg && DB.sys.emerg.off;
     return em
       ? h('button', { class: 'btn lime big', id: 'emBtn', onclick: () => { setMods(MOD_IDS, false, false); draw(); toast('ALL MODULES STARTING UP', 'ok'); probeAll(); } }, '▲ STARTUP')
@@ -2512,7 +2515,7 @@ function openSystemStatus() {
       } }, '⚠ EMERGENCY SHUTDOWN');
   };
   const draw = () => {
-    const rows = MODS.map(md => {
+    const rows = MS.map(md => {
       const off = modOff(md.id), r = res[md.id], sc = off ? 0 : r && !r.na ? r.score : 0, hasData = off || r;
       const label = off ? 'SHUT DOWN' : !r ? 'CHECKING...' : r.na ? r.na : healthWord(r.score) + (r.ms != null ? ' // ' + r.ms + ' ms' : '') + (r.note && r.score ? ' // ' + r.note : r.note ? ' // ' + r.note : '');
       const bar = h('div', { class: 'hbar', role: 'img', 'aria-label': md.name + ': ' + label }, h('i', { style: 'width:' + (hasData && !(r && r.na && !off) ? sc : 0) + '%;background:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) + ';color:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) }));
@@ -2520,10 +2523,10 @@ function openSystemStatus() {
         : h('button', { class: 'btn amb sm', 'data-mod': md.id, onclick: () => { setMods([md.id], true); draw(); } }, '▼ SHUTDOWN MODULE');
       return h('div', { class: 'hrow', 'data-id': md.id }, h('div', { class: 'hname' }, h('b', {}, md.name), h('small', {}, md.kind === 'chat' ? (md.i ? 'ntfy.sh // backup topic' : 'ntfy.sh // main topic') : md.sub)), h('div', { class: 'hmid' }, bar, h('span', { class: 'hlab' }, label)), btn);
     });
-    m.setBody([h('div', { class: 'hhead' }, h('p', { class: 'hint', style: 'margin:0;flex:1' }, 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
+    m.setBody([h('div', { class: 'hhead' }, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
   };
   const probeAll = async (list, auto) => {
-    const g = ++gen; list = list || MODS.filter(x => !modOff(x.id) && !(auto && x.kind === 'giphy' && res[x.id]));
+    const g = ++gen; list = list || MS.filter(x => !modOff(x.id) && !(auto && x.kind === 'giphy' && res[x.id]));
     await Promise.all(list.map(async md => { let r; try { r = await probeMod(md); } catch (e) { r = { score: 0, note: 'CHECK FAILED' }; } if (g === gen || list.length === 1) res[md.id] = r; }));
     if (!m.closed) draw();
   };
@@ -2550,7 +2553,10 @@ const CHANGELOG = [
 function openChangelog() {
   openModal({ title: 'CHANGELOG', wide: true, body: [h('p', { class: 'hint', style: 'margin:0 0 8px' }, 'Every request adds 0.1 to the version, every long request adds 1.0. Older entries were rebuilt from the project history.')].concat(CHANGELOG.map(([v, t]) => h('div', { class: 'tog' }, h('span', {}, h('b', { style: 'color:var(--lime,#b6ff00)' }, 'v' + v), ' // ' + t)))) });
 }
-function wireStatus() { const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', () => { location.href = 'sky.html'; }); $('#sysBtn').addEventListener('click', openSystemStatus); }
+/* Sky lives at glitchgamex.com/sky/ (old #sky links are forwarded) */
+function openSky() { location.href = 'sky/'; }
+addEventListener('hashchange', () => { if (location.hash === '#sky') location.replace('sky/'); });
+function wireStatus() { if (location.hash === '#sky') location.replace('sky/'); const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', openSky); $('#sysBtn').addEventListener('click', openSystemStatus); }
 
 /* ============ EXPORT: download any project, or convert it to another language ============ */
 const EXPORT_EXT = { html: 'html', ai: 'html', js: 'js', py: 'py', cpp: 'cpp' };
