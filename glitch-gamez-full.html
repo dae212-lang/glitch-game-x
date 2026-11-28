@@ -318,7 +318,6 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
   <button class="btn" id="profBtn" title="Your profile">👤 Profile</button>
   <button class="btn red" id="delBtn" title="Delete accounts (staff)">🗑 Delete Accounts</button>
   <button class="btn" id="settingsBtn">⚙ Settings</button>
-  <button class="btn amb" id="staffBtn">Staff Sign In</button>
   <button class="btn mg" id="loginBtn">Login</button>
  </div>
 </header>
@@ -353,7 +352,7 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
 <script>
 /* Glitch Game X app */
 (()=>{'use strict';
-const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"6S9aV1UigiDkq2lt8uajyw==","ct":"TL77hFsSWddt6xPGhLrdGyW2qYne+RdsspCFFUtudgA=","mac":"0rSqY5Ij1UwhIDtfeWD1XvcJOtlMsxuD334bjVhaUyw="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"86M9uRfYbJhYqLp5y3rWpA==","ct":"1+ESH/GhpYM=","mac":"sWwa1shQRGAgTfn0iJkVmwV2UzAg/F/kFbDAggrk2x8="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"k/5zAd2KKJiQnW2PA2UOWQ==","ct":"vFiq6tTxr4FJHTDKD6g=","mac":"22GY0evcfEJmuKDSWpF02biHCtHyqGsN8lj/bysMviw="}},"SKY2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/sky","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"bKZSpuQ2MBXUeg4JzelQlA==","ct":"DLyJZzTTkRAN6RPhSVWJ4OtznEysaE0SUS1oA4IhpvJLisvviN+PXVb7oMXe1ZYCLLIC7I8=","mac":"U8B70c5dk1DRLVxIn0BWCsjhpI1OLgedHWHyKdrLuHc="},{"iv":"Pg5ogPkaT1byuBLnZc+n0w==","ct":"63dHuUa5Bfrcj43dCiUApSqF3qOuQa8Maa7MTpl7ZCh+MfltKzVkDoPh3rFYNhUwuHyxves=","mac":"GhfyA8pyQvOdMWsoJwrbRZ9mD2OujG82nblVqUa9w68="}],"rec":[{"iv":"L73UP6suxZdhbeSaF9p1RA==","ct":"HYSifJum1iwKzJsf+zkiWPPzkH59rktdzENUNWGks/5uDWepXE+uQLYg/ETAtV1iFKiJ47U=","mac":"0tVA/kQN75+dSbWLIPCaE/0RLmIjACiXYC68RJJyTd8="},{"iv":"JRFvRwdyw3Ofpb+bzz55AQ==","ct":"Q2vkFtsHwdV4Wp2no4mn7mKWNnevaOECzJzUeVu64N1T2NbGGic6JDVWVRkTZGLgb1skvDA=","mac":"3hgyPtewxQFXaZlvozkP8BKZOeU8kjmvicvbacOPNQk="}],"mod":[{"iv":"cq0eWNt5YUpRT401r6J/vw==","ct":"QPPlRqWPMi69z9+B6l45pLcKggCMTVtAQJnnBIATWGEDb+UuwcN0y5NRuIIBj/P4AcKYEH8=","mac":"qNcZRc/41t5OJuDxHqTypYnq8KB64dEyRzwzUjbxie8="},{"iv":"kJAi5Mgu4OAUS/KTqmECeg==","ct":"BuPD301e7Ka8maUAct4CIewnDUTUw7opH6Hb3dCXCbEm77USO6p3HogbLJcxaG9DwxTIJeQ=","mac":"r9d70UvI7D0fkYvzSv25smANkfXYT51y+aiTCSEmwSo="}],"abl":[{"iv":"862e1dEg8HldfRNmfpWQXw==","ct":"lHtYWNRQII7JM1OxCnBGRdnoQ+A9EVNNJNNZo1laq+Pw0mHkSR0Fc121dEaXeTDC4GBWsIs=","mac":"5PuU29nUIuC0hTGAnOGIdZrZyhJly7DI73spuUvcPfY="},{"iv":"qbC/Li/pZZor/1/uJb/v7A==","ct":"haWjN/SuD2snMxh/91ZVH5hc7OLMd5dqRGqj2rwNBkx+YcFfxdd2RHmRNauABVDEKCpO0Uo=","mac":"3NDOWZV9l7CSCO1j2VAIRjjXZfRabFX0/SR0GHlOpTk="}]},"BK":[],"SCANK":null,"RECK":null};
+const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"n5kLzaTAAM941vn8xG/d8w==","ct":"xqQZ88uoZvZZLcMgjvgfZKWK2c4/Oe1OYs1XVCBTPfs=","mac":"7MFE0fD8zn78z5d/0ppY1lcMaNH4r/YheZYoUdoP17A="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"Tr7aUQqDCiyhYlFDh5gwLw==","ct":"wy8Tvrxk/jk=","mac":"JEnupQ3B9oweIUYnA7IWHjykLDtQSfAOkJd3CLaEMaE="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"RjlmXLpPgjXkiFHGMCsH0g==","ct":"LNSxWHgfs5gWJpJXe/I=","mac":"oOCNG1fyZDfsQ7Q5XkqgY1K5l3YcFPWsFX0XVVqUQ9s="}},"SKY2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/sky","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"J+0Loz4Df4CG3d7Pv7yUkQ==","ct":"dSq0QdrrYj9yhO5/7ROHcjbrcp+wWI9pLMT4cnw4L15kjvcWC7dlb4YjGpL33raYbQocTfI=","mac":"yuwI1YNJ6hdv9j6EA9QMkVYjEFwLY0uqVJeShGGiv5Q="},{"iv":"sGmw84R6sEF+f/z/KbwVOw==","ct":"iEZbajf/Coqwzg8BxOj2JNV3DMjzU0RVBrZxe92bZPkmUPuDdTYP6NxVMxhVpLX7ojaeHDU=","mac":"JeteZa1iEzBzHk6Vuikxs0BJGnWt1TJV9Vrf8+egA54="}],"rec":[{"iv":"VCvWR4k4RYXNHxLIzEO5pg==","ct":"La24tOj1AciBam5qFefVqD1TtCGC3VGRWHFnhi+YxylIjX7MZ6PYu+fhtAv0b3aAGzyWaPI=","mac":"sxrrCMRGy4QOkfxk12cRyjTSEr1sLWv2vXcuaaN6ZvU="},{"iv":"lQBt34NdgG9w3fIw1T9HzA==","ct":"X+7zwHPmHV4PAUrrvhF6ugwz6IwTMni5PXMEoT50dOKYf63JYIlwPn1TKNOa/rp56ITJH5w=","mac":"MU8nE6hIDoUiaPgd8UDhCYLSiJF11eTfYb6UhVdEWyM="}],"mod":[{"iv":"Qntw+W5hUrFy8bP5TNtP7A==","ct":"EJTfIMdNHZAUhQwKRaEWDEsSvjUiNE3HCcONzY4PkoADRt8leKabwGTZ5yMCmJzhjYvZWwY=","mac":"W70m8k43V0sQmC9U/Nfc/d2aAuy9nMPCRRcvfAGX2JI="},{"iv":"gChJgiXF+qgsvNsTjPcP6w==","ct":"GYi42jyfGly0X6C8J4yw8Ys/gOVJCey+uNn8pNAJ+cFlipJYvVjFi+5a513EfQ41lyrep40=","mac":"xdVh1AgWXnvVfSxLgHf/tToemWEmdi6nfdXpJPEPEtY="}],"abl":[{"iv":"dGjFNhIpqc68HvohPUYy/w==","ct":"CA/2TQ3jvNo81O7Xp28hb1jrh2fyhn6NeWlyl6Fg3K/JYS8M7sI23mWdsnGVotBK7pC8bx8=","mac":"/daCTJSzzfzf72zaF6xMxu5O3yCJA4W9S66V9H1r9/M="},{"iv":"erqfEgyB3mvvTYG38i2L9Q==","ct":"q+0dz6kuKeKhAi+y6+FBVy2ofqtWYcb2Fyl+OxwPXqMScgTdnR2ZgCmUzu8y76r4FW0V5tg=","mac":"Os9G6V3DksJ29kqMB/3W9th0KbCkvSTXUs8bP8mjSQE="}]},"BK":[],"SCANK":null,"RECK":null};
 /* ============ CORE: utils, storage, crypto ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -834,6 +833,7 @@ const Auth = {
   },
   async login(name, pw, prog) {
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
+    if (staffFind(name)) { try { return await this.staff(name, pw, prog); } catch (e) { throw /Too many/.test(e.message) ? e : new Error('Invalid username or password.'); } }   /* staff use the same login window */
     await syncWait();
     const u = DB.users[ukey(name)];
     let good = false;
@@ -1172,19 +1172,6 @@ function openLogin() {
   };
   showLogin();
 }
-function openStaff() {
-  const u = field('Staff username', { name: 'username', ac: 'username', max: 24 }), p = field('Staff password', { type: 'password', name: 'password', ac: 'current-password', max: 100 });
-  const err = h('div', { class: 'err', role: 'alert' }), go = h('button', { class: 'btn amb', type: 'submit' }, 'Authenticate');
-  const m = openModal({ title: 'Staff Sign In', cls: 'staff', body: [
-    h('p', { style: 'font:12px var(--mono);letter-spacing:.14em;color:var(--amb)' }, '// RESTRICTED :: AUTHORIZED PERSONNEL ONLY'),
-    h('form', Object.assign({ style: 'display:flex;flex-direction:column;gap:14px', novalidate: true, onsubmit: async e => {
-      if (e.target.dataset.ok) return; e.preventDefault(); err.textContent = ''; go.disabled = true;
-      try { await Auth.staff(u.input.value, p.input.value, progText(err)); savePrompt(e.target, u.input.value, p.input.value); toast('STAFF ACCESS GRANTED', 'ok'); setTimeout(() => m.close(), 400); }
-      catch (x) { err.className = 'err'; err.textContent = '✗ ' + x.message; shakeIt(m.el); }
-      go.disabled = false;
-    } }, PWF), u.wrap, p.wrap, err, go)] });
-}
-
 /* ---- settings ---- */
 function openSettings() {
   const m = openModal({ title: 'Settings', wide: true, body: [] });
@@ -1389,8 +1376,7 @@ const UI = {
     if (SESS && SESS.t === 'user' && !DB.users[SESS.k] && DB.gone['usr-' + SESS.k]) { setSess(null); return; }
     const m = me();
     $('#who').textContent = m ? (m.staff ? '▸ STAFF' : '▸ SIGNED IN') : ''; $('#who').className = 'who' + (m && m.staff ? ' staff' : '');
-    $('#loginBtn').textContent = m && !m.staff ? 'Log out' : 'Login';
-    $('#staffBtn').textContent = m && m.staff ? 'Staff Out' : 'Staff Sign In';
+    $('#loginBtn').textContent = m ? 'Log out' : 'Login';
     $('#sysBtn').classList.toggle('hide', !(m && m.staff)); refreshStat();
     const nk = m ? (m.staff ? 's' : 'u') : 'g'; if (nk !== UI._nk) { UI._nk = nk; setTimeout(() => fitUI(true), 30); }
   },
@@ -1471,8 +1457,7 @@ function wireChrome() {
   $$('#plusMenu button').forEach(b => b.addEventListener('click', () => { closeMenu(); if (requireLogin()) Studio.open(b.dataset.mode); }));
   addEventListener('hashchange', () => { if (PLAYING && location.hash !== '#games') PLAYING.close(); if (Studio.el && location.hash !== '#create') { Studio.save(); Studio.close(true); } else if (!Studio.el && location.hash === '#create') Studio.resume(); });
   $('#settingsBtn').addEventListener('click', openSettings);
-  $('#loginBtn').addEventListener('click', () => { const m = me(); if (m && !m.staff) { Auth.logout(); toast('LOGGED OUT'); } else openLogin(); });
-  $('#staffBtn').addEventListener('click', () => { if (isStaff()) { Auth.logout(); toast('STAFF SESSION ENDED'); } else openStaff(); });
+  $('#loginBtn').addEventListener('click', () => { const m = me(); if (m) { Auth.logout(); toast(m.staff ? 'STAFF SESSION ENDED' : 'LOGGED OUT'); } else openLogin(); });
 }
 
 /* ============ AI (Google Gemini built in; your own Gemini / OpenAI / Claude / Grok / Groq key also works) ============ */
@@ -2942,7 +2927,8 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
-  ['5.4', 'Signing in with Google using a staff member's email lands straight in their staff account. Emails signed in with Google show as verified in Settings, and password accounts show verified after the emailed code.'],
+  ['5.5', 'The Staff Sign In button is gone. Staff now use the normal Login window (username and password, or Sign in with Google with their staff email). The Login button turns into Log out for everyone, staff included.'],
+  ['5.4', 'Signing in with Google using a staff email lands straight in that staff account. Emails signed in with Google show as verified in Settings, and password accounts show verified after the emailed code.'],
   ['5.3', 'When Gemini says it is busy (503) the site now retries, tries other models, then switches to the backup key, and shows a clear message if everything is busy.'],
   ['5.2', 'Sky now shares the games backup database (its own /sky section) and switches to it if the main Sky database fails. The Changelog button left the top bar; it stays in the footer.'],
   ['5.1', 'Sky AI ability (the 6th): staff describe it, Gemini designs it as a safe recipe, a sandbox tests it for bugs and checks it matches the request, then staff publish it for everyone. It uses the two ability keys and switches to the backup key automatically.'],

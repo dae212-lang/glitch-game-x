@@ -294,7 +294,7 @@ function adminPanel(){if(!ME.staff)return;var sw=!!ME.sw,h='<p style="font-size:
  open('#admov')}
 $('#bAdmin').onclick=adminPanel;$('#aigen').onclick=aiGo;$('#aix').onclick=function(){close('#aiov')};$('#admx').onclick=function(){close('#admov')};
 /* ================= AI-made ability (the 6th). The AI writes a small JSON recipe of allowed effects, never code. ================= */
-var AIK={"p":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","k":[{"iv":"862e1dEg8HldfRNmfpWQXw==","ct":"lHtYWNRQII7JM1OxCnBGRdnoQ+A9EVNNJNNZo1laq+Pw0mHkSR0Fc121dEaXeTDC4GBWsIs=","mac":"5PuU29nUIuC0hTGAnOGIdZrZyhJly7DI73spuUvcPfY="},{"iv":"qbC/Li/pZZor/1/uJb/v7A==","ct":"haWjN/SuD2snMxh/91ZVH5hc7OLMd5dqRGqj2rwNBkx+YcFfxdd2RHmRNauABVDEKCpO0Uo=","mac":"3NDOWZV9l7CSCO1j2VAIRjjXZfRabFX0/SR0GHlOpTk="}]},AISPEC=null,aiLast=null;
+var AIK={"p":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","k":[{"iv":"dGjFNhIpqc68HvohPUYy/w==","ct":"CA/2TQ3jvNo81O7Xp28hb1jrh2fyhn6NeWlyl6Fg3K/JYS8M7sI23mWdsnGVotBK7pC8bx8=","mac":"/daCTJSzzfzf72zaF6xMxu5O3yCJA4W9S66V9H1r9/M="},{"iv":"erqfEgyB3mvvTYG38i2L9Q==","ct":"q+0dz6kuKeKhAi+y6+FBVy2ofqtWYcb2Fyl+OxwPXqMScgTdnR2ZgCmUzu8y76r4FW0V5tg=","mac":"Os9G6V3DksJ29kqMB/3W9th0KbCkvSTXUs8bP8mjSQE="}]},AISPEC=null,aiLast=null;
 var EFX={boost:{mult:[1.2,3],secs:[.5,10]},launch:{up:[5,40]},dash:{dist:[3,60]},lowgravity:{mult:[.1,.9],secs:[1,15]},magnet:{radius:[5,60],secs:[1,20]},energy:{add:[.5,12]},blocks:{count:[1,12],shape:['line','ring','stairs']},trail:{secs:[1,20]},sparkle:{}};
 function num(v,r){v=+v;if(!isFinite(v))return null;return Math.max(r[0],Math.min(r[1],v))}
 /* strict checker: returns a clean recipe or null. Everything is clamped, unknown things are refused. */
