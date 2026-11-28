@@ -45,8 +45,8 @@
 <script>
 window.leaveSite=function(){try{if(parent!==window){parent.postMessage({sky:'leave'},'*');return}}catch(e){}location.href=/\/sky\/?$/.test(location.pathname)?'../':'./'};
 (function(){'use strict';
-var SWIDS=["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"];var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYDB='https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com',SKYDB2='https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/sky';
-function dbBases(){var a=[];if(!off('skydb'))a.push(SKYDB);if(SKYDB2&&!off('srv2'))a.push(SKYDB2);return a}
+var SWIDS=["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"];var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYDB='https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com',SKYDB2='https://sky-database-9ed8d-default-rtdb.firebaseio.com';
+function dbBases(){var a=[];if(!off('skydb'))a.push(SKYDB);if(SKYDB2&&!off('skydb2'))a.push(SKYDB2);return a}
 var touch=matchMedia('(pointer:coarse)').matches;
 /* ---------- account (Sky needs one) ---------- */
 function sess(){try{var s=JSON.parse(localStorage.getItem('gg.sess')||'null');if(s&&s.t==='user'&&s.n)return{key:String(s.k||s.n).toLowerCase().replace(/[^a-z0-9_]/g,'_'),name:s.n,staff:false};}catch(e){}try{var st=JSON.parse(localStorage.getItem('gg.staff')||'null');if(st&&st.id&&st.exp>Date.now())return{key:'staff_'+String(st.id).replace(/[^a-z0-9]/gi,'').slice(0,12),name:'STAFF',staff:true,sw:(SWIDS.indexOf(st.id)>=0)}}catch(e){}/* no account: play as a guest (Guest, Guest 1, Guest 2 ... by joining order). Guest progress stays on this device. */
@@ -304,7 +304,7 @@ function adminPanel(){if(!ME.staff)return;var sw=!!ME.sw,h='<p style="font-size:
  open('#admov')}
 $('#bAdmin').onclick=adminPanel;$('#aigen').onclick=aiGo;$('#aix').onclick=function(){close('#aiov')};$('#admx').onclick=function(){close('#admov')};
 /* ================= AI-made ability (the 6th). The AI writes a small JSON recipe of allowed effects, never code. ================= */
-var AIK={"p":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","k":[{"iv":"8w3oevW9OybhoAOILgxAYA==","ct":"iWtqGd9ihN3vimPaoGoualvlKoiD8yNcpP0BHpElVgwJnNHFqZXHkYEwGz72fQU7Xfj1jR8=","mac":"xeJ2s62lhLjByu56Z/cW7HIsUp0Tp1THLw20l3pazN4="},{"iv":"vV1JTMXZR27knrOTwfOkHQ==","ct":"LFJ8RFXHjXY2kBIL7u4gw/5a6m4fUfS+qLFdWPBVNBVjnJ73U9KaRHbNkolKNi4drkgEg1w=","mac":"AOx+mDFrSh7N9rMLyPx5FXiCXHuL6OfKz8IFEoIXT/w="}]},AISPEC=null,aiLast=null;
+var AIK={"p":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","k":[{"iv":"+3UzDRhUuFwyOHSs2Z0jBg==","ct":"GPh7JYijAMcxgweJWM9Wh3D5p+Plq9e3I0Q5h4/thseHd6vpGVSTRLNkPRoWpIqWPkkEC7c=","mac":"qrUJt2fi8XrSPYpCJiAvPLe7jSc/MA4Tjx3Aw3iL7yw="},{"iv":"1zKHsS7y6TaXdpq0uDOX/g==","ct":"rj1b1JkT8gmiYK/7oXaxqK/p6405qF36iDoFHRuz67nP9nmbSf0UDmY68v632yu4S2Uj1k8=","mac":"UsbWDYICrtFFEn33hSv+wMVkiCqDlDXy9/1N2aH6E0A="}]},AISPEC=null,aiLast=null;
 var EFX={boost:{mult:[1.2,3],secs:[.5,10]},launch:{up:[5,40]},dash:{dist:[3,60]},lowgravity:{mult:[.1,.9],secs:[1,15]},magnet:{radius:[5,60],secs:[1,20]},energy:{add:[.5,12]},blocks:{count:[1,12],shape:['line','ring','stairs']},trail:{secs:[1,20]},sparkle:{}};
 function num(v,r){v=+v;if(!isFinite(v))return null;return Math.max(r[0],Math.min(r[1],v))}
 /* strict checker: returns a clean recipe or null. Everything is clamped, unknown things are refused. */
