@@ -46,7 +46,7 @@
 window.leaveSite=function(){location.href=/\/sky\/?$/.test(location.pathname)?'../':'./'};
 (function(){'use strict';
 var SWIDS=["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"];var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYDB='https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com',SKYDB2='https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/sky';
-function dbBases(){var a=[];if(!off('skydb'))a.push(SKYDB);if(SKYDB2&&!off('skydb2'))a.push(SKYDB2);return a}
+function dbBases(){var a=[];if(!off('skydb'))a.push(SKYDB);if(SKYDB2&&!off('srv2'))a.push(SKYDB2);return a}
 var touch=matchMedia('(pointer:coarse)').matches;
 /* ---------- account (Sky needs one) ---------- */
 function sess(){try{var s=JSON.parse(localStorage.getItem('gg.sess')||'null');if(s&&s.t==='user'&&s.n)return{key:String(s.k||s.n).toLowerCase().replace(/[^a-z0-9_]/g,'_'),name:s.n,staff:false};}catch(e){}try{var st=JSON.parse(localStorage.getItem('gg.staff')||'null');if(st&&st.id&&st.exp>Date.now())return{key:'staff_'+String(st.id).replace(/[^a-z0-9]/gi,'').slice(0,12),name:'STAFF',staff:true,sw:(SWIDS.indexOf(st.id)>=0)}}catch(e){}return null}
@@ -294,7 +294,7 @@ function adminPanel(){if(!ME.staff)return;var sw=!!ME.sw,h='<p style="font-size:
  open('#admov')}
 $('#bAdmin').onclick=adminPanel;$('#aigen').onclick=aiGo;$('#aix').onclick=function(){close('#aiov')};$('#admx').onclick=function(){close('#admov')};
 /* ================= AI-made ability (the 6th). The AI writes a small JSON recipe of allowed effects, never code. ================= */
-var AIK={"p":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","k":[{"iv":"MXXWskOeDZQihoGdy0mXSg==","ct":"89qpugygQ89FG1HpC/s/8uyH5tnEC8vLCMmuC9ng/dg94axBbxJaBh0er0z3ORmtor67stQ=","mac":"4HZ+lo5GpoBKCRcaBUchZLsLg9N9Qrx9WHL5hyqgk7Y="},{"iv":"jKeRP4VhJ4ofXVDDFaccMQ==","ct":"6ky3s87+OV1mPiSTYf7ru9qNozhuSNPOAoS2Zk1bTcFE5HIO30Ul5rIqdbkl6oPkiWxvwA0=","mac":"KSSTwjjh0mtINwEr2yDiiOA35L/2BcxLv5bwnbc4fL0="}]},AISPEC=null,aiLast=null;
+var AIK={"p":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","k":[{"iv":"/qQfZ7h8DKdGzgIwTDe4dw==","ct":"67xcCZOveFUFBttYNf8ZA2ktqRYCy8FQvcaBbqA63PFCDiBisbl9LZ7Qpehj1qo6D2iKfdA=","mac":"ALh8q9jMOJ+sRqFrYVoKf2eaObbiQ8XBA15aYjU1cSg="},{"iv":"UsJZv+EB0EXd2a2rmiTFqw==","ct":"/rTi4ex76qixc0glSQIwxcavVV3V/I62C05SjBf30osUhiVaxLK6xtmFQ2cfcYOLXIxxSkI=","mac":"PJHah3tC/KpcVkU1u1tF9NSXxOX8UrPmdriQIG4czpc="}]},AISPEC=null,aiLast=null;
 var EFX={boost:{mult:[1.2,3],secs:[.5,10]},launch:{up:[5,40]},dash:{dist:[3,60]},lowgravity:{mult:[.1,.9],secs:[1,15]},magnet:{radius:[5,60],secs:[1,20]},energy:{add:[.5,12]},blocks:{count:[1,12],shape:['line','ring','stairs']},trail:{secs:[1,20]},sparkle:{}};
 function num(v,r){v=+v;if(!isFinite(v))return null;return Math.max(r[0],Math.min(r[1],v))}
 /* strict checker: returns a clean recipe or null. Everything is clamped, unknown things are refused. */
