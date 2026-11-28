@@ -1,6 +1,6 @@
 /* Glitch Game X app */
 (()=>{'use strict';
-const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"kCcTm2Q55cD4WukxmOwn9Q==","ct":"hWfJWgf94KqL/EdrqD8GUKMGLzA5mXzk5PdXv5FwKjw=","mac":"TyWBlNacYZU3fM63+ChnvJtP/XpPJ1KQkejgnJ/KniE="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","SKY2":"","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"FKSNBN7Jrj/9Oxk8wc46pQ==","ct":"knrg/sbgxY1Y5nO3eBO7O3DrP3LHFBMyxMZ8PAnJvlcuPNobACkDA23wYk4+0IS4G5zs/YU=","mac":"xUa8xNvCwJIDSzOyv/kAw9Wv676Kc/JT1aFL2PDAMPs="},{"iv":"TAK8rB7/rC+x9c/4VhZpEg==","ct":"sHns0k2OHY1sxbvSBM8EKwRvc7txcw8QTXmZdkJ5poURY5kyGpyrIlCAu1vpRT3CVWLrQWE=","mac":"bFV9gNuQ0rPI+orrGMehIUu0qWde9ln336u3Dg/M68M="}],"rec":[{"iv":"qpE0IeAzGXFZYdw8Kx9dbA==","ct":"XDcV+FBAJrkKq5hasC1+xEGr24zdOklxiU80aFtRHr2FkH2hq+68eLXsU+Era+RGH5AiInU=","mac":"5tijD0N6TpSdzLHsGr2p+MVl/KHYUY7GkcG9yWbN02I="},{"iv":"8ZO/yZ83OKMD94vLzYu3Lg==","ct":"Cj7ZH9LMgh//Bl1RqaXg7hoZ+GkV4iRKlhxoW+TWRe9L50UNeovzP+8290Z0NwoKh24rR+A=","mac":"yX9jPX6JM1RRId1yxpGi56w7ym6WY38WvZJNlqg5mBk="}],"mod":[{"iv":"eXRuH+uDBnE6/+024brRRQ==","ct":"MFa29momdRWi2stBLfXJeafU1Er656AZs0j7/nbgk5e/u6/L4CJhr0cL/BhEqhOwaDJ6oJo=","mac":"MPDekMBbRj8OQl0M9eyfO978+hJww5nuPReFUSmFm0M="},{"iv":"wA+I0sOR+SK1ofyaYAtitg==","ct":"P1761+TrlpxFiJNbAvVL9fGmt+03agCmE6OnpvfsmzKkOek6EKdJPR4AOG1xQy78AF7ws44=","mac":"2/TwAfMr1cTfDIezebg3C7kKUFoPJLFsyznSLyuwJTA="}],"abl":[{"iv":"hyjR5Dp0/LftqZi5UTUX9g==","ct":"KXSxMeEujpZqXy7ec8dFoZeP2CiLizMzXne8HuNIrQxU8ep3uLHVmZ5HYD4mxMw1kmLWwKE=","mac":"IwUL7hjRmRyPOGMXFwdJkgCjfgqDqvKiBS75Y5WmH4U="},{"iv":"Tcm3zjAqUEew7MsnixtzyA==","ct":"Uk1vS8wtIQVPzcbr0BOh/7r3mdgrznmVD7U0tHTKuy6dPCy0lVEYiaDFkK3bK1ESO7W4jaY=","mac":"T87aV5LzNHq9EYfl7Z5DA8RPzFuO5wiViIffPHCD4z4="}]},"BK":[],"SCANK":null,"RECK":null};
+const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"T7JhyhOfG/UZzcKckvlvAQ==","ct":"tRrG8eUU+JVsF+vPqbGYXJrY2XhNvlF2G3d2FWymR0k=","mac":"lYQ8KvxzBwscLvG9vjUIWYhZrXyHDzoNkAKjlBN4T6A="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","SKY2":"","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"v+Eyyru7uJfjVNvNUjaGRA==","ct":"zYi5a/acMiQRb5VZESxT/iXCHXG00/sTptJeVr717uiwiXQYBCX/agpvVw4M88zK+YBVYok=","mac":"s8E3Hhb1TgWtmaFYpW10TIGJ6KcVOMc0w8K13XOY0vc="},{"iv":"bCwLzWrvD6BgMnXDH3D/QQ==","ct":"Eru1osMlGkg1GdX+uIGvNkAGiyukFnEcegwZIOof13lau3CImHp1fVRFHG+HM11I+Yvnll8=","mac":"cC0MspuBK66OFgVM+WM+Nem7o4IW0teqRbhyKNwpqPo="}],"rec":[{"iv":"l/0n/8qYp3oCLERHuRta7g==","ct":"Ap1Di8snEkMlD/kcmxyPHZbtgR07JVmct+EI3zdzi3or9VNujIz5i46gZsIKVVOjXUVk5vk=","mac":"qmWYeDuBVySJxubGm2bQpbuvqIRBECsk7tPXPtyv1to="},{"iv":"hSTTebheBIbGmp55GrhJMg==","ct":"JyviGgAuVmrpuJ9v+5bd926OwZ6GQqPJcNNqz+j1Daw+d9kdrO6whKauxnhbGSzNNPz/SH8=","mac":"1z6B4AdOjURXqDgJUyVBMLby5aLMLmLunFjLb3llJZE="}],"mod":[{"iv":"/6MxGJV7mwBnAxhYrAb4CQ==","ct":"7ajuTZMmudPa3THBAS5wPM1jwWBz/82S+e8dkBOeSX2mF8C43ZT4VMoLrPxMKTPLJxTLqpA=","mac":"qltezdHSgYHxqAGklSdboSPpzkMtGHfK4Cot/W0UnKY="},{"iv":"BUVoyu00BRZgIbeLupKwsg==","ct":"nGalTTrjAUTUu2B6NDqUjAtLJUQmFKcOst5kWvVff0iqBLCS3ER6w6yJOtMUu1uSV+OuggU=","mac":"41AdtU+e4Im/jjzOy584lofpfaFYtJqaCFALIjiPX2k="}],"abl":[{"iv":"NSdKgYGNHuCqwDrhJOvriw==","ct":"vsDpNTb8GKHc2BNsNy/HO6AYCX/ZdD9+N+fs2HXAGPnRDlX1xTV+FJzVQAQWspBVl+qbM4s=","mac":"CdtoHvn0Z+Njzje3qT3gf+jUwmG1phwaLSjk0b4T6XA="},{"iv":"q5qtqlRIbIIbvYYsmsCujA==","ct":"VTFXThuh0cPkxMN5I1yUPuYvhJpgG7qdIjW0Y309FANIWA1QzDKtSH7DbCvJAuNi1qkUy2s=","mac":"L/8v1Pk0ifW75f7F6EeQqW4fZUlO/qZA/wUqKTjVSUA="}]},"BK":[],"SCANK":null,"RECK":null};
 /* ============ CORE: utils, storage, crypto ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -347,12 +347,6 @@ async function emailTaken(email) {
   return Object.values(DB.users).some(u => u.e === id);
 }
 const syncWait = () => Promise.race([Sync.run(), sleep(6000)]);
-const RC_MIN = 6;
-function checkRecoveryCode(rc, rc2, pw) {
-  if (rc.length < RC_MIN) throw new Error('Recovery code must be at least ' + RC_MIN + ' characters.');
-  if (rc !== rc2) throw new Error('Recovery codes do not match.');
-  if (rc === pw) throw new Error('Your recovery code must be different from your password.');
-}
 const Lock = { n: 0, until: 0 };
 function lockLeft() { return Math.max(0, Math.ceil((Lock.until - now()) / 1000)); }
 function fail() { if (++Lock.n >= 5) { Lock.until = now() + 30000; Lock.n = 0; } }
@@ -374,28 +368,32 @@ async function mailDomainOk(email) {
   } catch (e) { return true; }
 }
 /* ---- email ownership check: a 6-digit code is emailed (EmailJS) and must be typed back ---- */
-async function sendMailCode(email, code, exp) {
-  const E = CFG.EMAILJS; if (!E) return;
-  const r = await fetchT('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: E.s, template_id: E.t, user_id: E.k, template_params: { to_email: email, email: email, code, passcode: code, time: new Date(exp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }) } }) }, 15000);
-  if (!r.ok) throw new Error('Could not send the verification email (' + r.status + '). Check the address and try again.');
+async function sendMailCode(email, code, exp, o) {
+  const E = CFG.EMAILJS; if (!E) return; o = o || {};
+  const t = new Date(exp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  const r = await fetchT('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: E.s, template_id: o.tpl || E.t, user_id: E.k, template_params: Object.assign({ to_email: email, email: email, code, passcode: code, otp: code, time: t }, o.params || {}) }) }, 15000);
+  if (!r.ok) throw new Error('Could not send the email (' + r.status + '). Check the address and try again.');
 }
-async function verifyEmailCode(email, say) {
-  if (!CFG.EMAILJS) return;
+/* emails a 6-digit code and waits for it to be typed back. o = { tpl, title, cancel, cancelMsg, params } */
+async function verifyEmailCode(email, say, o) {
+  if (!CFG.EMAILJS) return; o = o || {};
   let code = '', exp = 0, tries = 0;
-  const send = async () => { const u = new Uint32Array(1); crypto.getRandomValues(u); code = String(100000 + (u[0] % 900000)); exp = now() + 900000; tries = 0; await sendMailCode(email, code, exp); };
+  const send = async () => { const u = new Uint32Array(1); crypto.getRandomValues(u); code = String(100000 + (u[0] % 900000)); exp = now() + 900000; tries = 0; await sendMailCode(email, code, exp, o); };
   say && say('SENDING YOUR 6-DIGIT CODE TO ' + email + '...');
   await send();
   say && say('');
   return new Promise((res, rej) => {
     const inp = field('6-digit code we emailed to ' + email, { plain: true, name: 'mailcode', max: 6, ph: '123456', ac: 'one-time-code' }), err = h('div', { class: 'err', role: 'alert' });
     inp.input.setAttribute('inputmode', 'numeric');
-    const m = openModal({ title: 'Verify your email', body: [h('p', { class: 'hint' }, 'Check your inbox (and spam). The code works for 15 minutes.'), inp.wrap, err, h('div', { class: 'row' },
+    const m = openModal({ title: o.title || 'Verify your email', body: [h('p', { class: 'hint' }, 'Check your inbox (and spam). The code works for 15 minutes.'), inp.wrap, err, h('div', { class: 'row' },
       h('button', { class: 'btn lime', onclick: () => { const v = inp.input.value.trim(); if (now() > exp) { err.textContent = '✗ That code expired. Press Resend.'; return; } if (v === code) { done = true; m.close(); res(); } else if (++tries >= 5) { err.textContent = '✗ Too many wrong tries. Press Resend for a new code.'; code = ''; } else err.textContent = '✗ Wrong code (' + (5 - tries) + ' tries left).'; } }, 'Verify'),
       h('button', { class: 'btn', onclick: async () => { try { await send(); err.textContent = '✔ New code sent.'; } catch (x) { err.textContent = '✗ ' + x.message; } } }, 'Resend'),
-      h('button', { class: 'btn red', onclick: () => m.close() }, 'Cancel signup'))], onClose: () => { if (!done) rej(new Error('Signup cancelled.')); } });
+      h('button', { class: 'btn red', onclick: () => m.close() }, o.cancel || 'Cancel signup'))], onClose: () => { if (!done) rej(new Error(o.cancelMsg || 'Signup cancelled.')); } });
     let done = false;
   });
 }
+/* old recovery codes are gone: erase any that are still stored (the change reaches the servers through the normal sync) */
+function stripRecovery() { let n = 0; for (const k in DB.users) { const u = DB.users[k]; if (u && u.rc) { const c = Object.assign({}, u); delete c.rc; c.m = now(); DB.users[k] = c; n++; } } if (n) commit(); return n; }
 /* ---- Sign in with Google (Google Identity Services token client; the token is checked with Google before it is trusted) ---- */
 let GIS_P = null;
 function loadGis() {
@@ -439,36 +437,34 @@ const Auth = {
     setSess({ t: 'user', k: ukey(name), n: name });
     return { created: true, name };
   },
-  async signUp(email, name, pw, confirm, rc, rc2, prog) {
+  async signUp(email, name, pw, confirm, prog) {
     email = email.trim(); name = name.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Enter a valid email address.');
     if (!NAME_RE.test(name)) throw new Error('Username: 3-20 letters, numbers or underscores.');
     if (pw.length < 8) throw new Error('Password must be at least 8 characters.');
     if (pw !== confirm) throw new Error('Passwords do not match.');
     if (!(await mailDomainOk(email))) throw new Error('That email domain does not exist or does not accept mail. Check the spelling.');
-    checkRecoveryCode(rc, rc2, pw);
     await syncWait();
     if (nameTaken(name)) throw new Error('That username is already taken.');
     if (await emailTaken(email)) throw new Error('That email is already registered.');
     await verifyEmailCode(email, prog && prog.say);
-    const salt = rnd(16), rs = rnd(16), iter = CFG.ITER;
-    const rec = { n: name, s: b64e(salt), i: iter, h: b64e(await pbkdf2(pw, salt, iter, prog)), e: await emailId(email), t: now(), rc: { s: b64e(rs), i: iter, h: b64e(await pbkdf2(rc, rs, iter, prog)) } };
+    const salt = rnd(16), iter = CFG.ITER;
+    const rec = { n: name, s: b64e(salt), i: iter, h: b64e(await pbkdf2(pw, salt, iter, prog)), e: await emailId(email), t: now() };
     DB.users[ukey(name)] = rec; commit();
     setSess({ t: 'user', k: ukey(name), n: name });
     return rec;
   },
-  /* Forgot password. RECOVERY_MAX_WRONG = 1: the first wrong code deletes the account (its games stay). */
-  async recover(name, code, prog) {
+  /* Forgot password: the username and the email must belong to the same account, then a 6-digit code is emailed (the stored email is scrambled, so it has to be typed again). */
+  async forgot(name, email, say) {
+    if (!CFG.EMAILJS || !CFG.EMAILJS.r) throw new Error('Password reset by email is not set up yet.');
+    if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
+    email = String(email || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Enter the email you signed up with.');
     await syncWait();
-    const k = ukey(name), u = DB.users[k];
-    if (!u) throw new Error('No account with that username.');
-    if (u.g && !u.h) throw new Error('This account signs in with Google. Use "Log in with Google".');
-    if (!u.rc) throw new Error('This account was made before recovery codes existed, so it cannot be recovered.');
-    const good = ctEq(await pbkdf2(String(code), b64d(u.rc.s), u.rc.i, prog), b64d(u.rc.h));
-    if (!good) {
-      DB.gone['usr-' + k] = ['recovery', now()]; delete DB.users[k]; commit();
-      throw Object.assign(new Error('WRONG CODE: that account has been deleted. The games it made stay up.'), { deleted: true });
-    }
+    const k = ukey(name), u = DB.users[k], id = await emailId(email);
+    if (u && u.g && !u.h) throw new Error('This account signs in with Google, so it has no password. Use the Google button.');
+    if (!u || u.e !== id) { fail(); throw new Error('That username and email do not belong to the same account.'); }
+    await verifyEmailCode(email, say, { tpl: CFG.EMAILJS.r, title: 'Reset your password', cancel: 'Cancel reset', cancelMsg: 'Password reset cancelled.', params: { username: u.n, user_name: u.n } });
     return async (np, cf, prog2) => {
       if (np.length < 8) throw new Error('Password must be at least 8 characters.');
       if (np !== cf) throw new Error('Passwords do not match.');
@@ -477,15 +473,6 @@ const Auth = {
       DB.users[k] = Object.assign({}, cur, { s: b64e(salt), i: CFG.ITER, h: b64e(await pbkdf2(np, salt, CFG.ITER, prog2)), m: now() }); commit();
       Lock.n = 0; setSess({ t: 'user', k, n: cur.n });
     };
-  },
-  /* set or change the recovery code of the signed-in account (needs the current password) */
-  async setRecovery(pw, rc, rc2, prog) {
-    const m = me(); const u = m && !m.staff && DB.users[m.key]; if (!u) throw new Error('Sign in to a regular account first.');
-    if (u.g && !u.h) throw new Error('This account signs in with Google, so it has no password or recovery code.');
-    if (!ctEq(await pbkdf2(pw, b64d(u.s), u.i, prog), b64d(u.h))) throw new Error('Current password is wrong.');
-    checkRecoveryCode(rc, rc2, pw);
-    const rs = rnd(16);
-    DB.users[m.key] = Object.assign({}, u, { rc: { s: b64e(rs), i: CFG.ITER, h: b64e(await pbkdf2(rc, rs, CFG.ITER, prog)) }, m: now() }); commit();
   },
   async login(name, pw, prog) {
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
@@ -748,10 +735,17 @@ function askUsername(email) {
     setTimeout(() => un.input.focus(), 40);
   });
 }
+const G_SVG = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 function googleBtn(label, err, m) {
-  const b = h('button', { class: 'btn', type: 'button', 'data-google': '1', style: 'align-self:flex-start' }, label);
+  const b = h('button', { class: 'gbtn', type: 'button', 'data-google': '1' }); b.innerHTML = G_SVG + '<span></span>'; b.lastChild.textContent = label;
   b.onclick = async () => { err.className = 'err'; err.textContent = ''; b.disabled = true; try { const r = await Auth.google(); toast(r.created ? 'ACCOUNT CREATED // WELCOME' : 'WELCOME BACK', 'ok'); setTimeout(() => m.close(), 400); } catch (x) { err.className = 'err'; err.textContent = '✗ ' + x.message; shakeIt(m.el); } b.disabled = false; };
   return b;
+}
+/* Google button on top, then the username/password form under it */
+function googleTop(label, m, then) {
+  if (!CFG.GOOGLE) return then;
+  const gerr = h('div', { class: 'err', role: 'alert' });
+  return h('div', { style: 'display:flex;flex-direction:column;gap:12px' }, googleBtn(label, gerr, m), gerr, h('div', { class: 'orline' }, label.includes('up') ? 'or sign up with email' : 'or sign in with username and password'), then);
 }
 function openLogin() {
   const m = openModal({ title: 'Login', body: [] });
@@ -766,21 +760,20 @@ function openLogin() {
       try { await Auth.login(u.input.value, p.input.value, progText(err)); savePrompt(e.target, u.input.value, p.input.value); toast('WELCOME BACK', 'ok'); setTimeout(() => m.close(), 400); }
       catch (x) { err.className = 'err'; err.textContent = '✗ ' + x.message; shakeIt(m.el); }
       go.disabled = false;
-    } }, PWF), u.wrap, p.wrap, err, h('div', { class: 'row' }, go, su), fg, ...(CFG.GOOGLE ? [googleBtn('Log in with Google', err, m)] : []));
-    m.setBody(f); setTimeout(() => softFocus(m.el, u.input), 20);
+    } }, PWF), u.wrap, p.wrap, err, h('div', { class: 'row' }, go, su), fg);
+    m.setBody(googleTop('Sign in with Google', m, f)); setTimeout(() => softFocus(m.el, u.input), 20);
   };
   const showForgot = prefill => {
     m.setTitle('Forgot password');
-    const u = field('Username', { name: 'username', ac: 'username', max: 24 }), c = field('Recovery code', { type: 'password', name: 'recovery', ac: 'off', max: 100 });
+    const u = field('Username', { name: 'username', ac: 'username', max: 24 }), em = field('Email you signed up with', { type: 'email', name: 'email', ac: 'email', max: 100 });
     if (prefill) u.input.value = prefill;
-    const err = h('div', { class: 'err', role: 'alert' }), go = h('button', { class: 'btn red', type: 'submit' }, 'Recover'), back = h('button', { class: 'btn', type: 'button', onclick: showLogin }, '← Back');
-    const warn = h('p', { style: 'color:var(--red);font:13px/1.45 var(--mono);margin:0' }, '⚠ Type the recovery code you chose when you signed up. A WRONG code DELETES this account (the games it made stay up).');
+    const err = h('div', { class: 'err', role: 'alert' }), go = h('button', { class: 'btn lime', type: 'submit' }, 'Email me a code'), back = h('button', { class: 'btn', type: 'button', onclick: showLogin }, '← Back');
     m.setBody(h('form', { class: 'mb', style: 'padding:0', novalidate: true, onsubmit: async e => {
-      e.preventDefault(); err.textContent = ''; go.disabled = true;
-      try { const setPw = await Auth.recover(u.input.value, c.input.value, progText(err)); showReset(setPw, u.input.value.trim()); return; }
-      catch (x) { err.textContent = '✗ ' + x.message; shakeIt(m.el); if (x.deleted) { toast('ACCOUNT DELETED', 'bad'); return; } }
+      e.preventDefault(); err.className = 'err'; err.textContent = ''; go.disabled = true;
+      try { const setPw = await Auth.forgot(u.input.value, em.input.value, progText(err).say); showReset(setPw, u.input.value.trim()); return; }
+      catch (x) { err.className = 'err'; err.textContent = '✗ ' + x.message; shakeIt(m.el); }
       go.disabled = false;
-    } }, warn, u.wrap, c.wrap, err, h('div', { class: 'row' }, go, back))); setTimeout(() => softFocus(m.el, (prefill ? c : u).input), 20);
+    } }, h('p', { class: 'hint' }, 'Type your username and the email you signed up with. We email you a 6-digit code. Accounts that sign in with Google have no password.'), u.wrap, em.wrap, err, h('div', { class: 'row' }, go, back))); setTimeout(() => softFocus(m.el, (prefill ? em : u).input), 20);
   };
   const showReset = (setPw, who) => {
     m.setTitle('New password');
@@ -798,8 +791,6 @@ function openLogin() {
     m.setTitle('Create Account');
     const em = field('Email', { type: 'email', name: 'email', ac: 'email', max: 100 }), un = field('Create username', { name: 'username', ac: 'username', max: 20 });
     const pw = field('Create password', { type: 'password', name: 'new-password', ac: 'new-password', max: 100 }), cf = field('Confirm password', { type: 'password', name: 'confirm', ac: 'new-password', max: 100 });
-    const rc = field('Recovery code (for Forgot Password)', { type: 'password', name: 'recovery', ac: 'off', max: 100 }), rc2 = field('Confirm recovery code', { type: 'password', name: 'recovery2', ac: 'off', max: 100 });
-    setHint(rc.hint, 'Choose it yourself and write it down. A WRONG code in Forgot Password deletes the account.', 'bad');
     const meter = h('div', { class: 'meter' }, [0, 1, 2, 3].map(() => h('i')));
     const err = h('div', { class: 'err', role: 'alert' });
     let t1;
@@ -814,11 +805,11 @@ function openLogin() {
     const go = h('button', { class: 'btn lime', type: 'submit' }, 'Create Account'), back = h('button', { class: 'btn', type: 'button', onclick: showLogin }, '← Back to Login');
     const f = h('form', Object.assign({ class: 'mb', style: 'padding:0', novalidate: true, onsubmit: async e => {
       if (e.target.dataset.ok) return; e.preventDefault(); err.textContent = ''; go.disabled = true;
-      try { await Auth.signUp(em.input.value, un.input.value, pw.input.value, cf.input.value, rc.input.value, rc2.input.value, progText(err)); savePrompt(e.target, un.input.value, pw.input.value); toast('ACCOUNT CREATED // WELCOME', 'ok'); setTimeout(() => m.close(), 400); }
+      try { await Auth.signUp(em.input.value, un.input.value, pw.input.value, cf.input.value, progText(err)); savePrompt(e.target, un.input.value, pw.input.value); toast('ACCOUNT CREATED // WELCOME', 'ok'); setTimeout(() => m.close(), 400); }
       catch (x) { err.className = 'err'; err.textContent = '✗ ' + x.message; shakeIt(m.el); }
       go.disabled = false;
-    } }, PWF), em.wrap, un.wrap, pw.wrap, meter, cf.wrap, rc.wrap, rc2.wrap, err, h('div', { class: 'row' }, go, back), ...(CFG.GOOGLE ? [googleBtn('Sign up with Google', err, m)] : []));
-    m.setBody(f); setTimeout(() => softFocus(m.el, em.input), 20);
+    } }, PWF), em.wrap, un.wrap, pw.wrap, meter, cf.wrap, err, h('div', { class: 'row' }, go, back));
+    m.setBody(googleTop('Sign up with Google', m, f)); setTimeout(() => softFocus(m.el, em.input), 20);
   };
   showLogin();
 }
@@ -848,10 +839,10 @@ function openSettings() {
       h('div', { class: 'sec-t' }, '// CLOUD SYNC'),
       h('div', { class: 'tog' }, h('span', { id: 'setSync' }, Sync.url() ? 'Status: ' + ({ ok: 'SYNCED ' + (Sync.last ? timeAgo(Sync.last) : ''), bad: 'ERROR (' + Sync.err + ')', busy: 'SYNCING...' }[Sync.st] || 'IDLE') : 'Not connected: this device only'), h('button', { class: 'btn sm', onclick: async () => { await Sync.run(); draw(); } }, 'Sync now')),
       h('div', { class: 'sec-t' }, '// ACCOUNT'),
-      h('div', { class: 'tog' }, h('span', {}, me() ? 'Signed in' + (me().staff ? ' as STAFF' : '') : 'Not signed in'), me() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, !me().staff ? h('button', { class: 'btn sm', onclick: () => { m.close(); openRecoverySetup(); } }, DB.users[me().key] && DB.users[me().key].rc ? 'Change recovery code' : 'Set recovery code') : null, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
+      h('div', { class: 'tog' }, h('span', {}, me() ? 'Signed in' + (me().staff ? ' as STAFF' : '') : 'Not signed in'), me() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
     ];
     out.push(h('div', { class: 'sec-t' }, '// AGE FILTER'), h('div', { class: 'tog' }, h('span', {}, 'Your age: ' + (AGE == null ? 'not set' : AGE) + ' (stored only on this device)'), h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change')));
-    if (me() && !me().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Your email is not verified (no email is ever sent), so keep your password and recovery code safe.'));
+    if (me() && !me().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
     out.push(h('div', { class: 'sec-t' }, '// AI ENGINE'));
     out.push(h('div', { class: 'tog' }, h('span', {}, 'Your own AI key: ' + (localKeyOn() ? 'SAVED ON THIS DEVICE ONLY' : 'none on this device') + (localKeyOn() ? '' : '')), localKeyOn() ? h('button', { class: 'btn red sm', onclick: () => { AI.removeLocal(); toast('KEY REMOVED FROM THIS DEVICE', 'ok'); draw(); } }, 'Remove from this device') : h('span', { class: 'chip bad' }, h('i'), 'NOT SET')));
@@ -1075,16 +1066,6 @@ function fitUI(force) {
   const over = () => document.documentElement.scrollWidth > innerWidth + 1 || nav.scrollWidth > nav.clientWidth + 1 || nav.scrollHeight > 150;
   if (over()) document.body.classList.add('compact');
   placeMenu();
-}
-function openRecoverySetup() {
-  const pw = field('Current password', { type: 'password', name: 'password', ac: 'current-password', max: 100 }), rc = field('New recovery code', { type: 'password', name: 'recovery', ac: 'off', max: 100 }), rc2 = field('Confirm recovery code', { type: 'password', name: 'recovery2', ac: 'off', max: 100 });
-  const err = h('div', { class: 'err', role: 'alert' }), go = h('button', { class: 'btn lime', type: 'submit' }, 'Save recovery code');
-  setHint(rc.hint, 'Write it down. A WRONG code in Forgot Password deletes the account.', 'bad');
-  const m = openModal({ title: 'Recovery code', body: [h('form', { style: 'display:flex;flex-direction:column;gap:12px', novalidate: true, onsubmit: async e => {
-    e.preventDefault(); err.textContent = ''; go.disabled = true;
-    try { await Auth.setRecovery(pw.input.value, rc.input.value, rc2.input.value, progText(err)); toast('RECOVERY CODE SAVED', 'ok'); m.close(); return; } catch (x) { err.textContent = '✗ ' + x.message; shakeIt(m.el); }
-    go.disabled = false;
-  } }, pw.wrap, rc.wrap, rc2.wrap, err, go)] });
 }
 function exportSave() {
   const data = { app: 'glitch-game-x', v: 1, saved: now(), db: DB, settings: SET };
@@ -2602,6 +2583,13 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['5.0', 'New login window: a Google sign-in button on top, username and password under it. Forgot password now emails a 6-digit code (enter your username and email). Recovery codes are gone, and every stored recovery code is erased from the servers.'],
+  ['4.9', 'Sky: disclaimer shows at the very first launch of each account and the game starts after Continue.'],
+  ['4.8', 'Sky has seven realms: Dawn, Prairie, Forest, Valley, Wasteland, Vault and Eden, each with its own sky, ground and scenery. The wing is now a cape that wraps around the back of the neck.'],
+  ['4.7', 'Sky lives at glitchgamex.com/sky. Sky backup database support (turns on once a second database URL is added) and two new System rows.'],
+  ['4.6', 'Sign up and log in with Google. First-time Google logins pick a username (taken names are refused). Password signups keep the emailed code.'],
+  ['4.5', 'Tiny site icon (16, 32 and .ico), a Windows desktop app, and a Sky button that asks you to log in first.'],
+  ['4.4', 'Email codes work for 15 minutes and show the real expiry time. Signup shows a sending message and has Cancel signup.'],
   ['4.3', 'Changelog page (this one), with a version for every request.'],
   ['4.2', 'Email verification: a 6-digit code is emailed at signup and when changing email (EmailJS). Stays off until the keys are added. Signup also checks that the email domain really accepts mail.'],
   ['4.1', 'All chats (main and Sky) now run on ntfy.sh with a main and a backup topic. New System panel modules: Sky Database, Sky Chat, Sky Backup Chat, each with shutdown and startup.'],
@@ -2627,7 +2615,7 @@ function openSky() {
   location.href = 'sky';
 }
 addEventListener('hashchange', () => { if (location.hash === '#sky') location.replace('sky'); });
-function wireStatus() { if (location.hash === '#sky') location.replace('sky'); const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', openSky); $('#sysBtn').addEventListener('click', openSystemStatus); }
+function wireStatus() { if (location.hash === '#sky') location.replace('sky'); const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const lb2 = $('#logBtn2'); if (lb2) lb2.addEventListener('click', openChangelog); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', openSky); $('#sysBtn').addEventListener('click', openSystemStatus); }
 
 /* ============ EXPORT: download any project, or convert it to another language ============ */
 const EXPORT_EXT = { html: 'html', ai: 'html', js: 'js', py: 'py', cpp: 'cpp' };
@@ -2752,7 +2740,7 @@ function tagline() {
 }
 function init() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-  seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore();
+  seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
   setInterval(() => UI.syncChip(), 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); setInterval(() => rateUnrated(), 120000); addEventListener('offline', () => UI.syncChip());
   if (location.hash === '#create') { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (me() || n > 25)) { clearInterval(t); if (AGE != null || true) Studio.resume(); } }, 200); }
   if (AGE == null) { const t = setInterval(() => { if (!$('#boot')) { clearInterval(t); askAge(false); } }, 200); }
