@@ -44,7 +44,7 @@
 var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYDB='https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com';
 var touch=matchMedia('(pointer:coarse)').matches;
 /* ---------- account (Sky needs one) ---------- */
-function sess(){try{var s=JSON.parse(sessionStorage.getItem('gg.sess')||'null');if(s&&s.t==='user'&&s.n)return{key:String(s.n).toLowerCase().replace(/[^a-z0-9_]/g,'_'),name:s.n,staff:false};if(s&&s.t==='staff')return{key:'staff_'+String(s.n||'x').replace(/[^a-z0-9_]/gi,'_'),name:s.n||'STAFF',staff:true}}catch(e){}return null}
+function sess(){try{var s=JSON.parse(localStorage.getItem('gg.sess')||'null');if(s&&s.t==='user'&&s.n)return{key:String(s.k||s.n).toLowerCase().replace(/[^a-z0-9_]/g,'_'),name:s.n,staff:false};if(s&&s.t==='staff')return{key:'staff_'+String(s.n||'x').replace(/[^a-z0-9_]/gi,'_'),name:s.n||'STAFF',staff:true}}catch(e){}return null}
 var ME=sess();if(!ME){$('#gate').style.display='flex';return}
 if(typeof THREE==='undefined'){$('#gate').innerHTML='<div class="card"><h2>COULD NOT LOAD 3D</h2><p>The 3D library did not load. Check your connection and reload.</p></div>';$('#gate').style.display='flex';return}
 /* ---------- data ---------- */
