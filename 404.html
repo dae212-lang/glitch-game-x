@@ -3,10 +3,10 @@
 <title>404 // SIGNAL LOST - Glitch Game X</title>
 <style>
 :root{--ac:#00f0ff;--mg:#ff2bd6;--lime:#b6ff00;--bg:#05060f}
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:#d6f6ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
-body{display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 70% -10%,#12123a 0,transparent 60%),radial-gradient(700px 500px at 0 110%,#2a0b36 0,transparent 55%),var(--bg)}
+*{box-sizing:border-box}html{min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:#d6f6ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:hidden}
+body{display:flex;background:radial-gradient(900px 600px at 70% -10%,#12123a 0,transparent 60%),radial-gradient(700px 500px at 0 110%,#2a0b36 0,transparent 55%),var(--bg)}
 #rain{position:fixed;inset:0;opacity:.35;z-index:0}
-main{position:relative;z-index:1;text-align:center;padding:24px;max-width:760px}
+main{position:relative;z-index:1;text-align:center;padding:24px;max-width:760px;margin:auto}
 .kick{color:var(--mg);letter-spacing:.3em;font-size:13px;margin-bottom:10px;animation:flick 3s infinite}
 .big{position:relative;font:900 clamp(96px,26vw,230px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#e8fdff;text-shadow:0 0 24px rgba(0,240,255,.55);display:inline-block;animation:jit 2.6s infinite steps(1)}
 .big::before,.big::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
