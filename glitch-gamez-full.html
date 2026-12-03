@@ -269,6 +269,8 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
 .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:46px;padding:10px 14px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:4px;font:500 15px Roboto,Arial,sans-serif;cursor:pointer;letter-spacing:0;text-transform:none}.gbtn:hover{background:#f4f6fa}.gbtn:disabled{opacity:.6;cursor:default}
 .orline{display:flex;align-items:center;gap:10px;color:var(--dim);font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase}.orline::before,.orline::after{content:'';flex:1;height:1px;background:rgba(120,150,200,.3)}
 
+.cover{position:relative}.favb{position:absolute;top:8px;right:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(5,8,22,.78);font-size:20px;line-height:1;color:var(--ac2,#ff2bd6);cursor:pointer}.favb:hover{border-color:var(--ac2,#ff2bd6)}.favb.on{background:var(--ac2,#ff2bd6);color:#16001a}
+
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -315,6 +317,7 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
    </div>
   </div>
   <button class="btn amb hide" id="sysBtn" title="System status (staff)">📡 System</button>
+  <button class="btn red hide" id="repBtn" title="Reports from players (staff)">🚩 Reports</button>
   <button class="btn" id="profBtn" title="Your profile">👤 Profile</button>
   <button class="btn red" id="delBtn" title="Delete accounts (staff)">🗑 Delete Accounts</button>
   <button class="btn" id="settingsBtn">⚙ Settings</button>
@@ -350,6 +353,15 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
   <p class="hint" id="recHint"></p>
   <div class="grid" id="recGrid"></div>
  </section>
+ <section class="sect hide" id="contSect" aria-label="Continue playing">
+  <div class="sh"><h2>CONTINUE <span>//</span> PLAYING</h2></div>
+  <div class="grid" id="contGrid"></div>
+ </section>
+ <section class="sect hide" id="favSect" aria-label="Your favorites">
+  <div class="sh"><h2>YOUR <span>//</span> FAVORITES</h2></div>
+  <p class="hint" id="favHint"></p>
+  <div class="grid" id="favGrid"></div>
+ </section>
 </main>
 <footer><span>© 2026 GLITCH GAME X // ALL SIGNALS RESERVED</span><span><button class="linkbtn" id="policyBtn" type="button">Rules &amp; Privacy</button> <button class="linkbtn" id="logBtn" type="button">Changelog</button> <span id="footSync">LOCAL</span></span></footer>
 <div id="layer"></div><div id="toasts"></div>
@@ -357,7 +369,7 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
 <script>
 /* Glitch Game X app */
 (()=>{'use strict';
-const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"fZp2t6APWuo+8ufn5NGCug==","ct":"8eqCQBdg5cC32OdFYv6B+XYgQlIN/Yd8V+Cw06l3MnQ=","mac":"ojV2Dz+mAcE+Lknk8mqkrE6UmwehiJe22acyIhRVQ28="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"+tENt7uIgxihley3qcVmeg==","ct":"7r29j+6Vz0U=","mac":"ZVj4rnd3zXmS3SorSrMGJ1EI29S+UCj/Lx4efUcZaag="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"kDb4XCMcAhaWdJipcVHPrQ==","ct":"TkKx9LdmB6wkxG9xNgk=","mac":"qAEnzJmhvP71vqzvoOeM52ZHtGzzQrUK9cBo390ANuM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"j7IB5iQr/50ml9zs5x5ILQ==","ct":"6iggMckBzJs=","mac":"ihEUaDYMK1M1lWRug57k+WtBX+5oOofhuzEaCC71zRI="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"6g4D4jE9QGwDqim6uKggDQ==","ct":"+nLpKBm1Zxry0tnhPvI=","mac":"2M/iejr8EydcaEFE/Z8DHG6zcRfQksTRA2bg2yTDHDo="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"sGIo1lvzhJXAKDBk5Pl7Zg==","ct":"IXOux3OjFnh6OnrM","mac":"r8krMHURg8B/9rDfGggyn/azX4Zt6aFm9+5Fm4T2S9M="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"57C7UZgmziRwJ/KLshrlqw==","ct":"zoG86sgkjgs=","mac":"EJwHproPg9BWkcWQtQ/DVcttOF/anYNi+xWP0a59d+A="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"P52wO4sqYHgxrWMn0Ow2hg==","ct":"d3z/Ygsqm6icjU1k7Uxoseq1bcWietIuvIUOBHkHWhk08ZmGAQ3xcOaGjtGEh/uH5jxgXhA=","mac":"nRRUJrGimhLcQlAimWwmoVGwVtmkg0CZ70obbI4yhiY="},{"iv":"nJWULLj4NVsw0bfR1uNjdQ==","ct":"KP9+Db8HX0RJR+bQkILxeTDb3633nGXOLzQtTblCjxOA95FxDlrXhHPNSw0o7aCghIjHD6Q=","mac":"B2Ifsr/lItSnABedo1Fhf2Lz0jeU4ajvnDugv02q4Tk="}],"rec":[{"iv":"Kqb1Vo8OKtCqk2jJjDavyA==","ct":"lo/+ECa9qc7SUbqh1v7C9EITK0e0KGyrGAzKVwswtS+WwZsUMo9tiPSdwXA+d+SJo4jEMIE=","mac":"oTUFSGu+RcbOkSZwMwNWoHkCXAoUt5375e7esU2Fr0M="},{"iv":"OUp474BJsyfwhqMbG3XF4A==","ct":"TIMD6hAf4x/UhYD7fe4vFG1Demxz7lGkS7PymHeoDOqh/aew1Iw7d+kldVe61o4OhZNQM98=","mac":"NLgqXJK2eOTJLLqTaLbrLHTifNOmEx6o0EakauPZWs0="}],"mod":[{"iv":"aGVJ0yKWN4ydgxS+M2PjXw==","ct":"FqI1oDjbYrcPa+DU0vvyz5M/0HaB/W7bKMEhKz7aIArRz6n2RS42Byy05hvY5NOJOnuBay4=","mac":"ZYRXd4n/CN0iP1wA8A49Xge6e6JqqLW298vFA2HvWXU="},{"iv":"MU7ZZmnuSCD0ocXfMMmc8w==","ct":"4aJQgGCoAcsgZd8B2Yw+QHluswssgBzof4IdSYtFvBfeKksP7q2V1G/M2gTxFIWzOVAzGfk=","mac":"PME+vIf7OHlGzPLpk7cewc+hQWR+7Zh5596RVMYnh9s="}],"abl":[{"iv":"V0vdvJUlYjx/PZaN7n4ZJg==","ct":"+qbrnQhApUhqMvx+7qOEI+Db15csq459mcIkdMZyXm3DoaMPaz6y/aQNROcwvE4zMucChy4=","mac":"khZe+Ufcn0doUMltD/Fv9Xs+0ClrZWxB3TUwWuT9bdY="},{"iv":"KHXk8ZyOdj8o470M4Hx0xg==","ct":"PD17kZruINApxI34fkInw1dXuCVQ3v630ZPr1KWFlcSJqFnSPXsCruhAa4aH2LfKry+aPuA=","mac":"jSfvlHKl35/PRL4jJK2CnKTKNGlujBHDBPfxO4xUmhA="}]},"BK":[],"SCANK":null,"RECK":null};
+const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"hvUaE/9r3uU6KjUwV08owA==","ct":"7bDJVnV4Rgf85U9VhQDAp5cmlLAXhz31xFgvfnV5px0=","mac":"hQc3ht/KZF2y2NTKfLppaTP1djuHbBeDfjehyc5XRus="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"nPTWSwHg2NH9fuWGZBBbng==","ct":"6Dq3APUuvc4=","mac":"V4YJ06usLzVhawYnYP1L2WTqcyQ6OBBMktZd6fB7vxA="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"WYVnjPb6Z4wQc+dJuA7goQ==","ct":"fr2AGeyJgy7RLFplPA4=","mac":"Bxa18ewAmuTc1dhu65mul6I1jOD6w8j7RUKBeDtc9BA="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"cfP5QVAyCgx114QGT7VDsg==","ct":"PJdgqq5gHjM=","mac":"AStVS5KYtoSnEhpH4s/QCeAAqZ+ZXZNTPKJQKiJLZus="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"6NkDrCeFt+ssKbXeVtqjkg==","ct":"mD0Q2mnIhdj5WI3kWs4=","mac":"Pf1H4h2eklkLUL5i/JVb+GV/S4N5fDsvm10beVHzk2M="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"k3P8+0oVRY0U9UfWcCCg8g==","ct":"hG8fapQuTjcDYvPK","mac":"2VMDuKhh6MAGiaPUjdfGNfOIWvje1vM3R8KW4bc+5jg="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"gSj+XQ+iDuVk7ZO7J0lxZQ==","ct":"5Jte7/RtoA4=","mac":"LgYrpvg/iNSOnSrJa5HmPMpzM9BN1n8MJtL5WgghuXU="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"tiuXLiMKUM6Sqs2MH1dhig==","ct":"qM94IxHFaRMjL5eDpI+lkwEjkkPMbzQ2HhCdiNEv2MW/JeIsXBSuk8ZSWTjC/85Tg4q1Bp0=","mac":"Vt5D82/wBAqsMoeAjQE3gMVuRMcyKjrhakRMLcWXXhM="},{"iv":"5c3qIWWOCBvEpSVE4jy29w==","ct":"zxPMpoySoNs4COyG6jmA0rY6Cnq3dzTvLsmZX2G/MlIgJ/UFhnndBuc1kJvxy/KGy+8yyL4=","mac":"5YsZ6lWC0gZJNv+lFYP+IxY+hfJrHGsRTVJ5WXYZN4Y="}],"rec":[{"iv":"JHNKqh2ImYZCJrz57OrPzw==","ct":"++TpAYB16FCPz3T1RFG8QcYEeCGnjLG1oH/2Wi6AozrSRvUadhbR97uP0IL+pW0zmOpxifg=","mac":"ARYIRu6Sn1FOYLObeEQEkbChYN0v2bWN6XyuqlP+yw4="},{"iv":"cq16p8UjgmoKlu+BXgCtlQ==","ct":"zNw9Ho8GmC/pNyeVo3B2ZV630Vo8xmGRxd+AhocgD/rCBrPMxl6KWxPlZSQfKsBRFR4rHgU=","mac":"fGHF/dn9QdwX4Y3VCPsa3spxJ7DiIVtzWLuQxP8vpbg="}],"mod":[{"iv":"b0nhgyoPFvIVpP1AUM7yag==","ct":"c8C+sIRMA2z3eel68XzsD1Qz3hWEiCey/MlhgWlghIQZIuUCgFiSiEKvxkMYBBErucjyeDc=","mac":"8b3ayfulnvrFtMRQW64Y56mJzgEF0h0ouJW4+uti2d8="},{"iv":"DwnXWXVFaiu1cAtJjvauzg==","ct":"VwXhHLpP9rbYMqaSSRA20394BX8vVNdE2yDPkP9S6O5vdaSPkN3IVD7pGAindhzpnnWBEqc=","mac":"hJ8K3M+ErCJg+wqPblRYvsortwgvlYCWvnYwMHxV+QE="}],"abl":[{"iv":"d2DQExoCcaH7uto4iHI9ng==","ct":"wI6xg9pLSxJIKivgOgtI24FIVqiIJqRveLgC48+EDmpHX9fCK7PSZv3sOIxgaMxU6TZ/hYA=","mac":"9ZXLM/bA4QCsrqcaMXMHUQcRJdugxklBroDFc/mkops="},{"iv":"sc9LgrhsRUFMvh5uvYf6FQ==","ct":"DxORgqSD+tMHjtqisp/vaNXHZ36zoeF8g+7ierh3zovuowmJ/OwagSCr5TmDdGWsCi0xTfg=","mac":"aCWrOrg7b0nZ/fzIMF2GR6Qm7u410N4usWHmInhRqs8="}]},"BK":[],"SCANK":null,"RECK":null};
 /* ============ CORE: utils, storage, crypto ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -513,7 +525,7 @@ async function unseal(o) {
 
 /* ============ DATA: shared DB, merge, cloud sync, accounts ============ */
 const LANGS = { js: 'JAVASCRIPT', py: 'PYTHON', cpp: 'C++', html: 'HTML', ai: 'AI' };
-const emptyDB = () => ({ v: 1, users: {}, games: {}, votes: {}, gone: {}, bans: {}, profiles: {}, follows: {}, sys: {}, plays: {}, comments: {}, ai: null });
+const emptyDB = () => ({ v: 1, users: {}, games: {}, votes: {}, gone: {}, bans: {}, profiles: {}, follows: {}, sys: {}, plays: {}, comments: {}, reports: {}, favs: {}, ai: null });
 const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
 const isStr = (s, n) => typeof s === 'string' && s.length <= n;
 const okUser = u => isObj(u) && isStr(u.n, 24) && ((isStr(u.s, 64) && isStr(u.h, 64) && Number.isFinite(u.i)) || (isStr(u.g, 80) && u.s == null && u.h == null)) && isStr(u.e, 128) && Number.isFinite(u.t) && (u.m == null || Number.isFinite(u.m)) && (u.rc == null || (isObj(u.rc) && isStr(u.rc.s, 64) && isStr(u.rc.h, 64) && Number.isFinite(u.rc.i)));
@@ -525,10 +537,11 @@ const MOD_IDS = ['srv1', 'srv2', 'giphy', 'chat1', 'chat2', 'gb1', 'gb2', 'gr1',
 const okSys = (k, x) => (MOD_IDS.includes(k) || k === 'emerg') && isObj(x) && (x.off === 0 || x.off === 1) && Number.isFinite(x.t);
 function mergeSys(a, b) { const o = {}; for (const s of [a, b]) for (const k in s) if (okSys(k, s[k]) && (!o[k] || s[k].t > o[k].t)) o[k] = s[k]; return o; }
 const okGame = g => isObj(g) && isStr(g.id, 40) && isStr(g.ti, 80) && LANGS[g.l] && isStr(g.c, CFG.MAXCODE + 10) && isStr(g.a, 24) && isStr(g.an, 24) && Number.isFinite(g.t) && (g.ma == null || Number.isFinite(g.ma)) && (g.pt == null || isStr(g.pt, CFG.MAXCODE * 2)) && (g.tg == null || (Array.isArray(g.tg) && g.tg.length <= 5 && g.tg.every(x => isStr(x, 16)))) && (g.th == null || (isStr(g.th, 24000) && /^data:image\/jpeg;base64,/.test(g.th))) && (g.e == null || Number.isFinite(g.e));
+const okRep = r => isObj(r) && ['game', 'cmt', 'chat'].includes(r.k) && isStr(r.ref, 60) && isStr(r.who, 24) && isStr(r.by, 24) && isStr(r.tx, 200) && isStr(r.r, 100) && Number.isFinite(r.t) && (r.d == null || Number.isFinite(r.d)) && (r.dn == null || isStr(r.dn, 24));
 const okCmt = c => isObj(c) && isStr(c.u, 24) && isStr(c.m, 200) && c.m.length > 0 && Number.isFinite(c.t) && (c.x == null || c.x === 1);
 function norm(d) {
   const o = emptyDB(); if (!isObj(d)) return o;
-  for (const k of ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments']) if (isObj(d[k])) o[k] = d[k];
+  for (const k of ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs']) if (isObj(d[k])) o[k] = d[k];
   if (isObj(d.ai) && d.ai.ct && Number.isFinite(d.ai.t)) o.ai = d.ai;
   return o;
 }
@@ -547,16 +560,19 @@ function merge(a, b) {
       if (!isObj(s.votes[gid])) continue; const m = o.votes[gid] || (o.votes[gid] = {});
       for (const u in s.votes[gid]) { const v = s.votes[gid][u]; if (Array.isArray(v) && (v[0] === 1 || v[0] === -1 || v[0] === 0) && Number.isFinite(v[1]) && (!m[u] || v[1] > m[u][1])) m[u] = v; }
     }
+    for (const gid in s.favs) { if (!isObj(s.favs[gid])) continue; const m = o.favs[gid] || (o.favs[gid] = {}); for (const u in s.favs[gid]) { const v = s.favs[gid][u]; if (/^[a-z0-9_]{3,20}$/.test(u) && Array.isArray(v) && (v[0] === 1 || v[0] === 0) && Number.isFinite(v[1]) && (!m[u] || v[1] > m[u][1])) m[u] = v; } }
     for (const k in s.bans) { const b = s.bans[k]; if (okBan(b) && (!o.bans[k] || b.t > o.bans[k].t)) o.bans[k] = b; }
     for (const k in s.profiles) { const p = s.profiles[k]; if (okProf(p) && (!p.st || (staffFind(p.u) && k === ukey(p.u))) && (!o.profiles[k] || p.t > o.profiles[k].t)) o.profiles[k] = p; }
     for (const k in s.follows) { const f = s.follows[k]; if (/^[a-z0-9_]{3,20}\|[a-z0-9_]{3,20}$/.test(k) && okFollow(f) && (!o.follows[k] || f.t > o.follows[k].t)) o.follows[k] = f; }
+    for (const id in s.reports) { const r = s.reports[id]; if (!/^[A-Za-z0-9_-]{6,30}$/.test(id) || !okRep(r) || r.t < now() - 90 * 864e5) continue; const c = o.reports[id]; if (!c || (r.d && !c.d)) o.reports[id] = r; }   /* handled wins; reports expire after 90 days */
     if (s.ai && (!o.ai || s.ai.t > o.ai.t)) o.ai = s.ai;
   }
   o.sys = mergeSys(a.sys || {}, b.sys || {});
   for (const k in o.profiles) { const tb = o.gone['usr-' + k]; if (tb && o.profiles[k].t <= tb[1]) delete o.profiles[k]; }
   for (const k in o.follows) { const [a, b] = k.split('|'); for (const x of [a, b]) { const tb = o.gone['usr-' + x]; if (tb && o.follows[k].t <= tb[1]) delete o.follows[k]; } }
-  for (const k in o.gone) { delete o.games[k]; delete o.votes[k]; delete o.plays[k]; delete o.comments[k]; }
+  for (const k in o.gone) { delete o.games[k]; delete o.votes[k]; delete o.plays[k]; delete o.comments[k]; delete o.favs[k]; }
   for (const k in o.votes) if (!o.games[k]) delete o.votes[k];
+  for (const k in o.favs) if (!o.games[k]) delete o.favs[k];
   return o;
 }
 function digest(d) {
@@ -571,6 +587,8 @@ function digest(d) {
   for (const k in d.follows) p.push('f' + k + ':' + d.follows[k].t + d.follows[k].on);
   for (const k in d.sys) p.push('s' + k + ':' + d.sys[k].t + d.sys[k].off);
   for (const k in d.bans) p.push('b' + k + ':' + d.bans[k].t);
+  for (const g in d.favs) for (const u in d.favs[g]) p.push('F' + g + '|' + u + d.favs[g][u][1] + d.favs[g][u][0]);
+  for (const k in d.reports) p.push('r' + k + (d.reports[k].d || 0));
   if (d.ai) p.push('a' + d.ai.t);
   return p.sort().join(',');
 }
@@ -756,8 +774,9 @@ async function verifyEmailCode(email, say, o) {
   return new Promise((res, rej) => {
     const inp = field('6-digit code we emailed to ' + email, { plain: true, name: 'mailcode', max: 6, ph: '123456', ac: 'one-time-code' }), err = h('div', { class: 'err', role: 'alert' });
     inp.input.setAttribute('inputmode', 'numeric');
-    const m = openModal({ title: o.title || 'Verify your email', body: [h('p', { class: 'hint' }, 'Check your inbox (and spam). The code works for 15 minutes.'), inp.wrap, err, h('div', { class: 'row' },
-      h('button', { class: 'btn lime', onclick: () => { const v = inp.input.value.trim(); if (now() > exp) { err.textContent = '✗ That code expired. Press Resend.'; return; } if (v === code) { done = true; m.close(); res(); } else if (++tries >= 5) { err.textContent = '✗ Too many wrong tries. Press Resend for a new code.'; code = ''; } else err.textContent = '✗ Wrong code (' + (5 - tries) + ' tries left).'; } }, 'Verify'),
+    const trc = o.trust ? h('input', { type: 'checkbox', id: 'trustDev', name: 'trustdev' }) : null;
+    const m = openModal({ title: o.title || 'Verify your email', body: [h('p', { class: 'hint' }, 'Check your inbox (and spam). The code works for 15 minutes.'), inp.wrap, trc ? h('label', { class: 'tog', style: 'cursor:pointer' }, h('span', {}, 'Trust this device for 30 days'), trc) : null, err, h('div', { class: 'row' },
+      h('button', { class: 'btn lime', onclick: () => { const v = inp.input.value.trim(); if (now() > exp) { err.textContent = '✗ That code expired. Press Resend.'; return; } if (v === code) { done = true; m.close(); res({ trust: !!(trc && trc.checked) }); } else if (++tries >= 5) { err.textContent = '✗ Too many wrong tries. Press Resend for a new code.'; code = ''; } else err.textContent = '✗ Wrong code (' + (5 - tries) + ' tries left).'; } }, 'Verify'),
       h('button', { class: 'btn', onclick: async () => { try { await send(); err.textContent = '✔ New code sent.'; } catch (x) { err.textContent = '✗ ' + x.message; } } }, 'Resend'),
       h('button', { class: 'btn red', onclick: () => m.close() }, o.cancel || 'Cancel signup'))], onClose: () => { if (!done) rej(new Error(o.cancelMsg || 'Signup cancelled.')); } });
     let done = false;
@@ -794,16 +813,20 @@ async function googleAuth() {
   if (String(j.email_verified) !== 'true') throw new Error('Your Google email is not verified.');
   return { sub: j.sub, email: String(j.email).toLowerCase() };
 }
+/* ---- 2-step verification: an emailed 6-digit code (same email template as sign-up) on top of the normal sign-in ---- */
+const tfaTrusted = k => { const t = Store.get('gg.tfa', {}) || {}; return t[k] > now(); };
+const tfaTrust = k => { const t = Store.get('gg.tfa', {}) || {}; for (const x in t) if (!(t[x] > now())) delete t[x]; t[k] = now() + 30 * 86400e3; Store.set('gg.tfa', t); };
+const tfaCode = async (email, k, trust) => { const r = await verifyEmailCode(email, null, { title: '2-step verification', cancel: 'Cancel sign in', cancelMsg: 'Sign in cancelled.', trust: !!trust }); if (r && r.trust && k) tfaTrust(k); };
 const Auth = {
   /* one flow for both buttons: known Google account = log in, new one = pick a username and create the account */
   async google() {
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
     const g = await googleAuth();
     { const sealed = (CFG.GS || {})[await emailId(g.email)], sname = sealed && await unseal(sealed);   /* these Google emails sign in as a staff account */
-      if (sname) { Store.set('gg.staff', { id: staffId(sname), g: 1, exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: sname }); return { created: false, name: sname, staff: true }; } }
+      if (sname) { if (CFG.EMAILJS) await tfaCode(g.email); Store.set('gg.staff', { id: staffId(sname), g: 1, exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: sname }); return { created: false, name: sname, staff: true }; } }
     await syncWait();
     const gid = await gId(g.sub), found = Object.values(DB.users).find(u => u.g === gid);
-    if (found) { setSess({ t: 'user', k: ukey(found.n), n: found.n }); return { created: false, name: found.n }; }
+    if (found) { if (found.tf && CFG.EMAILJS && !tfaTrusted(ukey(found.n))) await tfaCode(g.email, ukey(found.n), true); setSess({ t: 'user', k: ukey(found.n), n: found.n }); return { created: false, name: found.n }; }
     if (await emailTaken(g.email)) throw new Error('That email already has an account with a password. Log in with your username and password.');
     const name = await askUsername(g.email);
     await syncWait();
@@ -860,6 +883,10 @@ const Auth = {
     if (u) good = ctEq(await pbkdf2(pw, b64d(u.s), u.i, prog), b64d(u.h));
     else await pbkdf2(pw, enc.encode('decoy'), CFG.ITER, prog);
     if (!good) { fail(); throw new Error('Invalid username or password.'); }
+    if (u.tf && CFG.EMAILJS && !tfaTrusted(ukey(u.n))) {          /* 2-step: type the account email, then the code that is mailed to it */
+      const em = await askAccountEmail(); if ((await emailId(em)) !== u.e) { fail(); throw new Error('That is not the email on this account.'); }
+      await tfaCode(em, ukey(u.n), true);
+    }
     Lock.n = 0; setSess({ t: 'user', k: ukey(u.n), n: u.n });
   },
   async staff(name, pw, prog) {
@@ -883,6 +910,17 @@ const Auth = {
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
     if (!ctEq(await pbkdf2(pw, b64d(u.s), u.i, prog), b64d(u.h))) { fail(); throw new Error('Current password is wrong.'); }
     Lock.n = 0; return u;
+  },
+  /* turn 2-step verification on or off for the signed-in account (needs the password, or Google, again) */
+  async setTfa(on, pw, prog) {
+    if (!CFG.EMAILJS) throw new Error('Email codes are not set up on this site yet.');
+    const m = me(), x = m && !m.staff && DB.users[m.key]; if (!x) throw new Error('Sign in to a regular account first.');
+    let email;
+    if (x.g && !x.h) { const g = await googleAuth(); if ((await gId(g.sub)) !== x.g) throw new Error('That is a different Google account.'); email = g.email; }
+    else { await this.verifyPw(pw, prog); if (on) { email = await askAccountEmail(); if ((await emailId(email)) !== x.e) throw new Error('That is not the email on this account.'); } }
+    if (on) { await verifyEmailCode(email, null, { title: 'Turn on 2-step verification', cancel: 'Cancel', cancelMsg: 'Cancelled.' }); tfaTrust(m.key); }
+    const cur = DB.users[m.key]; if (!cur) throw new Error('That account no longer exists.');
+    DB.users[m.key] = Object.assign({}, cur, { tf: on ? 1 : 0, m: now() }); commit();
   },
   async changePassword(cur, np, cf, prog) {
     { const m = me(), x = m && DB.users[m.key]; if (x && x.g && !x.h) throw new Error('This account signs in with Google, so it has no password.'); }
@@ -1113,6 +1151,15 @@ function askUsername(email) {
     un.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
   });
 }
+/* 2-step sign-in for a password account: the email is stored scrambled, so it is typed again and then the code is mailed to it */
+function askAccountEmail() {
+  return new Promise((res, rej) => {
+    const em = field('The email address on your account', { name: 'tfaemail', ac: 'email', max: 120 }), err = h('div', { class: 'err', role: 'alert' }); let done = false;
+    const ok = () => { const v = em.input.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.textContent = '\u2717 Enter a valid email address.'; return; } done = true; m2.close(); res(v); };
+    const m2 = openModal({ title: '2-step verification', body: [h('p', { class: 'hint' }, 'This account uses 2-step verification. Type the email you signed up with and we will send a 6-digit code to it.'), em.wrap, err, h('div', { class: 'row' }, h('button', { class: 'btn lime', type: 'button', onclick: ok }, 'Send code'), h('button', { class: 'btn red', type: 'button', onclick: () => m2.close() }, 'Cancel sign in'))], onClose: () => { if (!done) rej(new Error('Sign in cancelled.')); } });
+    em.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+  });
+}
 const G_SVG = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 function googleBtn(label, err, m) {
   const b = h('button', { class: 'gbtn', type: 'button', 'data-google': '1' }); b.innerHTML = G_SVG + '<span></span>'; b.lastChild.textContent = label;
@@ -1207,7 +1254,7 @@ function openSettings() {
       h('div', { class: 'tog' }, h('span', {}, acct() ? 'Signed in' + (acct().staff ? ' as STAFF' : '') + emailBadge(acct()) : 'Playing as guest ' + me().name + ' (your progress stays on this device)'), acct() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
     ];
     out.push(h('div', { class: 'sec-t' }, '// AGE FILTER'), h('div', { class: 'tog' }, h('span', {}, 'Your age: ' + (AGE == null ? 'not set' : AGE) + ' (stored only on this device)'), h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change')));
-    if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
+    if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
     out.push(h('div', { class: 'sec-t' }, '// AI ENGINE'));
     out.push(h('div', { class: 'tog' }, h('span', {}, 'Your own AI key: ' + (localKeyOn() ? 'SAVED ON THIS DEVICE ONLY' : 'none on this device') + (localKeyOn() ? '' : '')), localKeyOn() ? h('button', { class: 'btn red sm', onclick: () => { AI.removeLocal(); toast('KEY REMOVED FROM THIS DEVICE', 'ok'); draw(); } }, 'Remove from this device') : h('span', { class: 'chip bad' }, h('i'), 'NOT SET')));
@@ -1225,6 +1272,7 @@ function openSettings() {
       out.push(h('div', { class: 'sec-t' }, '// STAFF ONLY'), cl.wrap, h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: () => { const v = cl.input.value.trim(); if (v && v.split(/[\s,]+/).some(u => !/^https:\/\//i.test(u))) return toast('Use https:// URLs (separate backups with a comma)', 'bad'); if (v) Store.set('gg.cloud', v); else Store.del('gg.cloud'); Sync.run().then(draw); toast('CLOUD URL SAVED'); } }, 'Save URL')));
       }
     }
+    out.push(h('div', { class: 'sec-t' }, '// YOUR DATA'), h('div', { class: 'tog' }, h('span', {}, 'Download everything linked to you (games, comments, votes, favorites, follows) as a file. No passwords inside.'), h('button', { class: 'btn sm lime', id: 'myDataBtn', onclick: exportMyData }, '\u2B07 Download my data')));
     out.push(h('div', { class: 'sec-t' }, '// LOCAL SAVE'), h('div', { class: 'tog' }, h('span', {}, 'Accounts, games and votes are saved in this browser and kept when the site is updated. Download a backup to move them or keep them safe.'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm', onclick: exportSave }, 'Download save'), h('button', { class: 'btn sm', onclick: () => $('#saveFile').click() }, 'Load save'))), h('input', { type: 'file', id: 'saveFile', class: 'hide', accept: '.json,application/json', onchange: e => importSave(e.target.files[0], draw) }));
     out.push(h('div', { class: 'sec-t' }, '// DEVICE'), h('div', { class: 'tog' }, h('span', {}, 'Clear cached data on this device (re-downloads from cloud)'), h('button', { class: 'btn sm red', onclick: async () => { if (await popup({ title: 'Clear local data', big: 'Are you sure?', msg: 'This signs you out and wipes this device’s cache.', buttons: [{ label: 'Yes', value: true, cls: 'red' }, { label: 'No', value: false }], escValue: false, cls: 'warn' })) { Store.del('gg.db'); Store.del('gg.sess'); Store.del('gg.staff'); location.reload(); } } }, 'Clear')));
     m.setBody(out);
@@ -1261,6 +1309,7 @@ function renderFilters() {
 function gameCard(g, i) {
     const tl = tally(g.id), cover = h('div', { class: 'cover' }, h('span', { class: 'lang ' + g.l }, LANGS[g.l] === 'AI' ? 'AI' : g.l === 'cpp' ? 'C++' : g.l.toUpperCase()));
     if (g.th) cover.prepend(h('img', { class: 'thumb', src: g.th, alt: g.ti + ' thumbnail', loading: 'lazy' })); else cover.insertAdjacentHTML('afterbegin', coverSVG(g));
+    cover.append(h('button', { class: 'favb' + (isFav(g.id) ? ' on' : ''), type: 'button', 'aria-pressed': String(isFav(g.id)), title: isFav(g.id) ? 'Remove from favorites' : 'Add to favorites', 'aria-label': 'Favorite', onclick: () => toggleFav(g.id) }, isFav(g.id) ? '\u2665' : '\u2661'));
     return (h('article', { class: 'card' + (FRESH.has(g.id) ? ' fresh' : '') + (blockedFor(g) ? ' locked' : ''), 'data-id': g.id, style: 'animation-delay:' + Math.min(i, 12) * 40 + 'ms' }, cover,
       h('div', { class: 'cb' }, h('h3', {}, g.ti), (g.tg && g.tg.length) ? h('div', { class: 'tags' }, g.tg.slice(0, 4).map(x => h('button', { class: 'tagc', type: 'button', title: 'Show games tagged ' + x, onclick: () => { view.tag = x; renderFilters(); renderGames(); } }, '#' + x))) : null,
         h('div', { class: 'meta' }, h('button', { class: 'by', type: 'button', title: 'View profile', onclick: () => openProfile(g.a) }, 'by @' + g.an), g.ng ? h('span', { class: 'ar', title: 'Scanned as not a game: no likes or dislikes' }, 'NOT A GAME') : null, h('span', { title: 'plays // comments' }, '\u25B6 ' + playsOf(g.id) + ' \u00B7 \u{1F4AC} ' + commentsOf(g.id).length), h('span', {}, g.a === 'glitch_gamez' ? 'OFFICIAL' : timeAgo(g.t)), ratingOf(g) ? h('span', { class: 'ar' }, ratingOf(g) + '+') : (ratingOf(g) == null && AGE != null && AGE < 18 ? h('span', { class: 'ar', title: 'Not scanned yet' }, 'UNSCANNED') : null), h('span', { class: 'sc' + (tl.net < 0 ? ' neg' : '') }, (tl.net >= 0 ? '▲ ' : '▼ ') + Math.abs(tl.net))),
@@ -1290,6 +1339,7 @@ function openOptions(gid) {
     const body = [h('p', { style: 'color:var(--tx);font:700 18px var(--disp)' }, g2.ti),
       g2.ng ? h('p', { class: 'hint' }, 'The AI scan labeled this as not a game, so it can\'t be liked or disliked.') : h('div', { class: 'votes' }, h('button', { class: 'btn' + (mv === 1 ? ' on' : ''), 'aria-label': 'Thumbs up', onclick: () => vote(1) }, '👍 ' + t.up), h('button', { class: 'btn mg dn' + (mv === -1 ? ' on' : ''), 'aria-label': 'Thumbs down', onclick: () => vote(-1) }, '👎 ' + t.dn))];
     body.splice(1, 0, h('p', { class: 'hint', style: 'margin:0' }, '\u25B6 ' + playsOf(gid) + ' plays' + ((g2.tg || []).length ? ' // ' + g2.tg.map(x => '#' + x).join(' ') : '') + (g2.e ? ' // edited ' + timeAgo(g2.e) : '')));
+    if (me() && g2.a !== me().key) body.push(h('button', { class: 'btn amb', id: 'repGameBtn', onclick: () => { m.close(); openReportDialog('game', gid, g2.an, g2.ti); } }, '\u{1F6A9} Report'));
     if (canRemove(g2)) body.push(h('button', { class: 'btn lime', id: 'editGameBtn', onclick: () => { m.close(); Studio.openEdit(gid); } }, '\u270E Edit game'));
     body.push(h('button', { class: 'btn', onclick: () => openExport(g2) }, '⬇ Export'));
     if (canRemove(g2)) body.push(h('button', { class: 'btn red', onclick: async () => {
@@ -1298,7 +1348,7 @@ function openOptions(gid) {
     } }, '🗑 Remove'));
     /* comments */
     const cm = commentsOf(gid).filter(c => !isBlocked(c.u)), ta = h('input', { type: 'text', maxlength: 200, placeholder: me() ? 'Write a comment...' : 'Log in to comment', 'aria-label': 'Comment', name: 'comment', autocomplete: 'off', disabled: !me() }), err = h('div', { class: 'err', role: 'alert' });
-    body.push(h('div', { class: 'sec-t' }, '// COMMENTS (' + cm.length + ')'), h('div', { class: 'cmts' }, cm.length ? cm.slice(-30).map(c => h('div', { class: 'cmt' }, h('b', {}, '@' + c.u), h('i', {}, timeAgo(c.t)), h('span', {}, maskText(c.m)), (me() && (me().staff || ukey(c.u) === me().key || g2.a === me().key)) ? h('button', { class: 'bn', type: 'button', title: 'Delete comment', onclick: () => { delComment(gid, c.id); draw(); } }, '\u2715') : null)) : [h('p', { class: 'hint' }, 'No comments yet.')]),
+    body.push(h('div', { class: 'sec-t' }, '// COMMENTS (' + cm.length + ')'), h('div', { class: 'cmts' }, cm.length ? cm.slice(-30).map(c => h('div', { class: 'cmt' }, h('b', {}, '@' + c.u), h('i', {}, timeAgo(c.t)), h('span', {}, maskText(c.m)), (me() && ukey(c.u) !== me().key) ? h('button', { class: 'bn', type: 'button', title: 'Report this comment', onclick: () => { m.close(); openReportDialog('cmt', gid, c.u, c.m); } }, '\u{1F6A9}') : null, (me() && (me().staff || ukey(c.u) === me().key || g2.a === me().key)) ? h('button', { class: 'bn', type: 'button', title: 'Delete comment', onclick: () => { delComment(gid, c.id); draw(); } }, '\u2715') : null)) : [h('p', { class: 'hint' }, 'No comments yet.')]),
       h('form', { class: 'row', style: 'flex-wrap:nowrap', onsubmit: async e => {
         e.preventDefault(); err.textContent = ''; const text = ta.value.trim(); if (!text) return; if (!me()) { m.close(); return openLogin(); }
         try { const mod = await moderateText(text); if (!mod.ok) throw new Error('That comment is not allowed (' + mod.why + ').'); addComment(gid, maskText(text)); ta.value = ''; draw(); } catch (x) { err.textContent = '\u2717 ' + x.message; }
@@ -1357,7 +1407,7 @@ function openPlay(g) {
   const t0 = now(), api = { esc: true, close() { if (api.closed) return; api.closed = true; trackPlay(g.id, now() - t0); if (PLAYING === api) { PLAYING = null; setHash(''); } f.src = 'about:blank'; ov.remove(); const i = modals.indexOf(api); if (i >= 0) modals.splice(i, 1); if (!modals.length && !Studio.el) document.body.classList.remove('noscroll'); } };
   ov.addEventListener('mousedown', e => { if (e.target === ov) api.close(); });
   $('#layer').append(ov); modals.push(api); document.body.classList.add('noscroll');
-  PLAYING = api; setHash('games'); refreshStat(); bumpPlay(g.id);
+  PLAYING = api; setHash('games'); refreshStat(); bumpPlay(g.id); noteRecent(g.id);
   setTimeout(() => f.focus(), 120);
 }
 
@@ -1397,10 +1447,10 @@ const UI = {
     const m = me();
     $('#who').textContent = m ? (m.staff ? '▸ STAFF' : m.guest ? '▸ GUEST' : '▸ SIGNED IN') : ''; $('#who').className = 'who' + (m && m.staff ? ' staff' : '');
     $('#loginBtn').textContent = acct() ? 'Log out' : 'Login';
-    $('#sysBtn').classList.toggle('hide', !(m && m.staff)); refreshStat();
+    $('#sysBtn').classList.toggle('hide', !(m && m.staff)); { const rb = $('#repBtn'), n = Object.values(DB.reports).filter(r => !r.d).length; rb.classList.toggle('hide', !(m && m.staff)); rb.textContent = '\u{1F6A9} Reports' + (n ? ' (' + n + ')' : ''); } refreshStat();
     const nk = m && !m.guest ? (m.staff ? 's' : 'u') : 'g'; if (nk !== UI._nk) { UI._nk = nk; setTimeout(() => fitUI(true), 30); }
   },
-  refresh() { UI.nav(); renderGames(); renderRecs(); rateUnrated(); if (typeof SYSDRAW !== 'undefined' && SYSDRAW) SYSDRAW();
+  refresh() { UI.nav(); renderGames(); renderMine(); renderRecs(); rateUnrated(); if (typeof SYSDRAW !== 'undefined' && SYSDRAW) SYSDRAW();
   if (typeof Chat !== 'undefined') { Chat.applySys(); if (Chat.win && Chat.win.refresh) Chat.win.refresh(); } }
 };
 CHANGE = () => UI.refresh();
@@ -2315,6 +2365,7 @@ const Chat = {
       if (m.f) el.append(fileCard(m.f));
       if (m.gif) el.append(h('div', { class: 'fcard gifw', hidden: modOff('giphy') }, h('img', { class: 'gifmsg', src: m.gif.url, alt: m.gif.t, loading: 'lazy', width: m.gif.w || undefined, height: m.gif.h || undefined }), h('i', {}, 'via GIPHY')));
       if (!mine && (NAME_RE.test(m.u) || GUEST_RE.test(m.u))) el.append(h('button', { class: 'bn mu', type: 'button', title: 'Mute or block ' + m.u, onclick: () => openMuteDialog(m.u) }, '\u{1F507} MUTE'));
+      if (!mine && (NAME_RE.test(m.u) || GUEST_RE.test(m.u)) && !staffFind(m.u)) el.append(h('button', { class: 'bn', type: 'button', title: 'Report ' + m.u, onclick: () => openReportDialog('chat', m.id, m.u, m.m || (m.gif ? '[GIF]' : m.f ? '[file]' : m.g ? '[game card]' : '')) }, '\u{1F6A9} REPORT'));
       if (isStaff() && !mine && NAME_RE.test(m.u) && !staffFind(m.u)) el.append(h('button', { class: 'bn', type: 'button', title: 'Ban ' + m.u + ' from chat', onclick: () => openBanDialog(m.u) }, '\u{1F6AB} BAN'));
       box.append(el);
       while (box.children.length > 150) box.firstChild.remove();
@@ -2595,7 +2646,7 @@ const Rec = {
     const liked = likedBy(m.key), play = Store.get('gg.play.' + m.key, {});
     const long = Object.keys(play).filter(g => DB.games[g] && play[g] >= 60).sort((a, b) => play[b] - play[a]).slice(0, 8).map(g => DB.games[g]);
     const seen = new Set(liked.map(g => g.id).concat(long.map(g => g.id)));
-    const cands = Object.values(DB.games).filter(g => g.a !== m.key && !seen.has(g.id) && !g.ng && !blockedFor(g)).sort((a, b) => tally(b.id).net - tally(a.id).net || b.t - a.t).slice(0, 40);
+    const cands = Object.values(DB.games).filter(g => g.a !== m.key && !seen.has(g.id) && !g.ng && !blockedFor(g) && !isBlocked(g.an)).sort((a, b) => tally(b.id).net - tally(a.id).net || b.t - a.t).slice(0, 40);
     if (!cands.length) return { picks: [], via: '' };
     const sig = liked.map(g => g.id).sort().join() + '|' + long.map(g => g.id).join() + '|' + cands.map(g => g.id).join();
     const cache = Store.get('gg.recs.' + m.key, null);
@@ -2630,7 +2681,7 @@ async function renderRecs(force) {
   $('#recRefresh').classList.remove('hide'); if (RECBUSY) return; RECBUSY = true;
   try {
     if (force) Store.del('gg.recs.' + m.key);
-    const r = await Rec.get(force), picks = (r.picks || []).map(pk => DB.games[pk.id] ? [DB.games[pk.id], pk.why] : null).filter(Boolean).slice(0, 6);
+    const r = await Rec.get(force), picks = (r.picks || []).map(pk => DB.games[pk.id] && !isBlocked(DB.games[pk.id].an) ? [DB.games[pk.id], pk.why] : null).filter(Boolean).slice(0, 6);
     const sig = m.key + '|' + r.via + '|' + picks.map(x => x[0].id + x[1]).join();
     if (sig === RECSIG && !force) return; RECSIG = sig;
     const liked = likedBy(m.key).length, played = Object.keys(Store.get('gg.play.' + m.key, {})).length;
@@ -2663,7 +2714,7 @@ function openProfile(key) {
     else {
       const box = h('div', {}, h('p', { class: 'hint' }, 'Finding games you will love...')); out.push(h('p', { class: 'hint' }, 'Only you can see this. Based on the games you liked and the ones you played the longest.'), box,
         h('button', { class: 'btn sm', onclick: () => { tab = 'rec'; Store.del('gg.recs.' + key); draw(); } }, '↻ Refresh'));
-      Rec.get().then(r => { if (m.closed || tab !== 'rec') return; box.replaceChildren(...(r.picks.length ? r.picks.map(pk => DB.games[pk.id]).map((g, i) => g ? h('div', {}, gameRow(g), h('div', { class: 'hint', style: 'margin:-4px 0 8px 4px' }, '✨ ' + r.picks[i].why + (r.via === 'AI' ? '' : ''))) : null).filter(Boolean) : [h('p', { class: 'hint' }, 'Like or play a few games and I will find more for you.')])); });
+      Rec.get().then(r => { if (m.closed || tab !== 'rec') return; box.replaceChildren(...(r.picks.length ? r.picks.map(pk => DB.games[pk.id]).filter(g => !g || !isBlocked(g.an)).map((g, i) => g ? h('div', {}, gameRow(g), h('div', { class: 'hint', style: 'margin:-4px 0 8px 4px' }, '✨ ' + r.picks[i].why + (r.via === 'AI' ? '' : ''))) : null).filter(Boolean) : [h('p', { class: 'hint' }, 'Like or play a few games and I will find more for you.')])); });
     }
     m.setBody(out);
   };
@@ -2732,13 +2783,15 @@ function openDeleteAccounts() {
 /* ---- account tools: change password, change email, delete my account ---- */
 function openAccountTool(kind) {
   const m0 = me(); if (!m0 || m0.staff) return;
-  const cur = field(kind === 'delete' ? 'Your password' : 'Current password', { type: 'password', name: 'cur', ac: 'current-password', max: 100 }), err = h('div', { class: 'err', role: 'alert' }), go = h('button', { class: 'btn ' + (kind === 'delete' ? 'red' : 'lime'), type: 'submit' }, kind === 'pw' ? 'Change password' : kind === 'email' ? 'Change email' : 'Delete my account');
+  const u0 = DB.users[m0.key] || {}, goog = !!(u0.g && !u0.h), tfOn = !!u0.tf;
+  const cur = field(kind === 'delete' ? 'Your password' : 'Current password', { type: 'password', name: 'cur', ac: 'current-password', max: 100 }), err = h('div', { class: 'err', role: 'alert' }), go = h('button', { class: 'btn ' + (kind === 'delete' ? 'red' : 'lime'), type: 'submit' }, kind === 'pw' ? 'Change password' : kind === 'email' ? 'Change email' : kind === 'tfa' ? (tfOn ? 'Turn off 2-step' : 'Turn on 2-step') : 'Delete my account');
   const np = kind === 'pw' ? field('New password', { type: 'password', name: 'np', ac: 'new-password', max: 100 }) : null, cf = kind === 'pw' ? field('Confirm new password', { type: 'password', name: 'cf', ac: 'new-password', max: 100 }) : null, em = kind === 'email' ? field('New email', { name: 'newemail', ac: 'email', max: 120 }) : null;
   const wg = kind === 'delete' ? h('label', { class: 'tog', style: 'cursor:pointer' }, h('span', {}, 'Also delete the games I published'), h('input', { type: 'checkbox', id: 'delGames' })) : null;
-  const m = openModal({ title: kind === 'pw' ? 'Change password' : kind === 'email' ? 'Change email' : 'Delete my account', cls: kind === 'delete' ? 'warn' : '', body: [h('form', { style: 'display:flex;flex-direction:column;gap:12px', novalidate: true, onsubmit: async e => {
+  const m = openModal({ title: kind === 'pw' ? 'Change password' : kind === 'email' ? 'Change email' : kind === 'tfa' ? '2-step verification' : 'Delete my account', cls: kind === 'delete' ? 'warn' : '', body: [h('form', { style: 'display:flex;flex-direction:column;gap:12px', novalidate: true, onsubmit: async e => {
     e.preventDefault(); err.textContent = ''; go.disabled = true;
     try {
       if (kind === 'pw') { await Auth.changePassword(cur.input.value, np.input.value, cf.input.value); toast('PASSWORD CHANGED', 'ok'); m.close(); }
+      else if (kind === 'tfa') { await Auth.setTfa(!tfOn, cur.input.value); toast(tfOn ? '2-STEP TURNED OFF' : '2-STEP TURNED ON', 'ok'); m.close(); }
       else if (kind === 'email') { await Auth.changeEmail(cur.input.value, em.input.value); toast('EMAIL CHANGED', 'ok'); m.close(); }
       else {
         await Auth.verifyPw(cur.input.value);      /* wrong password is reported before asking "are you sure" */
@@ -2747,7 +2800,90 @@ function openAccountTool(kind) {
       }
     } catch (x) { err.textContent = '\u2717 ' + x.message; shakeIt(m.el); }
     go.disabled = false;
-  } }, kind === 'delete' ? h('p', { style: 'margin:0;color:var(--tx)' }, 'Type your password to delete your account for good.') : null, cur.wrap, np ? np.wrap : null, cf ? cf.wrap : null, em ? em.wrap : null, wg, err, h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, 'Cancel')))] });
+  } }, kind === 'delete' ? h('p', { style: 'margin:0;color:var(--tx)' }, 'Type your password to delete your account for good.') : kind === 'tfa' ? h('p', { class: 'hint', style: 'margin:0' }, tfOn ? 'Turning it off means only your password (or Google) is needed to sign in.' : 'Every new sign-in will ask for a 6-digit code we email you. Tick "trust this device" to skip it on devices you use a lot.' + (goog ? ' You will confirm with Google first.' : ' Type your password, then your email.')) : null, (kind === 'tfa' && goog) ? null : cur.wrap, np ? np.wrap : null, cf ? cf.wrap : null, em ? em.wrap : null, wg, err, h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, 'Cancel')))] });
+}
+/* ---- favorites + continue playing. Favorites of an account go with the account (shared database); a guest's stay on this device. ---- */
+function isFav(gid) { const m = me(); if (!m) return false; if (m.guest) return !!(Store.get('gg.favg', {}) || {})[gid]; const v = (DB.favs[gid] || {})[m.key]; return !!(v && v[0] === 1); }
+function toggleFav(gid) {
+  const m = me(); if (!m || !DB.games[gid]) return;
+  if (m.guest) { const f = Store.get('gg.favg', {}) || {}; if (f[gid]) delete f[gid]; else if (Object.keys(f).length >= 100) return toast('FAVORITES FULL (100)', 'bad'); else f[gid] = now(); Store.set('gg.favg', f); UI.refresh(); return; }
+  (DB.favs[gid] || (DB.favs[gid] = {}))[m.key] = [isFav(gid) ? 0 : 1, now()]; commit();
+}
+function favIds() {
+  const m = me(); if (!m) return [];
+  if (m.guest) { const f = Store.get('gg.favg', {}) || {}; return Object.keys(f).sort((a, b) => f[b] - f[a]).filter(i => DB.games[i]); }
+  return Object.keys(DB.favs).filter(i => DB.games[i] && (DB.favs[i][m.key] || [])[0] === 1).sort((a, b) => DB.favs[b][m.key][1] - DB.favs[a][m.key][1]);
+}
+function noteRecent(gid) { const m = me(); if (!m) return; const k = 'gg.recent.' + m.key; let l = (Store.get(k, []) || []).filter(x => x.id !== gid); l.unshift({ id: gid, t: now() }); Store.set(k, l.slice(0, 20)); setTimeout(renderMine, 50); }
+const recentIds = () => { const m = me(); return m ? (Store.get('gg.recent.' + m.key, []) || []).map(x => x.id).filter(i => DB.games[i] && !isBlocked(DB.games[i].an)) : []; };
+function renderMine() {
+  const cs = $('#contSect'), fs = $('#favSect'); if (!cs || !fs) return;
+  const c = recentIds().slice(0, 6).map(i => DB.games[i]), f = favIds().map(i => DB.games[i]).filter(g => !isBlocked(g.an)), m = me();
+  const sig = (m ? m.key : '') + '|' + c.map(g => g.id).join() + '|' + f.map(g => g.id + isFav(g.id)).join() + '|' + c.map(g => g.id + (isFav(g.id) ? 1 : 0)).join();
+  if (sig === renderMine.sig) return; renderMine.sig = sig;
+  cs.classList.toggle('hide', !c.length); fs.classList.toggle('hide', !f.length);
+  $('#contGrid').replaceChildren(...c.map((g, i) => gameCard(g, i))); $('#favGrid').replaceChildren(...f.map((g, i) => gameCard(g, i)));
+  $('#favHint').textContent = m && m.guest ? 'Saved on this device. Make an account to keep favorites on every device.' : 'Saved to your account.';
+}
+/* ---- download my data: everything linked to you, without passwords, hashes or other people's data ---- */
+function myData() {
+  const m = me(), k = m.key, u = (!m.staff && DB.users[k]) || {};
+  const title = gid => (DB.games[gid] || {}).ti || '(removed)';
+  const comments = []; for (const gid in DB.comments) for (const cid in DB.comments[gid]) { const c = DB.comments[gid][cid]; if (!c.x && ukey(c.u) === k) comments.push({ game: gid, gameTitle: title(gid), text: c.m, time: new Date(c.t).toISOString() }); }
+  const votes = []; for (const gid in DB.votes) { const v = DB.votes[gid][k]; if (v && v[0]) votes.push({ game: gid, gameTitle: title(gid), vote: v[0] === 1 ? 'up' : 'down', time: new Date(v[1]).toISOString() }); }
+  const fol = { following: [], followers: [] }; for (const f in DB.follows) { if (DB.follows[f].on !== 1) continue; const [a, b] = f.split('|'); if (a === k) fol.following.push(b); if (b === k) fol.followers.push(a); }
+  const prof = DB.profiles[k];
+  return { app: 'glitch-game-x', kind: 'my-data', saved: new Date().toISOString(),
+    account: { username: m.name, type: m.staff ? 'staff' : m.guest ? 'guest (this device only)' : u.g && !u.h ? 'Google' : 'username + password', created: u.t ? new Date(u.t).toISOString() : null, emailVerified: !!(u.v || u.g), twoStepOn: !!u.tf },
+    profile: prof ? { bio: prof.b || '', hasPhoto: !!prof.ph } : null,
+    games: Object.values(DB.games).filter(g => g.a === k), comments, votes, favorites: favIds().map(id => ({ game: id, gameTitle: title(id) })), follows: fol,
+    recentlyPlayed: (Store.get('gg.recent.' + k, []) || []).map(x => ({ game: x.id, gameTitle: title(x.id), time: new Date(x.t).toISOString() })),
+    playTimeSeconds: Store.get('gg.play.' + k, {}), reportsISent: Object.values(DB.reports).filter(r => r.by === m.name).map(r => ({ kind: r.k, about: r.who, reason: r.r, time: new Date(r.t).toISOString() })),
+    note: 'Not included: your password or its hash, your email address (it is stored scrambled), and other people\'s data. Sky progress: in Sky open Settings and press Download progress.' };
+}
+function exportMyData() {
+  const m = me(); if (!m) return;
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(myData(), null, 2)], { type: 'application/json' })), download: 'glitch-game-x-my-data-' + new Date().toISOString().slice(0, 10) + '.json' });
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('YOUR DATA WAS DOWNLOADED', 'ok');
+}
+/* ---- reports: any player can flag a game, a comment or a chat message; staff see them under the Reports button ---- */
+const REP_WHY = ['Adult or inappropriate', 'Harassment or bullying', 'Spam or scam', 'Cheating, malware or unsafe', 'Something else'];
+const openReps = () => Object.entries(DB.reports).filter(([, r]) => !r.d).sort((a, b) => b[1].t - a[1].t);
+function fileReport(k, ref, who, tx, reason, note) {
+  const m = me(); if (!m) throw new Error('Could not tell who you are. Reload the page.');
+  who = String(who || '').slice(0, 24); tx = String(tx || '').slice(0, 200);
+  if (ukey(who) === ukey(m.name)) throw new Error('You cannot report yourself.');
+  const key = k + '|' + ref + '|' + tx.slice(0, 30), log = (Store.get('gg.rep', []) || []).filter(x => now() - x.t < 864e5);
+  if (log.some(x => x.k === key)) throw new Error('You already reported that.');
+  if (log.length >= 5) throw new Error('You can send 5 reports a day. Try again tomorrow.');
+  const id = pushId(now()); DB.reports[id] = { k, ref: String(ref).slice(0, 60), who, by: m.name.slice(0, 24), tx, r: (String(reason || '') + (note ? ': ' + note : '')).slice(0, 100), t: now() };
+  log.push({ t: now(), k: key }); Store.set('gg.rep', log); commit();
+}
+function openReportDialog(k, ref, who, tx) {
+  let why = REP_WHY[0]; const note = field('Anything staff should know? (optional)', { name: 'repnote', max: 60 }), err = h('div', { class: 'err', role: 'alert' });
+  const chips = h('div', { class: 'row' }, REP_WHY.map(w => h('button', { class: 'btn sm' + (w === why ? ' sel' : ''), type: 'button', 'data-why': w, onclick: e => { why = w; chips.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === e.currentTarget)); } }, w)));
+  const m = openModal({ title: 'Report ' + (k === 'game' ? 'game' : k === 'cmt' ? 'comment' : 'message'), body: [h('p', { class: 'hint' }, 'Staff will look at this. Reporting @' + who + (tx ? ': "' + tx.slice(0, 80) + '"' : '')), chips, note.wrap, err,
+    h('div', { class: 'row' }, h('button', { class: 'btn red', id: 'repSend', type: 'button', onclick: () => { try { fileReport(k, ref, who, tx, why, note.input.value.trim()); toast('REPORT SENT TO STAFF', 'ok'); m.close(); } catch (x) { err.textContent = '✗ ' + x.message; shakeIt(m.el); } } }, 'Send report'), h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, 'Cancel'))] });
+}
+function openReportsPanel() {
+  if (!isStaff()) return openDenied('glitchgamex --reports');
+  const m = openModal({ title: 'Reports', wide: true, body: [] });
+  const draw = () => {
+    const list = openReps(), done = Object.values(DB.reports).filter(r => r.d).length;
+    const row = ([id, r]) => {
+      const kind = { game: 'GAME', cmt: 'COMMENT', chat: 'CHAT' }[r.k], g = r.k !== 'chat' && DB.games[r.ref];
+      const dismiss = () => { DB.reports[id] = Object.assign({}, DB.reports[id], { d: now(), dn: me().name.slice(0, 24) }); commit(); draw(); };
+      return h('div', { class: 'tog rep', 'data-id': id, style: 'flex-direction:column;align-items:stretch;gap:8px' }, h('span', {}, h('b', { style: 'color:var(--red)' }, kind), ' // @' + r.who + ' // ' + timeAgo(r.t) + ' // by ' + r.by), h('span', { class: 'hint', style: 'margin:0' }, '"' + r.tx + '" // ' + r.r),
+        h('span', { class: 'row', style: 'flex-wrap:wrap' },
+          g ? h('button', { class: 'btn sm', type: 'button', onclick: () => { m.close(); r.k === 'game' ? openPlay(g) : openOptions(r.ref); } }, r.k === 'game' ? '▶ Open' : '\u{1F4AC} Open game') : null,
+          r.k === 'game' && g ? h('button', { class: 'btn sm red', type: 'button', onclick: async () => { const ok = await popup({ title: 'Remove game', big: 'Remove it?', msg: '"' + g.ti + '" will be deleted from every device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' }); if (ok && removeGame(r.ref)) { dismiss(); toast('GAME REMOVED', 'ok'); } } }, '\u{1F5D1} Remove game') : null,
+          r.k !== 'game' && NAME_RE.test(r.who) && !staffFind(r.who) ? h('button', { class: 'btn sm red', type: 'button', onclick: () => openBanDialog(r.who) }, '\u{1F6AB} Ban @' + r.who) : null,
+          h('button', { class: 'btn sm lime', type: 'button', onclick: dismiss }, '✔ Done')));
+    };
+    m.setBody([h('p', { class: 'hint' }, list.length + ' open // ' + done + ' handled. Reports are deleted after 90 days.'), ...(list.length ? list.slice(0, 60).map(row) : [h('div', { class: 'empty' }, h('b', {}, 'ALL CLEAR'), 'No open reports.')]),
+      list.length > 1 ? h('button', { class: 'btn sm', type: 'button', onclick: () => { for (const [id, r] of openReps()) DB.reports[id] = Object.assign({}, r, { d: now(), dn: me().name.slice(0, 24) }); commit(); draw(); } }, 'Mark all done') : null]);
+  };
+  draw();
 }
 /* ---- mute / block a person (this device only) ---- */
 async function openMuteDialog(name) {
@@ -2763,6 +2899,7 @@ function wireSocial() {
   document.addEventListener('mousedown', e => { if (!e.target.closest('#srchForm')) $('#srRes').classList.add('hide'); });
   $('#profBtn').addEventListener('click', () => { const m = me(); if (!m) { toast('LOG IN TO OPEN YOUR PROFILE', 'bad'); return openLogin(); } openProfile(m.key); });
   $('#delBtn').addEventListener('click', openDeleteAccounts);
+  $('#repBtn').addEventListener('click', openReportsPanel);
   $('#policyBtn').addEventListener('click', () => openPolicy(false));
 }
 
@@ -2983,6 +3120,8 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['7.1', 'Fixed: a game by a blocked player could still show up in Recommended for you while being hidden from the arcade. Recommendations now follow the same block list as the arcade.'],
+  ['7.0', 'Seven additions. 2-step verification: staff Google sign-ins always ask for an emailed 6-digit code, and any account can switch it on in Settings (with a trust this device for 30 days option). Report buttons on games, comments and chat messages, with a Reports panel for staff. Favorites (hearts on game cards) and a Continue playing row. The site opens offline once it has been visited. Sky invite links that drop a friend next to you. Download my data in Settings.'],
   ['6.6', 'System panel: SERVER BACKUP is described as the fallback for the games and accounts only (nothing about Sky), and SKY DATABASE BACKUP is the Sky fallback.'],
   ['6.5', 'Server backup and Sky backup are separate again: the System panel has SERVER BACKUP (fallback for the games) and SKY DATABASE BACKUP (its own database, the fallback for Sky), each with its own shutdown switch.'],
   ['6.4', 'The small text under the ONLINE badge shows just the number online again (the signed-in part is gone).'],
@@ -3033,14 +3172,15 @@ function openSkyFrame() {
   f.srcdoc = window.__SKYSRC; document.body.append(f); document.body.style.overflow = 'hidden';
   f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch (e) {} });
 }
-function closeSkyFrame() { const f = $('#skyFrame'); if (f) f.remove(); document.body.style.overflow = ''; if (location.hash === '#sky') history.replaceState(null, '', location.pathname + location.search); }
+const skyJoin = () => { const m = /^#sky(?:[:=]([A-Za-z0-9_]{3,40}))?$/.exec(location.hash); return m ? (m[1] || '') : null; };   /* null = not a Sky link; a name after #sky: is a friend to join */
+function closeSkyFrame() { const f = $('#skyFrame'); if (f) f.remove(); document.body.style.overflow = ''; if (skyJoin() !== null) history.replaceState(null, '', location.pathname + location.search); }
 addEventListener('message', e => { const f = $('#skyFrame'); if (f && e.source === f.contentWindow && e.data && e.data.sky === 'leave') closeSkyFrame(); });
 function openSky() {   /* guests can play too: their progress stays on their device */
   if (window.__SKYSRC) { openSkyFrame(); return; }
   location.href = 'sky';
 }
-addEventListener('hashchange', () => { if (location.hash === '#sky') { if (window.__SKYSRC) openSkyFrame(); else location.replace('sky'); } else if ($('#skyFrame')) closeSkyFrame(); });
-function wireStatus() { if (location.hash === '#sky') { if (window.__SKYSRC) setTimeout(openSkyFrame, 0); else location.replace('sky'); } const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', openSky); $('#sysBtn').addEventListener('click', openSystemStatus); }
+addEventListener('hashchange', () => { const j = skyJoin(); if (j !== null) { window.__SKYJOIN = j; if (window.__SKYSRC) openSkyFrame(); else location.replace('sky' + (j ? '?join=' + j : '')); } else if ($('#skyFrame')) closeSkyFrame(); });
+function wireStatus() { { const j = skyJoin(); if (j !== null) { window.__SKYJOIN = j; if (window.__SKYSRC) setTimeout(openSkyFrame, 0); else location.replace('sky' + (j ? '?join=' + j : '')); } } const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', openSky); $('#sysBtn').addEventListener('click', openSystemStatus); }
 
 /* ============ EXPORT: download any project, or convert it to another language ============ */
 const EXPORT_EXT = { html: 'html', ai: 'html', js: 'js', py: 'py', cpp: 'cpp' };
@@ -3164,6 +3304,7 @@ function tagline() {
   })();
 }
 function init() {
+  try { if (CFG.OFFLINE && 'serviceWorker' in navigator && (location.protocol === 'https:' || UI.mode() === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
   setInterval(() => UI.syncChip(), 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); setInterval(() => rateUnrated(), 120000); addEventListener('offline', () => UI.syncChip());
