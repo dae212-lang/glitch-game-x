@@ -1,6 +1,6 @@
 /* Glitch Game X app */
 (()=>{'use strict';
-const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"aU+dlCKKu32n5ZALydYqlg==","ct":"GrVNWDx39L8d7kZ4IDHv7BDNoIxjPAfxqXR3g/nEanQ=","mac":"I6RhtW0ZP/B1z0whpdfVuVuQIOK8zBi7odpmDWqBdU0="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"4QuEK+Yt7I+lCxymEChJHQ==","ct":"P3LH8Tq0D6Q=","mac":"jrSrf0RG6+110f5dJOzS+fEdShCumiZMlHX+ic0rq0I="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"bqbEBAnDpJBkAnorOMTXPg==","ct":"6fDgk0e1itdOSC2f5tI=","mac":"L2HCPQ36koxefjvZANQJzJevQNtkLlQ4brsS27RPMUk="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"iHWIjwnjG21+auQRsVV1vA==","ct":"lbWeN50Itts=","mac":"ZuDTqvzZvLIt9nj9OlZBeyhQDrDuCKn4smUFUco+CJk="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"dKlmRFfb0/UUXWSMBqL1Pw==","ct":"1C0bLXQ6X6OyiO7HUl8=","mac":"ljGO6ZU0JWkfMi2cPypsnOd97spD17SIC2ySKJ9gwJg="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"ROynshx/s5QDgi2XtGQb3Q==","ct":"cdjyTO0Jp/FGq3Ft","mac":"q9CHAg0Ou9ebUExnIOWTFSCjweEOb1I8lAXkGVd0vrc="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"cyFHEOTrMiNu2f3V3MlzXA==","ct":"ZrZuylf19F4=","mac":"KxpZK7Er4EsPk4CYfxHCgGrhcG6SAd7bRyslVzEQdoE="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"d94VxVWqc4r16gc++fsJuw==","ct":"o8iU6BUvtLeU3l5y4ie876nOMeoVTV2KaBydBsQTnmYW3QCEBDZzAKEhKaW8EuEaMo8/aLY=","mac":"CddFPDerLaGWyi0Tv1IMETpNpT4+T925PkHMfHrmYrU="},{"iv":"cusSJq70Zp/jk/6i9WDk7A==","ct":"P/tBNLSvqb+imgLKa7iVqqdr1u4mM2lsLEf5MU30SnP7fZn5DxAPC7KIqbm9YG9v4wKELp8=","mac":"7K4KqZEsbq9N9/0nwr+bGwzZZU/miTY+qYKpTtAtrh8="}],"rec":[{"iv":"4UHWZTxaPlMM32jjyYMZfQ==","ct":"gZo3CV142NWJF2rwQyAlQTpyGD1SPzjoZrQzDckUDAIt1u3m6dHGx4nwUHdQ/HHMI2/KtRg=","mac":"wq5HpgHt8qGB+tBgJ/jWmer2Y0t//LjK7PFFegU815g="},{"iv":"cINzIJgNCZbCaAHJSrDlOw==","ct":"F9SkZcr3tDBK7Ffc5xFuT+fW5sPIwFbWjwUdYs8szwvtgqHQDs6lGo7OBekKefm28mJTUUc=","mac":"L5NQvxBYtNzQgWoBCDzpEwbOTsIP0mcKe7FwFxJspM8="}],"mod":[{"iv":"S4Zf1axhi/Lcez3MYua9Lw==","ct":"now4hlP2OFdCEYd5T0MT3Vri8iVd/4pk9kFmOV2WBNo5qhTPnr8aF70OPlz9/lA6D7Lxfus=","mac":"8dqtIXbPB3m/lT/pxIR1EirLJh441MY4NVJn4bfKNiA="},{"iv":"9+4Iq5H8CZ1nl6P7dXoHBg==","ct":"KCxD65+qznkmn8BJXyL1743ALM+l4V7FoOV9ZlCGIwnTkPBNCGiqx4LFfT3tkatcjJDVqQ0=","mac":"ouODgGND0ahiVV2q27tiBNkJfPUXOO2ggFkpGXObkNg="}],"abl":[{"iv":"BpU+gtU8ciPkwmzXzp4OCQ==","ct":"nqFUft3cpgZoAqr3mbWsU3c5PeMM9CJK49S500o3XEqV1YK3+IW6NN8p1X1RQXnyeZNvLQI=","mac":"PLwLXO+wX0uE0jQoZ3x2cRFSKk/HXEP+JMD5cinXJ0k="},{"iv":"XKPno4hckBGSWMHk0142QQ==","ct":"GYxEFLHkmdeqSHdL4uTKdpPgkBKG84T9e9Cva4IFyvLDOekm/wOLaf7H62LIb8fa/dtYPAU=","mac":"v7+zBAeQ0ZNWHFtg+b65v25wGYrcqVbZD9Yzq7oU6a8="}]},"BK":[],"SCANK":null,"RECK":null};
+const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"CR3otn8Sd5A6MbEgNSkEGw==","ct":"cSje6nq2Jj7+kL13rQ7zGDcNyebzSiTSJgMs3Oj+6GA=","mac":"38K7fck2KLCkru6nurD+v/0qlKsMgq62ly99CGlca+0="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"e+UzjlIjUBY5AdOynsMjUA==","ct":"kYkZFaPI8vw=","mac":"f9WmPdwx1MmGD40v5G7stY1RoLTduloo/EZX9Y/xINM="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"gOkuCwJI1mDTFNG70Wt5IA==","ct":"Tgvf9wEnxmwSUfUVkQs=","mac":"STOupEnsmTflpsvTKzmdLF9PEunv4g2YwcRBCp+K4bA="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"RPy9puBIXeqJkG5HhhxfYw==","ct":"ru4/jkPl46E=","mac":"YJ2DV1yFXXk+jZvd3gaJFjdpmuAO1+ysEQW8tdunKBg="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"Gk9XliUHCpalSwCj6Xxahw==","ct":"o9qZ6Cj4SFFDvUxUpdw=","mac":"f0V3JAj65xnQmx8H65GovUUVdasx3CLioiffUkPob5A="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"V29pTO3YJ4y/NULHXXCJeg==","ct":"AdTZNlslliUHZxIZ","mac":"XCnGzczGbtprmX59PylNul5hSe71Y5eP4Tvhu7L7HsA="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"zTgUMLNHiRq4u0/CgL1CWQ==","ct":"kwhVFv1kQ2w=","mac":"skuohFyJ7SpNakrctwCe5/GNHFjFMWIdVuY3zFhGA0I="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"NCVWiISZWqc1F8NJivyfMw==","ct":"WGVo7O1JyZXJw+eb4ujKwXJ7IngGXj8zO4+meGwYoa+WfZEc0z6hHfz5dnFO+NeBW5hxpwM=","mac":"mSEwe+UIaE0lYadexoOiVQZu6SACGBTl1Jmk22oeR0w="},{"iv":"GfhGhXDRmzQ4s1JYGAyA6w==","ct":"8kPpXhBLBXSIcrOjgo6kZqU23tdmTZY6ajzt+Lf0mQyaO51PUB/r4Fh3xDAKLDxXnHqSo8A=","mac":"zLfSRvPUHQfGudAbdFApT+hntWTBUQOI2jfDQjhL6mw="}],"rec":[{"iv":"AIo32/Cv6eWIf8ywEp+v2A==","ct":"kKrwNTnSguW82s7tU5nY6p8DFUj9QmyDvrhR//kbvXj430nTTPs0qn/aL8m99OuWKnIYypw=","mac":"yTTRmIbGQJ4+0eMLDKqUr4xE20+GoRKAgLiC8VFEbyQ="},{"iv":"Js+odbOIwXB4qTNdxx0wBw==","ct":"DFzuMnlBPBAavfTv9SHK8REvS3bPrx+YtWDlyekeGNQCBEqhc0y7Reb+BegHgcyhBCnpcYA=","mac":"bkSCEKMnIB+Y6MjRr+9q4ebx7wp3jYFNozzjKapwMFY="}],"mod":[{"iv":"/ZeOEQ4XKdIwon9B7OvepA==","ct":"bFhuBCQW7NBOj+mAGxO3mNwEckkfglKwM4LKqYrgNyItYY1xSRf9r5+gTTz/bkdMIimy3Vg=","mac":"Z41wVqnVzZ6aAz/OaN7vvsYERSedvf8FVynD238xInI="},{"iv":"L0dIAnVGJaO6fJc5NYmcpw==","ct":"RP4QxZRn0PN3TjogrKDpltvsVL7KLy7ZYpA7yifPSRDUpTeJW7kvNITqSID3Bdh8NXsiX+w=","mac":"Sle3fu9WcMTRZY2NJ73/fQMa4P6zr4uLak2X/SvwdZE="}],"abl":[{"iv":"z+7TzkP9k9xGICjrNmyLgw==","ct":"TwzP5e3qxEXaG5mo0cnxai+OiIi8gYDgI6v7I0hm5Q6hHwnPwV0dFydWtSeCUsM33QaE54E=","mac":"3fvjbwLOZ9q0en3HUeTU4zMOTzdpuJLAYMFd5vEKxLg="},{"iv":"IVNYlTkoMgmZJ99Ot/gcMQ==","ct":"9fSE6rTo1TXUjcgyk1Xh/xh/ltkmRVIMLsDguE7dneeFwL9JKRk3UWYcbsAHgKhVUcGzwPM=","mac":"9+81DU9ex+kVrFeRLh/NDKXB6pWSE1qoNTvRE2xIpAY="}]},"BK":[],"SCANK":null,"RECK":null};
 /* ============ CORE: utils, storage, crypto ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -939,8 +939,8 @@ function openLogin() {
 /* ---- settings ---- */
 function openSettings() {
   const m = openModal({ title: 'Settings', wide: true, body: [] });
-  let OWNL = [], OWNN = 0;
-  const draw = async () => { if (m.closed) return; try { OWNL = await AI.ownList(); } catch (e) { OWNL = []; } OWNN = OWNL.length; if (!m.closed) drawNow(); };
+  let OWNL = [], OWNN = 0, KSHOW = 100;
+  const draw = async () => { if (m.closed) return; try { OWNL = await AI.ownMeta(); } catch (e) { OWNL = []; } OWNN = OWNL.length; if (!m.closed) drawNow(); };
   const drawNow = () => {
     const tog = (label, key) => h('div', { class: 'tog' }, h('span', {}, label), h('button', { class: 'sw2' + (SET[key] ? ' on' : ''), role: 'switch', 'aria-checked': String(!!SET[key]), 'aria-label': label, onclick: () => { SET[key] = !SET[key]; applySettings(); draw(); if (key === 'sound') beep(900, .08); } }));
     const cols = ['#00f0ff', '#b6ff00', '#ffd400', '#ff3860', '#b388ff'];
@@ -961,14 +961,19 @@ function openSettings() {
     out.push(h('div', { class: 'tog' }, h('span', {}, 'Your own AI keys: ' + (OWNN ? OWNN + ' saved on this device only (1 main' + (OWNN > 1 ? ' + ' + (OWNN - 1) + ' backup' + (OWNN > 2 ? 's' : '') : '') + ')' : 'none on this device')), OWNN ? h('button', { class: 'btn red sm', onclick: async () => { if (await popup({ title: 'Remove keys', big: 'Remove all ' + OWNN + ' keys?', msg: 'They are only on this device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' })) { AI.removeLocal(); toast('KEYS REMOVED FROM THIS DEVICE', 'ok'); draw(); } } }, 'Remove all') : h('span', { class: 'chip bad' }, h('i'), 'NOT SET')));
     out.push(h('div', { class: 'tog' }, h('span', {}, embOn() ? 'Built-in AI: Gemini 4 Hydrogen (keys sealed in the vault, always on unless staff shut it down)' : 'Shared site key: ' + (DB.ai && !DB.ai.del ? 'SEALED & SYNCED (all devices)' : 'NOT SET') + (DB.ai && !DB.ai.del && DB.ai.fp && (DB.ai.fp === CFG.AI_FP || DB.ai.fp === CFG.AI_FP2) ? ' (matches fingerprint)' : '')), embOn() || (DB.ai && !DB.ai.del) ? h('span', { class: 'chip ok' }, h('i'), 'ONLINE') : h('span', { class: 'chip bad' }, h('i'), 'OFFLINE')));
     {
-      const kb = h('textarea', { class: 'keybox', id: 'keyBox', rows: 4, name: 'apikeys', placeholder: 'Paste your API keys here: one per line (up to 1000). The first is your main key, the others are backups.', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', 'data-lpignore': 'true', 'data-1p-ignore': 'true', 'data-bwignore': 'true', 'data-form-type': 'other', 'aria-label': 'Your own API keys' }), msg = h('div', { class: 'hint' }), chk = h('input', { type: 'checkbox', id: 'keyChk', checked: true });
+      const kb = h('textarea', { class: 'keybox', id: 'keyBox', rows: 4, name: 'apikeys', placeholder: 'Paste your API keys here: one per line (up to 100,000). The first is your main key, the others are backups.', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', 'data-lpignore': 'true', 'data-1p-ignore': 'true', 'data-bwignore': 'true', 'data-form-type': 'other', 'aria-label': 'Your own API keys' }), msg = h('div', { class: 'hint' }), chk = h('input', { type: 'checkbox', id: 'keyChk', checked: true });
       out.push(h('p', { class: 'hint', style: 'margin:0' }, 'Works with Gemini, OpenAI/ChatGPT, Claude, Grok and Groq keys, all on this device only. If a key fails or is rate limited the next one is used automatically.'), kb, h('label', { class: 'tog', style: 'cursor:pointer' }, h('span', {}, 'Check every key first (slower, skips bad ones)'), chk), msg);
       out.push(h('div', { class: 'row' },
-        h('button', { class: 'btn lime sm', id: 'keyAdd', onclick: async e => { e.target.disabled = true; try { const r = await AI.addKeys(kb.value, t => { msg.textContent = t; msg.className = 'hint'; }, chk.checked); const bits = [r.added + ' added' + (r.added ? ' (' + r.valid + ' valid)' : '')]; if (r.dup) bits.push(r.dup + ' already saved'); if (r.bad) bits.push(r.bad + ' not valid'); if (r.down) bits.push(r.down + ' could not be checked'); if (r.over) bits.push(r.over + ' over the limit of 1000'); toast(bits.join(' // ').toUpperCase(), r.added ? 'ok' : 'bad'); kb.value = ''; draw(); } catch (x) { setHint(msg, '\u2717 ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Check & add keys'),
+        h('button', { class: 'btn lime sm', id: 'keyAdd', onclick: async e => { e.target.disabled = true; try { const r = await AI.addKeys(kb.value, t => { msg.textContent = t; msg.className = 'hint'; }, chk.checked); const bits = [r.added + ' added' + (r.added ? ' (' + r.valid + ' valid)' : '')]; if (r.dup) bits.push(r.dup + ' already saved'); if (r.bad) bits.push(r.bad + ' not valid'); if (r.down) bits.push(r.down + ' could not be checked'); if (r.over) bits.push(r.over + ' over the limit of 100,000'); if (r.unchecked) bits.push('added without checking: press Test keys'); toast(bits.join(' // ').toUpperCase(), r.added ? 'ok' : 'bad'); kb.value = ''; draw(); } catch (x) { setHint(msg, '\u2717 ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Check & add keys'),
         CFG.SEALED ? h('button', { class: 'btn sm', onclick: async e => { e.target.disabled = true; try { toast(await AI.useEmbedded(t => { msg.textContent = t; msg.className = 'hint'; }), 'ok'); draw(); } catch (x) { setHint(msg, '✗ ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Use embedded key') : null,
         CFG.SEALED ? h('button', { class: 'btn amb sm', onclick: async e => { e.target.disabled = true; try { toast(await AI.useEmbedded(t => { msg.textContent = t; msg.className = 'hint'; }, 2), 'ok'); draw(); } catch (x) { setHint(msg, '✗ ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Use backup embedded api key') : null,
         DB.ai && !DB.ai.del ? h('button', { class: 'btn red sm', onclick: () => { DB.ai = { t: now(), del: 1, ct: 'x' }; AI.clear(); commit(); draw(); } }, 'Remove shared key') : null));
-      if (OWNL.length) out.push(h('div', { class: 'klist', id: 'keyList' }, OWNL.map((e, i) => { const st = AI.keyState(e.k); return h('div', { class: 'tog krow', 'data-f': e.f }, h('span', {}, h('b', {}, i ? 'BACKUP ' + i : 'MAIN'), ' // ' + (PROVIDERS[e.pv] || { name: e.pv }).name + ' // ...' + e.k.slice(-4) + ' // ', h('i', { style: 'color:' + (st === 'ready' ? 'var(--lime,#b6ff00)' : st === 'resting' ? '#ffd400' : 'var(--red,#ff3860)') }, st === 'ready' ? (e.v ? '\u2713 valid' : 'not checked yet') : st === 'resting' ? 'resting (rate limit)' : 'rejected')), h('button', { class: 'btn sm red', type: 'button', 'aria-label': 'Remove key', onclick: async () => { await AI.removeKey(e.f); draw(); } }, '\u2715')); })), h('div', { class: 'row' }, h('button', { class: 'btn sm lime', id: 'keyTest', type: 'button', onclick: async e => { e.target.disabled = true; try { const r = await AI.testAll(t => { msg.textContent = t; msg.className = 'hint'; }); toast((r.valid + ' valid // ' + r.rejected + ' rejected' + (r.unreachable ? ' // ' + r.unreachable + ' could not be reached' : '')).toUpperCase(), r.valid ? 'ok' : 'bad'); } catch (x) { setHint(msg, '\u2717 ' + x.message, 'bad'); } draw(); } }, 'Test all keys'), h('button', { class: 'btn sm', type: 'button', onclick: async () => { const n = await AI.removeRejected(); toast(n ? n + ' REJECTED KEYS REMOVED' : 'NO REJECTED KEYS', n ? 'ok' : ''); draw(); } }, 'Remove rejected keys')));
+      if (OWNL.length) {
+        const cnt = { ready: 0, resting: 0, rejected: 0, valid: 0 }; for (const e of OWNL) { const st = AI.keyState(e.f); cnt[st]++; if (e.v) cnt.valid++; }
+        out.push(h('p', { class: 'hint', id: 'keyCounts', style: 'margin:4px 0' }, OWNL.length + ' keys // ' + cnt.valid + ' valid // ' + (OWNL.length - cnt.valid) + ' not checked yet // ' + cnt.resting + ' resting // ' + cnt.rejected + ' rejected'));
+        out.push(h('div', { class: 'klist', id: 'keyList' }, OWNL.slice(0, KSHOW).map((e, i) => { const st = AI.keyState(e.f); return h('div', { class: 'tog krow', 'data-f': e.f }, h('span', {}, h('b', {}, i ? 'BACKUP ' + i : 'MAIN'), ' // ' + (PROVIDERS[e.pv] || { name: e.pv }).name + ' // ...' + e.l + ' // ', h('i', { style: 'color:' + (st === 'ready' ? 'var(--lime,#b6ff00)' : st === 'resting' ? '#ffd400' : 'var(--red,#ff3860)') }, st === 'ready' ? (e.v ? '\u2713 valid' : 'not checked yet') : st === 'resting' ? 'resting' : 'rejected')), h('button', { class: 'btn sm red', type: 'button', 'aria-label': 'Remove key', onclick: async () => { await AI.removeKey(e.f); draw(); } }, '\u2715')); }).concat(OWNL.length > KSHOW ? [h('button', { class: 'btn sm', id: 'keyMore', type: 'button', onclick: () => { KSHOW += 200; draw(); } }, 'Show 200 more (' + (OWNL.length - KSHOW) + ' not shown)')] : [])));
+        out.push(h('div', { class: 'row' }, h('button', { class: 'btn sm lime', id: 'keyTest', type: 'button', onclick: async e => { e.target.disabled = true; try { const r = await AI.testAll(t => { msg.textContent = t; msg.className = 'hint'; }); toast((r.valid + ' valid // ' + r.rejected + ' rejected' + (r.unreachable ? ' // ' + r.unreachable + ' could not be reached' : '') + (r.left ? ' // ' + r.left + ' more: press again' : '')).toUpperCase(), r.valid ? 'ok' : 'bad'); } catch (x) { setHint(msg, '\u2717 ' + x.message, 'bad'); } draw(); } }, 'Test keys'), h('button', { class: 'btn sm', type: 'button', onclick: async () => { const n = await AI.removeRejected(); toast(n ? n + ' REJECTED KEYS REMOVED' : 'NO REJECTED KEYS', n ? 'ok' : ''); draw(); } }, 'Remove rejected keys')));
+      }
       if (isStaff()) {
       const cl = field('Cloud database URL(s) override (advanced; main, backup)', { name: 'cloud', max: 300, ph: CFG.CLOUD ? 'default: built-in shared database' : 'https://...' });
       cl.input.value = Store.get('gg.cloud', '');
@@ -1167,7 +1172,7 @@ const UI = {
     const m = me();
     $('#who').textContent = m ? (m.staff ? '▸ STAFF' : m.guest ? '▸ GUEST' : '▸ SIGNED IN') : ''; $('#who').className = 'who' + (m && m.staff ? ' staff' : '');
     $('#loginBtn').textContent = acct() ? 'Log out' : 'Login';
-    renderBell(); $('#sysBtn').classList.toggle('hide', !(m && m.staff)); { const rb = $('#repBtn'), n = Object.values(DB.reports).filter(r => !r.d).length; rb.classList.toggle('hide', !(m && m.staff)); rb.textContent = '\u{1F6A9} Reports' + (n ? ' (' + n + ')' : ''); } refreshStat();
+    renderBell(); $('#sysBtn').classList.toggle('hide', !(m && m.staff)); $('#delBtn').classList.toggle('hide', !(m && m.staff)); { const rb = $('#repBtn'), n = Object.values(DB.reports).filter(r => !r.d).length; rb.classList.toggle('hide', !(m && m.staff)); rb.textContent = '\u{1F6A9} Reports' + (n ? ' (' + n + ')' : ''); } refreshStat();
     const nk = m && !m.guest ? (m.staff ? 's' : 'u') : 'g'; if (nk !== UI._nk) { UI._nk = nk; setTimeout(() => fitUI(true), 30); }
   },
   refresh() { UI.nav(); renderGames(); renderMine(); renderRecs(); rateUnrated(); if (typeof SYSDRAW !== 'undefined' && SYSDRAW) SYSDRAW();
@@ -1264,8 +1269,17 @@ function wireChrome() {
 /* ============ AI (Google Gemini built in; your own Gemini / OpenAI / Claude / Grok / Groq key also works) ============ */
 const GROQ = 'https://api.groq.com/openai/v1';
 const PREFERRED = ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'qwen/qwen3-32b', 'llama-3.1-70b-versatile', 'meta-llama/llama-4-maverick-17b-128e-instruct', 'llama-3.1-8b-instant', 'openai/gpt-oss-20b'];
+/* the list of your own backup keys: the browser's large database (IndexedDB); falls back to local storage where that is not allowed */
+const KS = {
+  _db: undefined,
+  async open() { if (this._db !== undefined) return this._db; try { this._db = await new Promise((res, rej) => { const r = indexedDB.open('gg-keys', 1); r.onupgradeneeded = () => r.result.createObjectStore('k', { keyPath: 'f' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked')); }); } catch (e) { this._db = false; } return this._db; },
+  async all() { const db = await this.open(); if (!db) return (Store.get('gg.mykeys', []) || []).map((e, n) => Object.assign({ i: n + 1 }, e)); return new Promise((res, rej) => { const q = db.transaction('k').objectStore('k').getAll(); q.onsuccess = () => res((q.result || []).sort((a, b) => (a.i || 0) - (b.i || 0))); q.onerror = () => rej(q.error); }); },
+  async put(recs) { const db = await this.open(); if (!db) { const cur = new Map((Store.get('gg.mykeys', []) || []).map(e => [e.f, e])); recs.forEach(r => cur.set(r.f, { f: r.f, s: r.s, p: r.p, v: r.v, l: r.l })); Store.set('gg.mykeys', [...cur.values()]); return; } return new Promise((res, rej) => { const tx = db.transaction('k', 'readwrite'), st = tx.objectStore('k'); recs.forEach(r => st.put(r)); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); }); },
+  async del(fs) { const db = await this.open(); if (!db) { const x = new Set(fs); Store.set('gg.mykeys', (Store.get('gg.mykeys', []) || []).filter(e => !x.has(e.f))); return; } return new Promise((res, rej) => { const tx = db.transaction('k', 'readwrite'), st = tx.objectStore('k'); fs.forEach(f => st.delete(f)); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); },
+  async clear() { const db = await this.open(); if (!db) { Store.del('gg.mykeys'); return; } return new Promise((res, rej) => { const tx = db.transaction('k', 'readwrite'); tx.objectStore('k').clear(); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+};
 const aiErr = (kind, msg) => Object.assign(new Error(msg), { kind });
-const localKeyOn = () => { if (Store.raw('gg.localkey')) return true; const r = Store.raw('gg.mykeys'); return !!(r && r.length > 2); };      /* cheap: never parses the (possibly 1000-key) list */   /* a key pasted on THIS device: never uploaded */
+const localKeyOn = () => { if (Store.raw('gg.localkey')) return true; const r = Store.raw('gg.mykeys'); return !!((r && r.length > 2) || +(Store.raw('gg.mykn') || 0) > 0); };      /* cheap: never parses the (possibly 1000-key) list */   /* a key pasted on THIS device: never uploaded */
 const GEM = 'https://generativelanguage.googleapis.com/v1beta', GEM_MODEL = 'gemini-4-hydrogen';
 const PROVIDERS = { gemini: { name: 'Google Gemini' }, openai: { name: 'OpenAI / ChatGPT', base: 'https://api.openai.com/v1', pref: ['gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4o'] }, anthropic: { name: 'Claude' }, xai: { name: 'Grok', base: 'https://api.x.ai/v1', pref: ['grok-4', 'grok-3-mini', 'grok-3'] }, groq: { name: 'Groq', base: 'https://api.groq.com/openai/v1', pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'openai/gpt-oss-20b'] } };
 /* the built-in Gemini keys: [job, index, System-panel switch]. bot = GLITCH-BOT, rec = recommendations, mod = chat/game safety checks, abl = ability AI */
@@ -1384,8 +1398,8 @@ const Verify = {
 };
 const AI = {
   _k: null, _kt: 0,
-  clear() { this._k = null; this._kt = 0; this._lk = null; this._ol = null; },
-  own: new Set(), cd: {}, KMAX: 1000,
+  clear() { this._k = null; this._kt = 0; this._lk = null; this._meta = null; this._mf = null; },
+  own: new Map(), cd: {}, KMAX: 100000, _kc: new Map(),
   /* the key pasted on this device (stored only in this browser) */
   async localKey() { if (!Store.get('gg.localkey', null)) return null; if (this._lk) return this._lk; try { this._lk = await unseal(Store.get('gg.localkey')); } catch (e) { this._lk = null; } return this._lk; },
   /* the shared key (set by "Use embedded key"); every device reads it from the database */
@@ -1416,48 +1430,88 @@ const AI = {
     if (!k) throw new Error('Paste an API key first.');
     if (k.length < 20 || k.length > 300) throw new Error('That does not look like an API key.');
     const prov = await this.identify(k, say), fp = await sha256Hex(k); this.provCache[k] = prov;
-    if (local) { Store.set('gg.localkey', await seal(k)); Store.set('gg.localprov', prov); Store.set('gg.localv', 1); this._lk = k; this._ol = null; CHANGE(); return '✓ ' + PROVIDERS[prov].name + ' key works. Saved on THIS device only (not shared).'; }
+    if (local) { Store.set('gg.localkey', await seal(k)); Store.set('gg.localprov', prov); Store.set('gg.localv', 1); this._lk = k; this._meta = null; this._mf = null; CHANGE(); return '✓ ' + PROVIDERS[prov].name + ' key works. Saved on THIS device only (not shared).'; }
     DB.ai = Object.assign({ t: now(), fp, pv: prov }, await seal(k)); this._k = k; this._kt = DB.ai.t; commit();
     return '✓ ' + PROVIDERS[prov].name + ' key works and is saved for all devices.';
   },
-  removeLocal() { Store.del('gg.localkey'); Store.del('gg.localprov'); Store.del('gg.mykeys'); this._lk = null; this._ol = null; this.cd = {}; CHANGE(); },
-  /* ---- your own keys: up to 1000 on this device (the first is the main key, the rest are backups used when one fails or is rate limited) ---- */
-  async ownList() {
-    if (this._ol) return this._ol;
+  removeLocal() { Store.del('gg.localkey'); Store.del('gg.localprov'); Store.del('gg.localv'); Store.del('gg.mykeys'); Store.del('gg.mykn'); KS.clear().catch(() => {}); this._lk = null; this._meta = null; this._mf = null; this._sealed = null; this._kc = new Map(); this.cd = {}; CHANGE(); },
+  /* ---- your own keys: up to 100,000 on this device. The first is the main key, the rest are backups used when one is resting or rejected.
+     The list lives in the browser's large database (IndexedDB), sealed, and keys are only unsealed when they are about to be used. ---- */
+  async fpOf(k) { return (await sha256Hex(k)).slice(0, 16); },
+  async migrateKeys() {      /* old versions kept up to 1000 backups in local storage */
+    const old = Store.get('gg.mykeys', null); if (!old || !Array.isArray(old) || !old.length) { if (old) Store.del('gg.mykeys'); return; }
+    try { const db = await KS.open(); if (!db) return; await KS.put(old.map((e, n) => ({ f: e.f, i: n + 1, s: e.s, p: e.p, v: e.v ? 1 : 0, l: '????' }))); Store.del('gg.mykeys'); Store.set('gg.mykn', old.length); } catch (e) {}
+  },
+  async ownMeta() {
+    if (this._meta) return this._meta;
+    await this.migrateKeys();
     const out = [], lk = await this.localKey();
-    if (lk) out.push({ k: lk, pv: Store.get('gg.localprov', null) || this.provOf(lk), f: (await sha256Hex(lk)).slice(0, 16), main: 1, v: Store.get('gg.localv', 0) ? 1 : 0 });
-    for (const e of (Store.get('gg.mykeys', []) || [])) { try { const k = await unseal(e.s); if (k) out.push({ k, pv: e.p, f: e.f, v: e.v ? 1 : 0 }); } catch (x) {} }
-    return (this._ol = out);
+    if (lk) { this._mf = this._mf || await this.fpOf(lk); out.push({ f: this._mf, pv: Store.get('gg.localprov', null) || this.provOf(lk), v: Store.get('gg.localv', 0) ? 1 : 0, l: lk.slice(-4), main: 1 }); }
+    let recs = []; try { recs = await KS.all(); } catch (e) {}
+    this._sealed = new Map(); for (const r of recs) { if (r.f === this._mf) continue; out.push({ f: r.f, pv: r.p, v: r.v ? 1 : 0, l: r.l || '????' }); this._sealed.set(r.f, r.s); }
+    this._maxI = recs.reduce((a, r) => Math.max(a, r.i || 0), 0);
+    return (this._meta = out);
   },
-  async saveOwn(list) {      /* list = [{k, pv, f}] in order; the first one is the main key */
-    this._ol = null; this.provCache = {};
-    if (!list.length) { Store.del('gg.localkey'); Store.del('gg.localprov'); Store.del('gg.mykeys'); this._lk = null; CHANGE(); return; }
-    Store.set('gg.localkey', await seal(list[0].k)); Store.set('gg.localprov', list[0].pv); Store.set('gg.localv', list[0].v ? 1 : 0); this._lk = list[0].k;
-    const bk = []; for (const e of list.slice(1)) bk.push({ s: await seal(e.k), p: e.pv, f: e.f, v: e.v ? 1 : 0 }); Store.set('gg.mykeys', bk);
-    list.forEach(e => { this.provCache[e.k] = e.pv; }); CHANGE();
+  ownList() { return this.ownMeta(); },
+  async keyOf(e) {
+    if (e.main) return this.localKey();
+    this._kc = this._kc || new Map(); if (this._kc.has(e.f)) return this._kc.get(e.f);
+    const sealed = this._sealed && this._sealed.get(e.f); if (!sealed) return null;
+    let k = null; try { k = await unseal(sealed); } catch (x) {} if (k) { this._kc.set(e.f, k); if (this._kc.size > 400) this._kc.delete(this._kc.keys().next().value); } return k;
   },
-  /* paste one key or a whole list (one per line, or separated by commas/spaces). check = ask each service whether the key works first. */
+  /* the next few keys that are ready (not resting, not rejected), best first */
+  async ownKeys(limit = 30) {
+    const meta = await this.ownMeta(), out = [];
+    for (const e of meta) { if (this.keyState(e.f) !== 'ready') continue; const k = await this.keyOf(e); if (k) { out.push({ k, pv: e.pv, f: e.f }); if (out.length >= limit) break; } }
+    return out;
+  },
+  /* paste one key or a whole list (one per line, or separated by commas/spaces). check = ask each service whether the key works first (not for very long lists). */
   async addKeys(raw, say, check = true) {
     const toks = [...new Set(String(raw || '').split(/[\s,;]+/).map(x => x.replace(/^["'`]+|["'`]+$/g, '')).filter(Boolean))];
     if (!toks.length) throw new Error('Paste at least one API key.');
-    const cur = await this.ownList(), have = new Set(cur.map(x => x.f)), res = { added: 0, dup: 0, bad: 0, over: 0, down: 0 }, work = [];
-    for (const k of toks) { if (k.length < 20 || k.length > 300) { res.bad++; continue; } const f = (await sha256Hex(k)).slice(0, 16); if (have.has(f)) { res.dup++; continue; } have.add(f); work.push({ k, f }); }
-    let room = this.KMAX - cur.length; if (work.length > room) { res.over = work.length - Math.max(0, room); work.length = Math.max(0, room); }
-    const good = [], total = work.length; let done = 0, i = 0;
-    const one = async () => { while (i < work.length) { const w = work[i++]; try { w.pv = check ? await this.identify(w.k) : this.provOf(w.k); w.ok = 1; w.v = check ? 1 : 0; } catch (e) { if (/Could not reach/.test(e.message) && /^(gsk_|AIza|AQ\.|sk-|xai-)/.test(w.k)) { w.pv = this.provOf(w.k); w.ok = 1; w.v = 0; res.down++; } else res.bad++; } done++; say && say('Checking keys... ' + done + ' / ' + total); } };
+    const meta = await this.ownMeta(), have = new Set(meta.map(x => x.f)), res = { added: 0, dup: 0, bad: 0, over: 0, down: 0, valid: 0, unchecked: false }, work = [];
+    if (check && toks.length > 300) { check = false; res.unchecked = true; }      /* too many to ask every service one by one: add them now, test them in batches afterwards */
+    for (let n = 0; n < toks.length; n++) { const k = toks[n]; if (k.length < 20 || k.length > 300) { res.bad++; continue; } const f = await this.fpOf(k); if (have.has(f)) { res.dup++; continue; } have.add(f); work.push({ k, f }); if (n % 500 === 499) say && say('Reading keys... ' + (n + 1) + ' / ' + toks.length); }
+    const room = this.KMAX - meta.length; if (work.length > room) { res.over = work.length - Math.max(0, room); work.length = Math.max(0, room); }
+    const total = work.length; let done = 0, i = 0;
+    const one = async () => { while (i < work.length) { const w = work[i++]; try { w.pv = check ? await this.identify(w.k) : this.provOf(w.k); w.ok = 1; w.v = check ? 1 : 0; } catch (e) { if (/Could not reach/.test(e.message) && /^(gsk_|AIza|AQ\.|sk-|xai-)/.test(w.k)) { w.pv = this.provOf(w.k); w.ok = 1; w.v = 0; res.down++; } else res.bad++; } done++; if (done % 25 === 0 || done === total) say && say((check ? 'Checking' : 'Saving') + ' keys... ' + done + ' / ' + total); } };
     await Promise.all(Array.from({ length: Math.min(check ? 6 : 1, Math.max(1, total)) }, one));
-    for (const w of work) if (w.ok) good.push({ k: w.k, pv: w.pv, f: w.f, v: w.v }); res.valid = good.filter(x => x.v).length;
-    if (good.length) await this.saveOwn(cur.concat(good)); res.added = good.length; return res;
+    const good = work.filter(w => w.ok); let idx = this._maxI || 0, recs = [], first = !(await this.localKey());
+    for (let n = 0; n < good.length; n++) {
+      const w = good[n];
+      if (first) { first = false; Store.set('gg.localkey', await seal(w.k)); Store.set('gg.localprov', w.pv); Store.set('gg.localv', w.v ? 1 : 0); this._lk = w.k; this._mf = w.f; continue; }
+      recs.push({ f: w.f, i: ++idx, s: await seal(w.k), p: w.pv, v: w.v ? 1 : 0, l: w.k.slice(-4) });
+      if (recs.length >= 1000) { await KS.put(recs); recs = []; say && say('Saving keys... ' + (n + 1) + ' / ' + good.length); }
+    }
+    if (recs.length) await KS.put(recs);
+    this._meta = null; this._kc = new Map(); this.provCache = {}; Store.set('gg.mykn', Math.max(0, meta.length + good.length - 1)); CHANGE();
+    res.added = good.length; res.valid = good.filter(w => w.v).length; return res;
   },
-  /* re-checks every saved key with its service: fixes the provider label, marks keys valid, and sets rejected ones aside */
-  async testAll(say) {
-    const list = await this.ownList(), res = { valid: 0, rejected: 0, unreachable: 0 }; let i = 0, done = 0;
-    const one = async () => { while (i < list.length) { const e = list[i++]; try { e.pv = await this.identify(e.k); e.v = 1; delete this.cd[e.k]; res.valid++; } catch (x) { if (/Could not reach/.test(x.message)) res.unreachable++; else { this.cd[e.k] = now() + 864e5; e.v = 0; res.rejected++; } } done++; say && say('Testing keys... ' + done + ' / ' + list.length); } };
-    await Promise.all(Array.from({ length: Math.min(6, Math.max(1, list.length)) }, one)); await this.saveOwn(list); return res;
+  /* re-checks keys with their service: fixes the provider label, marks keys valid, sets rejected ones aside. Untested keys first; at most `limit` per press. */
+  async testAll(say, limit = 2000) {
+    const meta = await this.ownMeta(), order = meta.filter(e => !e.v).concat(meta.filter(e => e.v)).slice(0, limit), res = { valid: 0, rejected: 0, unreachable: 0, left: Math.max(0, meta.length - order.length) }; let i = 0, done = 0; const upd = [];
+    const one = async () => { while (i < order.length) { const e = order[i++], k = await this.keyOf(e); if (!k) { done++; continue; } try { e.pv = await this.identify(k); e.v = 1; delete this.cd[e.f]; res.valid++; } catch (x) { if (/Could not reach/.test(x.message)) res.unreachable++; else { this.cd[e.f] = { u: now() + 864e5, n: 2 }; e.v = 0; res.rejected++; } } upd.push(e); done++; if (done % 10 === 0 || done === order.length) say && say('Testing keys... ' + done + ' / ' + order.length); } };
+    await Promise.all(Array.from({ length: Math.min(6, Math.max(1, order.length)) }, one));
+    const recs = []; for (const e of upd) { if (e.main) { Store.set('gg.localprov', e.pv); Store.set('gg.localv', e.v ? 1 : 0); } else if (this._sealed && this._sealed.get(e.f)) recs.push({ f: e.f, i: 0, s: this._sealed.get(e.f), p: e.pv, v: e.v ? 1 : 0, l: e.l }); }
+    if (recs.length) { const all = new Map((await KS.all()).map(r => [r.f, r])); await KS.put(recs.map(r => Object.assign({}, all.get(r.f) || {}, r, { i: (all.get(r.f) || {}).i || 0 }))); }
+    this._meta = null; this.provCache = {}; CHANGE(); return res;
   },
-  async removeKey(f) { const list = (await this.ownList()).filter(x => x.f !== f); await this.saveOwn(list); },
-  async removeRejected() { const list = await this.ownList(), keep = list.filter(x => !(this.cd[x.k] > now() + 36e5)); await this.saveOwn(keep); return list.length - keep.length; },
-  keyState(k) { const c = this.cd[k]; return !c || c <= now() ? 'ready' : c > now() + 36e5 ? 'rejected' : 'resting'; },
+  async removeKeys(fs) {
+    fs = new Set(fs); if (!fs.size) return 0; const meta = await this.ownMeta(); let n = 0;
+    for (const e of meta) if (fs.has(e.f)) { n++; if (e.main) { Store.del('gg.localkey'); Store.del('gg.localprov'); Store.del('gg.localv'); this._lk = null; this._mf = null; } }
+    await KS.del([...fs].filter(f => !(meta.find(e => e.f === f) || {}).main));
+    this._meta = null; this._kc = new Map();
+    if (!Store.raw('gg.localkey')) {      /* the main key was removed: the first backup takes its place */
+      const nm = await this.ownMeta(), b = nm[0];
+      if (b) { const k = await this.keyOf(b); if (k) { Store.set('gg.localkey', await seal(k)); Store.set('gg.localprov', b.pv); Store.set('gg.localv', b.v ? 1 : 0); this._lk = k; this._mf = b.f; await KS.del([b.f]); this._meta = null; } }
+    }
+    const left = (await this.ownMeta()).length; Store.set('gg.mykn', Math.max(0, left - (Store.raw('gg.localkey') ? 1 : 0))); this.provCache = {}; CHANGE(); return n;
+  },
+  async removeKey(f) { return this.removeKeys([f]); },
+  async removeRejected() { const meta = await this.ownMeta(); return this.removeKeys(meta.filter(e => this.keyState(e.f) === 'rejected').map(e => e.f)); },
+  /* a key never switches itself off for good: rate limits rest it for a minute, a refusal rests it for 5 minutes, and only a second refusal in a row marks it rejected (6 hours, and a restart tries it again) */
+  keyState(f) { const c = this.cd[f]; return !c || c.u <= now() ? 'ready' : c.n >= 2 ? 'rejected' : 'resting'; },
+  noteKey(f, kind) { if (!f) return; if (kind === 'ok') { delete this.cd[f]; return; } const c = this.cd[f] || { u: 0, n: 0 }; if (kind === 'auth') { const n = (c.n || 0) + 1; this.cd[f] = { n, u: now() + (n >= 2 ? 6 * 3600e3 : 300e3) }; } else this.cd[f] = { n: c.n || 0, u: now() + 60e3 }; },
   async useEmbedded(say, which) {   /* legacy / test builds only */
     const sealed = which === 2 ? CFG.SEALED2 : CFG.SEALED;
     if (!sealed) throw new Error('No key is embedded in this file.');
@@ -1485,9 +1539,10 @@ const AI = {
      A rejected or rate-limited key just moves on to the next one. If staff have shut the AI down, nothing is returned. */
   async pool(feature) {
     if (feature === 'scan') return this.scanPool();
-    if (this.allOff()) return [];
     const out = [], add = (k, pv) => { if (k && !out.includes(k)) { out.push(k); if (pv) this.provCache[k] = pv; } };
-    this.own = new Set(); for (const e of await this.ownList()) { add(e.k, e.pv); this.own.add(e.k); } add(await this.sharedKey(), DB.ai && DB.ai.pv);
+    this.own = new Map(); for (const e of await this.ownKeys(30)) { add(e.k, e.pv); this.own.set(e.k, e.f); }      /* your own keys only ever stop on your own device: no staff switch can block them */
+    if (this.builtinOff()) return out;      /* staff shut the built-in AI down: only your own keys still work */
+    add(await this.sharedKey(), DB.ai && DB.ai.pv);
     const role = { scan: 'mod', rec: 'rec', abl: 'abl' }[feature] || 'bot', order = [role].concat(['bot', 'rec', 'mod', 'abl'].filter(r => r !== role));
     for (const r of order) for (const [rr, i, id] of GK_LIST) if (rr === r && CFG.GK && CFG.GK[r] && CFG.GK[r][i] && !modOff(id)) { try { add(await unseal(CFG.GK[r][i]), 'gemini'); } catch (e) {} }
     for (const s of [CFG.SEALED, CFG.SEALED2].concat(CFG.BK || [], [CFG.SCANK, CFG.RECK])) if (s) { try { add(await unseal(s)); } catch (e) {} }   /* test builds only */
@@ -1497,24 +1552,25 @@ const AI = {
   scanRequired() { return !!(CFG.GK && CFG.GK.mod && CFG.GK.mod.length); },
   async scanPool() {
     const out = [], add = (k, pv) => { if (k && !out.includes(k)) { out.push(k); if (pv) this.provCache[k] = pv; } };
-    this.own = new Set();
+    this.own = new Map();
     if (CFG.GK) {
       for (const s of CFG.GK.mod || []) { try { add(await unseal(s), 'gemini'); } catch (e) {} }
       for (const [r, i, id] of GK_LIST) if (r !== 'mod' && CFG.GK[r] && CFG.GK[r][i] && !modOff(id)) { try { add(await unseal(CFG.GK[r][i]), 'gemini'); } catch (e) {} }
     }
     for (const s of [CFG.SEALED, CFG.SEALED2].concat(CFG.BK || [], [CFG.SCANK, CFG.RECK])) if (s) { try { add(await unseal(s)); } catch (e) {} }   /* test builds only */
-    if (!out.length) { for (const e of await this.ownList()) add(e.k, e.pv); add(await this.sharedKey(), DB.ai && DB.ai.pv); }   /* a build with no built-in keys has nothing else to scan with */
+    if (!out.length) { for (const e of await this.ownKeys(5)) add(e.k, e.pv); add(await this.sharedKey(), DB.ai && DB.ai.pv); }   /* a build with no built-in keys has nothing else to scan with */
     return out;
   },
-  allOff() { return GK_LIST.every(([r, i, id]) => modOff(id)); },
+  builtinOff() { return GK_LIST.filter(([r, i, id]) => !LOCKED_MODS.includes(id)).every(([r, i, id]) => modOff(id)); },      /* the safety-scan keys are locked on, so they do not count */
+  allOff() { return this.builtinOff() && !localKeyOn(); },      /* the AI counts as shut down only when staff switched it off AND you have no keys of your own */
   async call(messages, o = {}) {
     const keys = await this.pool(o.feature); if (!keys.length) throw aiErr('off', 'AI engine offline');
     let last, tried = 0;
     for (let i = 0; i < keys.length; i++) {
-      const mine = this.own.has(keys[i]);
-      if (mine) { if (this.cd[keys[i]] > now() || tried >= 25) continue; tried++; }      /* your own keys: skip the ones resting or rejected, and try at most 25 per request */
-      try { return await this.callK(keys[i], messages, Object.assign({}, o)); }
-      catch (e) { last = e; if (mine) { if (e.kind === 'auth') this.cd[keys[i]] = now() + 864e5; else if (e.kind === 'rate' || e.kind === 'busy') this.cd[keys[i]] = now() + 90e3; } if (e.kind !== 'auth' && e.kind !== 'rate' && e.kind !== 'busy' && e.kind !== 'nosearch' && !(o.model && e.kind === 'model')) throw e; }
+      const mine = this.own.has(keys[i]), f = mine ? this.own.get(keys[i]) : null;
+      if (mine) { if (this.keyState(f) !== 'ready' || tried >= 25) continue; tried++; }      /* your own keys: skip the ones resting or rejected, and try at most 25 per request */
+      try { const r = await this.callK(keys[i], messages, Object.assign({}, o)); if (mine) this.noteKey(f, 'ok'); return r; }
+      catch (e) { last = e; if (mine) this.noteKey(f, e.kind === 'auth' ? 'auth' : (e.kind === 'rate' || e.kind === 'busy') ? 'rate' : 'x'); if (e.kind !== 'auth' && e.kind !== 'rate' && e.kind !== 'busy' && e.kind !== 'nosearch' && !(o.model && e.kind === 'model')) throw e; }
     }
     throw last || aiErr('rate', 'All your keys are resting or rejected right now. Try again in a minute.');
   },
@@ -2941,6 +2997,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['7.9', 'Your own API keys: up to 100,000 now (stored sealed in the browser large database, unsealed only when used), long lists are added without slow one-by-one checks and tested in batches, and keys no longer switch themselves off: a rate limit rests a key for a minute, a first refusal for 5 minutes, only a second refusal in a row marks it rejected (a restart tries it again). Your own keys also keep working when staff shut the built-in AI down: they only ever stop on your own device. The Delete Accounts button is now only visible to staff.'],
   ['7.8', 'Sound FX is on by default for new visitors. The save file and Download my data now include everything stored on your device: Sky progress, keybinds and graphics choice, guest favorites, recently played, play times and settings (never passwords or API keys), and loading a save puts Sky progress back.'],
   ['7.7', '2-step verification is off for staff Google sign-ins unless staff switch it on themselves in Settings (STAFF 2-STEP); accounts already worked that way. Every picture opts out of Pinterest save buttons.'],
   ['7.6', 'More polish: players who vanish without leaving Sky (a crashed tab) are cleaned out of the shared database so it stays small and fast; favorites you pick as a guest move into the account you sign up or log in to; the game studio saves your draft after a short pause in typing instead of on every key; staff admin lists in Sky escape player names; faster first connection with preconnect hints.'],
@@ -2998,7 +3055,7 @@ const HOWTO = [
   ['Chat', ['Press Chat in the top bar. Guests are called Guest, Guest 1, Guest 2 and so on in the order they joined. Use MUTE next to a message to hide a person on your device, and REPORT to tell staff about a message.']],
   ['Notifications, search and tags', ['The bell shows likes on your games, comments, mentions and new followers. Type a name in the search box to find games and profiles. Click a #tag to see every game with it; the link in the address bar can be shared.']],
   ['Sky: The Rise of the Glitch', ['Press Sky Game. Move with W A S D, hold Space to jump and fly (your stars are your energy). On a phone use the joystick and buttons. Collect red candles, free lights and visit the seven worlds. Keys can be changed in Sky Settings.', 'Settings in Sky also has Invite a friend (a link that drops them next to you), Respawn, graphics quality and Download progress. The Board button shows the top players for candles and longest time in the air. Guest progress stays on your device unless you download it.']],
-  ['Your own AI keys', ['In Settings under AI engine you can paste up to 1000 of your own Gemini, OpenAI/ChatGPT, Claude, Grok or Groq keys, one per line. The first is the main key and the rest are backups: if one is rate limited or rejected the next one answers. Use Test all keys to see which ones work. Keys stay on your device. Safety scans always use the built-in keys.']],
+  ['Your own AI keys', ['In Settings under AI engine you can paste up to 100,000 of your own Gemini, OpenAI/ChatGPT, Claude, Grok or Groq keys, one per line. The first is the main key and the rest are backups: if one is rate limited or rejected the next one answers. Use Test keys to see which ones work (long lists are tested in batches). A key never switches itself off for good: it rests briefly when rate limited or refused, and a restart tries it again. Keys stay on your device. Safety scans always use the built-in keys.']],
   ['Your data and offline', ['Settings has Download my data (your games, comments, votes and favorites as a file) and a full save backup. After one visit the site opens even with no connection; games and accounts sync again when you are back online.']],
   ['Rules and reporting', ['Be kind. Games, comments and chat are scanned for unsafe content. Press the flag button on a game, a comment or a chat message to report it; staff review reports. Read Rules and Privacy in the footer for the details.']]
 ];
