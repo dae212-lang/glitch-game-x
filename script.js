@@ -1,6 +1,6 @@
 /* Glitch Game X app */
 (()=>{'use strict';
-const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"hvUaE/9r3uU6KjUwV08owA==","ct":"7bDJVnV4Rgf85U9VhQDAp5cmlLAXhz31xFgvfnV5px0=","mac":"hQc3ht/KZF2y2NTKfLppaTP1djuHbBeDfjehyc5XRus="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"nPTWSwHg2NH9fuWGZBBbng==","ct":"6Dq3APUuvc4=","mac":"V4YJ06usLzVhawYnYP1L2WTqcyQ6OBBMktZd6fB7vxA="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"WYVnjPb6Z4wQc+dJuA7goQ==","ct":"fr2AGeyJgy7RLFplPA4=","mac":"Bxa18ewAmuTc1dhu65mul6I1jOD6w8j7RUKBeDtc9BA="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"cfP5QVAyCgx114QGT7VDsg==","ct":"PJdgqq5gHjM=","mac":"AStVS5KYtoSnEhpH4s/QCeAAqZ+ZXZNTPKJQKiJLZus="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"6NkDrCeFt+ssKbXeVtqjkg==","ct":"mD0Q2mnIhdj5WI3kWs4=","mac":"Pf1H4h2eklkLUL5i/JVb+GV/S4N5fDsvm10beVHzk2M="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"k3P8+0oVRY0U9UfWcCCg8g==","ct":"hG8fapQuTjcDYvPK","mac":"2VMDuKhh6MAGiaPUjdfGNfOIWvje1vM3R8KW4bc+5jg="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"gSj+XQ+iDuVk7ZO7J0lxZQ==","ct":"5Jte7/RtoA4=","mac":"LgYrpvg/iNSOnSrJa5HmPMpzM9BN1n8MJtL5WgghuXU="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"tiuXLiMKUM6Sqs2MH1dhig==","ct":"qM94IxHFaRMjL5eDpI+lkwEjkkPMbzQ2HhCdiNEv2MW/JeIsXBSuk8ZSWTjC/85Tg4q1Bp0=","mac":"Vt5D82/wBAqsMoeAjQE3gMVuRMcyKjrhakRMLcWXXhM="},{"iv":"5c3qIWWOCBvEpSVE4jy29w==","ct":"zxPMpoySoNs4COyG6jmA0rY6Cnq3dzTvLsmZX2G/MlIgJ/UFhnndBuc1kJvxy/KGy+8yyL4=","mac":"5YsZ6lWC0gZJNv+lFYP+IxY+hfJrHGsRTVJ5WXYZN4Y="}],"rec":[{"iv":"JHNKqh2ImYZCJrz57OrPzw==","ct":"++TpAYB16FCPz3T1RFG8QcYEeCGnjLG1oH/2Wi6AozrSRvUadhbR97uP0IL+pW0zmOpxifg=","mac":"ARYIRu6Sn1FOYLObeEQEkbChYN0v2bWN6XyuqlP+yw4="},{"iv":"cq16p8UjgmoKlu+BXgCtlQ==","ct":"zNw9Ho8GmC/pNyeVo3B2ZV630Vo8xmGRxd+AhocgD/rCBrPMxl6KWxPlZSQfKsBRFR4rHgU=","mac":"fGHF/dn9QdwX4Y3VCPsa3spxJ7DiIVtzWLuQxP8vpbg="}],"mod":[{"iv":"b0nhgyoPFvIVpP1AUM7yag==","ct":"c8C+sIRMA2z3eel68XzsD1Qz3hWEiCey/MlhgWlghIQZIuUCgFiSiEKvxkMYBBErucjyeDc=","mac":"8b3ayfulnvrFtMRQW64Y56mJzgEF0h0ouJW4+uti2d8="},{"iv":"DwnXWXVFaiu1cAtJjvauzg==","ct":"VwXhHLpP9rbYMqaSSRA20394BX8vVNdE2yDPkP9S6O5vdaSPkN3IVD7pGAindhzpnnWBEqc=","mac":"hJ8K3M+ErCJg+wqPblRYvsortwgvlYCWvnYwMHxV+QE="}],"abl":[{"iv":"d2DQExoCcaH7uto4iHI9ng==","ct":"wI6xg9pLSxJIKivgOgtI24FIVqiIJqRveLgC48+EDmpHX9fCK7PSZv3sOIxgaMxU6TZ/hYA=","mac":"9ZXLM/bA4QCsrqcaMXMHUQcRJdugxklBroDFc/mkops="},{"iv":"sc9LgrhsRUFMvh5uvYf6FQ==","ct":"DxORgqSD+tMHjtqisp/vaNXHZ36zoeF8g+7ierh3zovuowmJ/OwagSCr5TmDdGWsCi0xTfg=","mac":"aCWrOrg7b0nZ/fzIMF2GR6Qm7u410N4usWHmInhRqs8="}]},"BK":[],"SCANK":null,"RECK":null};
+const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"OowrZQpGopDk57gSCP/S6g==","ct":"Ro/1/lWJfzhAxxh0Y7voS8T9ieDGygEpjQYrvendlXU=","mac":"3TI+9kJR36xkeQdv5cnp0Y7bTDeF0WsPjV4hqzPwQWo="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"+zQe4So3qojnMr5KzlufuQ==","ct":"w0wub4p/FQM=","mac":"yFuWQjQi/37D1PltwY+OSaNx/ly1zmviBKRPst80EEg="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"cSNY+YggSpgvdvGXkFJQMw==","ct":"NkXfEMqVJy2puYNOy60=","mac":"jaWolsoBpfxlZ3WXuNTrBTWXcNtUM9n2Q1gPL8tb8KY="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"9/ktSuncFW54/x/aatcAIg==","ct":"q6iVHJblXo8=","mac":"mGPDsiK5a3X4o5Z7Ct0bS8BuIOGURDWTfcc7Qhb35Vk="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"aJ9qZ7V5hraljoJ9AMNzIg==","ct":"VJAayjnkUf7vOg51AHw=","mac":"pIhQo4VCDKGJSVexC8123gpLv6qUI0d6+AUsVdkfTRo="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"eHyvgZsedG7APdnchxFmQQ==","ct":"54C2c6j+VWap1f1W","mac":"R7HRVnm3l6YSqUrLfadteiuszfXvhY3K9I7koBeKJTU="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"VrltIocta4J2nJN/k3dTHw==","ct":"SvEzIzPelys=","mac":"dUQmfSJyQ7zowLmtOK0KmyemuKhrakDpT8CpzL0MB8s="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":{"bot":[{"iv":"coSQAd7YT/9vKHaeS2I/eQ==","ct":"qVQilEIoZUhBCzrto127qMrCAl4VX4FQviwz/anXDffDjntRvR5sQlGXEQqYdbSEgEF6HAM=","mac":"arv6izhRHGP3yUohXMWSmqxwd+bXf9r+QJxaXYPZEEU="},{"iv":"70vsvzuUD8B6z7Hgr2yUuA==","ct":"Vp9VawG+VItfwAB77QUUbFktaZkfq27YxwYNjwcl8DuqjBlKjY+So6r8d3CYmHLIoJ8Z2EA=","mac":"Q+RaN/wUu2v2x3Qk1VleTxULIs3/3yNtELOTfHWfswg="}],"rec":[{"iv":"e2m+8Q/+OXapPZwpzcDm7w==","ct":"LbMIqh98mAfYCeVGL2RDlBLTg7R6VpKyiizNtmfiBoh8O0rUXXWjHy5VynkK4/e2YNqp2TA=","mac":"vgAperIYvo7Leh90HT6SlR7oepEEaWbt6yFU7Oad1ck="},{"iv":"n/vhK6hnyiVOHkbx1+XR1w==","ct":"OwZwLItk8MMgLPvARhGGM8JoNgIzNmfD6iSNXo3hPkShtFHWPjpLWBz5TjfKk62GYrJlo6Q=","mac":"x85ANp5O7bqIrCK4/qG5Z3HSlY960fYVj3/vXksopDI="}],"mod":[{"iv":"JCnW8rCgPYUSZocQFBNgkw==","ct":"ZX/FaF115KPF6OxxcOAx/Lhl9+0WaH4mw5x1Ij7ZDf2wFG6p5wdQdaUOgVzSVehdKmpEc6I=","mac":"UHFreyddYPQkoxgqKjV9fJhHrMQEPo/lg4mbuOiLCsI="},{"iv":"9TwZembkCUd1UKOQmqqqyQ==","ct":"cIdsYMueY60BA1sFm1avh+eYB980HeHBBPqv6zo+EnTTQ4ChP7cuG9S9PkK9PvUrJ2eODZk=","mac":"XVANAe6jXfvV8MHCEI0EjG/wRZBVFzTewvT+EFlZjXI="}],"abl":[{"iv":"FKvp37J+tWZAAC+B20Sqhw==","ct":"fsOm5prlsrqGo4LY15v3mNeCxuruSew4S6vlbUH5P4IYgx7p06WWOGm7lPIJkE14bxVhMzk=","mac":"GTdshmxUxBkr6CY4eoUW7aAuI3vub2FmdzRJIyahriE="},{"iv":"h+ztmRcUFqsRIQrqzHOvYw==","ct":"iXw/7T5O2jWeUsKO9GGKK9jRkhQBuF0a/T38KHbfwLen/hUxFE3u6vXY6CDlSFfdY0r6ZCw=","mac":"R6e7ukqAWnUeEoHOLmt2Eqh85dACeNoDRIslW+MapSs="}]},"BK":[],"SCANK":null,"RECK":null};
 /* ============ CORE: utils, storage, crypto ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -872,7 +872,9 @@ function openLogin() {
 /* ---- settings ---- */
 function openSettings() {
   const m = openModal({ title: 'Settings', wide: true, body: [] });
-  const draw = () => {
+  let OWNL = [], OWNN = 0;
+  const draw = async () => { if (m.closed) return; try { OWNL = await AI.ownList(); } catch (e) { OWNL = []; } OWNN = OWNL.length; if (!m.closed) drawNow(); };
+  const drawNow = () => {
     const tog = (label, key) => h('div', { class: 'tog' }, h('span', {}, label), h('button', { class: 'sw2' + (SET[key] ? ' on' : ''), role: 'switch', 'aria-checked': String(!!SET[key]), 'aria-label': label, onclick: () => { SET[key] = !SET[key]; applySettings(); draw(); if (key === 'sound') beep(900, .08); } }));
     const cols = ['#00f0ff', '#b6ff00', '#ffd400', '#ff3860', '#b388ff'];
     const out = [
@@ -888,15 +890,17 @@ function openSettings() {
     if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
     out.push(h('div', { class: 'sec-t' }, '// AI ENGINE'));
-    out.push(h('div', { class: 'tog' }, h('span', {}, 'Your own AI key: ' + (localKeyOn() ? 'SAVED ON THIS DEVICE ONLY' : 'none on this device') + (localKeyOn() ? '' : '')), localKeyOn() ? h('button', { class: 'btn red sm', onclick: () => { AI.removeLocal(); toast('KEY REMOVED FROM THIS DEVICE', 'ok'); draw(); } }, 'Remove from this device') : h('span', { class: 'chip bad' }, h('i'), 'NOT SET')));
+    out.push(h('div', { class: 'tog' }, h('span', {}, 'Your own AI keys: ' + (OWNN ? OWNN + ' saved on this device only (1 main' + (OWNN > 1 ? ' + ' + (OWNN - 1) + ' backup' + (OWNN > 2 ? 's' : '') : '') + ')' : 'none on this device')), OWNN ? h('button', { class: 'btn red sm', onclick: async () => { if (await popup({ title: 'Remove keys', big: 'Remove all ' + OWNN + ' keys?', msg: 'They are only on this device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' })) { AI.removeLocal(); toast('KEYS REMOVED FROM THIS DEVICE', 'ok'); draw(); } } }, 'Remove all') : h('span', { class: 'chip bad' }, h('i'), 'NOT SET')));
     out.push(h('div', { class: 'tog' }, h('span', {}, embOn() ? 'Built-in AI: Gemini 4 Hydrogen (keys sealed in the vault, always on unless staff shut it down)' : 'Shared site key: ' + (DB.ai && !DB.ai.del ? 'SEALED & SYNCED (all devices)' : 'NOT SET') + (DB.ai && !DB.ai.del && DB.ai.fp && (DB.ai.fp === CFG.AI_FP || DB.ai.fp === CFG.AI_FP2) ? ' (matches fingerprint)' : '')), embOn() || (DB.ai && !DB.ai.del) ? h('span', { class: 'chip ok' }, h('i'), 'ONLINE') : h('span', { class: 'chip bad' }, h('i'), 'OFFLINE')));
     {
-      const k = field('Your own API key (Gemini, OpenAI/ChatGPT, Claude, Grok or Groq) - saved on this device only', { plain: true, name: 'groq', max: 300, ph: 'Paste your API key here' }), msg = h('div', { class: 'hint' });
-      out.push(k.wrap, msg, h('div', { class: 'row' },
-        h('button', { class: 'btn lime sm', onclick: async e => { e.target.disabled = true; try { const r = await AI.install(k.input.value, t => { msg.textContent = t; msg.className = 'hint'; }, true); toast(r, 'ok'); k.input.value = ''; draw(); } catch (x) { setHint(msg, '✗ ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Check & save on this device'),
+      const kb = h('textarea', { class: 'keybox', id: 'keyBox', rows: 4, name: 'apikeys', placeholder: 'Paste your API keys here: one per line (up to 1000). The first is your main key, the others are backups.', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', 'data-lpignore': 'true', 'data-1p-ignore': 'true', 'data-bwignore': 'true', 'data-form-type': 'other', 'aria-label': 'Your own API keys' }), msg = h('div', { class: 'hint' }), chk = h('input', { type: 'checkbox', id: 'keyChk', checked: true });
+      out.push(h('p', { class: 'hint', style: 'margin:0' }, 'Works with Gemini, OpenAI/ChatGPT, Claude, Grok and Groq keys, all on this device only. If a key fails or is rate limited the next one is used automatically.'), kb, h('label', { class: 'tog', style: 'cursor:pointer' }, h('span', {}, 'Check every key first (slower, skips bad ones)'), chk), msg);
+      out.push(h('div', { class: 'row' },
+        h('button', { class: 'btn lime sm', id: 'keyAdd', onclick: async e => { e.target.disabled = true; try { const r = await AI.addKeys(kb.value, t => { msg.textContent = t; msg.className = 'hint'; }, chk.checked); const bits = [r.added + ' added']; if (r.dup) bits.push(r.dup + ' already saved'); if (r.bad) bits.push(r.bad + ' not valid'); if (r.down) bits.push(r.down + ' could not be checked'); if (r.over) bits.push(r.over + ' over the limit of 1000'); toast(bits.join(' // ').toUpperCase(), r.added ? 'ok' : 'bad'); kb.value = ''; draw(); } catch (x) { setHint(msg, '\u2717 ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Check & add keys'),
         CFG.SEALED ? h('button', { class: 'btn sm', onclick: async e => { e.target.disabled = true; try { toast(await AI.useEmbedded(t => { msg.textContent = t; msg.className = 'hint'; }), 'ok'); draw(); } catch (x) { setHint(msg, '✗ ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Use embedded key') : null,
         CFG.SEALED ? h('button', { class: 'btn amb sm', onclick: async e => { e.target.disabled = true; try { toast(await AI.useEmbedded(t => { msg.textContent = t; msg.className = 'hint'; }, 2), 'ok'); draw(); } catch (x) { setHint(msg, '✗ ' + x.message, 'bad'); } e.target.disabled = false; } }, 'Use backup embedded api key') : null,
         DB.ai && !DB.ai.del ? h('button', { class: 'btn red sm', onclick: () => { DB.ai = { t: now(), del: 1, ct: 'x' }; AI.clear(); commit(); draw(); } }, 'Remove shared key') : null));
+      if (OWNL.length) out.push(h('div', { class: 'klist', id: 'keyList' }, OWNL.map((e, i) => { const st = AI.keyState(e.k); return h('div', { class: 'tog krow', 'data-f': e.f }, h('span', {}, h('b', {}, i ? 'BACKUP ' + i : 'MAIN'), ' // ' + (PROVIDERS[e.pv] || { name: e.pv }).name + ' // ...' + e.k.slice(-4) + ' // ', h('i', { style: 'color:' + (st === 'ready' ? 'var(--lime,#b6ff00)' : st === 'resting' ? '#ffd400' : 'var(--red,#ff3860)') }, st === 'ready' ? 'ready' : st === 'resting' ? 'resting (rate limit)' : 'rejected')), h('button', { class: 'btn sm red', type: 'button', 'aria-label': 'Remove key', onclick: async () => { await AI.removeKey(e.f); draw(); } }, '\u2715')); })), h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: async () => { const n = await AI.removeRejected(); toast(n ? n + ' REJECTED KEYS REMOVED' : 'NO REJECTED KEYS', n ? 'ok' : ''); draw(); } }, 'Remove rejected keys')));
       if (isStaff()) {
       const cl = field('Cloud database URL(s) override (advanced; main, backup)', { name: 'cloud', max: 300, ph: CFG.CLOUD ? 'default: built-in shared database' : 'https://...' });
       cl.input.value = Store.get('gg.cloud', '');
@@ -1165,7 +1169,7 @@ function wireChrome() {
 const GROQ = 'https://api.groq.com/openai/v1';
 const PREFERRED = ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'qwen/qwen3-32b', 'llama-3.1-70b-versatile', 'meta-llama/llama-4-maverick-17b-128e-instruct', 'llama-3.1-8b-instant', 'openai/gpt-oss-20b'];
 const aiErr = (kind, msg) => Object.assign(new Error(msg), { kind });
-const localKeyOn = () => !!Store.get('gg.localkey', null);   /* a key pasted on THIS device: never uploaded */
+const localKeyOn = () => !!Store.get('gg.localkey', null) || ((Store.get('gg.mykeys', []) || []).length > 0);   /* a key pasted on THIS device: never uploaded */
 const GEM = 'https://generativelanguage.googleapis.com/v1beta', GEM_MODEL = 'gemini-4-hydrogen';
 const PROVIDERS = { gemini: { name: 'Google Gemini' }, openai: { name: 'OpenAI / ChatGPT', base: 'https://api.openai.com/v1', pref: ['gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4o'] }, anthropic: { name: 'Claude' }, xai: { name: 'Grok', base: 'https://api.x.ai/v1', pref: ['grok-4', 'grok-3-mini', 'grok-3'] }, groq: { name: 'Groq', base: 'https://api.groq.com/openai/v1', pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'openai/gpt-oss-20b'] } };
 /* the built-in Gemini keys: [job, index, System-panel switch]. bot = GLITCH-BOT, rec = recommendations, mod = chat/game safety checks, abl = ability AI */
@@ -1284,9 +1288,10 @@ const Verify = {
 };
 const AI = {
   _k: null, _kt: 0,
-  clear() { this._k = null; this._kt = 0; this._lk = null; },
+  clear() { this._k = null; this._kt = 0; this._lk = null; this._ol = null; },
+  own: new Set(), cd: {}, KMAX: 1000,
   /* the key pasted on this device (stored only in this browser) */
-  async localKey() { if (!localKeyOn()) return null; if (this._lk) return this._lk; try { this._lk = await unseal(Store.get('gg.localkey')); } catch (e) { this._lk = null; } return this._lk; },
+  async localKey() { if (!Store.get('gg.localkey', null)) return null; if (this._lk) return this._lk; try { this._lk = await unseal(Store.get('gg.localkey')); } catch (e) { this._lk = null; } return this._lk; },
   /* the shared key (set by "Use embedded key"); every device reads it from the database */
   async sharedKey() {
     if (!(DB.ai && !DB.ai.del)) return null;
@@ -1315,11 +1320,42 @@ const AI = {
     if (!k) throw new Error('Paste an API key first.');
     if (k.length < 20 || k.length > 300) throw new Error('That does not look like an API key.');
     const prov = await this.identify(k, say), fp = await sha256Hex(k); this.provCache[k] = prov;
-    if (local) { Store.set('gg.localkey', await seal(k)); Store.set('gg.localprov', prov); this._lk = k; CHANGE(); return '✓ ' + PROVIDERS[prov].name + ' key works. Saved on THIS device only (not shared).'; }
+    if (local) { Store.set('gg.localkey', await seal(k)); Store.set('gg.localprov', prov); this._lk = k; this._ol = null; CHANGE(); return '✓ ' + PROVIDERS[prov].name + ' key works. Saved on THIS device only (not shared).'; }
     DB.ai = Object.assign({ t: now(), fp, pv: prov }, await seal(k)); this._k = k; this._kt = DB.ai.t; commit();
     return '✓ ' + PROVIDERS[prov].name + ' key works and is saved for all devices.';
   },
-  removeLocal() { Store.del('gg.localkey'); Store.del('gg.localprov'); this._lk = null; CHANGE(); },
+  removeLocal() { Store.del('gg.localkey'); Store.del('gg.localprov'); Store.del('gg.mykeys'); this._lk = null; this._ol = null; this.cd = {}; CHANGE(); },
+  /* ---- your own keys: up to 1000 on this device (the first is the main key, the rest are backups used when one fails or is rate limited) ---- */
+  async ownList() {
+    if (this._ol) return this._ol;
+    const out = [], lk = await this.localKey();
+    if (lk) out.push({ k: lk, pv: Store.get('gg.localprov', null) || this.provOf(lk), f: (await sha256Hex(lk)).slice(0, 16), main: 1 });
+    for (const e of (Store.get('gg.mykeys', []) || [])) { try { const k = await unseal(e.s); if (k) out.push({ k, pv: e.p, f: e.f }); } catch (x) {} }
+    return (this._ol = out);
+  },
+  async saveOwn(list) {      /* list = [{k, pv, f}] in order; the first one is the main key */
+    this._ol = null; this.provCache = {};
+    if (!list.length) { Store.del('gg.localkey'); Store.del('gg.localprov'); Store.del('gg.mykeys'); this._lk = null; CHANGE(); return; }
+    Store.set('gg.localkey', await seal(list[0].k)); Store.set('gg.localprov', list[0].pv); this._lk = list[0].k;
+    const bk = []; for (const e of list.slice(1)) bk.push({ s: await seal(e.k), p: e.pv, f: e.f }); Store.set('gg.mykeys', bk);
+    list.forEach(e => { this.provCache[e.k] = e.pv; }); CHANGE();
+  },
+  /* paste one key or a whole list (one per line, or separated by commas/spaces). check = ask each service whether the key works first. */
+  async addKeys(raw, say, check = true) {
+    const toks = [...new Set(String(raw || '').split(/[\s,;]+/).map(x => x.replace(/^["'`]+|["'`]+$/g, '')).filter(Boolean))];
+    if (!toks.length) throw new Error('Paste at least one API key.');
+    const cur = await this.ownList(), have = new Set(cur.map(x => x.f)), res = { added: 0, dup: 0, bad: 0, over: 0, down: 0 }, work = [];
+    for (const k of toks) { if (k.length < 20 || k.length > 300) { res.bad++; continue; } const f = (await sha256Hex(k)).slice(0, 16); if (have.has(f)) { res.dup++; continue; } have.add(f); work.push({ k, f }); }
+    let room = this.KMAX - cur.length; if (work.length > room) { res.over = work.length - Math.max(0, room); work.length = Math.max(0, room); }
+    const good = [], total = work.length; let done = 0, i = 0;
+    const one = async () => { while (i < work.length) { const w = work[i++]; try { w.pv = check ? await this.identify(w.k) : this.provOf(w.k); w.ok = 1; } catch (e) { if (/Could not reach/.test(e.message)) res.down++; else res.bad++; } done++; say && say('Checking keys... ' + done + ' / ' + total); } };
+    await Promise.all(Array.from({ length: Math.min(check ? 6 : 1, Math.max(1, total)) }, one));
+    for (const w of work) if (w.ok) good.push({ k: w.k, pv: w.pv, f: w.f });
+    if (good.length) await this.saveOwn(cur.concat(good)); res.added = good.length; return res;
+  },
+  async removeKey(f) { const list = (await this.ownList()).filter(x => x.f !== f); await this.saveOwn(list); },
+  async removeRejected() { const list = await this.ownList(), keep = list.filter(x => !(this.cd[x.k] > now() + 36e5)); await this.saveOwn(keep); return list.length - keep.length; },
+  keyState(k) { const c = this.cd[k]; return !c || c <= now() ? 'ready' : c > now() + 36e5 ? 'rejected' : 'resting'; },
   async useEmbedded(say, which) {   /* legacy / test builds only */
     const sealed = which === 2 ? CFG.SEALED2 : CFG.SEALED;
     if (!sealed) throw new Error('No key is embedded in this file.');
@@ -1348,7 +1384,7 @@ const AI = {
   async pool(feature) {
     if (this.allOff()) return [];
     const out = [], add = (k, pv) => { if (k && !out.includes(k)) { out.push(k); if (pv) this.provCache[k] = pv; } };
-    add(await this.localKey(), Store.get('gg.localprov', null)); add(await this.sharedKey(), DB.ai && DB.ai.pv);
+    this.own = new Set(); for (const e of await this.ownList()) { add(e.k, e.pv); this.own.add(e.k); } add(await this.sharedKey(), DB.ai && DB.ai.pv);
     const role = { scan: 'mod', rec: 'rec', abl: 'abl' }[feature] || 'bot', order = [role].concat(['bot', 'rec', 'mod', 'abl'].filter(r => r !== role));
     for (const r of order) for (const [rr, i, id] of GK_LIST) if (rr === r && CFG.GK && CFG.GK[r] && CFG.GK[r][i] && !modOff(id)) { try { add(await unseal(CFG.GK[r][i]), 'gemini'); } catch (e) {} }
     for (const s of [CFG.SEALED, CFG.SEALED2].concat(CFG.BK || [], [CFG.SCANK, CFG.RECK])) if (s) { try { add(await unseal(s)); } catch (e) {} }   /* test builds only */
@@ -1357,12 +1393,14 @@ const AI = {
   allOff() { return GK_LIST.every(([r, i, id]) => modOff(id)); },
   async call(messages, o = {}) {
     const keys = await this.pool(o.feature); if (!keys.length) throw aiErr('off', 'AI engine offline');
-    let last;
+    let last, tried = 0;
     for (let i = 0; i < keys.length; i++) {
+      const mine = this.own.has(keys[i]);
+      if (mine) { if (this.cd[keys[i]] > now() || tried >= 25) continue; tried++; }      /* your own keys: skip the ones resting or rejected, and try at most 25 per request */
       try { return await this.callK(keys[i], messages, Object.assign({}, o)); }
-      catch (e) { last = e; if (e.kind !== 'auth' && e.kind !== 'rate' && e.kind !== 'busy' && e.kind !== 'nosearch' && !(o.model && e.kind === 'model')) throw e; }
+      catch (e) { last = e; if (mine) { if (e.kind === 'auth') this.cd[keys[i]] = now() + 864e5; else if (e.kind === 'rate' || e.kind === 'busy') this.cd[keys[i]] = now() + 90e3; } if (e.kind !== 'auth' && e.kind !== 'rate' && e.kind !== 'busy' && e.kind !== 'nosearch' && !(o.model && e.kind === 'model')) throw e; }
     }
-    throw last;
+    throw last || aiErr('rate', 'All your keys are resting or rejected right now. Try again in a minute.');
   },
   async callK(key, messages, o = {}) {
     const pv = this.provOf(key);
@@ -2751,6 +2789,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['7.2', 'Bring your own AI keys: paste up to 1000 Gemini, OpenAI/ChatGPT, Claude, Grok or Groq keys in Settings (one per line). The first is the main key and the rest are backups: a key that is rate limited rests for a minute and a rejected key is skipped, and the next one answers automatically. Keys stay on your device only.'],
   ['7.1', 'Fixed: a game by a blocked player could still show up in Recommended for you while being hidden from the arcade. Recommendations now follow the same block list as the arcade.'],
   ['7.0', 'Seven additions. 2-step verification: staff Google sign-ins always ask for an emailed 6-digit code, and any account can switch it on in Settings (with a trust this device for 30 days option). Report buttons on games, comments and chat messages, with a Reports panel for staff. Favorites (hearts on game cards) and a Continue playing row. The site opens offline once it has been visited. Sky invite links that drop a friend next to you. Download my data in Settings.'],
   ['6.6', 'System panel: SERVER BACKUP is described as the fallback for the games and accounts only (nothing about Sky), and SKY DATABASE BACKUP is the Sky fallback.'],
