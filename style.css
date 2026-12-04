@@ -144,6 +144,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:20px
 .play{width:min(1100px,100%);height:min(88vh,820px);display:flex;flex-direction:column;background:#04050c;border:1px solid var(--ac);box-shadow:0 0 50px rgba(0,240,255,.3);animation:pop .2s}
 .play .mh{flex:none}
 .play iframe{flex:1;width:100%;border:0;background:#000}
+.play:fullscreen,.play:-webkit-full-screen{width:100vw;height:100vh;align-items:center;background:#000;border:0;box-shadow:none}.play:fullscreen .mh{align-self:stretch}.play:fullscreen iframe,.play:-webkit-full-screen iframe{flex:none;width:min(100%,1280px);height:min(calc(100% - 56px),760px);border:1px solid var(--ac);margin:auto}
 /* ---------- STUDIO ---------- */
 .studio{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;pointer-events:auto;animation:fade .2s}
 .sth{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;padding:12px clamp(10px,2vw,22px);border-bottom:1px solid var(--ac);background:linear-gradient(180deg,#0b1022,#070a16);box-shadow:0 6px 30px rgba(0,240,255,.12);align-items:stretch}
