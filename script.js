@@ -656,7 +656,7 @@ let AGE = Store.get('gg.age', null); const RATE = Store.get('gg.rate', {});
 const ratingOf = g => g.ma != null ? g.ma : (RATE[g.id] != null ? RATE[g.id] : null);
 /* 22 and up: the age filters (game age locks, swear-word masking) do not apply. Safety checks that protect other people stay on: malware and sexual/grooming scans, and masking of phone numbers and addresses. */
 const isAdult = () => (typeof isStaff === 'function' && isStaff()) || (AGE != null && AGE >= 22 && Store.get('gg.vf', 0) === 1);   /* staff accounts: age limits never apply */   /* 22+ only counts after passing the adult verification */
-const blockedFor = g => !isStaff() && !isAdult() && AGE != null && ratingOf(g) != null && ratingOf(g) > AGE;
+const blockedFor = g => (!isStaff() && !isAdult() && AGE != null && ratingOf(g) != null && ratingOf(g) > AGE) || (!isStaff() && typeof SET !== 'undefined' && !!SET.safe && ratingOf(g) != null && ratingOf(g) >= 13);
 /* the System panel (module switches, emergency shutdown) belongs to one staff account only: SW */
 /* SW-level staff are recognised by scrambled id, so their names are not readable in the page */
 const isGH = () => { const m = me(); return !!(m && m.staff && (CFG.GH || []).includes(staffId(m.name))); }; /* GIPHY admin: may only use the GIPHY row of the System panel */
@@ -678,7 +678,7 @@ const banOf = n => { const b = DB.bans[ukey(n)]; return b && (b.p || b.until > n
 const hiddenByBan = (u, t) => { const b = DB.bans[ukey(u)]; return !!b && t >= b.s && (!!b.p || t < b.until); };
 const activeBans = () => Object.values(DB.bans).filter(b => b.p || b.until > now());
 function banUser(name, ms, reason) {
-  const m = me(); if (!m || !m.staff) throw new Error('Only staff can ban.');
+  const m = me(); if (!m || !m.staff) throw new Error('Only staff can ban.'); try { hubAudit('banned ' + name + ' (' + (reason || 'no reason') + ')'); } catch (e) {}
   name = String(name || '').trim(); const k = ukey(name);
   if (!NAME_RE.test(name)) throw new Error('Not a valid username.');
   if (staffFind(name)) throw new Error('Staff accounts cannot be banned.');
@@ -753,7 +753,7 @@ function castVote(gid, val) {
 const canRemove = g => { const m = me(); return !!(m && (m.staff || (g.a === m.key && (g.ag == null || g.ag === m.t)))); };
 function removeGame(gid) {
   const m = me(), g = DB.games[gid]; if (!m || !g || !canRemove(g)) return false;
-  DB.gone[gid] = [m.staff ? 'staff' : 'creator', now()]; delete DB.games[gid]; delete DB.votes[gid]; commit(); return true;
+  if (m.staff) try { hubAudit('removed game ' + g.ti + ' by ' + g.an); } catch (e) {} DB.gone[gid] = [m.staff ? 'staff' : 'creator', now()]; delete DB.games[gid]; delete DB.votes[gid]; commit(); return true;
 }
 function addGame(g) { DB.games[g.id] = g; commit(); }
 
@@ -770,7 +770,7 @@ function applySettings() {
 let AC;
 function beep(f = 660, d = .05, type = 'square', v = .03) {
   if (!SET.sound) return;
-  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (e) {}
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v * (SET.vol != null ? SET.vol : 1); o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (e) {}
 }
 document.addEventListener('click', e => { if (e.target.closest('.btn,.dd button')) beep(880, .04); });
 document.addEventListener('mouseover', e => { if (e.target.closest && e.target.closest('.btn') && !e.relatedTarget?.closest?.('.btn')) beep(1320, .015, 'sine', .015); });
@@ -1098,6 +1098,7 @@ function openOptions(gid) {
     if (me() && g2.a !== me().key) body.push(h('button', { class: 'btn amb', id: 'repGameBtn', onclick: () => { m.close(); openReportDialog('game', gid, g2.an, g2.ti); } }, '\u{1F6A9} Report'));
     if (canRemove(g2)) body.push(h('button', { class: 'btn lime', id: 'editGameBtn', onclick: () => { m.close(); Studio.openEdit(gid); } }, '\u270E Edit game'));
     body.push(h('button', { class: 'btn', onclick: () => openExport(g2) }, '⬇ Export'));
+    if (!g2.ng) hubOptions(g2, body, m);
     if (canRemove(g2)) body.push(h('button', { class: 'btn red', onclick: async () => {
       const ok = await popup({ title: 'Remove game', big: 'Remove it?', msg: '"' + g2.ti + '" will be deleted from every device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' });
       if (ok && removeGame(gid)) { m.close(); toast('GAME REMOVED FROM ALL DEVICES', 'ok'); }
@@ -2164,7 +2165,7 @@ const Studio = {
     let g;
     if (S.editId) {   /* update the same game: same id, so its likes, plays and comments stay */
       const old = DB.games[S.editId]; if (!old) return toast('THAT GAME IS GONE', 'bad'); if (!canRemove(old)) return toast('ONLY ITS CREATOR OR STAFF CAN EDIT IT', 'bad');
-      g = Object.assign({}, old, { ti, l: S.eff(), c: S.getCode(), e: Math.max(now(), (old.e || old.t) + 1) }); delete g.pt; delete g.ng; delete g.ma;
+      if (typeof hubSnap === 'function') hubSnap(old); g = Object.assign({}, old, { ti, l: S.eff(), c: S.getCode(), e: Math.max(now(), (old.e || old.t) + 1) }); delete g.pt; delete g.ng; delete g.ma;
     } else { g = { id: uid(), ti, l: S.eff(), c: S.getCode(), a: m.key, an: m.name, t: now() }; if (m.t != null) g.ag = m.t; }
     if (S.eff() === 'cpp' || S.eff() === 'py') g.pt = S.port;
     if (S.age != null) g.ma = S.age;
@@ -3221,6 +3222,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['10.0', 'New HUB button in the top bar. FRIENDS: you can only add people who are on the same internet as you (only a scrambled network fingerprint is used, never your address); friend requests, online status, and private MESSAGES between friends (filtered like chat). COLLECTIONS you can share, star RATINGS and short reviews on every game, REMIX any game into your own copy (credited), VERSION HISTORY with restore for your own games, weekly GAME JAMS with themes and voting (staff start them), AWARDS with levels and XP, a FEED of games from people you follow, profile cards, a creator STATS table, APPEALS to staff plus a staff AUDIT log, safe mode, light theme, reduce motion, colorblind colors, text size, Spanish, sound volume, install as an app, and sign out other devices. In Sky: EMOTES that float over your head for everyone and a PHOTO mode that hides the screen and saves a picture.'],
   ['9.9', 'Sky is now a real open world: every world is about 10 times bigger with about 10 times more islands and scenery, and the worlds sit much farther apart. 100 more winged lights are scattered across the six normal worlds (22 in each). The meteors are black, and the black hole and the three big winged lights grow as you get farther away so you can always see them. Admins get a Teleport to black hole zone button. Staff wear a glitch cape with the Glitch Game X logo in the site colors. Your wedges are marked on your cape like in Sky: lit while you have the energy, dim when spent (staff see all 12). The staff cape tears and glitches. The black hole and big lights stay the same size from afar. A respawned black hole is saved, so it does not vanish when you quit. Staff can give players winged lights and wedges from the Admin panel, jump to any player, and use a speed boost and free fly. New: a Map (button or M key) with every world, your position, found and missing winged lights and fast travel to any world; a compass that points to the nearest missing light with a found counter; a View distance slider in Settings; the Eden Ember cape unlocked by calming Eden; wedge marks on other players capes; a Fastest Eden leaderboard tab; and sounds when the black hole shrinks and fades. Every player, guests included, can give one of their own winged lights to a nearby player with the Give a winged light button above their name, or from the new Gift button at the top, which lists everyone online and also lets you give candles to anyone from your own candles. The top buttons are smaller so the compass is always visible.'],
   ['9.8', 'The black hole throws 35 meteors, all at the same normal size at random moments (every 0.01 to 0.1 seconds), shot in every direction across the whole sphere, and they stay inside the Eden border but can be seen from every other world. The hole gives off no light, only a black glow. Lighting is fixed (flat shading works again and the glare is toned down), and Sky no longer lowers your graphics by itself. The changelog is back in order.'],
   ['9.7', 'Clean addresses: playing a game now shows /play/game-name, making one shows /create, and the address bar never shows a # part any more.'],
@@ -3418,6 +3420,264 @@ function openExport(src) {
   return m;
 }
 
+/* ============ HUB: friends (same network), messages, collections, reviews, remix, versions, jams, awards, feed, appeals, audit, settings ============ */
+const HB = (() => {
+  const base = String(CFG.CLOUD || '').replace(/[^/]*\.json(\?.*)?$/, '') + 'sky/social/';
+  const on = !!CFG.CLOUD;
+  const u = (p, q) => base + p + '.json' + (q ? '?' + q : '');
+  const J = async r => { if (!r.ok) throw new Error('HTTP ' + r.status); const t = (await r.text()).trim(); return t && t !== 'null' ? JSON.parse(t) : null; };
+  return {
+    on,
+    get: (p, q) => on ? fetchT(u(p, q), { cache: 'no-store' }, 9000).then(J) : Promise.resolve(null),
+    put: (p, v) => on ? fetchT(u(p), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) }, 9000).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); }) : Promise.resolve(),
+    del: p => on ? fetchT(u(p), { method: 'DELETE' }, 9000).catch(() => {}) : Promise.resolve(),
+  };
+})();
+const hsafe = s => String(s == null ? '' : s).replace(/[.#$\[\]\/]/g, '_').slice(0, 40);
+const Hub = {
+  net: null, ipTried: 0, unread: 0,
+  async netHash() {
+    if (this.net) return this.net;
+    for (const url of ['https://api.ipify.org?format=json', 'https://api64.ipify.org?format=json']) {
+      try { const j = await (await fetchT(url, { cache: 'no-store' }, 6000)).json(); if (j && j.ip) { this.net = (await sha256Hex('net|' + j.ip + '|' + CFG.PEPPER)).slice(0, 24); return this.net; } } catch (e) {}
+    }
+    return null;
+  },
+  /* presence: who is online and who shares my network (a hash of the public address, never the address itself) */
+  async beat() {
+    const m = me(); if (!HB.on || !m || document.hidden) return;
+    const h0 = await this.netHash(), t = now(), k = hsafe(m.key);
+    try { await HB.put('on/' + k, { t, n: m.name, h: h0 || '' }); if (h0) await HB.put('net/' + h0 + '/' + k, { t, n: m.name }); } catch (e) {}
+  },
+  async sameNet() {
+    const m = me(), h0 = await this.netHash(); if (!m || !h0) return null;
+    const o = await HB.get('net/' + h0).catch(() => null) || {}, t = now();
+    return Object.entries(o).filter(([k, v]) => k !== hsafe(m.key) && v && t - v.t < 300000).map(([k, v]) => ({ k, n: v.n }));
+  },
+  async friends() { const m = me(); return m && HB.on ? Object.entries(await HB.get('fr/' + hsafe(m.key)).catch(() => null) || {}).map(([k, v]) => ({ k, n: v.n || k })) : []; },
+  async requests() { const m = me(); return m && HB.on ? Object.entries(await HB.get('req/' + hsafe(m.key)).catch(() => null) || {}).map(([k, v]) => Object.assign({ k }, v)) : []; },
+  async sendReq(o) {
+    const m = me(), h0 = await this.netHash(); if (!m || !h0) return toast('COULD NOT CHECK YOUR NETWORK', 'bad');
+    const same = await this.sameNet(); if (!same || !same.some(x => x.k === o.k)) return toast('YOU CAN ONLY ADD PEOPLE ON THE SAME INTERNET AS YOU', 'bad');
+    await HB.put('req/' + o.k + '/' + hsafe(m.key), { n: m.name, t: now(), h: h0 }); toast('FRIEND REQUEST SENT', 'ok');
+  },
+  async accept(r) {
+    const m = me(), h0 = await this.netHash(); if (!m) return;
+    if (!h0 || r.h !== h0) { toast('YOU ARE NOT ON THE SAME INTERNET RIGHT NOW', 'bad'); return false; }
+    await HB.put('fr/' + hsafe(m.key) + '/' + r.k, { n: r.n, t: now() }); await HB.put('fr/' + r.k + '/' + hsafe(m.key), { n: m.name, t: now() }); await HB.del('req/' + hsafe(m.key) + '/' + r.k);
+    toast('YOU ARE NOW FRIENDS WITH ' + r.n, 'ok'); return true;
+  },
+  async unfriend(k) { const m = me(); await HB.del('fr/' + hsafe(m.key) + '/' + k); await HB.del('fr/' + k + '/' + hsafe(m.key)); },
+  pair: (a, b) => [hsafe(a), hsafe(b)].sort().join('__'),
+  async dms(k) { const m = me(), o = await HB.get('dm/' + this.pair(m.key, k), 'orderBy="$key"&limitToLast=40').catch(() => null) || {}; return Object.entries(o).sort().map(([id, v]) => Object.assign({ id }, v)); },
+  async sendDm(k, txt) {
+    const m = me(); txt = String(txt).trim().slice(0, 300); if (!txt) return false;
+    const mod = await moderateText(txt); if (mod && mod.ok === false) { toast('MESSAGE BLOCKED', 'bad'); return false; }
+    await HB.put('dm/' + this.pair(m.key, k) + '/' + now().toString(36) + hex(rnd(2)), { f: m.name, m: maskText(txt), t: now() }); return true;
+  },
+  seen: () => Store.get('gg.dmseen', {}),
+  async poll() {
+    const m = me(); if (!HB.on || !m || document.hidden) return;
+    try {
+      const rq = await this.requests(), fr = await this.friends(); let un = 0; const sn = this.seen();
+      for (const f of fr.slice(0, 20)) { const d = await this.dms(f.k); const last = d.filter(x => x.f !== m.name).pop(); if (last && last.t > (sn[f.k] || 0)) un++; }
+      this.unread = rq.length + un; const b = $('#hubBtn'); if (b) { b.dataset.n = this.unread || ''; b.classList.toggle('badge', !!this.unread); }
+    } catch (e) {}
+  },
+};
+function hubSnap(old) {   /* keep the last versions of a game before an edit overwrites it */
+  try { if (!HB.on || !old || !old.c || old.c.length > 150000) return; HB.put('ver/' + hsafe(old.id) + '/' + now().toString(36), { c: old.c, l: old.l, ti: old.ti, t: now() })
+    .then(async () => { const v = await HB.get('ver/' + hsafe(old.id), 'shallow=true').catch(() => null); const ks = Object.keys(v || {}).sort(); for (const k of ks.slice(0, Math.max(0, ks.length - 8))) HB.del('ver/' + hsafe(old.id) + '/' + k); }).catch(() => {}); } catch (e) {}
+}
+function hubAudit(act) { try { const m = me(); if (HB.on && m && m.staff) HB.put('audit/' + now().toString(36) + hex(rnd(2)), { by: m.name, a: String(act).slice(0, 160), t: now() }).catch(() => {}); } catch (e) {} }
+const stars = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+
+/* ---- extras shown inside a game's Options window: rating, reviews, remix, collections, versions ---- */
+function hubOptions(g, body, m) {
+  const me0 = me(), box = h('div', { class: 'hubx' }); body.push(box);
+  const add = (...k) => box.append(...k);
+  add(h('button', { class: 'btn', onclick: () => { if (!me0) return toast('LOG IN FIRST', 'bad'); if (g.ng) return toast('NOT A GAME', 'bad'); const id = uid(), c = Object.assign({}, g, { id, ti: ('Remix of ' + g.ti).slice(0, CFG.MAXTITLE || 40), a: me0.key, an: me0.name, t: now(), rx: { id: g.id, an: g.an } }); delete c.e; delete c.ng; delete c.ma; delete c.sh; addGame(c); m.close(); toast('REMIX CREATED. OPENING THE EDITOR', 'ok'); setTimeout(() => Studio.openEdit(id), 200); } }, '\u{1F500} Remix'));
+  add(h('button', { class: 'btn', onclick: () => hubAddToCollection(g) }, '\u{1F4C1} Add to collection'));
+  if (g.rx) add(h('p', { class: 'hint' }, 'Remix of @' + g.rx.an));
+  const rv = h('div', { class: 'revs' }, h('p', { class: 'hint' }, 'Loading reviews...')); add(rv);
+  HB.get('rev/' + hsafe(g.id)).then(o => {
+    o = o || {}; const a = Object.values(o), avg = a.length ? a.reduce((x, y) => x + (y.s || 0), 0) / a.length : 0;
+    const mine = me0 && o[hsafe(me0.key)];
+    rv.replaceChildren(h('p', { style: 'color:var(--amb);font:700 16px var(--disp);margin:6px 0' }, a.length ? stars(avg) + ' ' + avg.toFixed(1) + ' (' + a.length + ')' : 'No ratings yet'),
+      me0 && g.a !== me0.key ? h('button', { class: 'btn lime', onclick: () => hubReview(g, mine, () => { rv.replaceChildren(h('p', { class: 'hint' }, 'Saved.')); }) }, mine ? '✎ Edit my review' : '★ Rate and review') : null,
+      ...a.filter(x => x.m).sort((x, y) => y.t - x.t).slice(0, 5).map(x => h('p', { class: 'hint', style: 'margin:4px 0' }, stars(x.s) + ' @' + x.n + ': ' + x.m)));
+  }).catch(() => rv.replaceChildren());
+  if (me0 && (g.a === me0.key || me0.staff)) {
+    const vb = h('button', { class: 'btn', onclick: async () => {
+      const o = await HB.get('ver/' + hsafe(g.id)).catch(() => null) || {}, ks = Object.keys(o).sort().reverse();
+      const mm = openModal({ title: 'Version history', body: ks.length ? ks.map(k => h('div', { class: 'tog' }, h('span', {}, timeAgo(o[k].t) + ' // ' + (o[k].c.length / 1000).toFixed(1) + 'k chars'),
+        h('button', { class: 'btn sm amb', onclick: () => { const cur = DB.games[g.id]; if (!cur) return; hubSnap(cur); DB.games[g.id] = Object.assign({}, cur, { c: o[k].c, l: o[k].l || cur.l, e: Math.max(now(), (cur.e || cur.t) + 1) }); commit(); mm.close(); toast('RESTORED THAT VERSION', 'ok'); } }, 'Restore'))) : [h('p', { class: 'hint' }, 'No older versions yet. They are saved each time you edit.')] });
+    } }, '⏪ Versions'); add(vb);
+  }
+}
+function hubReview(g, mine, done) {
+  const m0 = me(); let s = mine ? mine.s : 5; const ta = h('textarea', { maxlength: 200, rows: 3, placeholder: 'Say something nice (optional)', style: 'width:100%' }); ta.value = mine ? mine.m || '' : '';
+  const row = h('div', { class: 'row' }, [1, 2, 3, 4, 5].map(n => h('button', { class: 'btn' + (n === s ? ' on' : ''), type: 'button', onclick: e => { s = n; row.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i + 1 === s)); } }, n + '★')));
+  const mm = openModal({ title: 'Rate ' + g.ti, body: [row, ta, h('button', { class: 'btn lime', onclick: async () => {
+    const t = ta.value.trim(), mod = t ? await moderateText(t) : { ok: true }; if (mod && mod.ok === false) return toast('REVIEW BLOCKED', 'bad');
+    await HB.put('rev/' + hsafe(g.id) + '/' + hsafe(m0.key), { s, m: maskText(t), n: m0.name, t: now() }).catch(() => toast('COULD NOT SAVE', 'bad')); mm.close(); toast('THANKS FOR RATING', 'ok'); done && done(); } }, 'Save')] });
+}
+async function hubAddToCollection(g) {
+  const m0 = me(); if (!m0) return toast('LOG IN FIRST', 'bad');
+  const mine = await HB.get('col/' + hsafe(m0.key)).catch(() => null) || {};
+  const mm = openModal({ title: 'Add to collection', body: [] });
+  const draw = () => mm.setBody([...Object.entries(mine).map(([id, c]) => h('button', { class: 'btn' + ((c.g || []).includes(g.id) ? ' on' : ''), style: 'display:block;margin:4px 0', onclick: async () => {
+    c.g = c.g || []; const i = c.g.indexOf(g.id); if (i >= 0) c.g.splice(i, 1); else c.g.push(g.id); await HB.put('col/' + hsafe(m0.key) + '/' + id, c).catch(() => {}); draw(); } }, ((c.g || []).includes(g.id) ? '✓ ' : '') + c.n + ' (' + (c.g || []).length + ')')),
+    h('button', { class: 'btn lime', onclick: async () => { const n = (prompt('Name your collection') || '').trim().slice(0, 30); if (!n) return; const mod = await moderateText(n); if (mod && mod.ok === false) return toast('NAME BLOCKED', 'bad'); const id = now().toString(36); mine[id] = { n: maskText(n), g: [g.id], t: now(), by: m0.name }; await HB.put('col/' + hsafe(m0.key) + '/' + id, mine[id]).catch(() => {}); draw(); } }, '+ New collection')]);
+  draw();
+}
+
+/* ---- awards / XP from what you did on the site ---- */
+function hubStats() {
+  const m = me(); if (!m) return null; const mine = Object.values(DB.games).filter(g => g.a === m.key);
+  const plays = mine.reduce((a, g) => a + playsOf(g.id), 0), likes = mine.reduce((a, g) => a + tally(g.id).up, 0), coms = mine.reduce((a, g) => a + commentsOf(g.id).length, 0);
+  let myc = 0; for (const gid in DB.comments) for (const id in DB.comments[gid]) { const c = DB.comments[gid][id]; if (c && !c.x && (c.a === m.key || c.u === m.key)) myc++; }
+  const xp = mine.length * 50 + plays * 2 + likes * 3 + coms * 2 + myc * 3, lv = Math.floor(Math.sqrt(xp / 25)) + 1, next = 25 * lv * lv;
+  const badges = [['First game', mine.length >= 1], ['5 games', mine.length >= 5], ['100 plays', plays >= 100], ['25 likes', likes >= 25], ['Chatty', myc >= 10], ['Level 5', lv >= 5], ['Level 10', lv >= 10], ['Staff', !!m.staff]];
+  return { mine, plays, likes, coms, myc, xp, lv, next, badges };
+}
+
+/* ---- the Hub window ---- */
+function openHub(start) {
+  const m0 = me(); const mm = openModal({ title: 'HUB', wide: true, body: [] }); let tab = start || 'friends', timer = 0, dmWith = null;
+  const tabs = [['friends', '\u{1F91D} Friends'], ['msg', '\u{1F4AC} Messages'], ['cols', '\u{1F4C1} Collections'], ['feed', '\u{1F4E3} Feed'], ['awards', '\u{1F3C6} Awards'], ['jam', '\u{1F3AE} Jams'], ['stats', '\u{1F4C8} Stats'], ['set', '⚙ Settings'], ['help', '\u{1F6DF} Appeals']];
+  if (m0 && m0.staff) tabs.push(['audit', '\u{1F4DC} Audit']);
+  const bar = h('div', { class: 'row', style: 'flex-wrap:wrap;gap:4px;margin-bottom:8px' }), pane = h('div', {});
+  const go = t => { clearInterval(timer); timer = 0; tab = t; bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); pane.replaceChildren(h('p', { class: 'hint' }, 'Loading...')); (VIEWS[t] || VIEWS.friends)(); };
+  tabs.forEach(([t, l]) => bar.append(h('button', { class: 'btn sm' + (t === tab ? ' on' : ''), 'data-t': t, onclick: () => go(t) }, l)));
+  mm.setBody([bar, pane]); const oc = mm.close; mm.close = v => { clearInterval(timer); oc(v); };
+  const need = () => { if (!m0) { pane.replaceChildren(h('p', { class: 'hint' }, 'Log in or play as a guest to use this.')); return true; } if (!HB.on) { pane.replaceChildren(h('p', { class: 'hint' }, 'The online server is not set up here.')); return true; } return false; };
+  const ago = t => timeAgo(t);
+  const VIEWS = {
+    async friends() {
+      if (need()) return; const [near, reqs, fr] = await Promise.all([Hub.sameNet().catch(() => null), Hub.requests(), Hub.friends()]); const isF = k => fr.some(f => f.k === k), t = now();
+      const on = await Promise.all(fr.map(f => HB.get('on/' + f.k).catch(() => null)));
+      pane.replaceChildren(
+        h('p', { class: 'hint' }, 'For safety you can only add people who are on the same internet (Wi-Fi / network) as you. Only a scrambled network fingerprint is used, never your address.'),
+        h('h4', {}, 'Requests (' + reqs.length + ')'), ...reqs.map(r => h('div', { class: 'tog' }, h('span', {}, '@' + r.n), h('span', {}, h('button', { class: 'btn sm lime', onclick: async () => { if (await Hub.accept(r) !== undefined) go('friends'); } }, 'Accept'), h('button', { class: 'btn sm red', onclick: async () => { await HB.del('req/' + hsafe(m0.key) + '/' + r.k); go('friends'); } }, 'Decline')))),
+        h('h4', {}, 'Friends (' + fr.length + ')'), ...(fr.length ? fr.map((f, i) => { const o = on[i], live = o && t - o.t < 100000; return h('div', { class: 'tog' }, h('span', {}, h('i', { style: 'display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:' + (live ? 'var(--lime)' : '#556') }), '@' + f.n, h('small', { style: 'color:var(--dim)' }, live ? ' online' : o ? ' seen ' + ago(o.t) : '')),
+          h('span', {}, h('button', { class: 'btn sm', onclick: () => { dmWith = f; go('msg'); } }, 'Message'), h('button', { class: 'btn sm', onclick: () => hubCard(f.k, f.n) }, 'Card'), h('button', { class: 'btn sm red', onclick: async () => { await Hub.unfriend(f.k); go('friends'); } }, 'Remove'))); }) : [h('p', { class: 'hint' }, 'No friends yet.')]),
+        h('h4', {}, 'On your network now'), ...(near === null ? [h('p', { class: 'hint' }, 'Could not check your network. Try again.')] : near.length ? near.map(x => h('div', { class: 'tog' }, h('span', {}, '@' + x.n), isF(x.k) ? h('small', {}, 'friends') : h('button', { class: 'btn sm lime', onclick: async () => { await Hub.sendReq(x); go('friends'); } }, '+ Add friend'))) : [h('p', { class: 'hint' }, 'Nobody else is online on your network. Ask a friend to open the site on the same Wi-Fi.')]));
+    },
+    async msg() {
+      if (need()) return; const fr = await Hub.friends(); if (!fr.length) return pane.replaceChildren(h('p', { class: 'hint' }, 'Add a friend first. Messages are only between friends.'));
+      if (!dmWith || !fr.some(f => f.k === dmWith.k)) dmWith = fr[0];
+      const log = h('div', { style: 'height:260px;overflow:auto;border:1px solid var(--line);padding:8px;margin:8px 0' }), inp = h('input', { maxlength: 300, placeholder: 'Message @' + dmWith.n, style: 'flex:1' });
+      const load = async () => { const d = await Hub.dms(dmWith.k); const near = log.scrollHeight - log.scrollTop - log.clientHeight < 40; log.replaceChildren(...d.map(x => h('p', { style: 'margin:3px 0;color:' + (x.f === m0.name ? 'var(--ac)' : 'var(--tx)') }, h('b', {}, x.f + ': '), x.m))); if (near) log.scrollTop = 1e9; const sn = Hub.seen(); sn[dmWith.k] = now(); Store.set('gg.dmseen', sn); Hub.poll(); };
+      const send = async () => { const v = inp.value; inp.value = ''; if (await Hub.sendDm(dmWith.k, v)) load(); }; inp.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+      pane.replaceChildren(h('div', { class: 'row', style: 'flex-wrap:wrap;gap:4px' }, fr.map(f => h('button', { class: 'btn sm' + (f.k === dmWith.k ? ' on' : ''), onclick: () => { dmWith = f; go('msg'); } }, '@' + f.n))), log, h('div', { class: 'row' }, inp, h('button', { class: 'btn lime', onclick: send }, 'Send')));
+      load(); timer = setInterval(load, 4000);
+    },
+    async cols() {
+      if (need()) return; const all = await HB.get('col').catch(() => null) || {}, rows = [];
+      for (const [o, cs] of Object.entries(all)) for (const [id, c] of Object.entries(cs || {})) rows.push({ o, id, c });
+      rows.sort((a, b) => (b.c.t || 0) - (a.c.t || 0)); const mineK = hsafe(m0.key);
+      pane.replaceChildren(h('p', { class: 'hint' }, 'Collections are lists of games anyone can browse. Add games from the Options window of a game.'), ...(rows.length ? rows.slice(0, 40).map(r => h('div', { class: 'tog' }, h('span', {}, '\u{1F4C1} ' + r.c.n + ' (' + (r.c.g || []).length + ') by @' + (r.c.by || r.o)),
+        h('span', {}, h('button', { class: 'btn sm', onclick: () => { const gs = (r.c.g || []).map(i => DB.games[i]).filter(Boolean); openModal({ title: r.c.n, body: gs.length ? gs.map(g => h('div', { class: 'tog' }, h('span', {}, g.ti + ' by @' + g.an), h('button', { class: 'btn sm lime', onclick: () => openPlay(g) }, '▶ Play'))) : [h('p', { class: 'hint' }, 'Those games are gone.')] }); } }, 'Open'),
+          r.o === mineK ? h('button', { class: 'btn sm red', onclick: async () => { await HB.del('col/' + r.o + '/' + r.id); go('cols'); } }, 'Delete') : null))) : [h('p', { class: 'hint' }, 'No collections yet.')]));
+    },
+    feed() {
+      if (!m0) return need(); const fol = Object.keys(DB.follows).filter(k => k.startsWith(m0.key + '|') && DB.follows[k].on).map(k => k.split('|')[1]);
+      const gs = Object.values(DB.games).filter(g => fol.includes(g.a)).sort((a, b) => (b.e || b.t) - (a.e || a.t)).slice(0, 20);
+      pane.replaceChildren(h('p', { class: 'hint' }, 'New and updated games from people you follow.'), ...(gs.length ? gs.map(g => h('div', { class: 'tog' }, h('span', {}, g.ti + ' by @' + g.an + ' · ' + ago(g.e || g.t)), h('button', { class: 'btn sm lime', onclick: () => openPlay(g) }, '▶ Play'))) : [h('p', { class: 'hint' }, 'Follow some creators and their games show up here.')]));
+    },
+    awards() {
+      const s = hubStats(); if (!s) return need();
+      pane.replaceChildren(h('p', { style: 'font:700 20px var(--disp);color:var(--ac)' }, 'Level ' + s.lv + ' · ' + s.xp + ' XP'), h('div', { style: 'height:10px;background:#12203a;margin:6px 0 12px' }, h('i', { style: 'display:block;height:100%;background:var(--lime);width:' + Math.min(100, Math.round((s.xp - 25 * (s.lv - 1) * (s.lv - 1)) / (s.next - 25 * (s.lv - 1) * (s.lv - 1)) * 100)) + '%' })),
+        h('p', { class: 'hint' }, 'XP: 50 per game you publish, 2 per play, 3 per like received, 3 per comment you write.'), h('div', { class: 'row', style: 'flex-wrap:wrap;gap:6px' }, s.badges.map(([n, ok]) => h('span', { class: 'chip', style: ok ? '' : 'opacity:.35' }, (ok ? '✓ ' : '\u{1F512} ') + n))));
+    },
+    async jam() {
+      if (need()) return; const cur = await HB.get('jam/cur').catch(() => null), t = now();
+      const entries = cur ? await HB.get('jam/e/' + hsafe(cur.id)).catch(() => null) || {} : {}, votes = cur ? await HB.get('jam/v/' + hsafe(cur.id)).catch(() => null) || {} : {};
+      const cnt = id => Object.keys(votes[id] || {}).length, mineK = hsafe(m0.key), parts = [];
+      if (m0.staff) parts.push(h('div', { class: 'tog' }, h('button', { class: 'btn amb', onclick: async () => { const th = (prompt('Jam theme (example: "one button")') || '').trim().slice(0, 40); if (!th) return; const d = +(prompt('Days to run', '7') || 7) || 7; const id = now().toString(36); await HB.put('jam/cur', { id, th, end: now() + d * 864e5, by: m0.name }); hubAudit('started jam: ' + th); go('jam'); } }, '\u{1F6E0} Start a new jam')));
+      if (!cur) parts.push(h('p', { class: 'hint' }, 'No jam is running. Staff start one with a theme.'));
+      else {
+        const open = cur.end > t; parts.push(h('p', { style: 'font:700 18px var(--disp);color:var(--amb)' }, 'THEME: ' + cur.th), h('p', { class: 'hint' }, open ? 'Ends ' + new Date(cur.end).toLocaleString() : 'This jam has ended. Final results:'));
+        if (open) { const mineG = Object.values(DB.games).filter(g => g.a === m0.key); parts.push(h('div', { class: 'row', style: 'flex-wrap:wrap' }, mineG.map(g => h('button', { class: 'btn sm', onclick: async () => { await HB.put('jam/e/' + hsafe(cur.id) + '/' + hsafe(g.id), { ti: g.ti, an: g.an, a: g.a, t: now() }); toast('ENTERED', 'ok'); go('jam'); } }, 'Enter: ' + g.ti)))); }
+        const list = Object.entries(entries).sort((a, b) => cnt(b[0]) - cnt(a[0]));
+        parts.push(...(list.length ? list.map(([id, e], i) => { const g = DB.games[id], voted = (votes[id] || {})[mineK]; return h('div', { class: 'tog' }, h('span', {}, (i + 1) + '. ' + e.ti + ' by @' + e.an + ' — ' + cnt(id) + ' votes'), h('span', {}, g ? h('button', { class: 'btn sm lime', onclick: () => openPlay(g) }, '▶') : null, open && e.a !== m0.key ? h('button', { class: 'btn sm' + (voted ? ' on' : ''), onclick: async () => { if (voted) await HB.del('jam/v/' + hsafe(cur.id) + '/' + hsafe(id) + '/' + mineK); else await HB.put('jam/v/' + hsafe(cur.id) + '/' + hsafe(id) + '/' + mineK, 1); go('jam'); } }, voted ? '✓ Voted' : 'Vote') : null)); }) : [h('p', { class: 'hint' }, 'No entries yet.')]));
+      }
+      pane.replaceChildren(...parts);
+    },
+    stats() {
+      const s = hubStats(); if (!s) return need();
+      pane.replaceChildren(h('p', { class: 'hint' }, s.plays + ' plays · ' + s.likes + ' likes · ' + s.coms + ' comments across ' + s.mine.length + ' games'), h('table', { style: 'width:100%;border-collapse:collapse' }, h('tr', {}, ...['Game', 'Plays', 'Likes', 'Comments'].map(x => h('th', { style: 'text-align:left;color:var(--dim)' }, x))),
+        ...s.mine.sort((a, b) => playsOf(b.id) - playsOf(a.id)).map(g => h('tr', {}, h('td', {}, g.ti), h('td', {}, playsOf(g.id)), h('td', {}, tally(g.id).up), h('td', {}, commentsOf(g.id).length)))));
+    },
+    set() {
+      const row = (l, el) => h('div', { class: 'tog' }, h('span', {}, l), el), chk = (k, cb) => h('input', { type: 'checkbox', checked: !!SET[k], onchange: e => { SET[k] = e.target.checked; applySettings(); hubApply(); cb && cb(); } });
+      const sel = (k, opts, def) => { const s = h('select', { onchange: e => { SET[k] = isNaN(+e.target.value) ? e.target.value : +e.target.value; applySettings(); hubApply(); } }, opts.map(([v, l]) => h('option', { value: v }, l))); s.value = String(SET[k] != null ? SET[k] : def); return s; };
+      pane.replaceChildren(
+        row('Light theme', chk('light')), row('Reduce motion (no glitch, no rain, no animation)', chk('reduce')), row('Colorblind-safe colors', chk('cb')), row('Text size', sel('ts', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Extra large']], 1)),
+        row('Language', sel('lang', [['en', 'English'], ['es', 'Español']], 'en')), row('Sound volume', h('input', { type: 'range', min: 0, max: 1, step: .05, value: SET.vol != null ? SET.vol : 1, oninput: e => { SET.vol = +e.target.value; SET.sound = SET.vol > 0; applySettings(); beep(880, .06); } })),
+        row('Safe mode (hide games rated 13+)', chk('safe', () => { try { UI.refresh(); } catch (e) {} })),
+        row('Install as an app', h('button', { class: 'btn sm lime', onclick: async () => { if (!window.__ggInstall) return toast('USE YOUR BROWSER MENU: ADD TO HOME SCREEN / INSTALL', ''); window.__ggInstall.prompt(); } }, 'Install')),
+        h('h4', {}, 'Profile card'), HubCardEditor(), h('h4', {}, 'Devices'), HubDevices());
+    },
+    async help() {
+      if (need()) return; const isS = m0.staff, o = await HB.get('appeal').catch(() => null) || {};
+      const ta = h('textarea', { rows: 3, maxlength: 400, placeholder: 'Explain what happened (ban, removed game, mistake...)', style: 'width:100%' });
+      pane.replaceChildren(h('p', { class: 'hint' }, 'Think a ban or removal was a mistake? Tell staff.'), ta, h('button', { class: 'btn lime', onclick: async () => { const t = ta.value.trim(); if (t.length < 10) return toast('TELL US A BIT MORE', 'bad'); const mod = await moderateText(t); if (mod && mod.ok === false) return toast('BLOCKED', 'bad'); await HB.put('appeal/' + now().toString(36) + hex(rnd(2)), { k: m0.key, n: m0.name, m: maskText(t), t: now(), s: 0 }); toast('SENT TO STAFF', 'ok'); go('help'); } }, 'Send appeal'),
+        h('h4', {}, isS ? 'All appeals' : 'Your appeals'), ...Object.entries(o).filter(([, a]) => isS || a.k === m0.key).sort((a, b) => b[1].t - a[1].t).slice(0, 30).map(([id, a]) => h('div', { class: 'tog' }, h('span', {}, '@' + a.n + ' ' + ago(a.t) + ': ' + a.m + (a.s ? ' — ' + (a.s === 1 ? 'APPROVED' : 'DECLINED') : '')), isS && !a.s ? h('span', {}, h('button', { class: 'btn sm lime', onclick: async () => { a.s = 1; await HB.put('appeal/' + id, a); hubAudit('approved appeal from ' + a.n); go('help'); } }, 'Approve'), h('button', { class: 'btn sm red', onclick: async () => { a.s = 2; await HB.put('appeal/' + id, a); hubAudit('declined appeal from ' + a.n); go('help'); } }, 'Decline')) : null)));
+    },
+    async audit() {
+      const o = await HB.get('audit', 'orderBy="$key"&limitToLast=60').catch(() => null) || {};
+      pane.replaceChildren(h('p', { class: 'hint' }, 'What staff did, newest first.'), ...Object.values(o).sort((a, b) => b.t - a.t).map(a => h('p', { style: 'margin:3px 0;font:14px var(--mono)' }, new Date(a.t).toLocaleString() + ' · ' + a.by + ' · ' + a.a)));
+    },
+  };
+  go(tab);
+}
+function HubCardEditor() {
+  const m = me(); if (!m) return h('p', {}); const bio = h('input', { maxlength: 80, placeholder: 'Short bio', style: 'width:100%' }), col = h('input', { type: 'color', value: '#00f0ff' }), wrap = h('div', {}, bio, col, h('button', { class: 'btn sm lime', onclick: async () => { const t = bio.value.trim(), mod = t ? await moderateText(t) : { ok: true }; if (mod && mod.ok === false) return toast('BLOCKED', 'bad'); await HB.put('card/' + hsafe(m.key), { b: maskText(t), c: col.value, n: m.name }).catch(() => {}); toast('CARD SAVED', 'ok'); } }, 'Save card'));
+  HB.get('card/' + hsafe(m.key)).then(c => { if (c) { bio.value = c.b || ''; col.value = c.c || '#00f0ff'; } }).catch(() => {}); return wrap;
+}
+function HubDevices() {
+  const m = me(); if (!m || !HB.on) return h('p', { class: 'hint' }, 'Sign in to manage devices.'); const box = h('div', {});
+  HB.get('sess/' + hsafe(m.key)).then(o => { o = o || {}; box.replaceChildren(...Object.entries(o).filter(([k]) => k !== '_kick').map(([k, v]) => h('p', { class: 'hint', style: 'margin:3px 0' }, (k === hubDev() ? 'This device' : 'Device') + ' · ' + (v.ua || '') + ' · ' + timeAgo(v.t))), h('button', { class: 'btn sm red', onclick: async () => { await HB.put('sess/' + hsafe(m.key) + '/_kick', now()); Store.set('gg.logt', now() + 1); toast('OTHER DEVICES WILL BE SIGNED OUT', 'ok'); } }, 'Sign out other devices')); }).catch(() => {}); return box;
+}
+const hubDev = () => { let d = Store.get('gg.dev', null); if (!/^[0-9a-f]{12}$/.test(d || '')) { d = hex(rnd(6)); Store.set('gg.dev', d); } return d; };
+async function hubSessions() {
+  const m = acct(); if (!m || !HB.on) return; const k = hsafe(m.key);
+  try {
+    const kick = await HB.get('sess/' + k + '/_kick').catch(() => null), lt = Store.get('gg.logt', 0) || 0;
+    if (kick && lt && kick > lt) { Store.set('gg.logt', 0); Auth.logout(); return toast('SIGNED OUT: YOU SIGNED OUT OTHER DEVICES', ''); }
+    if (!lt) Store.set('gg.logt', now());
+    const ua = /Mobile|Android|iPhone/.test(navigator.userAgent) ? 'Phone' : 'Computer'; await HB.put('sess/' + k + '/' + hubDev(), { ua, t: now() });
+  } catch (e) {}
+}
+async function hubCard(k, n) {
+  const c = await HB.get('card/' + k).catch(() => null) || {}, s = Object.values(DB.games).filter(g => g.a === k);
+  openModal({ title: '@' + n, body: [h('div', { style: 'border-left:6px solid ' + (c.c || '#00f0ff') + ';padding:6px 10px' }, h('p', {}, c.b || 'No bio yet.'), h('p', { class: 'hint' }, s.length + ' games')), h('button', { class: 'btn', onclick: () => openProfile(k) }, 'Full profile')] });
+}
+
+/* ---- theme, motion, text size, language ---- */
+const ES = { 'Chat': 'Chat', 'Login': 'Entrar', 'Settings': 'Ajustes', 'Profile': 'Perfil', 'Play': 'Jugar', 'Export': 'Exportar', 'Options': 'Opciones', 'Search profiles & games...': 'Buscar perfiles y juegos...', 'Close': 'Cerrar', 'Send': 'Enviar', 'Save': 'Guardar', 'Remove': 'Quitar', 'Accept': 'Aceptar', 'Decline': 'Rechazar', 'Friends': 'Amigos', 'Messages': 'Mensajes', 'Collections': 'Colecciones', 'Feed': 'Novedades', 'Awards': 'Logros', 'Jams': 'Concursos', 'Stats': 'Estadísticas', 'Appeals': 'Apelaciones', 'Add to collection': 'Añadir a colección', 'Remix': 'Remezclar', 'Versions': 'Versiones', 'Report': 'Reportar', 'Edit game': 'Editar juego', 'Sky Game': 'Juego Sky', 'System': 'Sistema', 'Reports': 'Reportes', 'Follow': 'Seguir', 'Following': 'Siguiendo', 'Log in': 'Entrar', 'Sign up': 'Registrarse', 'Request': 'Solicitud' };
+function hubLang(root) {
+  if (SET.lang !== 'es') return; const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t.length < 40) { const k = t.replace(/^[^A-Za-z]+/, ''); if (ES[k]) n.nodeValue = n.nodeValue.replace(k, ES[k]); } }
+  document.querySelectorAll('input[placeholder]').forEach(i => { if (ES[i.placeholder]) i.placeholder = ES[i.placeholder]; });
+}
+function hubApply() {
+  const b = document.body; b.classList.toggle('light', !!SET.light); b.classList.toggle('reduce', !!SET.reduce); b.classList.toggle('cb', !!SET.cb);
+  b.style.zoom = SET.ts && SET.ts !== 1 ? String(SET.ts) : ''; document.documentElement.lang = SET.lang === 'es' ? 'es' : 'en'; if (SET.reduce && (SET.glitch || SET.rain)) { SET.glitch = false; SET.rain = false; applySettings(); }
+  hubLang();
+}
+(() => {
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__ggInstall = e; });
+  let lt = 0; new MutationObserver(() => { if (SET.lang === 'es' && !lt) lt = setTimeout(() => { lt = 0; hubLang(); }, 120); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+function hubBoot() {
+  hubApply();
+  const b = $('#hubBtn'); if (b) b.addEventListener('click', () => openHub());
+  Hub.beat(); setInterval(() => Hub.beat(), 60000); setTimeout(() => { Hub.poll(); hubSessions(); }, 4000); setInterval(() => Hub.poll(), 25000); setInterval(hubSessions, 120000);
+}
+
 /* ============ FX + BOOT ============ */
 const SEEDS = CFG.SEEDS;
 const Rain = (() => {
@@ -3461,6 +3721,7 @@ function init() {
   { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageGate(); } }, 250); }   /* age check: 22+ adult verification, or enter an age under 22 */
 }
 init();
+hubBoot();
 
 
 })();

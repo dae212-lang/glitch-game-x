@@ -275,3 +275,12 @@ body.navbig .nav .chip{font-size:14px;padding:6px 12px}body.navbig .nav .who{fon
 .howd{border:1px solid var(--line);margin:6px 0;padding:6px 10px}.howd summary{cursor:pointer;font:700 15px var(--disp);color:var(--ac)}
 
 .card{content-visibility:auto;contain-intrinsic-size:auto 276px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* hub: themes, motion, badge */
+body.light{--bg:#eef6fb;--bg2:#ffffff;--panel:#ffffff;--line:#b8d0df;--tx:#0b1b2a;--dim:#4a6477;background:#eef6fb!important}
+body.light .modal,body.light .nav{background:#fff;color:#0b1b2a}
+body.cb{--ac2:#cc79a7;--lime:#e69f00;--red:#d55e00}
+body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!important;transition:none!important}
+#hubBtn.badge::after{content:attr(data-n);margin-left:6px;background:var(--ac2);color:#fff;border-radius:9px;padding:0 6px;font:700 12px var(--ui)}
+.hubx{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hubx .revs{flex-basis:100%}
+.btn.on{outline:2px solid var(--ac)}
