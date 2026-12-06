@@ -1345,13 +1345,25 @@ function kidVerify() {
   if (window.GGKid) go(); else { const s = document.createElement('script'); s.src = 'kid.js'; s.onload = go; s.onerror = () => { m.close(); toast('COULD NOT LOAD THE K-ID CHECK', 'bad'); }; document.head.append(s); }
   const oc = m.close; m.close = v => { try { w && w.close(); } catch (e) {} oc(v); };
 }
-/* real age verification with AgeVerif (selfie estimate, ID wallet, card, ...): a pop-up from AgeVerif; if they confirm an adult, the age filters turn off */
+/* real age verification with AgeVerif, shown in our own window: we explain and track it here; AgeVerif's own pop-up is only used for the camera / card step (their page cannot be shown inside another site) */
 function avVerify() {
   if (!CFG.AV) return toast('THE AGEVERIF CHECK IS NOT SET UP YET', 'bad');
-  const ok = r => { const v = r && r.verification; if (!(r && r.verified && v && v.ageThreshold >= 18)) return toast('NOT VERIFIED AS AN ADULT', 'bad'); AGE = 22; Store.set('gg.age', 22); Store.set('gg.vf', 1); Store.set('gg.vfl', { n: 0, until: 0 }); Store.set('gg.agesig', { t: Date.now(), age: 0 }); AGESIG = 99; const b = $('#ageBar'); if (b) b.remove(); renderGames(); renderRecs(true); toast('VERIFIED BY AGEVERIF // NO AGE FILTERS', 'ok'); };
-  const run = () => { try { window.ageverif.start({ forceVerification: true, closable: true, target: 'popup' }).then(ok, () => toast('AGE CHECK WAS CLOSED', '')); } catch (e) { toast('COULD NOT START THE AGE CHECK', 'bad'); } };
-  if (window.ageverif && window.ageverif.start) return run();
-  window.ageverifLoaded = run; const s = document.createElement('script'); s.src = 'https://www.ageverif.com/checker.js?key=' + encodeURIComponent(CFG.AV) + '&nostart&onload=ageverifLoaded'; s.async = true; s.onerror = () => toast('COULD NOT LOAD AGEVERIF. DISABLE AD BLOCKERS', 'bad'); document.head.append(s);
+  const msg = h('p', { style: 'text-align:center;margin:8px 0' }), act = h('div', { class: 'row', style: 'justify-content:center;gap:8px;flex-wrap:wrap' });
+  const m = openModal({ title: 'Verify I’m an adult', body: [h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'PROVE YOU’RE AN ADULT'), msg, act, h('p', { class: 'hint', style: 'text-align:center;font-size:12px' }, 'Done by AgeVerif. We only learn “adult: yes or no”, never your face, ID or card. Passing turns the age filters off on this device.')] });
+  const show = (t, btns) => { msg.textContent = t; act.replaceChildren(...btns); };
+  const apply = () => { AGE = 22; Store.set('gg.age', 22); Store.set('gg.vf', 1); Store.set('gg.vfl', { n: 0, until: 0 }); Store.set('gg.agesig', { t: Date.now(), age: 0 }); AGESIG = 99; const b = $('#ageBar'); if (b) b.remove(); renderGames(); renderRecs(true); };
+  const begin = () => {
+    show('Loading the check...', []);
+    const run = () => {
+      show('A secure window opened. Pick a method there (selfie age estimate, card, ID wallet...) and finish it. This window updates by itself.', [h('button', { class: 'btn ghost', onclick: () => { try { window.ageverif.clear(); } catch (e) {} m.close(); } }, 'Cancel')]);
+      let p; try { p = window.ageverif.start({ forceVerification: true, closable: true, hidden: true, target: 'popup' }); } catch (e) { return fail('We could not start the check.'); }
+      p.then(r => { if (m.closed) return; const v = r && r.verification; if (r && r.verified && v && v.ageThreshold >= 18) { apply(); show('✅ Verified. The age filters are off.', [h('button', { class: 'btn lime', onclick: () => m.close() }, 'Great')]); toast('VERIFIED BY AGEVERIF // NO AGE FILTERS', 'ok'); } else fail('The check was not completed, so nothing changed.'); }, () => { if (!m.closed) fail('The check window was closed before it finished.'); });
+    };
+    const fail = t => show(t, [h('button', { class: 'btn lime', onclick: begin }, 'Try again'), h('button', { class: 'btn ghost', onclick: () => m.close() }, 'Close')]);
+    if (window.ageverif && window.ageverif.start) return run();
+    window.ageverifLoaded = run; const sc = document.createElement('script'); sc.src = 'https://www.ageverif.com/checker.js?key=' + encodeURIComponent(CFG.AV) + '&nostart&onload=ageverifLoaded'; sc.async = true; sc.onerror = () => fail('AgeVerif could not load. Turn off ad blockers and try again.'); document.head.append(sc);
+  };
+  show('Takes about a minute. Press Start, then follow the steps in the window that opens. If your browser blocks pop-ups, allow them for this site.', [h('button', { class: 'btn lime', id: 'avGo', onclick: begin }, 'Start'), h('button', { class: 'btn ghost', onclick: () => m.close() }, 'Not now')]);
 }
 function needAgeGate() { return !isStaff() && (AGE == null || (AGE >= 22 && Store.get('gg.vf', 0) !== 1)); }
 function ageGate() {
@@ -3311,6 +3323,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['12.2', 'The AgeVerif check now runs inside your own window on the site: you press Start, see live status and results in the site, and only the camera or card step opens in AgeVerif\u2019s secure pop-up (their page cannot be shown inside another site).'],
   ['12.1', 'Real age verification with AgeVerif is built in (selfie age estimate, ID wallet, card and more, many free) and switches on as soon as the site key is added. Adults who pass get the age filters turned off.'],
   ['12.0', 'Real age verification with k-ID (Kai) is built in and switches on as soon as the site key is added: a Verify with k-ID button runs their age gate and, for adults, lets them prove their age by email so the age filters turn off.'],
   ['11.9', 'Fixed: the page could stay stuck and refuse to scroll after closing a window. It now unlocks itself the moment no window is open.'],
