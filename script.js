@@ -3245,6 +3245,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['10.4', 'Sky photo captions: type words in the box in Photo mode and they are stamped onto the picture and shown under it in your album.'],
   ['10.3', 'Sky photo album: the Photo button now opens your album. Take a photo, press Save to album, and download or delete your pictures from the album any time (up to 30, kept on this device).'],
   ['10.2', 'Sky: two more co-op shrines (one in world 3 for two players, one in world 5 that needs three players standing in three rings together, 8 candles each). Claim 7 daily quests to unlock the Season Aurora wings.'],
   ['10.1', 'More new things. FRIENDS can open Sky and fly straight to you with the Join in Sky button. Sky gets a DAILY QUEST with a candle reward, SEASONS by month, festival weekends where every candle counts double, a CO-OP SHRINE near the first spawn that gives candles when two players stand in its two rings together, and two new boards (most gifts given, worlds seen). On the website: sort by most played, a Favorites filter, a Following filter, search that forgives typos, on-screen touch buttons and gamepad support for games, Keep offline for single games, and pinned games with a color on your profile.'],
