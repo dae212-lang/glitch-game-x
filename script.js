@@ -3243,6 +3243,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.1', 'Fix: the top bar buttons are measured again every time the bar changes (logging in or out adds or removes buttons), so they no longer end up the wrong size after logging in.'],
   ['11.0', 'The Install app button was removed from Settings.'],
   ['10.9', 'All settings now live in the Hub: the top bar Settings button opens Hub, Settings, which holds everything that was in the old Settings window (display, sound, sync, account, age, AI keys, your data) plus the new look and accessibility options. The Install app button there installs Glitch Game X as an app (or shows how on iPhone and browsers without a one-tap install).'],
   ['10.8', 'Updates now show up by themselves: when a new version is published the site checks for it every time you come back to the tab, refreshes itself once (never while you are playing, editing or in a window), and no longer needs a second reload. The offline copy is still kept so the site opens without a connection.'],
@@ -3769,7 +3770,13 @@ function tagline() {
     setTimeout(tick, d);
   })();
 }
+/* the top bar changes when you log in or out (more buttons, longer name): measure the fit again after every change so buttons never end up the wrong size */
+function watchNav() {
+  const nav = $('.nav'); if (!nav || watchNav.on) return; watchNav.on = true; let t = 0, busy = false;
+  new MutationObserver(() => { if (busy) return; clearTimeout(t); t = setTimeout(() => { busy = true; try { fitUI(true); } catch (e) {} setTimeout(() => { busy = false; }, 250); }, 60); }).observe(nav, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+}
 function init() {
+  try { watchNav(); } catch (e) {}
   try { if (CFG.OFFLINE && 'serviceWorker' in navigator && (location.protocol === 'https:' || UI.mode() === 'localhost')) {
     let had = !!navigator.serviceWorker.controller, done = false;
     /* a new version took over: show it right away (no second reload), but never in the middle of playing or editing */
