@@ -1,4 +1,4 @@
-/* build 2 */
+/* build 3 */
 /* Glitch Game X file scanner: a thin, locked-down proxy to VirusTotal. The API key is NOT in this file: it is the secret VT_KEY set in Cloudflare. */
 const ORIGINS = ['https://glitchgamex.com', 'https://www.glitchgamex.com'];
 const VT = 'https://www.virustotal.com/api/v3';
