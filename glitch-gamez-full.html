@@ -1723,8 +1723,7 @@ function ageGate() {
       h('p', { style: 'text-align:center' }, 'Adults (22+) get no age locks on games and unfiltered chat swearing. To unlock that, answer a few grown-up questions. Everyone else just enters their age and gets the filters that fit it.'),
       h('div', { style: 'display:flex;flex-direction:column;gap:10px' },
         lk.left > 0 ? h('p', { class: 'err', style: 'text-align:center', id: 'vfWait' }, 'Too many wrong answers. You can try the adult check again in ' + mins(lk.left) + '.') : h('button', { class: 'btn', id: 'vfStart', onclick: quiz }, 'I’m 22+ — verify me'),
-        h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I’m under 22'),
-        h('button', { class: 'btn ghost sm', id: 'vfStaff', onclick: () => openLogin() }, 'Staff: log in')));
+        h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I’m under 22')));
   };
   const quiz = () => {
     const qs = VQ.map(q => [Math.random(), q]).sort((x, y) => x[0] - y[0]).slice(0, VASK).map(x => x[1]);
@@ -3638,6 +3637,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.2', 'The Staff: log in button was removed from the first age popup.'],
   ['11.1', 'Fix: the top bar buttons are measured again every time the bar changes (logging in or out adds or removes buttons), so they no longer end up the wrong size after logging in.'],
   ['11.0', 'The Install app button was removed from Settings.'],
   ['10.9', 'All settings now live in the Hub: the top bar Settings button opens Hub, Settings, which holds everything that was in the old Settings window (display, sound, sync, account, age, AI keys, your data) plus the new look and accessibility options. The Install app button there installs Glitch Game X as an app (or shows how on iPhone and browsers without a one-tap install).'],
