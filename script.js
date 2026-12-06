@@ -975,7 +975,7 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
       h('div', { class: 'sec-t' }, '// ACCOUNT'),
       h('div', { class: 'tog' }, h('span', {}, acct() ? 'Signed in' + (acct().staff ? ' as STAFF' : '') + emailBadge(acct()) : 'Playing as guest ' + me().name + ' (your progress stays on this device)'), acct() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
     ];
-    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + (AGESIG < 99 ? ' // tightened to ' + AGESIG + ' by smart signals' : '') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : CFG.AV ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); avVerify(); } }, 'Verify with AgeVerif') : null, isAdult() ? null : CFG.KID ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); kidVerify(); } }, 'Verify with k-ID') : null, h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
+    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + (AGESIG < 99 ? ' // tightened to ' + AGESIG + ' by smart signals' : '') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : CFG.AV ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); avVerify(); } }, 'Verify with AgeVerif') : null, h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
     if (acct() && acct().staff && (Store.get('gg.staff', null) || {}).g && CFG.EMAILJS) out.push(h('div', { class: 'sec-t' }, '// STAFF 2-STEP'), h('div', { class: 'tog' }, h('span', {}, 'Emailed code when you sign in with Google: ' + (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'ON' : 'OFF')), h('button', { class: 'btn sm', id: 'stfTfaBtn', onclick: async e => { e.target.disabled = true; try { const on = !(((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1); await Auth.setStaffTfa(on); toast(on ? '2-STEP TURNED ON' : '2-STEP TURNED OFF', 'ok'); draw(); } catch (x) { toast(x.message, 'bad'); e.target.disabled = false; } } }, (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'Turn off' : 'Turn on'))));
     if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
@@ -1296,14 +1296,6 @@ async function importSave(f, done) {
   } catch (x) { toast(x.message || 'Could not read that file', 'bad'); }
 }
 /* ---- adult verification (22+) ---- */
-/* real age check with k-ID (Kai): opens their age gate and, if the person proves they are an adult, switches the age filters off */
-function kidVerify() {
-  if (!CFG.KID) return toast('THE K-ID CHECK IS NOT SET UP YET', 'bad');
-  const box = h('div', { style: 'min-height:120px' }), m = openModal({ title: 'Verify your age with k-ID', body: [box] }); let w = null;
-  const go = () => { w = window.GGKid.open({ el: box, key: CFG.KID, onClose: () => m.close(), onAdult: () => { AGE = 22; Store.set('gg.age', 22); Store.set('gg.vf', 1); Store.set('gg.vfl', { n: 0, until: 0 }); Store.set('gg.agesig', { t: Date.now(), age: 0 }); AGESIG = 99; const b = $('#ageBar'); if (b) b.remove(); renderGames(); renderRecs(true); toast('VERIFIED BY K-ID // NO AGE FILTERS', 'ok'); } }); };
-  if (window.GGKid) go(); else { const s = document.createElement('script'); s.src = 'kid.js'; s.onload = go; s.onerror = () => { m.close(); toast('COULD NOT LOAD THE K-ID CHECK', 'bad'); }; document.head.append(s); }
-  const oc = m.close; m.close = v => { try { w && w.close(); } catch (e) {} oc(v); };
-}
 /* real age verification with AgeVerif, shown in our own window: we explain and track it here; AgeVerif's own pop-up is only used for the camera / card step (their page cannot be shown inside another site) */
 function avVerify() {
   if (!CFG.AV) return toast('THE AGEVERIF CHECK IS NOT SET UP YET', 'bad');
@@ -1329,7 +1321,7 @@ function avVerify() {
 function ageBar() {
   if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
   const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:13px' },
-    h('span', {}, 'Age check:'), h('button', { class: 'btn sm lime', id: 'vfStart', onclick: () => { bar.remove(); if (CFG.AV) avVerify(); else if (CFG.KID) kidVerify(); else askAge(false); } }, '\u2714 Verify my age'),
+    h('span', {}, 'Age check:'), h('button', { class: 'btn sm lime', id: 'vfStart', onclick: () => { bar.remove(); if (CFG.AV) avVerify(); else askAge(false); } }, '\u2714 Verify my age'),
     h('button', { class: 'btn sm ghost', title: 'Hide for a week', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
   document.body.append(bar);
 }
@@ -1342,7 +1334,7 @@ function ageGate() {
   m.setBody([h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'ARE YOU AN ADULT?'),
     h('p', { style: 'text-align:center' }, 'Adults get no age locks on games and unfiltered chat swearing. To unlock that, prove you are an adult with a quick check by AgeVerif (a selfie age estimate, card or ID wallet). Everyone else just enters their age and gets the filters that fit it.'),
     h('div', { style: 'display:flex;flex-direction:column;gap:10px' },
-      CFG.AV ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); avVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : CFG.KID ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); kidVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : null,
+      CFG.AV ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); avVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : null,
       h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I\u2019m under 18'))]);
 }
 function askAge(changing) {
@@ -3197,8 +3189,7 @@ const MODS = [
   { id: 'gm2', name: 'SAFETY SCAN BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup // no switch of its own', kind: 'key', locked: true },
   { id: 'ga1', name: 'AI ABILITIES KEY', sub: 'GPT-OSS-120B on Groq // ability AI', kind: 'key' },
   { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
-  { id: 'ageverif', name: 'AGEVERIF (ADULT CHECK)', sub: 'age verification for adults // status only, no switch', kind: 'av', statusOnly: true },
-  { id: 'kid', name: 'K-ID (AGE CHECK)', sub: 'k-ID Kai // status only, no switch', kind: 'kid', statusOnly: true }
+  { id: 'ageverif', name: 'AGEVERIF (ADULT CHECK)', sub: 'age verification for adults // status only, no switch', kind: 'av', statusOnly: true }
 ];
 /* speed -> health 0..100: fast = full bar, slow = half, barely answering = almost empty, no answer = empty */
 const PTS = [[250, 100], [1000, 78], [2500, 52], [5000, 28], [9000, 8]];
@@ -3231,7 +3222,6 @@ async function pingOnly(url) {
 }
 async function probeMod(m) {
   if (m.kind === 'av') { if (!CFG.AV) return { na: 'NOT SET UP YET' }; return pingOnly('https://www.ageverif.com/checker.js?key=' + encodeURIComponent(CFG.AV) + '&nostart'); }
-  if (m.kind === 'kid') { if (!CFG.KID) return { na: 'NOT SET UP YET' }; return pingOnly((/^kgp_live_/.test(CFG.KID) ? 'https://kai-api.k-id.com' : 'https://kai-api.test.k-id.com') + '/'); }
   if (m.kind === 'srv') {
     const url = Sync.urls()[m.i]; if (!url) return { na: 'NOT CONFIGURED' };
     const r = await timed(Sync.revUrl(url) || url, { cache: 'no-store', headers: { Accept: 'application/json' } });
@@ -3293,7 +3283,8 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
-  ['12.8', 'System panel: new AgeVerif and k-ID rows show whether the age checks are reachable. They are status only, with no shutdown button (they are not touched by the emergency shutdown either).'],
+  ['12.9', 'k-ID was removed. AgeVerif is the only adult age check.'],
+  ['12.8', 'System panel: a new AgeVerif row shows whether the age check is reachable. They are status only, with no shutdown button (they are not touched by the emergency shutdown either).'],
   ['12.7', 'Editing an HTML game now splits it into the HTML, CSS and JS tabs (it used to put everything in the HTML tab). Works offline too, since it all happens on your device.'],
   ['12.6', 'Editing a game now opens it the way it was made: a game you coded yourself opens in that language\u2019s code editor, a game made with AI opens in the AI chat. Hand-coded games also have an Edit with AI help button.'],
   ['12.5', 'No age popup again. A small bar at the bottom has one Verify my age button, which runs the AgeVerif check. If you cancel it or it does not pass, you are asked for an age from 3 to 17. The bar can be hidden with the X.'],
