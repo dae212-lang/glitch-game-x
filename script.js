@@ -3245,6 +3245,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['10.5', 'Sky: the Photo button is now a single Photos button with a camera-and-album icon and a count of your pictures. The album loads small thumbnails (faster and lighter), tap a picture to enlarge it, and Esc closes the small windows. The Hub checks for new messages less often and with much less data.'],
   ['10.4', 'Sky photo captions: type words in the box in Photo mode and they are stamped onto the picture and shown under it in your album.'],
   ['10.3', 'Sky photo album: the Photo button now opens your album. Take a photo, press Save to album, and download or delete your pictures from the album any time (up to 30, kept on this device).'],
   ['10.2', 'Sky: two more co-op shrines (one in world 3 for two players, one in world 5 that needs three players standing in three rings together, 8 candles each). Claim 7 daily quests to unlock the Season Aurora wings.'],
@@ -3496,7 +3497,7 @@ const Hub = {
   },
   async unfriend(k) { const m = me(); await HB.del('fr/' + hsafe(m.key) + '/' + k); await HB.del('fr/' + k + '/' + hsafe(m.key)); },
   pair: (a, b) => [hsafe(a), hsafe(b)].sort().join('__'),
-  async dms(k) { const m = me(), o = await HB.get('dm/' + this.pair(m.key, k), 'orderBy="$key"&limitToLast=40').catch(() => null) || {}; return Object.entries(o).sort().map(([id, v]) => Object.assign({ id }, v)); },
+  async dms(k, n) { const m = me(), o = await HB.get('dm/' + this.pair(m.key, k), 'orderBy="$key"&limitToLast=' + (n || 40)).catch(() => null) || {}; return Object.entries(o).sort().map(([id, v]) => Object.assign({ id }, v)); },
   async sendDm(k, txt) {
     const m = me(); txt = String(txt).trim().slice(0, 300); if (!txt) return false;
     const mod = await moderateText(txt); if (mod && mod.ok === false) { toast('MESSAGE BLOCKED', 'bad'); return false; }
@@ -3507,7 +3508,7 @@ const Hub = {
     const m = me(); if (!HB.on || !m || document.hidden) return;
     try {
       const rq = await this.requests(), fr = await this.friends(); let un = 0; const sn = this.seen();
-      for (const f of fr.slice(0, 20)) { const d = await this.dms(f.k); const last = d.filter(x => x.f !== m.name).pop(); if (last && last.t > (sn[f.k] || 0)) un++; }
+      for (const f of fr.slice(0, 8)) { const d = await this.dms(f.k, 1); const last = d.filter(x => x.f !== m.name).pop(); if (last && last.t > (sn[f.k] || 0)) un++; }
       this.unread = rq.length + un; const b = $('#hubBtn'); if (b) { b.dataset.n = this.unread || ''; b.classList.toggle('badge', !!this.unread); }
     } catch (e) {}
   },
@@ -3711,7 +3712,7 @@ function hubApply() {
 function hubBoot() {
   hubApply();
   const b = $('#hubBtn'); if (b) b.addEventListener('click', () => openHub());
-  Hub.beat(); setInterval(() => Hub.beat(), 60000); setTimeout(() => { Hub.poll(); hubSessions(); }, 4000); setInterval(() => Hub.poll(), 25000); setInterval(hubSessions, 120000);
+  Hub.beat(); setInterval(() => Hub.beat(), 60000); setTimeout(() => { Hub.poll(); hubSessions(); }, 4000); setInterval(() => { if (!document.hidden && !document.querySelector('.modal.hubm')) Hub.poll(); }, 45000); setInterval(hubSessions, 120000);
 }
 
 /* ============ FX + BOOT ============ */
