@@ -3686,6 +3686,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.9', 'Fixed: the page could stay stuck and refuse to scroll after closing a window. It now unlocks itself the moment no window is open.'],
   ['11.8', 'Faster silent age check: it now starts about 8 seconds after you play, search or open a game, needs only 3 signals instead of 6, and an undecided check looks again as soon as 3 new signals arrive.'],
   ['11.7', 'The silent age signals now work for everyone, even with no AI key: a plain check on your own device looks for clearly little-kid games and searches and makes the filters stricter. Nothing is shown and nothing is sent.'],
   ['11.6', 'Smart age signals replace the camera check. Quietly, with the same AI key as the recommendations (or the key you added), the site looks at the games you like, play and search for, and if you clearly look like a young child it makes the game filters stricter. It never makes them looser, shows nothing, and re-checks every 14 days. You can still pick your age by hand.'],
@@ -4277,7 +4278,9 @@ function init() {
   { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageBar(); } }, 250); }   /* age check without a popup: a slim bar at the bottom */
 }
 init();
-hubBoot(); setTimeout(() => AgeSig.run(), 6000); setInterval(() => { if (!document.hidden) AgeSig.run(); }, 3600e3);
+hubBoot();
+/* safety net: the page can never stay locked (unable to scroll) once every window is closed */
+{ const unlock = () => { try { if (document.body.classList.contains('noscroll') && !$('#layer').children.length && !Studio.el && !$('#skyFrame')) document.body.classList.remove('noscroll'); if (!$('#skyFrame') && document.body.style.overflow === 'hidden') document.body.style.overflow = ''; } catch (e) {} }; try { new MutationObserver(unlock).observe($('#layer'), { childList: true }); } catch (e) {} setInterval(unlock, 1500); } setTimeout(() => AgeSig.run(), 6000); setInterval(() => { if (!document.hidden) AgeSig.run(); }, 3600e3);
 
 
 })();
