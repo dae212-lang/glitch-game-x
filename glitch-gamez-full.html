@@ -22,6 +22,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 #rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22;pointer-events:none}
 body.nofx #rain{display:none}
 body.noglitch *{animation:none!important}
+body.fitting .nav,body.fitting .nav *{transition:none!important}
 @keyframes flick{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.82}94%{opacity:1}96%{opacity:.9}}
 /* ---------- NAV ---------- */
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(12px,3vw,32px);background:linear-gradient(180deg,rgba(5,6,15,.96),rgba(5,6,15,.82));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,240,255,.25),0 8px 30px rgba(0,0,0,.5)}
@@ -75,7 +76,7 @@ h1.glitch{font:900 clamp(38px,7vw,84px)/.95 var(--disp);letter-spacing:.06em;mar
 @keyframes g1{0%,88%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(10% 0 55% 0);transform:translate(5px,0)}93%{clip-path:inset(45% 0 20% 0);transform:translate(-4px,0)}96%{clip-path:inset(70% 0 5% 0);transform:translate(3px,0)}100%{clip-path:inset(0 0 100% 0)}}
 @keyframes g2{0%,80%{clip-path:inset(100% 0 0 0)}83%{clip-path:inset(30% 0 40% 0);transform:translate(-5px,0)}87%{clip-path:inset(60% 0 10% 0);transform:translate(4px,0)}91%{clip-path:inset(5% 0 80% 0)}100%{clip-path:inset(100% 0 0 0)}}
 .tag{font:18px var(--mono);color:var(--ac);min-height:28px;letter-spacing:.06em}
-.tag::after{content:"█";animation:pulse 1s steps(1) infinite;margin-left:4px;color:var(--ac2)}
+
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 .stat{border:1px solid var(--line);background:rgba(10,16,34,.7);padding:10px 16px;min-width:120px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .stat b{display:block;font:900 28px var(--disp);color:var(--ac)}
@@ -1655,10 +1656,11 @@ function placeMenu() {
    phones fire resize events while scrolling (the address bar slides away), and re-measuring then made the bar jump between sizes. */
 function fitUI(force) {
   if (!force && innerWidth === fitUI.w) return; fitUI.w = innerWidth;
-  const nav = $('.nav'); document.body.classList.remove('compact');
-  if (SET.navbig) { placeMenu(); return; }          /* "Larger top bar" is on: always the normal (bigger) size */
+  const nav = $('.nav'), B = document.body; B.classList.add('fitting'); B.classList.remove('compact');   /* measured with transitions off, so a touch never leaves the buttons half-grown */
+  if (SET.navbig) { B.classList.remove('fitting'); placeMenu(); return; }          /* "Larger top bar" is on: always the normal (bigger) size */
   const over = () => document.documentElement.scrollWidth > innerWidth + 1 || nav.scrollWidth > nav.clientWidth + 1 || nav.scrollHeight > 150;
-  if (over()) document.body.classList.add('compact');
+  if (over()) B.classList.add('compact');
+  void nav.offsetWidth; B.classList.remove('fitting');
   placeMenu();
 }
 /* everything stored on this device that belongs to you (never passwords or API keys): Sky progress and settings, guest favorites, recently played, play times, blocked list */
@@ -3655,6 +3657,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.4', 'Touching empty space no longer makes the top bar buttons grow. Text glitch effects are now only on GLITCH GAME X and the logo; the blinking cursor and the 404 glitch were removed.'],
   ['11.3', 'No more age popup: a slim bar at the bottom lets you pick Under 13, 13-17, 18-21 or verify 22+, and you can close it. Until you pick, the filters of a 13 year old apply. Guests are now saved too: without logging in, your progress is backed up (scrambled) on the server and can only be restored on the same device.'],
   ['11.2', 'The Staff: log in button was removed from the first age popup.'],
   ['11.1', 'Fix: the top bar buttons are measured again every time the bar changes (logging in or out adds or removes buttons), so they no longer end up the wrong size after logging in.'],

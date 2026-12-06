@@ -1260,10 +1260,11 @@ function placeMenu() {
    phones fire resize events while scrolling (the address bar slides away), and re-measuring then made the bar jump between sizes. */
 function fitUI(force) {
   if (!force && innerWidth === fitUI.w) return; fitUI.w = innerWidth;
-  const nav = $('.nav'); document.body.classList.remove('compact');
-  if (SET.navbig) { placeMenu(); return; }          /* "Larger top bar" is on: always the normal (bigger) size */
+  const nav = $('.nav'), B = document.body; B.classList.add('fitting'); B.classList.remove('compact');   /* measured with transitions off, so a touch never leaves the buttons half-grown */
+  if (SET.navbig) { B.classList.remove('fitting'); placeMenu(); return; }          /* "Larger top bar" is on: always the normal (bigger) size */
   const over = () => document.documentElement.scrollWidth > innerWidth + 1 || nav.scrollWidth > nav.clientWidth + 1 || nav.scrollHeight > 150;
-  if (over()) document.body.classList.add('compact');
+  if (over()) B.classList.add('compact');
+  void nav.offsetWidth; B.classList.remove('fitting');
   placeMenu();
 }
 /* everything stored on this device that belongs to you (never passwords or API keys): Sky progress and settings, guest favorites, recently played, play times, blocked list */
@@ -3260,6 +3261,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.4', 'Touching empty space no longer makes the top bar buttons grow. Text glitch effects are now only on GLITCH GAME X and the logo; the blinking cursor and the 404 glitch were removed.'],
   ['11.3', 'No more age popup: a slim bar at the bottom lets you pick Under 13, 13-17, 18-21 or verify 22+, and you can close it. Until you pick, the filters of a 13 year old apply. Guests are now saved too: without logging in, your progress is backed up (scrambled) on the server and can only be restored on the same device.'],
   ['11.2', 'The Staff: log in button was removed from the first age popup.'],
   ['11.1', 'Fix: the top bar buttons are measured again every time the bar changes (logging in or out adds or removes buttons), so they no longer end up the wrong size after logging in.'],

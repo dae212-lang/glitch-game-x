@@ -8,11 +8,11 @@
 body{display:flex;background:radial-gradient(900px 600px at 70% -10%,#12123a 0,transparent 60%),radial-gradient(700px 500px at 0 110%,#2a0b36 0,transparent 55%),var(--bg)}
 #rain{position:fixed;inset:0;opacity:.35;z-index:0}
 main{position:relative;z-index:1;text-align:center;padding:1.5rem;max-width:47rem;margin:auto}
-.kick{color:var(--mg);letter-spacing:.3em;font-size:.8rem;margin-bottom:.6rem;animation:flick 3s infinite}
-.big{position:relative;font:900 clamp(6rem,26vw,14.4rem)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#e8fdff;text-shadow:0 0 24px rgba(0,240,255,.55);display:inline-block;animation:jit 2.6s infinite steps(1)}
+.kick{color:var(--mg);letter-spacing:.3em;font-size:.8rem;margin-bottom:.6rem;}
+.big{position:relative;font:900 clamp(6rem,26vw,14.4rem)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#e8fdff;text-shadow:0 0 24px rgba(0,240,255,.55);display:inline-block}
 .big::before,.big::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
-.big::before{color:var(--mg);left:5px;mix-blend-mode:screen;animation:sl1 1.9s infinite linear alternate-reverse}
-.big::after{color:var(--ac);left:-5px;mix-blend-mode:screen;animation:sl2 2.3s infinite linear alternate-reverse}
+.big::before{color:var(--mg);left:5px;mix-blend-mode:screen;display:none}
+.big::after{color:var(--ac);left:-5px;mix-blend-mode:screen;display:none}
 @keyframes sl1{0%{clip-path:inset(0 0 88% 0)}10%{clip-path:inset(30% 0 52% 0)}20%{clip-path:inset(72% 0 8% 0)}30%{clip-path:inset(12% 0 70% 0)}40%{clip-path:inset(55% 0 30% 0)}50%{clip-path:inset(84% 0 2% 0)}60%{clip-path:inset(20% 0 64% 0)}70%{clip-path:inset(46% 0 40% 0)}80%{clip-path:inset(4% 0 86% 0)}100%{clip-path:inset(62% 0 22% 0)}}
 @keyframes sl2{0%{clip-path:inset(66% 0 20% 0)}12%{clip-path:inset(8% 0 80% 0)}24%{clip-path:inset(50% 0 36% 0)}36%{clip-path:inset(86% 0 4% 0)}48%{clip-path:inset(24% 0 60% 0)}60%{clip-path:inset(2% 0 92% 0)}72%{clip-path:inset(40% 0 44% 0)}84%{clip-path:inset(76% 0 10% 0)}100%{clip-path:inset(14% 0 72% 0)}}
 @keyframes jit{0%,92%,100%{transform:none}93%{transform:translate(-6px,2px) skewX(6deg)}95%{transform:translate(8px,-3px) skewX(-8deg)}97%{transform:translate(-3px,0)}}
