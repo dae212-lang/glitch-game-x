@@ -1345,8 +1345,8 @@ function openLogin() {
   showLogin();
 }
 /* ---- settings ---- */
-function openSettings() {
-  const m = openModal({ title: 'Settings', wide: true, body: [] });
+function openSettings(host) {      /* host: the Hub shows the same settings inside its own window */
+  const m = host || openModal({ title: 'Settings', wide: true, body: [] });
   let OWNL = [], OWNN = 0, KSHOW = 100;
   const draw = async () => { if (m.closed) return; try { OWNL = await AI.ownMeta(); } catch (e) { OWNL = []; } OWNN = OWNL.length; if (!m.closed) drawNow(); };
   const drawNow = () => {
@@ -1773,7 +1773,7 @@ function wireChrome() {
   document.addEventListener('click', e => { if (!e.target.closest('.ddwrap')) closeMenu(); });
   $$('#plusMenu button').forEach(b => b.addEventListener('click', () => { closeMenu(); if (requireLogin()) Studio.open(b.dataset.mode); }));
   addEventListener('hashchange', routeSync); addEventListener('popstate', routeSync);
-  $('#settingsBtn').addEventListener('click', openSettings);
+  $('#settingsBtn').addEventListener('click', () => openHub('set'));
   $('#loginBtn').addEventListener('click', () => { const m = acct(); if (m) { Auth.logout(); toast(m.staff ? 'STAFF SESSION ENDED' : 'LOGGED OUT'); } else openLogin(); });
 }
 
@@ -3638,6 +3638,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['10.9', 'All settings now live in the Hub: the top bar Settings button opens Hub, Settings, which holds everything that was in the old Settings window (display, sound, sync, account, age, AI keys, your data) plus the new look and accessibility options. The Install app button there installs Glitch Game X as an app (or shows how on iPhone and browsers without a one-tap install).'],
   ['10.8', 'Updates now show up by themselves: when a new version is published the site checks for it every time you come back to the tab, refreshes itself once (never while you are playing, editing or in a window), and no longer needs a second reload. The offline copy is still kept so the site opens without a connection.'],
   ['10.7', 'Settings are now in both places: the top bar Settings has a new LOOK, ACCESSIBILITY and MORE section (light theme, reduce motion, colorblind colors, text size, language, volume, safe mode, install, profile card, devices), and Hub, Settings shows the same options with a button to open all settings.'],
   ['10.6', 'Speed: the main script is about 26 percent smaller (the How to use screenshots now load only when you open the guide), Hub presence updates use one request instead of two and tidy old entries, and the check interval is a little longer.'],
@@ -3979,7 +3980,7 @@ function hubSettingsNodes() {
         row('Light theme', chk('light')), row('Reduce motion (no glitch, no rain, no animation)', chk('reduce')), row('Colorblind-safe colors', chk('cb')), row('Text size', sel('ts', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Extra large']], 1)),
         row('Language', sel('lang', [['en', 'English'], ['es', 'Español']], 'en')), row('Sound volume', h('input', { type: 'range', min: 0, max: 1, step: .05, value: SET.vol != null ? SET.vol : 1, oninput: e => { SET.vol = +e.target.value; SET.sound = SET.vol > 0; applySettings(); beep(880, .06); } })),
         row('Safe mode (hide games rated 13+)', chk('safe', () => { try { UI.refresh(); } catch (e) {} })),
-        row('Install as an app', h('button', { class: 'btn sm lime', onclick: async () => { if (!window.__ggInstall) return toast('USE YOUR BROWSER MENU: ADD TO HOME SCREEN / INSTALL', ''); window.__ggInstall.prompt(); } }, 'Install')),
+        row('Install as an app', h('button', { class: 'btn sm lime', id: 'installBtn', onclick: hubInstall }, '\u{1F4F2} Install app')),
         h('h4', {}, 'Profile card'), HubCardEditor(), h('h4', {}, 'Devices'), HubDevices()];
 }
 /* ---- the Hub window ---- */
@@ -3988,7 +3989,8 @@ function openHub(start) {
   const tabs = [['friends', '\u{1F91D} Friends'], ['msg', '\u{1F4AC} Messages'], ['cols', '\u{1F4C1} Collections'], ['feed', '\u{1F4E3} Feed'], ['awards', '\u{1F3C6} Awards'], ['jam', '\u{1F3AE} Jams'], ['stats', '\u{1F4C8} Stats'], ['set', '⚙ Settings'], ['help', '\u{1F6DF} Appeals']];
   if (m0 && m0.staff) tabs.push(['audit', '\u{1F4DC} Audit']);
   const bar = h('div', { class: 'row', style: 'flex-wrap:wrap;gap:4px;margin-bottom:8px' }), pane = h('div', {});
-  const go = t => { clearInterval(timer); timer = 0; tab = t; bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); pane.replaceChildren(h('p', { class: 'hint' }, 'Loading...')); (VIEWS[t] || VIEWS.friends)(); };
+  let gen = 0;
+  const go = t => { gen++; clearInterval(timer); timer = 0; tab = t; bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); pane.replaceChildren(h('p', { class: 'hint' }, 'Loading...')); (VIEWS[t] || VIEWS.friends)(); };
   tabs.forEach(([t, l]) => bar.append(h('button', { class: 'btn sm' + (t === tab ? ' on' : ''), 'data-t': t, onclick: () => go(t) }, l)));
   mm.setBody([bar, pane]); const oc = mm.close; mm.close = v => { clearInterval(timer); oc(v); };
   const need = () => { if (!m0) { pane.replaceChildren(h('p', { class: 'hint' }, 'Log in or play as a guest to use this.')); return true; } if (!HB.on) { pane.replaceChildren(h('p', { class: 'hint' }, 'The online server is not set up here.')); return true; } return false; };
@@ -4052,7 +4054,7 @@ function openHub(start) {
         ...s.mine.sort((a, b) => playsOf(b.id) - playsOf(a.id)).map(g => h('tr', {}, h('td', {}, g.ti), h('td', {}, playsOf(g.id)), h('td', {}, tally(g.id).up), h('td', {}, commentsOf(g.id).length)))));
     },
     set() {
-      pane.replaceChildren(...hubSettingsNodes(), h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn sm', onclick: () => { mm.close(); openSettings(); } }, '\u2699 Open all settings')));
+      const g0 = gen; openSettings({ get closed() { return mm.closed || gen !== g0; }, close() { mm.close(); }, setBody(n) { if (gen === g0) pane.replaceChildren(...[].concat(n)); } });
     },
     async help() {
       if (need()) return; const isS = m0.staff, o = await HB.get('appeal').catch(() => null) || {};
@@ -4096,6 +4098,16 @@ async function hubCard(k, n) {
   const c = await HB.get('card/' + k).catch(() => null) || {}, s = Object.values(DB.games).filter(g => g.a === k);
   openModal({ title: '@' + n, body: [h('div', { style: 'border-left:6px solid ' + (c.c || '#00f0ff') + ';padding:6px 10px' }, h('p', {}, c.b || 'No bio yet.'), h('p', { class: 'hint' }, s.length + ' games')), h('button', { class: 'btn', onclick: () => openProfile(k) }, 'Full profile')] });
 }
+
+/* ---- install as an app ---- */
+async function hubInstall() {
+  if (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || navigator.standalone)) return toast('THE APP IS ALREADY INSTALLED', 'ok');
+  const ev = window.__ggInstall;
+  if (ev) { try { ev.prompt(); const r = await ev.userChoice; window.__ggInstall = null; toast(r && r.outcome === 'accepted' ? 'INSTALLING...' : 'INSTALL CANCELLED', r && r.outcome === 'accepted' ? 'ok' : ''); } catch (e) { toast('COULD NOT INSTALL. USE THE BROWSER MENU', 'bad'); } return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  openModal({ title: 'Install Glitch Game X', body: [h('p', { class: 'hint' }, ios ? 'On iPhone or iPad: tap the Share button in Safari, then "Add to Home Screen".' : 'Your browser did not offer a one-tap install. Open its menu and choose "Install app" or "Add to Home Screen". On Chrome or Edge on a computer, look for the install icon at the right end of the address bar.')] });
+}
+window.addEventListener('appinstalled', () => { window.__ggInstall = null; });
 
 /* ---- theme, motion, text size, language ---- */
 const ES = { 'Chat': 'Chat', 'Login': 'Entrar', 'Settings': 'Ajustes', 'Profile': 'Perfil', 'Play': 'Jugar', 'Export': 'Exportar', 'Options': 'Opciones', 'Search profiles & games...': 'Buscar perfiles y juegos...', 'Close': 'Cerrar', 'Send': 'Enviar', 'Save': 'Guardar', 'Remove': 'Quitar', 'Accept': 'Aceptar', 'Decline': 'Rechazar', 'Friends': 'Amigos', 'Messages': 'Mensajes', 'Collections': 'Colecciones', 'Feed': 'Novedades', 'Awards': 'Logros', 'Jams': 'Concursos', 'Stats': 'Estadísticas', 'Appeals': 'Apelaciones', 'Add to collection': 'Añadir a colección', 'Remix': 'Remezclar', 'Versions': 'Versiones', 'Report': 'Reportar', 'Edit game': 'Editar juego', 'Sky Game': 'Juego Sky', 'System': 'Sistema', 'Reports': 'Reportes', 'Follow': 'Seguir', 'Following': 'Siguiendo', 'Log in': 'Entrar', 'Sign up': 'Registrarse', 'Request': 'Solicitud' };
