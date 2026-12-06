@@ -1727,17 +1727,17 @@ function ageGate() {
     h('p', { style: 'text-align:center' }, 'Adults get no age locks on games and unfiltered chat swearing. To unlock that, prove you are an adult with a quick check by AgeVerif (a selfie age estimate, card or ID wallet). Everyone else just enters their age and gets the filters that fit it.'),
     h('div', { style: 'display:flex;flex-direction:column;gap:10px' },
       CFG.AV ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); avVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : CFG.KID ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); kidVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : null,
-      h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I\u2019m under 18 / not verifying'))]);
+      h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I\u2019m under 18'))]);
 }
 function askAge(changing) {
-  const a = field('Your age (3 to 21)', { name: 'age', max: 2, ph: 'e.g. 14' }); a.input.inputMode = 'numeric'; if (AGE != null && AGE < 22) a.input.value = AGE;
+  const a = field('Your age (3 to 17)', { name: 'age', max: 2, ph: 'e.g. 14' }); a.input.inputMode = 'numeric'; if (AGE != null && AGE < 18) a.input.value = AGE;
   const err = h('div', { class: 'err', role: 'alert' });
   const m = openModal({ title: 'Age', esc: !!changing, body: [
     h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'HOW OLD ARE YOU?'),
-    h('p', { style: 'text-align:center' }, 'The AI scans games and hides the ones that aren’t suitable for your age. Your age stays on this device only. (22 or older? Use the adult verification instead.)'),
+    h('p', { style: 'text-align:center' }, 'The AI scans games and hides the ones that aren’t suitable for your age. Your age stays on this device only. (18 or older? Use the adult verification instead.)'),
     h('form', { style: 'display:flex;flex-direction:column;gap:12px', novalidate: true, onsubmit: e => {
       e.preventDefault(); const v = parseInt(a.input.value, 10);
-      if (!(v >= 3 && v <= 21)) { err.textContent = '✗ Enter an age between 3 and 21. (22+ needs the adult verification.)'; return shakeIt(m.el); }
+      if (!(v >= 3 && v <= 17)) { err.textContent = '✗ Enter an age between 3 and 17. (18 or older needs the adult verification.)'; return shakeIt(m.el); }
       AGE = v; Store.set('gg.age', v); Store.set('gg.vf', 0); m.close(); renderGames(); rateUnrated(); toast('AGE SET: ' + v + ' // FILTER ACTIVE', 'ok'); renderRecs(true);
     } }, a.wrap, err, h('button', { class: 'btn', type: 'submit' }, 'Continue'))] });
 }
@@ -3653,6 +3653,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['12.4', 'Entering your age is now 3 to 17. Anyone 18 or older proves it with the AgeVerif check.'],
   ['12.3', 'The 22+ quiz is gone. The age popup is back on the first visit: adults verify with AgeVerif, everyone else enters their age. The silent smart signals still keep the filters strict for young players.'],
   ['12.2', 'The AgeVerif check now runs inside your own window on the site: you press Start, see live status and results in the site, and only the camera or card step opens in AgeVerif\u2019s secure pop-up (their page cannot be shown inside another site).'],
   ['12.1', 'Real age verification with AgeVerif is built in (selfie age estimate, ID wallet, card and more, many free) and switches on as soon as the site key is added. Adults who pass get the age filters turned off.'],
