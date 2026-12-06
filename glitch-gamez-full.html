@@ -3638,6 +3638,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['10.8', 'Updates now show up by themselves: when a new version is published the site checks for it every time you come back to the tab, refreshes itself once (never while you are playing, editing or in a window), and no longer needs a second reload. The offline copy is still kept so the site opens without a connection.'],
   ['10.7', 'Settings are now in both places: the top bar Settings has a new LOOK, ACCESSIBILITY and MORE section (light theme, reduce motion, colorblind colors, text size, language, volume, safe mode, install, profile card, devices), and Hub, Settings shows the same options with a button to open all settings.'],
   ['10.6', 'Speed: the main script is about 26 percent smaller (the How to use screenshots now load only when you open the guide), Hub presence updates use one request instead of two and tidy old entries, and the check interval is a little longer.'],
   ['10.5', 'Sky: the Photo button is now a single Photos button with a camera-and-album icon and a count of your pictures. The album loads small thumbnails (faster and lighter), tap a picture to enlarge it, and Esc closes the small windows. The Hub checks for new messages less often and with much less data.'],
@@ -4152,7 +4153,13 @@ function tagline() {
   })();
 }
 function init() {
-  try { if (CFG.OFFLINE && 'serviceWorker' in navigator && (location.protocol === 'https:' || UI.mode() === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+  try { if (CFG.OFFLINE && 'serviceWorker' in navigator && (location.protocol === 'https:' || UI.mode() === 'localhost')) {
+    let had = !!navigator.serviceWorker.controller, done = false;
+    /* a new version took over: show it right away (no second reload), but never in the middle of playing or editing */
+    const fresh = () => { if (done) return; if (Studio.el || modals.length || PLAYING) { setTimeout(fresh, 4000); return; } done = true; try { if (now() - (+sessionStorage.getItem('gg.upd') || 0) < 30000) return; sessionStorage.setItem('gg.upd', String(now())); } catch (e) {} location.reload(); };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) fresh(); else had = true; });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
+  } } catch (e) {}
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
   setInterval(() => { if (!document.hidden) UI.syncChip(); }, 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) UI.syncChip(); }); setInterval(() => { if (!document.hidden) rateUnrated(); }, 120000); addEventListener('offline', () => UI.syncChip());
