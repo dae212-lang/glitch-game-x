@@ -3206,8 +3206,8 @@ const MODS = [
   { id: 'gb2', name: 'GLITCH-BOT BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
   { id: 'gr1', name: 'RECOMMENDATIONS KEY', sub: 'GPT-OSS-120B on Groq // profile recommendations', kind: 'key' },
   { id: 'gr2', name: 'RECOMMENDATIONS BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
-  { id: 'gm1', name: 'SAFETY SCAN KEY', sub: 'GPT-OSS-120B on Groq // chat, pictures, files, games // no switch of its own, stops only with the emergency shutdown', kind: 'key', locked: true },
-  { id: 'gm2', name: 'SAFETY SCAN BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup // no switch of its own', kind: 'key', locked: true },
+  { id: 'gm1', name: 'CHAT MODERATION KEY', sub: 'GPT-OSS-120B on Groq // chat messages, pictures and files (game scans too) // no switch of its own, stops only with the emergency shutdown', kind: 'key', locked: true },
+  { id: 'gm2', name: 'CHAT MODERATION BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup // no switch of its own', kind: 'key', locked: true },
   { id: 'ga1', name: 'AI ABILITIES KEY', sub: 'GPT-OSS-120B on Groq // ability AI', kind: 'key' },
   { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
   { id: 'vt', name: 'VIRUSTOTAL (FILE SCAN)', sub: 'antivirus check for chat files // status only, no switch', kind: 'vt', statusOnly: true },
@@ -3311,7 +3311,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
-  ['13.1', 'System panel: a new VirusTotal row shows whether the chat file scanner is up and has its key. Status only, no shutdown.'],
+  ['13.1', 'System panel: a new VirusTotal row shows whether the chat file scanner is up and has its key (status only, no shutdown). The Safety Scan key is now called the Chat Moderation key.'],
   ['13.0', 'File scanning with VirusTotal: files shared in chat are now checked against 70+ antivirus engines through our own scan server. Only a file fingerprint is sent (never pictures, videos, PDFs or text). Unknown programs are uploaded to be scanned. If the scan server is down, the older checks still run.'],
   ['12.9', 'k-ID was removed. AgeVerif is the only adult age check.'],
   ['12.8', 'System panel: a new AgeVerif row shows whether the age check is reachable. They are status only, with no shutdown button (they are not touched by the emergency shutdown either).'],
