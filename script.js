@@ -970,6 +970,7 @@ function openSettings() {
     if (acct() && acct().staff && (Store.get('gg.staff', null) || {}).g && CFG.EMAILJS) out.push(h('div', { class: 'sec-t' }, '// STAFF 2-STEP'), h('div', { class: 'tog' }, h('span', {}, 'Emailed code when you sign in with Google: ' + (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'ON' : 'OFF')), h('button', { class: 'btn sm', id: 'stfTfaBtn', onclick: async e => { e.target.disabled = true; try { const on = !(((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1); await Auth.setStaffTfa(on); toast(on ? '2-STEP TURNED ON' : '2-STEP TURNED OFF', 'ok'); draw(); } catch (x) { toast(x.message, 'bad'); e.target.disabled = false; } } }, (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'Turn off' : 'Turn on'))));
     if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
+    out.push(h('div', { class: 'sec-t' }, '// LOOK, ACCESSIBILITY & MORE'), ...hubSettingsNodes());
     out.push(h('div', { class: 'sec-t' }, '// AI ENGINE'));
     out.push(h('div', { class: 'tog' }, h('span', {}, 'Your own AI keys: ' + (OWNN ? OWNN + ' saved on this device only (1 main' + (OWNN > 1 ? ' + ' + (OWNN - 1) + ' backup' + (OWNN > 2 ? 's' : '') : '') + ')' : 'none on this device')), OWNN ? h('button', { class: 'btn red sm', onclick: async () => { if (await popup({ title: 'Remove keys', big: 'Remove all ' + OWNN + ' keys?', msg: 'They are only on this device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' })) { AI.removeLocal(); toast('KEYS REMOVED FROM THIS DEVICE', 'ok'); draw(); } } }, 'Remove all') : h('span', { class: 'chip bad' }, h('i'), 'NOT SET')));
     { const hasB = !!(CFG.GQ && CFG.GQ.length), down = hasB && !embOn(), sh = DB.ai && !DB.ai.del;
@@ -3242,6 +3243,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['10.7', 'Settings are now in both places: the top bar Settings has a new LOOK, ACCESSIBILITY and MORE section (light theme, reduce motion, colorblind colors, text size, language, volume, safe mode, install, profile card, devices), and Hub, Settings shows the same options with a button to open all settings.'],
   ['10.6', 'Speed: the main script is about 26 percent smaller (the How to use screenshots now load only when you open the guide), Hub presence updates use one request instead of two and tidy old entries, and the check interval is a little longer.'],
   ['10.5', 'Sky: the Photo button is now a single Photos button with a camera-and-album icon and a count of your pictures. The album loads small thumbnails (faster and lighter), tap a picture to enlarge it, and Esc closes the small windows. The Hub checks for new messages less often and with much less data.'],
   ['10.4', 'Sky photo captions: type words in the box in Photo mode and they are stamped onto the picture and shown under it in your album.'],
@@ -3574,6 +3576,16 @@ function hubStats() {
   return { mine, plays, likes, coms, myc, xp, lv, next, badges };
 }
 
+function hubSettingsNodes() {
+      const row = (l, el) => h('div', { class: 'tog' }, h('span', {}, l), el), chk = (k, cb) => h('input', { type: 'checkbox', checked: !!SET[k], onchange: e => { SET[k] = e.target.checked; applySettings(); hubApply(); cb && cb(); } });
+      const sel = (k, opts, def) => { const s = h('select', { onchange: e => { SET[k] = isNaN(+e.target.value) ? e.target.value : +e.target.value; applySettings(); hubApply(); } }, opts.map(([v, l]) => h('option', { value: v }, l))); s.value = String(SET[k] != null ? SET[k] : def); return s; };
+        return [
+        row('Light theme', chk('light')), row('Reduce motion (no glitch, no rain, no animation)', chk('reduce')), row('Colorblind-safe colors', chk('cb')), row('Text size', sel('ts', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Extra large']], 1)),
+        row('Language', sel('lang', [['en', 'English'], ['es', 'Español']], 'en')), row('Sound volume', h('input', { type: 'range', min: 0, max: 1, step: .05, value: SET.vol != null ? SET.vol : 1, oninput: e => { SET.vol = +e.target.value; SET.sound = SET.vol > 0; applySettings(); beep(880, .06); } })),
+        row('Safe mode (hide games rated 13+)', chk('safe', () => { try { UI.refresh(); } catch (e) {} })),
+        row('Install as an app', h('button', { class: 'btn sm lime', onclick: async () => { if (!window.__ggInstall) return toast('USE YOUR BROWSER MENU: ADD TO HOME SCREEN / INSTALL', ''); window.__ggInstall.prompt(); } }, 'Install')),
+        h('h4', {}, 'Profile card'), HubCardEditor(), h('h4', {}, 'Devices'), HubDevices()];
+}
 /* ---- the Hub window ---- */
 function openHub(start) {
   const m0 = me(); const mm = openModal({ title: 'HUB', wide: true, body: [] }); let tab = start || 'friends', timer = 0, dmWith = null;
@@ -3644,14 +3656,7 @@ function openHub(start) {
         ...s.mine.sort((a, b) => playsOf(b.id) - playsOf(a.id)).map(g => h('tr', {}, h('td', {}, g.ti), h('td', {}, playsOf(g.id)), h('td', {}, tally(g.id).up), h('td', {}, commentsOf(g.id).length)))));
     },
     set() {
-      const row = (l, el) => h('div', { class: 'tog' }, h('span', {}, l), el), chk = (k, cb) => h('input', { type: 'checkbox', checked: !!SET[k], onchange: e => { SET[k] = e.target.checked; applySettings(); hubApply(); cb && cb(); } });
-      const sel = (k, opts, def) => { const s = h('select', { onchange: e => { SET[k] = isNaN(+e.target.value) ? e.target.value : +e.target.value; applySettings(); hubApply(); } }, opts.map(([v, l]) => h('option', { value: v }, l))); s.value = String(SET[k] != null ? SET[k] : def); return s; };
-      pane.replaceChildren(
-        row('Light theme', chk('light')), row('Reduce motion (no glitch, no rain, no animation)', chk('reduce')), row('Colorblind-safe colors', chk('cb')), row('Text size', sel('ts', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Extra large']], 1)),
-        row('Language', sel('lang', [['en', 'English'], ['es', 'Español']], 'en')), row('Sound volume', h('input', { type: 'range', min: 0, max: 1, step: .05, value: SET.vol != null ? SET.vol : 1, oninput: e => { SET.vol = +e.target.value; SET.sound = SET.vol > 0; applySettings(); beep(880, .06); } })),
-        row('Safe mode (hide games rated 13+)', chk('safe', () => { try { UI.refresh(); } catch (e) {} })),
-        row('Install as an app', h('button', { class: 'btn sm lime', onclick: async () => { if (!window.__ggInstall) return toast('USE YOUR BROWSER MENU: ADD TO HOME SCREEN / INSTALL', ''); window.__ggInstall.prompt(); } }, 'Install')),
-        h('h4', {}, 'Profile card'), HubCardEditor(), h('h4', {}, 'Devices'), HubDevices());
+      pane.replaceChildren(...hubSettingsNodes(), h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn sm', onclick: () => { mm.close(); openSettings(); } }, '\u2699 Open all settings')));
     },
     async help() {
       if (need()) return; const isS = m0.staff, o = await HB.get('appeal').catch(() => null) || {};
