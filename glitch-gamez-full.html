@@ -2333,6 +2333,17 @@ const LANGKEYS = ['html', 'js', 'py', 'cpp'];
 /* HTML studio keeps HTML / CSS / JS in separate tabs and joins them into the single HTML file that gets published:
    <link href="style.css"> and <script src="game.js"> in the HTML tab are replaced by the CSS and JS tabs (they are appended if the tags are missing) */
 const isLocalRef = u => !/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(String(u).trim()) && !/^(?:data|blob|javascript):/i.test(String(u).trim());
+/* the opposite of assembleHtml: split one finished page into its HTML, CSS and JavaScript tabs so editing a game shows all three, not one long file */
+function splitHtmlDoc(doc) {
+  doc = String(doc || ''); let css = '', js = '', html = doc, cssAt = false, jsAt = false;
+  html = html.replace(/<style\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/style>/gi, (t, c) => { css += (css ? '\n\n' : '') + c.trim(); if (cssAt) return ''; cssAt = true; return '<link rel="stylesheet" href="style.css">'; });
+  const plain = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi; let safe = true, seenInline = false, extAfter = false;
+  for (const m of html.matchAll(plain)) { const at = m[1]; if (/\bsrc\s*=/i.test(at)) { if (seenInline) extAfter = true; } else if (!/\btype\s*=\s*["']?(?!text\/javascript|application\/javascript)/i.test(at) && m[2].trim()) { if (extAfter) safe = false; seenInline = true; } }
+  if (safe) html = html.replace(plain, (t, at, c) => { if (/\bsrc\s*=/i.test(at) || /\btype\s*=\s*["']?(?!text\/javascript|application\/javascript)/i.test(at) || !c.trim()) return t; js += (js ? '\n\n' : '') + c.trim().replace(/<\\\//g, '</'); if (jsAt) return ''; jsAt = true; return '<script src="script.js"><\/script>'; });
+  const f = { html: html.replace(/\n{3,}/g, '\n\n'), css, js };
+  try { const back = assembleHtml(f); if ((css && !back.includes(css.slice(0, 80))) || (js && !back.includes(js.slice(0, 80).replace(/<\//g, '<\\/')) && !back.includes(js.slice(0, 80)))) return { html: doc, css: '', js: '' }; } catch (e) { return { html: doc, css: '', js: '' }; }
+  return f;
+}
 function assembleHtml(f) {
   let html = f.html || '', css = f.css || '', js = f.js || '', usedCss = false, usedJs = false;
   const sc = s => s.replace(/<\/(script)/gi, '<\\/$1');
@@ -2482,11 +2493,11 @@ const Studio = {
     S.tagsIn = tagsIn;
     this.api = { S, ta, title, stat, setStat, setPv, pub, doneBtn, sync, sbar: $('#sbar', root) };
     window.addEventListener('message', this.onMsg = e => { if (S.pvFrame && e.source === S.pvFrame.contentWindow && e.data && e.data.gg === 'snapres') { S.snapDone && S.snapDone(e.data.d); } else if (S.pvFrame && e.source === S.pvFrame.contentWindow && e.data && e.data.gg === 'err') setStat('⚠ PREVIEW ERROR: ' + String(e.data.m).slice(0, 140), 'bad'); });
-    if (opts && opts.edit) { const g = opts.edit; title.value = g.ti; if (lang() === 'html') { S.files.html = g.c; ta.value = g.c; } else ta.value = g.c; setStat('EDITING // change the code, press DONE to re-scan, then Update', '');
+    if (opts && opts.edit) { const g = opts.edit; title.value = g.ti; if (lang() === 'html') { S.files = splitHtmlDoc(g.c); ta.value = S.files.html; } else ta.value = g.c; setStat('EDITING // change the code, press DONE to re-scan, then Update', '');
       if (mode === 'ai' && Array.isArray(g.ph) && g.ph.length) { S.hist = g.ph.slice(); if (chatlog) { chatlog.replaceChildren(); say('Welcome back! 👋 Here\'s everything we talked about on this game before:', 'bot'); g.ph.forEach(m => say(m.content, m.role === 'user' ? 'me' : 'bot')); } }
       { const ec = me() && Store.get(edKey(g.id), null);
         if (ec && ec.u === me().key && mode === 'ai' && chatlog) {
-          if (lang() === 'html') { S.files.html = ec.c; } ta.value = String(ec.c || '').slice(0, CFG.MAXCODE + 1000); title.value = String(ec.ti || g.ti).slice(0, CFG.MAXTITLE); S.hist = Array.isArray(ec.hist) ? ec.hist.slice() : [];
+          if (lang() === 'html') { S.files = splitHtmlDoc(String(ec.c || '').slice(0, CFG.MAXCODE + 1000)); } ta.value = lang() === 'html' ? S.files.html : String(ec.c || '').slice(0, CFG.MAXCODE + 1000); title.value = String(ec.ti || g.ti).slice(0, CFG.MAXTITLE); S.hist = Array.isArray(ec.hist) ? ec.hist.slice() : [];
           chatlog.replaceChildren(); const w = say('Welcome back! \u{1F44B} I kept your unfinished edit (' + timeAgo(ec.t) + '). Your chat and code are right where you left them, so just keep going.', 'bot');
           S.hist.forEach(m => say(m.content, m.role === 'user' ? 'me' : 'bot'));
           chatlog.append(h('button', { class: 'btn sm red', type: 'button', id: 'edDiscard', onclick: () => { edDrop(g.id); Studio.close(); toast('SAVED EDIT DISCARDED', 'ok'); setTimeout(() => Studio.openEdit(g.id), 50); } }, 'Discard it and start over from the published game'));
@@ -3666,6 +3677,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['12.7', 'Editing an HTML game now splits it into the HTML, CSS and JS tabs (it used to put everything in the HTML tab). Works offline too, since it all happens on your device.'],
   ['12.6', 'Editing a game now opens it the way it was made: a game you coded yourself opens in that language\u2019s code editor, a game made with AI opens in the AI chat. Hand-coded games also have an Edit with AI help button.'],
   ['12.5', 'No age popup again. A small bar at the bottom has one Verify my age button, which runs the AgeVerif check. If you cancel it or it does not pass, you are asked for an age from 3 to 17. The bar can be hidden with the X.'],
   ['12.4', 'Entering your age is now 3 to 17. Anyone 18 or older proves it with the AgeVerif check.'],
