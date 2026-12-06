@@ -2771,8 +2771,9 @@ const Chat = {
       if (!guard()) return; if (now() - this.lastSend < (acct() ? 1500 : 3000)) return toast('SLOW DOWN A LITTLE', 'bad');
       openGifPicker(g => { if (!guard()) return; this.lastSend = now(); post({ u: myName(), m: '\u{1F5BC} GIF: ' + g.title.replace(/\s*GIF\s*$/i, '').slice(0, 60), t: now(), gif: { id: g.id, url: g.url, w: g.w, h: g.h, t: g.title } }); });
     };
-    const fileIn = h('input', { type: 'file', class: 'hide', accept: '.mp4,.mov,.mp3,.ogg,.pdf,.png,.jpg,.jpeg,.webp,.txt,.html,.js,.css,.py,.cpp,.cc,.cxx,.c,.h,.hpp,.exe', onchange: async e => {
-      const f = e.target.files[0]; e.target.value = ''; if (!f || !guard()) return;
+    const fileIn = h('input', { type: 'file', class: 'hide', accept: '.mp4,.mov,.mp3,.ogg,.pdf,.png,.jpg,.jpeg,.webp,.txt,.html,.js,.css,.py,.cpp,.cc,.cxx,.c,.h,.hpp,.exe', onchange: e => { const f = e.target.files[0]; e.target.value = ''; shareFile(f); } });
+    const shareFile = async f => {
+      if (!f || !guard()) return;
       if (now() - this.lastFile < 5000) return toast('WAIT A FEW SECONDS BETWEEN FILES', 'bad'); this.lastFile = now();
       sysLine('Scanning ' + f.name + ' ...');
       let r; try { r = await scanFile(f, t => sysLine(t)); } catch (x) { r = { ok: false, note: 'The scan failed: ' + x.message }; }
@@ -2784,7 +2785,17 @@ const Chat = {
         if (!rr.ok) throw new Error('HTTP ' + rr.status); const j = await rr.json(); const url = j.attachment && j.attachment.url; if (!url) throw new Error('no link');
         await post({ u: myName(), m: '\u{1F4CE} ' + nm, t: now(), f: { n: nm, z: f.size, url, s: r.level === 'clean' ? 'clean' : 'basic' } });
       } catch (x) { sysLine('\u26D4 Upload failed (' + x.message + ').', true); }
-    } });
+    };
+    /* paste a picture (Ctrl+V / long-press Paste) into the chat: shows a preview, then it goes through the same scans as any file */
+    const onPaste = e => {
+      const w = this.modal; if (!w || !w.el.isConnected) { document.removeEventListener('paste', onPaste); return; }
+      const it = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.kind === 'file' && /^image\//.test(i.type)); if (!it) return;
+      const f0 = it.getAsFile(); if (!f0) return; e.preventDefault();
+      const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[f0.type]; if (!ext) return toast('ONLY PNG, JPG OR WEBP PICTURES CAN BE PASTED', 'bad');
+      const f = new File([f0], 'pasted-' + now().toString(36) + '.' + ext, { type: f0.type }), url = URL.createObjectURL(f);
+      const pm = openModal({ title: 'Send this picture?', body: [h('img', { src: url, alt: 'Pasted picture', style: 'max-width:100%;max-height:50vh;display:block;margin:0 auto;border:1px solid var(--line)' }), h('p', { class: 'hint', style: 'text-align:center' }, 'It is scanned first, like any file.'),
+        h('div', { class: 'row', style: 'justify-content:center;gap:8px' }, h('button', { class: 'btn lime', id: 'pasteSend', onclick: () => { pm.close(); URL.revokeObjectURL(url); shareFile(f); } }, 'Send'), h('button', { class: 'btn ghost', onclick: () => { pm.close(); URL.revokeObjectURL(url); } }, 'Cancel'))] });
+    };
     const add = m => {
       if (this.seen.has(m.id)) return; this.seen.add(m.id); if (this.seen.size > 2000) this.seen.delete(this.seen.values().next().value);
       if (m.clear) { this.applyClear(m.clear, box, sysLine, true); return; }
@@ -2831,7 +2842,7 @@ const Chat = {
       if (bn) { st.className = 'chip bad'; st.lastChild.textContent = 'BANNED'; }
       inp.disabled = send.disabled = !this.online || !!bn; inp.placeholder = bn ? 'You are banned ' + banLeft(bn) : 'Message as ' + myName() + '...';
     }, refresh: () => { [...box.children].forEach(el => { el.hidden = hiddenByBan(el.dataset.u, +el.dataset.t) || (!!el.dataset.u && isMuted(el.dataset.u) && !isMine(el.dataset.u)); }); box.querySelectorAll('.gifw').forEach(e => { e.hidden = modOff('giphy'); }); const gb = $('#shGif'); if (gb) { gb.disabled = modOff('giphy'); gb.title = modOff('giphy') ? 'GIFs are shut down by staff' : ''; } this.win && this.win.status(); } };
-    this.modal = m; pti = setInterval(() => { if (!document.hidden) Presence.tick(); }, 30000); setTimeout(() => Presence.tick(), 4000); this.mkEs = () => {
+    this.modal = m; document.addEventListener('paste', onPaste); pti = setInterval(() => { if (!document.hidden) Presence.tick(); }, 30000); setTimeout(() => Presence.tick(), 4000); this.mkEs = () => {
       this.es.forEach(e => e.close()); this.es = []; const fbs = this.fbSlots();
       if (fbs.length) {
         const roots = this.fbRoots(), since = pushId(now() - CHAT_KEEP).slice(0, 8);
@@ -3705,6 +3716,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.2', 'You can now paste pictures into chat (Ctrl+V, or Paste on a phone). A preview asks Send or Cancel, then the picture goes through the same scans as any file.'],
   ['13.1', 'System panel: a new VirusTotal row shows whether the chat file scanner is up and has its key (status only, no shutdown). The Safety Scan key is now called the Chat Moderation key.'],
   ['13.0', 'File scanning with VirusTotal: files shared in chat are now checked against 70+ antivirus engines through our own scan server. Only a file fingerprint is sent (never pictures, videos, PDFs or text). Unknown programs are uploaded to be scanned. If the scan server is down, the older checks still run.'],
   ['12.9', 'k-ID was removed. AgeVerif is the only adult age check.'],
@@ -3816,7 +3828,7 @@ const HOWTO = [
   ['The AI engine and your own keys', ['GLITCH-BOT, recommendations, abilities and the safety scans run on Groq with OpenAI\'s GPT-OSS-120B (pictures are checked with a vision model). It works out of the box, with no key needed.', 'You can use your own AI instead. Open Hub, then Settings, and find AI engine, paste a key (one per line, up to 100,000) and press Check & add keys. It works with Groq, OpenAI/ChatGPT, Google Gemini, Claude, Grok, Mistral, DeepSeek, OpenRouter, Together AI, Cerebras and Fireworks: the site finds out which service a key belongs to. The first key is the main one and the rest are backups, used when one is rate limited or rejected. Keys stay on your device, sealed.', 'Get a free key: Groq (console.groq.com/keys), Google AI Studio (aistudio.google.com/apikey), OpenRouter (openrouter.ai/keys), Mistral (console.mistral.ai), Cerebras (cloud.cerebras.ai), OpenAI (platform.openai.com/api-keys), Anthropic (console.anthropic.com), xAI (console.x.ai), DeepSeek (platform.deepseek.com), Together (api.together.ai), Fireworks (fireworks.ai). Free plans have limits and some services need a card or credit.'], ['keys', 'Hub > Settings > AI engine: paste your keys and press Check & add keys.']],
   ['Choose the model for a service', ['Right after you add a key, a window asks which model that service should use. Pick one from the list, or leave Best available to let the site choose. You can add a key again later to change it. Your choice is remembered on this device and used first for GLITCH-BOT and your other AI jobs; the safety scans always use their own checked models.'], ['model', 'After adding a key you pick the model for that service.']],
   ['Accounts, guests and Google', ['You never have to log in: without an account you play as a guest (Guest_ and 6 characters) and everything works on this device. Press Login for a permanent account with a username and password, or sign in with Google.', 'Turn on 2-step verification in Hub, Settings under Account tools: sign-ins then ask for a 6-digit code we email you. Tick trust this device to skip the code for 30 days.', 'Emails are sent on a free plan with a monthly limit. If the limit is used up, signing up with an email is paused and 2-step codes are skipped (so nobody gets locked out) until it resets; Google sign up and sign in keep working.'], ['login', 'Login: Google on top, username and password below. Or just keep playing as a guest.']],
-  ['Chat', ['Press Chat in the top bar. Guests are called Guest, Guest 1, Guest 2 and so on in the order they joined. Use MUTE next to a message to hide a person on your device, and REPORT to tell staff about a message. Pictures, videos and files are checked before they are sent.']],
+  ['Chat', ['Press Chat in the top bar. You can paste a picture with Ctrl+V (or Paste on a phone) and send it after a preview. Guests are called Guest, Guest 1, Guest 2 and so on in the order they joined. Use MUTE next to a message to hide a person on your device, and REPORT to tell staff about a message. Pictures, videos and files are checked before they are sent.']],
   ['Notifications, search and tags', ['The bell shows likes on your games, comments, mentions and new followers. Type a name in the search box to find games and profiles. Click a #tag to see every game with it; the link in the address bar can be shared.'], ['bell', 'The bell shows likes, replies and new followers.']],
   ['Sky: The Rise of the Glitch', ['Press Sky Game. Move with W A S D, hold Space to jump and fly (your stars are your energy). On a phone use the joystick and buttons. Collect red candles, free lights and visit the seven worlds. Keys can be changed in Sky Settings.', 'Settings in Sky also has Invite a friend (a link that drops them next to you), Respawn, graphics quality and Download progress. The Board button shows the top players for candles and longest time in the air. Guest progress stays on the device.'], ['sky', 'Sky: fly through the worlds, collect candles and winged lights.']],
   ['Hub: friends and messages', ['Press Hub in the top bar. FRIENDS: you can only add people who are on the same internet (Wi-Fi) as you, for safety; only a scrambled network fingerprint is used, never your address. People nearby show up in the list; press Add, and they accept to become friends. Friends show as online, can open Sky and fly straight to you, and you can message them in MESSAGES (messages go through the safety filter).'], ['hubfr', 'Hub > Friends: people on your internet, friend requests and your friends.']],
