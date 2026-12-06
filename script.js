@@ -3196,7 +3196,9 @@ const MODS = [
   { id: 'gm1', name: 'SAFETY SCAN KEY', sub: 'GPT-OSS-120B on Groq // chat, pictures, files, games // no switch of its own, stops only with the emergency shutdown', kind: 'key', locked: true },
   { id: 'gm2', name: 'SAFETY SCAN BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup // no switch of its own', kind: 'key', locked: true },
   { id: 'ga1', name: 'AI ABILITIES KEY', sub: 'GPT-OSS-120B on Groq // ability AI', kind: 'key' },
-  { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' }
+  { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
+  { id: 'ageverif', name: 'AGEVERIF (ADULT CHECK)', sub: 'age verification for adults // status only, no switch', kind: 'av', statusOnly: true },
+  { id: 'kid', name: 'K-ID (AGE CHECK)', sub: 'k-ID Kai // status only, no switch', kind: 'kid', statusOnly: true }
 ];
 /* speed -> health 0..100: fast = full bar, slow = half, barely answering = almost empty, no answer = empty */
 const PTS = [[250, 100], [1000, 78], [2500, 52], [5000, 28], [9000, 8]];
@@ -3221,7 +3223,15 @@ async function timed(url, opt, tries = 2) {
   ms.sort((a, b) => a - b); const med = ms[Math.floor(ms.length / 2)];
   return { score: latScore(med), ms: med };
 }
+/* a plain reachability ping for a service we only load a script or call from the browser (no answer body is read) */
+async function pingOnly(url) {
+  const t0 = performance.now();
+  try { await fetchT(url, { mode: 'no-cors', cache: 'no-store' }, 9000); } catch (e) { return { score: 0, note: 'NO ANSWER' }; }
+  const dt = Math.round(performance.now() - t0); return { score: latScore(dt), ms: dt };
+}
 async function probeMod(m) {
+  if (m.kind === 'av') { if (!CFG.AV) return { na: 'NOT SET UP YET' }; return pingOnly('https://www.ageverif.com/checker.js?key=' + encodeURIComponent(CFG.AV) + '&nostart'); }
+  if (m.kind === 'kid') { if (!CFG.KID) return { na: 'NOT SET UP YET' }; return pingOnly((/^kgp_live_/.test(CFG.KID) ? 'https://kai-api.k-id.com' : 'https://kai-api.test.k-id.com') + '/'); }
   if (m.kind === 'srv') {
     const url = Sync.urls()[m.i]; if (!url) return { na: 'NOT CONFIGURED' };
     const r = await timed(Sync.revUrl(url) || url, { cache: 'no-store', headers: { Accept: 'application/json' } });
@@ -3268,7 +3278,7 @@ function openSystemStatus() {
       const off = modOff(md.id), r = res[md.id], sc = off ? 0 : r && !r.na ? r.score : 0, hasData = off || r;
       const label = off ? 'SHUT DOWN' : !r ? 'CHECKING...' : r.na ? r.na : healthWord(r.score) + (r.ms != null ? ' // ' + r.ms + ' ms' : '') + (r.note && r.score ? ' // ' + r.note : r.note ? ' // ' + r.note : '');
       const bar = h('div', { class: 'hbar', role: 'img', 'aria-label': md.name + ': ' + label }, h('i', { style: 'width:' + (hasData && !(r && r.na && !off) ? sc : 0) + '%;background:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) + ';color:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) }));
-      const btn = md.locked ? (off ? h('span', { class: 'chip bad' }, h('i'), 'STOPPED BY EMERGENCY') : h('span', { class: 'chip ok' }, h('i'), 'ALWAYS ON')) : off ? h('button', { class: 'btn lime sm', 'data-mod': md.id, onclick: () => { setMods([md.id], false); draw(); probeAll([md]); } }, '▲ STARTUP MODULE')
+      const btn = md.statusOnly ? h('span', { class: 'chip' }, h('i'), 'STATUS ONLY') : md.locked ? (off ? h('span', { class: 'chip bad' }, h('i'), 'STOPPED BY EMERGENCY') : h('span', { class: 'chip ok' }, h('i'), 'ALWAYS ON')) : off ? h('button', { class: 'btn lime sm', 'data-mod': md.id, onclick: () => { setMods([md.id], false); draw(); probeAll([md]); } }, '▲ STARTUP MODULE')
         : h('button', { class: 'btn amb sm', 'data-mod': md.id, onclick: () => { setMods([md.id], true); draw(); } }, '▼ SHUTDOWN MODULE');
       return h('div', { class: 'hrow', 'data-id': md.id }, h('div', { class: 'hname' }, h('b', {}, md.name), h('small', {}, md.kind === 'chat' ? (md.i ? 'ntfy.sh // backup topic' : 'ntfy.sh // main topic') : md.sub)), h('div', { class: 'hmid' }, bar, h('span', { class: 'hlab' }, label)), btn);
     });
@@ -3283,6 +3293,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['12.8', 'System panel: new AgeVerif and k-ID rows show whether the age checks are reachable. They are status only, with no shutdown button (they are not touched by the emergency shutdown either).'],
   ['12.7', 'Editing an HTML game now splits it into the HTML, CSS and JS tabs (it used to put everything in the HTML tab). Works offline too, since it all happens on your device.'],
   ['12.6', 'Editing a game now opens it the way it was made: a game you coded yourself opens in that language\u2019s code editor, a game made with AI opens in the AI chat. Hand-coded games also have an Edit with AI help button.'],
   ['12.5', 'No age popup again. A small bar at the bottom has one Verify my age button, which runs the AgeVerif check. If you cancel it or it does not pass, you are asked for an age from 3 to 17. The bar can be hidden with the X.'],
