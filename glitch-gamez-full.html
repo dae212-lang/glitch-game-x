@@ -1703,7 +1703,7 @@ function avVerify() {
     const run = () => {
       show('A secure window opened. Pick a method there (selfie age estimate, card, ID wallet...) and finish it. This window updates by itself.', [h('button', { class: 'btn ghost', onclick: () => { try { window.ageverif.clear(); } catch (e) {} under(); } }, 'Cancel')]);
       let p; try { p = window.ageverif.start({ forceVerification: true, closable: true, hidden: true, target: 'popup' }); } catch (e) { return fail('We could not start the check.'); }
-      p.then(r => { if (m.closed) return; const v = r && r.verification; if (r && r.verified && v && v.ageThreshold >= 18) { apply(); show('✅ Verified. The age filters are off.', [h('button', { class: 'btn lime', onclick: () => m.close() }, 'Great')]); toast('VERIFIED BY AGEVERIF // NO AGE FILTERS', 'ok'); } else fail('The check was not completed, so nothing changed.'); }, () => { if (!m.closed) fail('The check window was closed before it finished.'); });
+      p.then(r => { if (m.closed) return; const v = r && r.verification; if (r && r.verified && v && v.ageThreshold >= 18) { apply(); if (typeof AdultSync !== 'undefined') AdultSync.save(); show('✅ Verified. The age filters are off.', [h('button', { class: 'btn lime', onclick: () => m.close() }, 'Great')]); toast('VERIFIED BY AGEVERIF // NO AGE FILTERS', 'ok'); } else fail('The check was not completed, so nothing changed.'); }, () => { if (!m.closed) fail('The check window was closed before it finished.'); });
     };
     const fail = t => show(t, [h('button', { class: 'btn lime', onclick: begin }, 'Try again'), h('button', { class: 'btn ghost', onclick: under }, 'Enter my age instead')]);
     if (window.ageverif && window.ageverif.start) return run();
@@ -2775,8 +2775,9 @@ const Chat = {
     const shareFile = async f => {
       if (!f || !guard()) return;
       if (now() - this.lastFile < 5000) return toast('WAIT A FEW SECONDS BETWEEN FILES', 'bad'); this.lastFile = now();
-      let r; try { r = await scanFile(f); } catch (x) { r = { ok: false, note: 'The scan failed: ' + x.message }; }
-      if (!r.ok) return sysLine('\u26D4 ' + f.name + ' was NOT shared. ' + r.note, true);
+      const wait = h('div', { class: 'think', 'aria-label': 'Checking the file' }, h('i'), h('i'), h('i')); box.append(wait); box.scrollTop = 1e9;
+      let r; try { r = await scanFile(f); } catch (x) { r = { ok: false, note: 'The scan failed: ' + x.message }; } finally { wait.remove(); }
+      if (!r.ok) { logBlock(myName(), f.name, r.note); return sysLine('\u26D4 ' + f.name + ' was NOT shared. ' + r.note, true); }
       try {
         const nm = f.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-50);
         const rr = await fetchT(CFG.CHAT.URL + '/' + CFG.CHAT.TOPIC + '-files', { method: 'PUT', headers: { Filename: nm }, body: f }, 120000);
@@ -2840,7 +2841,7 @@ const Chat = {
       if (bn) { st.className = 'chip bad'; st.lastChild.textContent = 'BANNED'; }
       inp.disabled = send.disabled = !this.online || !!bn; inp.placeholder = bn ? 'You are banned ' + banLeft(bn) : 'Message as ' + myName() + '...';
     }, refresh: () => { [...box.children].forEach(el => { el.hidden = hiddenByBan(el.dataset.u, +el.dataset.t) || (!!el.dataset.u && isMuted(el.dataset.u) && !isMine(el.dataset.u)); }); box.querySelectorAll('.gifw').forEach(e => { e.hidden = modOff('giphy'); }); const gb = $('#shGif'); if (gb) { gb.disabled = modOff('giphy'); gb.title = modOff('giphy') ? 'GIFs are shut down by staff' : ''; } this.win && this.win.status(); } };
-    this.modal = m; document.addEventListener('paste', onPaste); pti = setInterval(() => { if (!document.hidden) Presence.tick(); }, 30000); setTimeout(() => Presence.tick(), 4000); this.mkEs = () => {
+    this.modal = m; document.addEventListener('paste', onPaste); m.el.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); }); m.el.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return; e.preventDefault(); shareFile(f); }); pti = setInterval(() => { if (!document.hidden) Presence.tick(); }, 30000); setTimeout(() => Presence.tick(), 4000); this.mkEs = () => {
       this.es.forEach(e => e.close()); this.es = []; const fbs = this.fbSlots();
       if (fbs.length) {
         const roots = this.fbRoots(), since = pushId(now() - CHAT_KEEP).slice(0, 8);
@@ -3703,7 +3704,7 @@ function openSystemStatus() {
         : h('button', { class: 'btn amb sm', 'data-mod': md.id, onclick: () => { setMods([md.id], true); draw(); } }, '▼ SHUTDOWN MODULE');
       return h('div', { class: 'hrow', 'data-id': md.id }, h('div', { class: 'hname' }, h('b', {}, md.name), h('small', {}, md.kind === 'chat' ? (md.i ? 'ntfy.sh // backup topic' : 'ntfy.sh // main topic') : md.sub)), h('div', { class: 'hmid' }, bar, h('span', { class: 'hlab' }, label)), btn);
     });
-    m.setBody([h('div', { class: 'hhead' }, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
+    m.setBody([h('div', { class: 'hhead' }, full ? h('button', { class: 'btn sm', id: 'blkBtn', onclick: () => openBlockedLog() }, '\u{1F4DC} Blocked files') : null, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
   };
   const probeAll = async (list, auto) => {
     const g = ++gen; list = list || MS.filter(x => !modOff(x.id) && !(auto && x.kind === 'giphy' && res[x.id]));
@@ -3714,6 +3715,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.4', 'Several additions: the scan server now limits each visitor so nobody can use up the VirusTotal quota; staff get a Blocked files list in the System panel (who, what kind, when, never the file); an adult check passed while logged in is remembered on the account and carries to other devices; chat shows a small spinner while a file is checked; you can drag a file onto the chat window.'],
   ['13.3', 'Chat file scanning is now silent: you only see a message if a file is blocked (virus, disguised program, bad content) or the upload fails.'],
   ['13.2', 'You can now paste pictures into chat (Ctrl+V, or Paste on a phone). A preview asks Send or Cancel, then the picture goes through the same scans as any file.'],
   ['13.1', 'System panel: a new VirusTotal row shows whether the chat file scanner is up and has its key (status only, no shutdown). The Safety Scan key is now called the Chat Moderation key.'],
@@ -3978,7 +3980,7 @@ const Hub = {
   },
   /* presence: who is online and who shares my network (a hash of the public address, never the address itself) */
   async beat() {
-    const m = me(); if (!HB.on || !m || document.hidden) return;
+    const m = me(); if (!HB.on || !m || document.hidden) return; AdultSync.check();
     const h0 = await this.netHash(), t = now(), k = hsafe(m.key);
     const ch = { ['on/' + k]: { t, n: m.name, h: h0 || '' } }; if (h0) ch['net/' + h0 + '/' + k] = { t, n: m.name };
     try { const r = await fetchT(HB_BASE + '.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ch) }, 9000); if (!r.ok) throw new Error('HTTP ' + r.status); } catch (e) { try { await HB.put('on/' + k, ch['on/' + k]); if (h0) await HB.put('net/' + h0 + '/' + k, ch['net/' + h0 + '/' + k]); } catch (x) {} }
@@ -4259,6 +4261,28 @@ const GuestBk = (() => {
   return { restore, save, start() { restore().then(() => save()); setInterval(() => { if (!document.hidden) save(); }, 60000); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); }); } };
 })();
 window.__gb = GuestBk;
+/* ---- blocked-file log for staff: who, what kind of block, when (never the file itself) ---- */
+function logBlock(user, name, note) {
+  try {
+    if (!HB.on) return; const n = String(note || ''), c = /virus|antivirus|malware|VirusTotal|suspicious|malicious/i.test(n) ? 'virus' : /explicit|sexual|nud/i.test(n) ? 'explicit' : /disguis|match/i.test(n) ? 'disguised' : /unavailable|failed/i.test(n) ? 'scan down' : 'other';
+    HB.put('blocked/' + pushId(now()), { t: now(), u: String(user || '').slice(0, 24), c, x: (String(name).match(/\.([A-Za-z0-9]{1,6})$/) || [])[1] || '', n: n.slice(0, 90) });
+  } catch (e) {}
+}
+async function openBlockedLog() {
+  const m = openModal({ title: 'Blocked files', wide: true, body: [h('p', { class: 'hint' }, 'Loading...')] });
+  let o = null; try { o = await HB.get('blocked', 'orderBy=%22%24key%22&limitToLast=80'); } catch (e) {}
+  const rows = Object.values(o || {}).sort((a, b) => b.t - a.t);
+  m.setBody([h('p', { class: 'hint' }, 'The last blocked files in chat: who tried, what kind of block, and when. The files themselves are never stored.'), rows.length ? h('div', {}, rows.map(r => h('div', { class: 'tog' }, h('span', {}, h('b', {}, '@' + r.u), ' // ' + r.c.toUpperCase() + (r.x ? ' (.' + r.x + ')' : '') + ' // ' + r.n), h('span', { class: 'hint' }, timeAgo(r.t))))) : h('p', { class: 'hint' }, 'Nothing has been blocked recently.')]);
+}
+/* ---- an adult check passed on one device is remembered on the account, so it carries to other devices (an adult flag only, nothing personal) ---- */
+const AdultSync = {
+  done: '',
+  async save() { const m = acct(); if (!m || !HB.on) return; try { await HB.put('adult/' + hsafe(m.key), { t: now() }); } catch (e) {} },
+  async check() {
+    const m = acct(); if (!m || !HB.on || isAdult() || this.done === m.key) return; this.done = m.key;
+    try { const v = await HB.get('adult/' + hsafe(m.key)); if (v && v.t) { AGE = 22; Store.set('gg.age', 22); Store.set('gg.vf', 1); AGESIG = 99; renderGames(); renderRecs(true); toast('ADULT CHECK RESTORED FROM YOUR ACCOUNT', 'ok'); } } catch (e) { this.done = ''; }
+  }
+};
 function hubBoot() {
   hubApply(); setTimeout(() => GuestBk.start(), 1500);
   const b = $('#hubBtn'); if (b) b.addEventListener('click', () => openHub());
