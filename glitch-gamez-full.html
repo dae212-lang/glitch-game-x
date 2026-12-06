@@ -2775,10 +2775,8 @@ const Chat = {
     const shareFile = async f => {
       if (!f || !guard()) return;
       if (now() - this.lastFile < 5000) return toast('WAIT A FEW SECONDS BETWEEN FILES', 'bad'); this.lastFile = now();
-      sysLine('Scanning ' + f.name + ' ...');
-      let r; try { r = await scanFile(f, t => sysLine(t)); } catch (x) { r = { ok: false, note: 'The scan failed: ' + x.message }; }
+      let r; try { r = await scanFile(f); } catch (x) { r = { ok: false, note: 'The scan failed: ' + x.message }; }
       if (!r.ok) return sysLine('\u26D4 ' + f.name + ' was NOT shared. ' + r.note, true);
-      sysLine('\u2714 ' + r.note + '. Uploading...');
       try {
         const nm = f.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-50);
         const rr = await fetchT(CFG.CHAT.URL + '/' + CFG.CHAT.TOPIC + '-files', { method: 'PUT', headers: { Filename: nm }, body: f }, 120000);
@@ -3716,6 +3714,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.3', 'Chat file scanning is now silent: you only see a message if a file is blocked (virus, disguised program, bad content) or the upload fails.'],
   ['13.2', 'You can now paste pictures into chat (Ctrl+V, or Paste on a phone). A preview asks Send or Cancel, then the picture goes through the same scans as any file.'],
   ['13.1', 'System panel: a new VirusTotal row shows whether the chat file scanner is up and has its key (status only, no shutdown). The Safety Scan key is now called the Chat Moderation key.'],
   ['13.0', 'File scanning with VirusTotal: files shared in chat are now checked against 70+ antivirus engines through our own scan server. Only a file fingerprint is sent (never pictures, videos, PDFs or text). Unknown programs are uploaded to be scanned. If the scan server is down, the older checks still run.'],
