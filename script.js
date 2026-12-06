@@ -402,8 +402,14 @@ function fail() { if (++Lock.n >= 5) { Lock.until = now() + 30000; Lock.n = 0; }
 let SESS = Store.get('gg.sess', null);
 const isStaff = () => !!(SESS && SESS.t === 'staff');
 /* Everyone has an identity. With no account you are a guest: Guest_ + 6 characters of this device's id (stable on this device). */
+function devId() {
+  let dv = Store.get('gg.dev', null);
+  if (!/^[0-9a-f]{12}$/.test(dv || '')) { try { const c = (document.cookie.match(/(?:^|; )gg_dev=([0-9a-f]{12})/) || [])[1]; if (c) dv = c; } catch (e) {} if (!/^[0-9a-f]{12}$/.test(dv || '')) dv = hex(rnd(6)); Store.set('gg.dev', dv); }
+  try { if (document.cookie.indexOf('gg_dev=' + dv) < 0) document.cookie = 'gg_dev=' + dv + ';max-age=63072000;path=/;SameSite=Lax'; } catch (e) {}   /* a second copy survives clearing site storage */
+  return dv;
+}
 function guestMe() {
-  let dv = Store.get('gg.dev', null); if (!/^[0-9a-f]{12}$/.test(dv || '')) { dv = hex(rnd(6)); Store.set('gg.dev', dv); }
+  const dv = devId();
   const n = 'Guest_' + dv.slice(0, 6); return { name: n, key: ukey(n), staff: false, guest: true, t: null };
 }
 const me = () => SESS ? { name: SESS.n, key: ukey(SESS.n), staff: SESS.t === 'staff', t: SESS.t === 'user' && DB.users[ukey(SESS.n)] ? DB.users[ukey(SESS.n)].t : null } : guestMe();
@@ -656,7 +662,8 @@ let AGE = Store.get('gg.age', null); const RATE = Store.get('gg.rate', {});
 const ratingOf = g => g.ma != null ? g.ma : (RATE[g.id] != null ? RATE[g.id] : null);
 /* 22 and up: the age filters (game age locks, swear-word masking) do not apply. Safety checks that protect other people stay on: malware and sexual/grooming scans, and masking of phone numbers and addresses. */
 const isAdult = () => (typeof isStaff === 'function' && isStaff()) || (AGE != null && AGE >= 22 && Store.get('gg.vf', 0) === 1);   /* staff accounts: age limits never apply */   /* 22+ only counts after passing the adult verification */
-const blockedFor = g => (!isStaff() && !isAdult() && AGE != null && ratingOf(g) != null && ratingOf(g) > AGE) || (!isStaff() && typeof SET !== 'undefined' && !!SET.safe && ratingOf(g) != null && ratingOf(g) >= 13);
+const effAge = () => AGE != null ? AGE : 13;   /* no age given yet: the filters of a 13 year old apply until you pick your age (no popup) */
+const blockedFor = g => (!isStaff() && !isAdult() && ratingOf(g) != null && ratingOf(g) > effAge()) || (!isStaff() && typeof SET !== 'undefined' && !!SET.safe && ratingOf(g) != null && ratingOf(g) >= 13);
 /* the System panel (module switches, emergency shutdown) belongs to one staff account only: SW */
 /* SW-level staff are recognised by scrambled id, so their names are not readable in the page */
 const isGH = () => { const m = me(); return !!(m && m.staff && (CFG.GH || []).includes(staffId(m.name))); }; /* GIPHY admin: may only use the GIPHY row of the System panel */
@@ -966,7 +973,7 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
       h('div', { class: 'sec-t' }, '// ACCOUNT'),
       h('div', { class: 'tog' }, h('span', {}, acct() ? 'Signed in' + (acct().staff ? ' as STAFF' : '') + emailBadge(acct()) : 'Playing as guest ' + me().name + ' (your progress stays on this device)'), acct() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
     ];
-    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set' : AGE + ' // filters active') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : h('button', { class: 'btn sm', id: 'vfBtn', onclick: () => { m.close(); ageGate(); } }, 'Verify 22+'), h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
+    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : h('button', { class: 'btn sm', id: 'vfBtn', onclick: () => { m.close(); ageGate(); } }, 'Verify 22+'), h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
     if (acct() && acct().staff && (Store.get('gg.staff', null) || {}).g && CFG.EMAILJS) out.push(h('div', { class: 'sec-t' }, '// STAFF 2-STEP'), h('div', { class: 'tog' }, h('span', {}, 'Emailed code when you sign in with Google: ' + (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'ON' : 'OFF')), h('button', { class: 'btn sm', id: 'stfTfaBtn', onclick: async e => { e.target.disabled = true; try { const on = !(((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1); await Auth.setStaffTfa(on); toast(on ? '2-STEP TURNED ON' : '2-STEP TURNED OFF', 'ok'); draw(); } catch (x) { toast(x.message, 'bad'); e.target.disabled = false; } } }, (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'Turn off' : 'Turn on'))));
     if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
@@ -1314,6 +1321,17 @@ const VQ = [
 const VNEED = 4, VASK = 5;
 function vfLock() { const f = Store.get('gg.vfl', { n: 0, until: 0 }); return { n: f.n || 0, left: Math.max(0, (f.until || 0) - Date.now()) }; }
 function vfFail() { const f = vfLock(); const n = f.n + 1; Store.set('gg.vfl', { n, until: Date.now() + (n === 1 ? 10 * 60e3 : n === 2 ? 3600e3 : 24 * 3600e3) }); }
+/* a slim, skippable bar instead of a blocking popup. Until an age is chosen the filters of a 13 year old apply. */
+function ageBar() {
+  if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
+  const set = v => { AGE = v; Store.set('gg.age', v); Store.set('gg.vf', 0); bar.remove(); renderGames(); rateUnrated(); renderRecs(true); toast('AGE SET: ' + v + ' // FILTER ACTIVE', 'ok'); };
+  const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:12px' },
+    h('span', {}, 'Your age sets which games show up:'),
+    h('button', { class: 'btn sm', onclick: () => set(10) }, 'Under 13'), h('button', { class: 'btn sm', onclick: () => set(15) }, '13-17'), h('button', { class: 'btn sm', onclick: () => set(18) }, '18-21'),
+    h('button', { class: 'btn sm', id: 'vfStart', onclick: () => { bar.remove(); ageGate(); } }, '22+ verify'),
+    h('button', { class: 'btn sm ghost', title: 'Ask me later', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
+  document.body.append(bar);
+}
 function needAgeGate() { return !isStaff() && (AGE == null || (AGE >= 22 && Store.get('gg.vf', 0) !== 1)); }
 function ageGate() {
   if ($('.modal.agegate')) return;
@@ -2454,7 +2472,7 @@ const Chat = {
 /* guests chat as Guest, Guest 1, Guest 2 ... in the order they joined */
 const GUEST_RE = /^Guest( \d{1,3})?$/;
 const Presence = {
-  n: null, names: [], guests: 0, dev: (() => { let i = Store.get('gg.dev', null); if (!/^[0-9a-f]{12}$/.test(i || '')) { i = hex(rnd(6)); Store.set('gg.dev', i); } return i; })(), id: (() => { let i = SStore.get('gg.pid'); if (!/^[0-9a-f]{12}$/.test(i || '')) { i = hex(rnd(6)); SStore.set('gg.pid', i); } return i; })(), ms: CFG.PRESENCE_MS || 40000, busy: false,
+  n: null, names: [], guests: 0, dev: devId(), id: (() => { let i = SStore.get('gg.pid'); if (!/^[0-9a-f]{12}$/.test(i || '')) { i = hex(rnd(6)); SStore.set('gg.pid', i); } return i; })(), ms: CFG.PRESENCE_MS || 40000, busy: false,
   base: CFG.CHAT.URL + '/' + CFG.CHAT.TOPIC + '-online',
   roots() { const u = Sync.urls(); return [0, 1].map(i => modOff(i ? 'srv2' : 'srv1') ? '' : fbRootOf(u[i])).filter(Boolean); },
   glabel: (() => { try { const v = SStore.get('gg.glabel'); return GUEST_RE.test(v || '') ? v : undefined; } catch (e) { return undefined; } })(), glabels: [],
@@ -3242,6 +3260,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.3', 'No more age popup: a slim bar at the bottom lets you pick Under 13, 13-17, 18-21 or verify 22+, and you can close it. Until you pick, the filters of a 13 year old apply. Guests are now saved too: without logging in, your progress is backed up (scrambled) on the server and can only be restored on the same device.'],
   ['11.2', 'The Staff: log in button was removed from the first age popup.'],
   ['11.1', 'Fix: the top bar buttons are measured again every time the bar changes (logging in or out adds or removes buttons), so they no longer end up the wrong size after logging in.'],
   ['11.0', 'The Install app button was removed from Settings.'],
@@ -3685,7 +3704,7 @@ function HubDevices() {
   const m = me(); if (!m || !HB.on) return h('p', { class: 'hint' }, 'Sign in to manage devices.'); const box = h('div', {});
   HB.get('sess/' + hsafe(m.key)).then(o => { o = o || {}; box.replaceChildren(...Object.entries(o).filter(([k]) => k !== '_kick').map(([k, v]) => h('p', { class: 'hint', style: 'margin:3px 0' }, (k === hubDev() ? 'This device' : 'Device') + ' · ' + (v.ua || '') + ' · ' + timeAgo(v.t))), h('button', { class: 'btn sm red', onclick: async () => { await HB.put('sess/' + hsafe(m.key) + '/_kick', now()); Store.set('gg.logt', now() + 1); toast('OTHER DEVICES WILL BE SIGNED OUT', 'ok'); } }, 'Sign out other devices')); }).catch(() => {}); return box;
 }
-const hubDev = () => { let d = Store.get('gg.dev', null); if (!/^[0-9a-f]{12}$/.test(d || '')) { d = hex(rnd(6)); Store.set('gg.dev', d); } return d; };
+const hubDev = devId;
 async function hubSessions() {
   const m = acct(); if (!m || !HB.on) return; const k = hsafe(m.key);
   try {
@@ -3731,8 +3750,38 @@ function hubApply() {
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__ggInstall = e; });
   let lt = 0; new MutationObserver(() => { if (SET.lang === 'es' && !lt) lt = setTimeout(() => { lt = 0; hubLang(); }, 120); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+/* ---- guest backup: with no account, this device's progress is saved (encrypted) on the server and can only be opened with this device's own id ---- */
+const GuestBk = (() => {
+  let last = '', busy = false, ready = false;
+  const url = async () => HB_BASE + '/guest/' + (await sha256Hex('gb-id|' + Store.get('gg.dev', ''))).slice(0, 32) + '.json';
+  const key = async () => crypto.subtle.importKey('raw', await sha256(enc.encode('gb|' + Store.get('gg.dev', ''))), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const b64 = u => { let s = ''; u.forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+  const unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function restore() {
+    try {
+      if (acct() || !crypto.subtle) return;
+      const r = await fetchT(await url(), { cache: 'no-store' }, 12000); if (!r.ok) return; const o = await r.json(); if (!o || !o.iv || !o.ct) return;
+      const bundle = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb(o.iv) }, await key(), unb(o.ct))));
+      let n = 0;
+      for (const k in bundle) { if (!LOCAL_KEEP.test(k) || typeof bundle[k] !== 'string') continue; if (localStorage.getItem(k) == null) { localStorage.setItem(k, bundle[k]); n++; } }
+      if (n) { AGE = Store.get('gg.age', null); try { renderGames(); renderRecs(true); } catch (e) {} toast('YOUR GUEST PROGRESS WAS RESTORED', 'ok'); }
+    } catch (e) {} finally { ready = true; }
+  }
+  async function save(force) {
+    if (busy || !ready || acct() || !crypto.subtle) return; busy = true;
+    try {
+      const txt = JSON.stringify(localBundle()); if (txt === '{}' || txt.length > 1.5e6 || (txt === last && !force)) return;
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(), enc.encode(txt)));
+      const r = await fetchT(await url(), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: Date.now(), iv: b64(iv), ct: b64(ct) }), keepalive: txt.length < 4e4 }, 15000);
+      if (r.ok) last = txt;
+    } catch (e) {} finally { busy = false; }
+  }
+  return { restore, save, start() { restore().then(() => save()); setInterval(() => { if (!document.hidden) save(); }, 60000); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); }); } };
+})();
+window.__gb = GuestBk;
 function hubBoot() {
-  hubApply();
+  hubApply(); setTimeout(() => GuestBk.start(), 1500);
   const b = $('#hubBtn'); if (b) b.addEventListener('click', () => openHub());
   Hub.beat(); setInterval(() => Hub.beat(), 75000); setTimeout(() => { Hub.poll(); hubSessions(); }, 4000); setInterval(() => { if (!document.hidden && !document.querySelector('.modal.hubm')) Hub.poll(); }, 45000); setInterval(hubSessions, 120000);
 }
@@ -3789,7 +3838,7 @@ function init() {
   setInterval(() => { if (!document.hidden) UI.syncChip(); }, 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) UI.syncChip(); }); setInterval(() => { if (!document.hidden) rateUnrated(); }, 120000); addEventListener('offline', () => UI.syncChip());
   if (onCreatePath()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (me() || n > 25)) { clearInterval(t); if (AGE != null || true) Studio.resume(); } }, 200); }
   if (pathSlug()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (Object.keys(DB.games || {}).length || n > 40)) { clearInterval(t); openFromPath(); } else if (n > 60) clearInterval(t); }, 250); }   /* /play/<game name> opens that game */
-  { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageGate(); } }, 250); }   /* age check: 22+ adult verification, or enter an age under 22 */
+  { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageBar(); } }, 250); }   /* age check without a popup: a slim bar at the bottom */
 }
 init();
 hubBoot();
