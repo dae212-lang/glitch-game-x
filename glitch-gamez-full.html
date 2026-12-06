@@ -1721,11 +1721,37 @@ function ageBar() {
   if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
   const set = v => { AGE = v; Store.set('gg.age', v); Store.set('gg.vf', 0); bar.remove(); renderGames(); rateUnrated(); renderRecs(true); toast('AGE SET: ' + v + ' // FILTER ACTIVE', 'ok'); };
   const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:12px' },
-    h('span', {}, 'Your age sets which games show up:'),
+    h('button', { class: 'btn sm lime', id: 'ageCam', onclick: () => ageScan(bar) }, '\u{1F4F7} Check my age (automatic)'), h('span', {}, 'or pick:'),
     h('button', { class: 'btn sm', onclick: () => set(10) }, 'Under 13'), h('button', { class: 'btn sm', onclick: () => set(15) }, '13-17'), h('button', { class: 'btn sm', onclick: () => set(18) }, '18-21'),
     h('button', { class: 'btn sm', id: 'vfStart', onclick: () => { bar.remove(); ageGate(); } }, '22+ verify'),
     h('button', { class: 'btn sm ghost', title: 'Ask me later', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
   document.body.append(bar);
+}
+/* automatic age check: the camera estimates your age on this device (nothing is saved or sent) */
+async function ageScan(bar) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('NO CAMERA AVAILABLE. PICK YOUR AGE INSTEAD', 'bad');
+  const vid = h('video', { autoplay: true, playsinline: true, style: 'width:100%;max-height:240px;background:#000;transform:scaleX(-1);display:block' }); vid.muted = true;
+  const st = h('p', { class: 'hint', style: 'text-align:center;margin:8px 0' }, 'Allow the camera. Look at the screen in good light.');
+  const m = openModal({ title: 'Automatic age check', body: [vid, st, h('p', { class: 'hint', style: 'text-align:center;font-size:11px' }, 'The estimate is made on your device. No picture or video is saved or sent anywhere.')] });
+  let stream = null; const alive = () => m.el.isConnected; const stop = () => { try { stream && stream.getTracks().forEach(t => t.stop()); } catch (e) {} };
+  const fin = () => { stop(); };
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 } }, audio: false });
+    if (!alive()) return fin(); vid.srcObject = stream; await vid.play().catch(() => {});
+    st.textContent = 'Loading the age checker...';
+    if (typeof faceapi === 'undefined') await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/agecheck/face-api.js'; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.append(s); });
+    await faceapi.nets.tinyFaceDetector.loadFromUri('/agecheck/models'); await faceapi.nets.ageGenderNet.loadFromUri('/agecheck/models');
+    if (!alive()) return fin();
+    st.textContent = 'Hold still...'; const ages = [], opt = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 });
+    for (let i = 0; i < 24 && ages.length < 10 && alive(); i++) { const r = await faceapi.detectSingleFace(vid, opt).withAgeAndGender(); if (r && isFinite(r.age)) ages.push(r.age); await new Promise(r => setTimeout(r, 250)); }
+    fin(); if (!alive()) return;
+    if (ages.length < 4) { st.className = 'hint err'; st.textContent = 'I could not see a face clearly. Try again in better light, or pick your age.'; m.setBody([st, h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { m.close(); ageScan(bar); } }, 'Try again'), h('button', { class: 'btn ghost', onclick: () => m.close() }, 'Pick my age'))]); return; }
+    ages.sort((a, b) => a - b); const est = ages[ages.length >> 1];
+    const adult = est >= 30, age = adult ? 22 : Math.min(21, Math.max(5, Math.round(est - 2)));
+    AGE = age; Store.set('gg.age', age); Store.set('gg.vf', adult ? 1 : 0); if (adult) Store.set('gg.vfl', { n: 0, until: 0 }); if (bar) bar.remove(); renderGames(); rateUnrated(); renderRecs(true);
+    m.setBody([h('div', { class: 'big-msg', style: 'color:var(--ac)' }, adult ? 'LOOKS 22+' : 'ABOUT ' + Math.round(est)), h('p', { style: 'text-align:center' }, adult ? 'Age filters are off. You can change this any time in Hub, Settings.' : 'Game filters are set for age ' + age + '. This is only an estimate, so you can change it in Hub, Settings.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => m.close() }, 'Great'), h('button', { class: 'btn ghost', onclick: () => { m.close(); askAge(true); } }, 'Not right'))]);
+  } catch (e) { fin(); if (alive()) { m.close(); toast(e && e.name === 'NotAllowedError' ? 'CAMERA WAS NOT ALLOWED. PICK YOUR AGE INSTEAD' : 'AGE CHECK NOT AVAILABLE HERE. PICK YOUR AGE INSTEAD', 'bad'); } }
 }
 function needAgeGate() { return !isStaff() && (AGE == null || (AGE >= 22 && Store.get('gg.vf', 0) !== 1)); }
 function ageGate() {
@@ -3655,6 +3681,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.6', 'Automatic age check: press Check my age on the bar at the bottom and the camera estimates your age on your own device (no picture or video is saved or sent). It sets the game filters for you, and you can still pick your age by hand.'],
   ['11.5', 'Only one Settings now: it lives in the Hub (the extra top bar button is gone). How to use was rewritten with a picture for every part and new sections for the Hub, Settings, age filters and guest saving, and Sky photos.'],
   ['11.4', 'Touching empty space no longer makes the top bar buttons grow. Text glitch effects are now only on GLITCH GAME X and the logo; the blinking cursor and the 404 glitch were removed.'],
   ['11.3', 'No more age popup: a slim bar at the bottom lets you pick Under 13, 13-17, 18-21 or verify 22+, and you can close it. Until you pick, the filters of a 13 year old apply. Guests are now saved too: without logging in, your progress is backed up (scrambled) on the server and can only be restored on the same device.'],
@@ -3756,7 +3783,7 @@ const HOWTO = [
   ['Hub: friends and messages', ['Press Hub in the top bar. FRIENDS: you can only add people who are on the same internet (Wi-Fi) as you, for safety; only a scrambled network fingerprint is used, never your address. People nearby show up in the list; press Add, and they accept to become friends. Friends show as online, can open Sky and fly straight to you, and you can message them in MESSAGES (messages go through the safety filter).'], ['hubfr', 'Hub > Friends: people on your internet, friend requests and your friends.']],
   ['Hub: collections, feed, awards and more', ['COLLECTIONS: make lists of games and share them. FEED: new games from people you follow. AWARDS: badges you earn. JAM: the current game jam theme. STATS: your plays, likes and time. On any game card, Options lets you remix a game, add it to a collection, keep it offline and see reviews and versions. You can also pin up to three games and set a bio and colour on your profile card.'], [['hubcols', 'Hub > Collections.'], ['hubfeed', 'Hub > Feed.'], ['hubstats', 'Hub > Stats.']]],
   ['Settings (one place)', ['There is only one Settings, inside the Hub: press Hub, then Settings. It holds the look (theme, light mode, text size, language), accessibility (reduce motion, colourblind colours, bigger top bar, glitch animations), safe mode, sound, your age, account tools, Download my data, the full save backup and the AI engine with your own keys. The install-as-app button is in your browser menu.'], ['setlook', 'Hub > Settings, top part: look and accessibility.']],
-  ['Age filters and guest saving', ['There is no age popup. A slim bar at the bottom lets you pick Under 13, 13-17 or 18-21, or verify 22+ with a short quiz; press the X to hide it for a week. Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age bar at the bottom of the page.']],
+  ['Age filters and guest saving', ['There is no age popup. A slim bar at the bottom has Check my age (automatic): the camera estimates your age on your own device (nothing is saved or sent) and sets the filters for you. Or pick Under 13, 13-17 or 18-21, or verify 22+ with a short quiz; press the X to hide it for a week. Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age bar at the bottom of the page.']],
   ['Sky: photos, emotes and shrines', ['PHOTO MODE: press the Photos button, frame the shot and take it; every photo goes into your album (the same Photos button), where you can add a caption, open it big and download it. EMOTES: open the emote wheel to wave, dance and more; other players see them. Daily quests, festival weekends and co-op shrines (some need two or three players standing together) give you extra rewards.'], ['skyphoto', 'Sky: the Photos button and album.']],
   ['Your data and offline', ['Hub, Settings has Download my data (your games, comments, votes and favorites as a file) and a full save backup. After one visit the site opens even with no connection; games and accounts sync again when you are back online.'], ['settings', 'Hub > Settings: look, accessibility, your data and the AI engine, all in one place.']],
   ['Rules and reporting', ['Be kind. Games, comments and chat are scanned for unsafe content. Press the flag button on a game, a comment or a chat message to report it; staff review reports. Read Rules and Privacy in the footer for the details.'], ['rules', 'Rules and Privacy, from the footer.']]
