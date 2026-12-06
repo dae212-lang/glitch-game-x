@@ -1309,19 +1309,28 @@ function avVerify() {
   const msg = h('p', { style: 'text-align:center;margin:8px 0' }), act = h('div', { class: 'row', style: 'justify-content:center;gap:8px;flex-wrap:wrap' });
   const m = openModal({ title: 'Verify I’m an adult', body: [h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'PROVE YOU’RE AN ADULT'), msg, act, h('p', { class: 'hint', style: 'text-align:center;font-size:12px' }, 'Done by AgeVerif. We only learn “adult: yes or no”, never your face, ID or card. Passing turns the age filters off on this device.')] });
   const show = (t, btns) => { msg.textContent = t; act.replaceChildren(...btns); };
+  const under = () => { m.close(); askAge(false); };   /* cancelled or not verified: ask for an age from 3 to 17 */
   const apply = () => { AGE = 22; Store.set('gg.age', 22); Store.set('gg.vf', 1); Store.set('gg.vfl', { n: 0, until: 0 }); Store.set('gg.agesig', { t: Date.now(), age: 0 }); AGESIG = 99; const b = $('#ageBar'); if (b) b.remove(); renderGames(); renderRecs(true); };
   const begin = () => {
     show('Loading the check...', []);
     const run = () => {
-      show('A secure window opened. Pick a method there (selfie age estimate, card, ID wallet...) and finish it. This window updates by itself.', [h('button', { class: 'btn ghost', onclick: () => { try { window.ageverif.clear(); } catch (e) {} m.close(); } }, 'Cancel')]);
+      show('A secure window opened. Pick a method there (selfie age estimate, card, ID wallet...) and finish it. This window updates by itself.', [h('button', { class: 'btn ghost', onclick: () => { try { window.ageverif.clear(); } catch (e) {} under(); } }, 'Cancel')]);
       let p; try { p = window.ageverif.start({ forceVerification: true, closable: true, hidden: true, target: 'popup' }); } catch (e) { return fail('We could not start the check.'); }
       p.then(r => { if (m.closed) return; const v = r && r.verification; if (r && r.verified && v && v.ageThreshold >= 18) { apply(); show('✅ Verified. The age filters are off.', [h('button', { class: 'btn lime', onclick: () => m.close() }, 'Great')]); toast('VERIFIED BY AGEVERIF // NO AGE FILTERS', 'ok'); } else fail('The check was not completed, so nothing changed.'); }, () => { if (!m.closed) fail('The check window was closed before it finished.'); });
     };
-    const fail = t => show(t, [h('button', { class: 'btn lime', onclick: begin }, 'Try again'), h('button', { class: 'btn ghost', onclick: () => m.close() }, 'Close')]);
+    const fail = t => show(t, [h('button', { class: 'btn lime', onclick: begin }, 'Try again'), h('button', { class: 'btn ghost', onclick: under }, 'Enter my age instead')]);
     if (window.ageverif && window.ageverif.start) return run();
     window.ageverifLoaded = run; const sc = document.createElement('script'); sc.src = 'https://www.ageverif.com/checker.js?key=' + encodeURIComponent(CFG.AV) + '&nostart&onload=ageverifLoaded'; sc.async = true; sc.onerror = () => fail('AgeVerif could not load. Turn off ad blockers and try again.'); document.head.append(sc);
   };
-  show('Takes about a minute. Press Start, then follow the steps in the window that opens. If your browser blocks pop-ups, allow them for this site.', [h('button', { class: 'btn lime', id: 'avGo', onclick: begin }, 'Start'), h('button', { class: 'btn ghost', onclick: () => m.close() }, 'Not now')]);
+  show('Takes about a minute. Press Start, then follow the steps in the window that opens. If your browser blocks pop-ups, allow them for this site.', [h('button', { class: 'btn lime', id: 'avGo', onclick: begin }, 'Start'), h('button', { class: 'btn ghost', onclick: under }, 'Cancel')]);
+}
+/* no popup: a small bar with one button. Verify as an adult; cancel it and you are asked for an age from 3 to 17. */
+function ageBar() {
+  if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
+  const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:13px' },
+    h('span', {}, 'Age check:'), h('button', { class: 'btn sm lime', id: 'vfStart', onclick: () => { bar.remove(); if (CFG.AV) avVerify(); else if (CFG.KID) kidVerify(); else askAge(false); } }, '\u2714 Verify my age'),
+    h('button', { class: 'btn sm ghost', title: 'Hide for a week', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
+  document.body.append(bar);
 }
 function needAgeGate() { return !isStaff() && (AGE == null || (AGE >= 22 && Store.get('gg.vf', 0) !== 1)); }
 function ageGate() {
@@ -3259,6 +3268,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['12.5', 'No age popup again. A small bar at the bottom has one Verify my age button, which runs the AgeVerif check. If you cancel it or it does not pass, you are asked for an age from 3 to 17. The bar can be hidden with the X.'],
   ['12.4', 'Entering your age is now 3 to 17. Anyone 18 or older proves it with the AgeVerif check.'],
   ['12.3', 'The 22+ quiz is gone. The age popup is back on the first visit: adults verify with AgeVerif, everyone else enters their age. The silent smart signals still keep the filters strict for young players.'],
   ['12.2', 'The AgeVerif check now runs inside your own window on the site: you press Start, see live status and results in the site, and only the camera or card step opens in AgeVerif\u2019s secure pop-up (their page cannot be shown inside another site).'],
@@ -3369,7 +3379,7 @@ const HOWTO = [
   ['Hub: friends and messages', ['Press Hub in the top bar. FRIENDS: you can only add people who are on the same internet (Wi-Fi) as you, for safety; only a scrambled network fingerprint is used, never your address. People nearby show up in the list; press Add, and they accept to become friends. Friends show as online, can open Sky and fly straight to you, and you can message them in MESSAGES (messages go through the safety filter).'], ['hubfr', 'Hub > Friends: people on your internet, friend requests and your friends.']],
   ['Hub: collections, feed, awards and more', ['COLLECTIONS: make lists of games and share them. FEED: new games from people you follow. AWARDS: badges you earn. JAM: the current game jam theme. STATS: your plays, likes and time. On any game card, Options lets you remix a game, add it to a collection, keep it offline and see reviews and versions. You can also pin up to three games and set a bio and colour on your profile card.'], [['hubcols', 'Hub > Collections.'], ['hubfeed', 'Hub > Feed.'], ['hubstats', 'Hub > Stats.']]],
   ['Settings (one place)', ['There is only one Settings, inside the Hub: press Hub, then Settings. It holds the look (theme, light mode, text size, language), accessibility (reduce motion, colourblind colours, bigger top bar, glitch animations), safe mode, sound, your age, account tools, Download my data, the full save backup and the AI engine with your own keys. The install-as-app button is in your browser menu.'], ['setlook', 'Hub > Settings, top part: look and accessibility.']],
-  ['Age filters and guest saving', ['On your first visit a popup asks if you are an adult. Adults verify with AgeVerif (selfie age estimate, card or ID wallet); everyone else enters their age. Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Quietly, the same AI key that makes your recommendations also looks at the games you like, play and search for; if you clearly look like a young child it makes the filters stricter (it never makes them looser). Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age popup on your first visit.']],
+  ['Age filters and guest saving', ['A small bar at the bottom has a Verify my age button. Adults verify with AgeVerif (selfie age estimate, card or ID wallet); if you cancel, you enter your age (3 to 17). Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Quietly, the same AI key that makes your recommendations also looks at the games you like, play and search for; if you clearly look like a young child it makes the filters stricter (it never makes them looser). Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age bar at the bottom of the page.']],
   ['Sky: photos, emotes and shrines', ['PHOTO MODE: press the Photos button, frame the shot and take it; every photo goes into your album (the same Photos button), where you can add a caption, open it big and download it. EMOTES: open the emote wheel to wave, dance and more; other players see them. Daily quests, festival weekends and co-op shrines (some need two or three players standing together) give you extra rewards.'], ['skyphoto', 'Sky: the Photos button and album.']],
   ['Your data and offline', ['Hub, Settings has Download my data (your games, comments, votes and favorites as a file) and a full save backup. After one visit the site opens even with no connection; games and accounts sync again when you are back online.'], ['settings', 'Hub > Settings: look, accessibility, your data and the AI engine, all in one place.']],
   ['Rules and reporting', ['Be kind. Games, comments and chat are scanned for unsafe content. Press the flag button on a game, a comment or a chat message to report it; staff review reports. Read Rules and Privacy in the footer for the details.'], ['rules', 'Rules and Privacy, from the footer.']]
@@ -3853,7 +3863,7 @@ function init() {
   setInterval(() => { if (!document.hidden) UI.syncChip(); }, 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) UI.syncChip(); }); setInterval(() => { if (!document.hidden) rateUnrated(); }, 120000); addEventListener('offline', () => UI.syncChip());
   if (onCreatePath()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (me() || n > 25)) { clearInterval(t); if (AGE != null || true) Studio.resume(); } }, 200); }
   if (pathSlug()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (Object.keys(DB.games || {}).length || n > 40)) { clearInterval(t); openFromPath(); } else if (n > 60) clearInterval(t); }, 250); }   /* /play/<game name> opens that game */
-  { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageGate(); } }, 250); }   /* age check popup */
+  { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageBar(); } }, 250); }   /* age check: a small bar, no popup */
 }
 init();
 hubBoot();
