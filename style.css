@@ -284,3 +284,6 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 #hubBtn.badge::after{content:attr(data-n);margin-left:6px;background:var(--ac2);color:#fff;border-radius:9px;padding:0 6px;font:700 12px var(--ui)}
 .hubx{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hubx .revs{flex-basis:100%}
 .btn.on{outline:2px solid var(--ac)}
+
+.tpad{position:absolute;left:0;right:0;bottom:0;height:0;z-index:5;pointer-events:none}.tpad .tpb{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--ac);background:rgba(5,6,15,.55);color:var(--tx);font:700 18px var(--disp);pointer-events:auto;touch-action:none;opacity:.8}.tpad .tpb.on{background:var(--ac);color:#000}
+.play{position:relative}

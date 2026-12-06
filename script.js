@@ -1013,7 +1013,7 @@ function coverSVG(g) {
   s += `<text x="160" y="112" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="64" fill="none" stroke="${P[1]}" stroke-width="5" opacity=".7" transform="translate(4,0)">${mark.replace('<', '&lt;').replace('>', '&gt;')}</text><text x="160" y="112" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="64" fill="${P[0]}" opacity=".9">${mark.replace('<', '&lt;').replace('>', '&gt;')}</text></svg>`;
   return s;
 }
-const view = { lang: 'all', sort: 'new', tag: '' }; let FRESH = new Set();
+const view = { lang: 'all', sort: 'new', tag: '', fav: false, fol: false }; let FRESH = new Set();
 /* home page = clean address (no #top). #games only while a game is open; #create belongs to the studio. */
 let PLAYING = null;
 /* clean addresses: /play/<game name> while a game is open, /create in the studio, / on the home page (never a # part) */
@@ -1053,7 +1053,8 @@ function renderTagCloud(list) {
 function renderFilters() {
   const f = $('#filters'); f.replaceChildren();
   [['all', 'ALL'], ['js', 'JS'], ['py', 'PY'], ['cpp', 'C++'], ['html', 'HTML'], ['ai', 'AI']].forEach(([k, l]) => f.append(h('button', { class: 'btn sm' + (view.lang === k ? ' sel' : ''), onclick: () => { view.lang = k; renderFilters(); renderGames(); } }, l)));
-  f.append(h('button', { class: 'btn sm mg', onclick: () => { view.sort = { new: 'top', top: 'hot', hot: 'new' }[view.sort]; renderFilters(); renderGames(); } }, 'Sort: ' + ({ new: 'NEWEST', top: 'TOP', hot: 'TRENDING' })[view.sort]));
+  f.append(h('button', { class: 'btn sm mg', onclick: () => { view.sort = { new: 'top', top: 'hot', hot: 'plays', plays: 'new' }[view.sort]; renderFilters(); renderGames(); } }, 'Sort: ' + ({ new: 'NEWEST', top: 'TOP', hot: 'TRENDING', plays: 'MOST PLAYED' })[view.sort]));
+  f.append(h('button', { class: 'btn sm' + (view.fav ? ' sel' : ''), onclick: () => { view.fav = !view.fav; renderFilters(); renderGames(); } }, '\u2665 Favorites'), h('button', { class: 'btn sm' + (view.fol ? ' sel' : ''), onclick: () => { view.fol = !view.fol; renderFilters(); renderGames(); } }, 'Following'));
   if (view.tag) f.append(h('button', { class: 'btn sm amb', title: 'Clear tag filter', onclick: () => openTag('') }, '#' + view.tag + ' \u2715'));
 }
 function gameCard(g, i) {
@@ -1071,14 +1072,16 @@ function renderGames() {
   list = list.filter(g => !isBlocked(g.an));
   if (view.lang !== 'all') list = list.filter(g => g.l === view.lang);
   if (view.tag) list = list.filter(g => (g.tg || []).includes(view.tag));
+  if (view.fav) list = list.filter(g => isFav(g.id));
+  if (view.fol) list = list.filter(g => isFollowing(g.a));
   /* trending = plays + 3 x net likes, fading with age (a game from a few hours ago beats an equally popular old one) */
   const TL = {}, PL = {}, CM = {};     /* each game's votes / plays / comments are counted once per redraw */
   for (const g of list) { TL[g.id] = tally(g.id); PL[g.id] = playsOf(g.id); CM[g.id] = Object.values(DB.comments[g.id] || {}).filter(c => !c.x).length; }
   const hot = g => (PL[g.id] + 3 * TL[g.id].net + 1) / Math.pow((now() - (g.e || g.t)) / 3600e3 + 2, .8);
-  list.sort((a, b) => view.sort === 'top' ? (TL[b.id].net - TL[a.id].net) || b.t - a.t : view.sort === 'hot' ? hot(b) - hot(a) : b.t - a.t);
+  list.sort((a, b) => view.sort === 'top' ? (TL[b.id].net - TL[a.id].net) || b.t - a.t : view.sort === 'hot' ? hot(b) - hot(a) : view.sort === 'plays' ? (PL[b.id] - PL[a.id]) || b.t - a.t : b.t - a.t);
   $('#stGames').textContent = total; $('#stUsers').textContent = Object.keys(DB.users).length;
   /* nothing a card shows has changed: keep the cards that are already on the page (no rebuild, no flicker, no wasted work) */
-  const sig = view.lang + '|' + view.tag + '|' + view.sort + '|' + AGE + '|' + total + '|' + list.map(g => [g.id, g.e || g.t, g.ti, TL[g.id].up, TL[g.id].dn, PL[g.id], CM[g.id], blockedFor(g) ? 1 : 0, isFav(g.id) ? 1 : 0, ratingOf(g), FRESH.has(g.id) ? 1 : 0].join(',')).join(';');
+  const sig = view.lang + '|' + view.fav + '|' + view.fol + '|' + view.tag + '|' + view.sort + '|' + AGE + '|' + total + '|' + list.map(g => [g.id, g.e || g.t, g.ti, TL[g.id].up, TL[g.id].dn, PL[g.id], CM[g.id], blockedFor(g) ? 1 : 0, isFav(g.id) ? 1 : 0, ratingOf(g), FRESH.has(g.id) ? 1 : 0].join(',')).join(';');
   if (sig === renderGames.sig) return; renderGames.sig = sig;
   grid.replaceChildren(); renderTagCloud(list);
   if (!list.length) grid.append(h('div', { class: 'empty' }, h('b', {}, total ? 'NO MATCHES' : 'NO GAMES YET'), total ? 'Try another filter.' : 'Hit the + button and post the first game.'));
@@ -1128,7 +1131,15 @@ try{Object.defineProperty(document,'cookie',{configurable:true,get:function(){re
 function fit(){var b=document.body,d=document.documentElement;if(!b)return;b.style.transform='';b.style.transformOrigin='0 0';d.style.overflow='';var iw=innerWidth,ih=innerHeight,sw=Math.max(d.scrollWidth,b.scrollWidth),sh=Math.max(d.scrollHeight,b.scrollHeight);if(sw>iw+2||sh>ih+2){var s=Math.min(iw/sw,ih/sh);b.style.transform='translate('+Math.max(0,(iw-sw*s)/2)+'px,'+Math.max(0,(ih-sh*s)/2)+'px) scale('+s+')';d.style.overflow='hidden'}}
 addEventListener('load',function(){fit();setTimeout(fit,400);setTimeout(fit,1500)});addEventListener('resize',fit);
 document.addEventListener('keydown',function(e){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].indexOf(e.key)>=0&&e.target===document.body)e.preventDefault()});
-})();`;
+})();
+/* touch buttons and gamepads send key presses to the game */
+(function(){var KC={ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Space:32,Enter:13,KeyZ:90,KeyX:88,KeyA:65,KeyS:83,KeyD:68,KeyW:87,Escape:27};
+function fire(t,c){var k=c==='Space'?' ':c.indexOf('Key')===0?c.slice(3).toLowerCase():c;var o={key:k,code:c,keyCode:KC[c]||0,which:KC[c]||0,bubbles:true,cancelable:true};[document,window].forEach(function(x){try{var e=new KeyboardEvent(t,o);try{Object.defineProperty(e,'keyCode',{get:function(){return KC[c]||0}});Object.defineProperty(e,'which',{get:function(){return KC[c]||0}})}catch(z){}x.dispatchEvent(e)}catch(z){}})}
+addEventListener('message',function(e){var d=e.data;if(d&&d.gg==='key'&&KC[d.c])fire(d.t==='up'?'keyup':'keydown',d.c)});
+var held={},MAP=[[12,'ArrowUp'],[13,'ArrowDown'],[14,'ArrowLeft'],[15,'ArrowRight'],[0,'Space'],[1,'KeyX'],[2,'KeyZ'],[9,'Enter']];
+function pad(){var gp=navigator.getGamepads?navigator.getGamepads():[];var p=null;for(var i=0;i<gp.length;i++)if(gp[i]){p=gp[i];break}
+if(p){var ax=p.axes||[],now={};MAP.forEach(function(m){if(p.buttons[m[0]]&&p.buttons[m[0]].pressed)now[m[1]]=1});if(ax[0]<-.5)now.ArrowLeft=1;if(ax[0]>.5)now.ArrowRight=1;if(ax[1]<-.5)now.ArrowUp=1;if(ax[1]>.5)now.ArrowDown=1;
+for(var c in now)if(!held[c]){held[c]=1;fire('keydown',c)}for(var c2 in held)if(!now[c2]){delete held[c2];fire('keyup',c2)}}requestAnimationFrame(pad)}requestAnimationFrame(pad)})();`;
 const NOSCRIPT = s => s.replace(/<\/(script)/gi, '<\\/$1');
 function gameDoc(lang, code, port, extra, jar) {
   const head = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + GAME_CSP + '"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;min-height:100%;background:#04050d;color:#9ff;font:14px monospace}</style><script>window.__GGCK=' + JSON.stringify(jar || {}).replace(/</g, '\\u003c') + ';' + SHIM + '<\/script></head><body>';
@@ -1155,11 +1166,18 @@ function gameFrame(g, extra) {
   if (g.id) CK_FRAMES.set(f, g.id);
   return f;
 }
+/* on-screen buttons for touch screens: they press keys inside the game */
+function touchPad(f) {
+  const send = (t, c) => { try { f.contentWindow.postMessage({ gg: 'key', t, c }, '*'); } catch (e) {} };
+  const btn = (l, c, st) => { const b = h('button', { type: 'button', class: 'tpb', style: st }, l); const dn = e => { e.preventDefault(); b.classList.add('on'); send('down', c); }, up = e => { e.preventDefault(); b.classList.remove('on'); send('up', c); }; b.addEventListener('touchstart', dn, { passive: false }); b.addEventListener('touchend', up); b.addEventListener('touchcancel', up); b.addEventListener('mousedown', dn); b.addEventListener('mouseup', up); return b; };
+  return h('div', { class: 'tpad' }, btn('\u25B2', 'ArrowUp', 'left:56px;bottom:112px'), btn('\u25BC', 'ArrowDown', 'left:56px;bottom:12px'), btn('\u25C0', 'ArrowLeft', 'left:6px;bottom:62px'), btn('\u25B6', 'ArrowRight', 'left:106px;bottom:62px'), btn('A', 'Space', 'right:14px;bottom:62px'), btn('B', 'KeyX', 'right:74px;bottom:18px'), btn('\u2630', 'Enter', 'right:14px;bottom:130px'));
+}
 function openPlay(g) {
   if (blockedFor(g)) return toast('NOT SUITABLE FOR YOUR AGE (' + ratingOf(g) + '+)', 'bad');
   const f = gameFrame(g), body = h('div', { class: 'play' }, h('div', { class: 'mh' }, h('h3', {}, g.ti), h('span', { class: 'chip' }, 'by @' + g.an), statEl(),
     h('button', { class: 'x', title: 'Fullscreen', 'aria-label': 'Fullscreen', onclick: () => { const b = f.parentNode; if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document); } else { (b.requestFullscreen || b.webkitRequestFullscreen || f.requestFullscreen || (() => {})).call(b); } } }, '⛶'),
     h('button', { class: 'x', 'aria-label': 'Close', onclick: () => api.close() }, '✕')), f);
+  if (window.matchMedia && matchMedia('(pointer:coarse)').matches) body.append(touchPad(f));
   const ov = h('div', { class: 'ov', role: 'dialog', 'aria-modal': 'true' }, body);
   const t0 = now(), api = { esc: true, close() { if (api.closed) return; api.closed = true; trackPlay(g.id, now() - t0); if (PLAYING === api) { PLAYING = null; setPath('/'); } f.src = 'about:blank'; ov.remove(); const i = modals.indexOf(api); if (i >= 0) modals.splice(i, 1); if (!modals.length && !Studio.el) document.body.classList.remove('noscroll'); } };
   ov.addEventListener('mousedown', e => { if (e.target === ov) api.close(); });
@@ -2727,7 +2745,7 @@ function openProfile(key) {
     const head = h('div', { class: 'pr-head' }, avatar(key, 96), h('div', { style: 'flex:1;min-width:160px' }, h('b', {}, '@' + dispName(key)), isSt ? h('span', { class: 'chip warn', style: 'margin-left:8px' }, 'STAFF') : null, h('div', { class: 'hint' }, fl + ' follower' + (fl === 1 ? '' : 's') + ' // ' + fg + ' following'), h('p', { style: 'margin:6px 0 0;color:var(--tx)' }, maskText((p && p.b) || (own ? 'No bio yet. Press Edit profile!' : '')))),
       follow, own ? h('button', { class: 'btn', onclick: edit }, '✎ Edit profile') : null);
     const tabs = h('div', { class: 'pr-tabs' }, h('button', { class: 'btn sm' + (tab === 'liked' ? ' sel' : ''), onclick: () => { tab = 'liked'; draw(); } }, '👍 Liked games (' + liked.length + ')'), own && !m0.staff ? h('button', { class: 'btn sm' + (tab === 'rec' ? ' sel' : ''), onclick: () => { tab = 'rec'; draw(); } }, '✨ Recommended') : null);
-    const out = [head, tabs];
+    const out = [head, hubProfileExtra(key), tabs];
     if (tab === 'liked') out.push(...(liked.length ? liked.map(gameRow) : [h('p', { class: 'hint' }, own ? 'Games you like will show up here.' : 'No liked games yet.')]));
     else {
       const box = h('div', {}, h('p', { class: 'hint' }, 'Finding games you will love...')); out.push(h('p', { class: 'hint' }, 'Only you can see this. Based on the games you liked and the ones you played the longest.'), box,
@@ -2765,11 +2783,16 @@ function shrinkPhoto(file) {
 }
 
 /* ---- search: profiles (icon, username, follows) + games ---- */
+function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function fuzzy(text, q) { q = q.replace(/^#/, ''); const lim = q.length >= 7 ? 2 : 1; return String(text).toLowerCase().split(/[\s_\-.]+/).some(w => w.length >= 3 && (lev(w, q) <= lim || (w.length > q.length && lev(w.slice(0, q.length), q) <= lim))); }
 function runSearch(q) {
   const box = $('#srRes'); q = q.trim().toLowerCase();
   if (!q) { box.replaceChildren(h('div', { class: 'srow', style: 'cursor:default' }, 'Type to search profiles and games.')); box.classList.remove('hide'); return; }
-  const users = people().filter(k => !isBlocked(k) && k.includes(q) || dispName(k).toLowerCase().includes(q)).sort((a, b) => followers(b) - followers(a) || a.localeCompare(b)).slice(0, 6);
-  const games = Object.values(DB.games).filter(g => !isBlocked(g.an) && (g.ti.toLowerCase().includes(q) || g.an.toLowerCase().includes(q) || (g.tg || []).some(x => x.includes(q.replace(/^#/, ''))))).slice(0, 6);
+  let users = people().filter(k => !isBlocked(k) && k.includes(q) || dispName(k).toLowerCase().includes(q)).sort((a, b) => followers(b) - followers(a) || a.localeCompare(b)).slice(0, 6);
+  let games = Object.values(DB.games).filter(g => !isBlocked(g.an) && (g.ti.toLowerCase().includes(q) || g.an.toLowerCase().includes(q) || (g.tg || []).some(x => x.includes(q.replace(/^#/, ''))))).slice(0, 6);
+  if (!users.length && !games.length && q.length >= 3) {      /* typo tolerance: one or two wrong letters still finds it */
+    users = people().filter(k => !isBlocked(k) && fuzzy(dispName(k), q)).slice(0, 6); games = Object.values(DB.games).filter(g => !isBlocked(g.an) && (fuzzy(g.ti, q) || fuzzy(g.an, q))).slice(0, 6);
+  }
   const out = [];
   if (users.length) { out.push(h('h4', {}, 'PROFILES')); users.forEach(k => out.push(h('button', { class: 'srow', type: 'button', onclick: () => { box.classList.add('hide'); openProfile(k); } }, avatar(k, 34), h('span', {}, dispName(k), profOf(k) && profOf(k).st ? h('em', { class: 'stb', style: 'margin-left:8px;color:var(--amb,#ffd400);font:700 11px var(--mono);font-style:normal' }, 'STAFF') : null), h('small', {}, followers(k) + ' follow' + (followers(k) === 1 ? '' : 's'))))); }
   if (games.length) { out.push(h('h4', {}, 'GAMES')); games.forEach(g => out.push(h('button', { class: 'srow', type: 'button', onclick: () => { box.classList.add('hide'); const c = $('.card[data-id="' + g.id + '"]'); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('fresh'); setTimeout(() => c.classList.remove('fresh'), 2500); } else openPlay(g); } }, h('span', { class: 'lang ' + g.l, style: 'flex:none' }, g.l === 'cpp' ? 'C++' : g.l.toUpperCase()), h('span', {}, g.ti), h('small', {}, '@' + g.an)))); }
@@ -3222,6 +3245,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['10.1', 'More new things. FRIENDS can open Sky and fly straight to you with the Join in Sky button. Sky gets a DAILY QUEST with a candle reward, SEASONS by month, festival weekends where every candle counts double, a CO-OP SHRINE near the first spawn that gives candles when two players stand in its two rings together, and two new boards (most gifts given, worlds seen). On the website: sort by most played, a Favorites filter, a Following filter, search that forgives typos, on-screen touch buttons and gamepad support for games, Keep offline for single games, and pinned games with a color on your profile.'],
   ['10.0', 'New HUB button in the top bar. FRIENDS: you can only add people who are on the same internet as you (only a scrambled network fingerprint is used, never your address); friend requests, online status, and private MESSAGES between friends (filtered like chat). COLLECTIONS you can share, star RATINGS and short reviews on every game, REMIX any game into your own copy (credited), VERSION HISTORY with restore for your own games, weekly GAME JAMS with themes and voting (staff start them), AWARDS with levels and XP, a FEED of games from people you follow, profile cards, a creator STATS table, APPEALS to staff plus a staff AUDIT log, safe mode, light theme, reduce motion, colorblind colors, text size, Spanish, sound volume, install as an app, and sign out other devices. In Sky: EMOTES that float over your head for everyone and a PHOTO mode that hides the screen and saves a picture.'],
   ['9.9', 'Sky is now a real open world: every world is about 10 times bigger with about 10 times more islands and scenery, and the worlds sit much farther apart. 100 more winged lights are scattered across the six normal worlds (22 in each). The meteors are black, and the black hole and the three big winged lights grow as you get farther away so you can always see them. Admins get a Teleport to black hole zone button. Staff wear a glitch cape with the Glitch Game X logo in the site colors. Your wedges are marked on your cape like in Sky: lit while you have the energy, dim when spent (staff see all 12). The staff cape tears and glitches. The black hole and big lights stay the same size from afar. A respawned black hole is saved, so it does not vanish when you quit. Staff can give players winged lights and wedges from the Admin panel, jump to any player, and use a speed boost and free fly. New: a Map (button or M key) with every world, your position, found and missing winged lights and fast travel to any world; a compass that points to the nearest missing light with a found counter; a View distance slider in Settings; the Eden Ember cape unlocked by calming Eden; wedge marks on other players capes; a Fastest Eden leaderboard tab; and sounds when the black hole shrinks and fades. Every player, guests included, can give one of their own winged lights to a nearby player with the Give a winged light button above their name, or from the new Gift button at the top, which lists everyone online and also lets you give candles to anyone from your own candles. The top buttons are smaller so the compass is always visible.'],
   ['9.8', 'The black hole throws 35 meteors, all at the same normal size at random moments (every 0.01 to 0.1 seconds), shot in every direction across the whole sphere, and they stay inside the Eden border but can be seen from every other world. The hole gives off no light, only a black glow. Lighting is fixed (flat shading works again and the glare is toned down), and Sky no longer lowers your graphics by itself. The changelog is back in order.'],
@@ -3498,6 +3522,7 @@ function hubOptions(g, body, m) {
   const add = (...k) => box.append(...k);
   add(h('button', { class: 'btn', onclick: () => { if (!me0) return toast('LOG IN FIRST', 'bad'); if (g.ng) return toast('NOT A GAME', 'bad'); const id = uid(), c = Object.assign({}, g, { id, ti: ('Remix of ' + g.ti).slice(0, CFG.MAXTITLE || 40), a: me0.key, an: me0.name, t: now(), rx: { id: g.id, an: g.an } }); delete c.e; delete c.ng; delete c.ma; delete c.sh; addGame(c); m.close(); toast('REMIX CREATED. OPENING THE EDITOR', 'ok'); setTimeout(() => Studio.openEdit(id), 200); } }, '\u{1F500} Remix'));
   add(h('button', { class: 'btn', onclick: () => hubAddToCollection(g) }, '\u{1F4C1} Add to collection'));
+  { const sv = Store.get('gg.off', {}) || {}; add(h('button', { class: 'btn', onclick: e => { const o = Store.get('gg.off', {}) || {}; if (o[g.id]) { delete o[g.id]; e.target.textContent = '\u{1F4F4} Keep offline'; toast('REMOVED FROM OFFLINE', 'ok'); } else { if (Object.keys(o).length >= 20) return toast('YOU CAN KEEP 20 GAMES OFFLINE', 'bad'); o[g.id] = { id: g.id, ti: g.ti, l: g.l, c: g.c, an: g.an, a: g.a, t: g.t, pt: g.pt }; e.target.textContent = '\u2713 Kept offline'; toast('SAVED ON THIS DEVICE FOR OFFLINE PLAY', 'ok'); } try { Store.set('gg.off', o); } catch (x) { toast('NOT ENOUGH SPACE', 'bad'); } } }, sv[g.id] ? '\u2713 Kept offline' : '\u{1F4F4} Keep offline')); }
   if (g.rx) add(h('p', { class: 'hint' }, 'Remix of @' + g.rx.an));
   const rv = h('div', { class: 'revs' }, h('p', { class: 'hint' }, 'Loading reviews...')); add(rv);
   HB.get('rev/' + hsafe(g.id)).then(o => {
@@ -3556,12 +3581,12 @@ function openHub(start) {
   const VIEWS = {
     async friends() {
       if (need()) return; const [near, reqs, fr] = await Promise.all([Hub.sameNet().catch(() => null), Hub.requests(), Hub.friends()]); const isF = k => fr.some(f => f.k === k), t = now();
-      const on = await Promise.all(fr.map(f => HB.get('on/' + f.k).catch(() => null)));
+      const on = await Promise.all(fr.map(f => HB.get('on/' + f.k).catch(() => null))), insky = await Promise.all(fr.map(f => fetchT(SKY_DB + '/players/' + f.k + '.json', { cache: 'no-store' }, 5000).then(r => r.json()).catch(() => null)));
       pane.replaceChildren(
         h('p', { class: 'hint' }, 'For safety you can only add people who are on the same internet (Wi-Fi / network) as you. Only a scrambled network fingerprint is used, never your address.'),
         h('h4', {}, 'Requests (' + reqs.length + ')'), ...reqs.map(r => h('div', { class: 'tog' }, h('span', {}, '@' + r.n), h('span', {}, h('button', { class: 'btn sm lime', onclick: async () => { if (await Hub.accept(r) !== undefined) go('friends'); } }, 'Accept'), h('button', { class: 'btn sm red', onclick: async () => { await HB.del('req/' + hsafe(m0.key) + '/' + r.k); go('friends'); } }, 'Decline')))),
         h('h4', {}, 'Friends (' + fr.length + ')'), ...(fr.length ? fr.map((f, i) => { const o = on[i], live = o && t - o.t < 100000; return h('div', { class: 'tog' }, h('span', {}, h('i', { style: 'display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:' + (live ? 'var(--lime)' : '#556') }), '@' + f.n, h('small', { style: 'color:var(--dim)' }, live ? ' online' : o ? ' seen ' + ago(o.t) : '')),
-          h('span', {}, h('button', { class: 'btn sm', onclick: () => { dmWith = f; go('msg'); } }, 'Message'), h('button', { class: 'btn sm', onclick: () => hubCard(f.k, f.n) }, 'Card'), h('button', { class: 'btn sm red', onclick: async () => { await Hub.unfriend(f.k); go('friends'); } }, 'Remove'))); }) : [h('p', { class: 'hint' }, 'No friends yet.')]),
+          h('span', {}, h('button', { class: 'btn sm' + (insky[i] && t - insky[i].t < 15000 ? ' lime' : ''), title: 'Open Sky and fly to this friend', onclick: () => window.open('sky.html?join=' + encodeURIComponent(f.k), '_blank') }, '\u2601 ' + (insky[i] && t - insky[i].t < 15000 ? 'Join in Sky' : 'Sky')), h('button', { class: 'btn sm', onclick: () => { dmWith = f; go('msg'); } }, 'Message'), h('button', { class: 'btn sm', onclick: () => hubCard(f.k, f.n) }, 'Card'), h('button', { class: 'btn sm red', onclick: async () => { await Hub.unfriend(f.k); go('friends'); } }, 'Remove'))); }) : [h('p', { class: 'hint' }, 'No friends yet.')]),
         h('h4', {}, 'On your network now'), ...(near === null ? [h('p', { class: 'hint' }, 'Could not check your network. Try again.')] : near.length ? near.map(x => h('div', { class: 'tog' }, h('span', {}, '@' + x.n), isF(x.k) ? h('small', {}, 'friends') : h('button', { class: 'btn sm lime', onclick: async () => { await Hub.sendReq(x); go('friends'); } }, '+ Add friend'))) : [h('p', { class: 'hint' }, 'Nobody else is online on your network. Ask a friend to open the site on the same Wi-Fi.')]));
     },
     async msg() {
@@ -3577,7 +3602,8 @@ function openHub(start) {
       if (need()) return; const all = await HB.get('col').catch(() => null) || {}, rows = [];
       for (const [o, cs] of Object.entries(all)) for (const [id, c] of Object.entries(cs || {})) rows.push({ o, id, c });
       rows.sort((a, b) => (b.c.t || 0) - (a.c.t || 0)); const mineK = hsafe(m0.key);
-      pane.replaceChildren(h('p', { class: 'hint' }, 'Collections are lists of games anyone can browse. Add games from the Options window of a game.'), ...(rows.length ? rows.slice(0, 40).map(r => h('div', { class: 'tog' }, h('span', {}, '\u{1F4C1} ' + r.c.n + ' (' + (r.c.g || []).length + ') by @' + (r.c.by || r.o)),
+      const off = Object.values(Store.get('gg.off', {}) || {});
+      pane.replaceChildren(h('h4', {}, 'Kept offline (' + off.length + ')'), ...off.map(g => h('div', { class: 'tog' }, h('span', {}, g.ti + ' by @' + g.an), h('span', {}, h('button', { class: 'btn sm lime', onclick: () => openPlay(g) }, '\u25B6 Play'), h('button', { class: 'btn sm red', onclick: () => { const o = Store.get('gg.off', {}) || {}; delete o[g.id]; Store.set('gg.off', o); go('cols'); } }, 'Remove')))), h('p', { class: 'hint' }, 'Collections are lists of games anyone can browse. Add games from the Options window of a game.'), ...(rows.length ? rows.slice(0, 40).map(r => h('div', { class: 'tog' }, h('span', {}, '\u{1F4C1} ' + r.c.n + ' (' + (r.c.g || []).length + ') by @' + (r.c.by || r.o)),
         h('span', {}, h('button', { class: 'btn sm', onclick: () => { const gs = (r.c.g || []).map(i => DB.games[i]).filter(Boolean); openModal({ title: r.c.n, body: gs.length ? gs.map(g => h('div', { class: 'tog' }, h('span', {}, g.ti + ' by @' + g.an), h('button', { class: 'btn sm lime', onclick: () => openPlay(g) }, '▶ Play'))) : [h('p', { class: 'hint' }, 'Those games are gone.')] }); } }, 'Open'),
           r.o === mineK ? h('button', { class: 'btn sm red', onclick: async () => { await HB.del('col/' + r.o + '/' + r.id); go('cols'); } }, 'Delete') : null))) : [h('p', { class: 'hint' }, 'No collections yet.')]));
     },
@@ -3634,8 +3660,10 @@ function openHub(start) {
   go(tab);
 }
 function HubCardEditor() {
-  const m = me(); if (!m) return h('p', {}); const bio = h('input', { maxlength: 80, placeholder: 'Short bio', style: 'width:100%' }), col = h('input', { type: 'color', value: '#00f0ff' }), wrap = h('div', {}, bio, col, h('button', { class: 'btn sm lime', onclick: async () => { const t = bio.value.trim(), mod = t ? await moderateText(t) : { ok: true }; if (mod && mod.ok === false) return toast('BLOCKED', 'bad'); await HB.put('card/' + hsafe(m.key), { b: maskText(t), c: col.value, n: m.name }).catch(() => {}); toast('CARD SAVED', 'ok'); } }, 'Save card'));
-  HB.get('card/' + hsafe(m.key)).then(c => { if (c) { bio.value = c.b || ''; col.value = c.c || '#00f0ff'; } }).catch(() => {}); return wrap;
+  const m = me(); if (!m) return h('p', {}); let pins = []; const bio = h('input', { maxlength: 80, placeholder: 'Short bio', style: 'width:100%' }), col = h('input', { type: 'color', value: '#00f0ff' }), pb = h('div', { class: 'row', style: 'flex-wrap:wrap;gap:4px;margin:6px 0' });
+  const mineG = Object.values(DB.games).filter(g => g.a === m.key).slice(0, 30), drawP = () => pb.replaceChildren(h('small', {}, 'Pin up to 3 games: '), ...mineG.map(g => h('button', { class: 'btn sm' + (pins.includes(g.id) ? ' on' : ''), type: 'button', onclick: () => { const i = pins.indexOf(g.id); if (i >= 0) pins.splice(i, 1); else if (pins.length < 3) pins.push(g.id); drawP(); } }, g.ti.slice(0, 18))));
+  const wrap = h('div', {}, bio, col, pb, h('button', { class: 'btn sm lime', onclick: async () => { const t = bio.value.trim(), mod = t ? await moderateText(t) : { ok: true }; if (mod && mod.ok === false) return toast('BLOCKED', 'bad'); await HB.put('card/' + hsafe(m.key), { b: maskText(t), c: col.value, n: m.name, pin: pins }).catch(() => {}); toast('CARD SAVED', 'ok'); } }, 'Save card'));
+  drawP(); HB.get('card/' + hsafe(m.key)).then(c => { if (c) { bio.value = c.b || ''; col.value = c.c || '#00f0ff'; pins = (c.pin || []).slice(0, 3); drawP(); } }).catch(() => {}); return wrap;
 }
 function HubDevices() {
   const m = me(); if (!m || !HB.on) return h('p', { class: 'hint' }, 'Sign in to manage devices.'); const box = h('div', {});
@@ -3650,6 +3678,11 @@ async function hubSessions() {
     if (!lt) Store.set('gg.logt', now());
     const ua = /Mobile|Android|iPhone/.test(navigator.userAgent) ? 'Phone' : 'Computer'; await HB.put('sess/' + k + '/' + hubDev(), { ua, t: now() });
   } catch (e) {}
+}
+function hubProfileExtra(key) {
+  const box = h('div', {}); if (!HB.on) return box;
+  HB.get('card/' + hsafe(key)).then(c => { if (!c) return; const gs = (c.pin || []).map(i => DB.games[i]).filter(Boolean); if (!gs.length && !c.c) return;
+    box.append(h('div', { style: 'border-left:6px solid ' + (c.c || '#00f0ff') + ';padding:4px 10px;margin:8px 0' }, gs.length ? h('small', { style: 'color:var(--dim)' }, 'PINNED') : null, ...gs.map(g => h('div', { class: 'tog' }, h('span', {}, g.ti), h('button', { class: 'btn sm lime', onclick: () => openPlay(g) }, '\u25B6 Play'))))); }).catch(() => {}); return box;
 }
 async function hubCard(k, n) {
   const c = await HB.get('card/' + k).catch(() => null) || {}, s = Object.values(DB.games).filter(g => g.a === k);
