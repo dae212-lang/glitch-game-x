@@ -2730,11 +2730,18 @@ const AgeSig = {
   busy: false,
   async run() {
     try {
-      const m = me(); if (this.busy || !m || isStaff() || isAdult() || !(CFG.RECK || aiOn() || CFG.SEALED)) return;
+      const m = me(); if (this.busy || !m || isStaff() || isAdult()) return;
       const prev = Store.get('gg.agesig', null); if (prev && Date.now() - prev.t < 12 * 3600e3) return;
       const liked = likedBy(m.key), play = Store.get('gg.play.' + m.key, {}), recent = (Store.get('gg.recent.' + m.key, []) || []).map(x => DB.games[x.id]).filter(Boolean);
       const long = Object.keys(play).filter(g => DB.games[g] && play[g] >= 60).map(g => DB.games[g]);
       const q = Store.get('gg.sq', []); const n = liked.length + long.length + recent.length + q.length; if (n < 6) return;
+      if (!(CFG.RECK || aiOn() || CFG.SEALED)) {   /* no AI key anywhere: a plain on-device check of the same signals */
+        const KID = /\b(peppa|paw ?patrol|bluey|cocomelon|baby ?shark|abc|123|colou?ring|coloring|toddler|kids?|preschool|nursery|cartoon|cute|pony|unicorn|bunny|puppy|kitty|barbie|elmo|mickey|dora|minion|pokemon|mario|minecraft|roblox|fortnite|slime|tickle|fluffy)\b/i;
+        const items = liked.concat(long, recent).map(g => g.ti), all = items.concat(q), hits = all.filter(t => KID.test(t)).length;
+        const easy = liked.concat(long, recent).filter(g => g.ma != null && g.ma <= 7).length;
+        const sc = (hits + easy) / all.length; const age = sc >= 0.6 && all.length >= 8 ? 10 : 0;
+        Store.set('gg.agesig', { t: Date.now(), age }); const na = age || 99; if (na !== AGESIG) { AGESIG = na; renderGames(); renderRecs(true); } return;
+      }
       this.busy = true; const d = g => g.ti.slice(0, 40) + ' [' + LANGS[g.l] + (g.ma != null ? ', rated ' + g.ma + '+' : '') + ']';
       const txt = await AI.call([{ role: 'system', content: 'You help a kids-friendly arcade decide how strict its age filters should be. From ONLY the activity below (games the player liked, played a long time or opened recently, and things they searched for), judge whether the player is probably a young child. Reply ONLY with JSON {"band":"under13"|"13-17"|"unknown","conf":<0 to 1>}. Say unknown unless the evidence is clear: cartoon or toddler games, very simple words, kid topics. Adults can like simple games too, so never guess adult.' },
         { role: 'user', content: 'LIKED:\n' + (liked.map(d).slice(0, 12).join('\n') || '(none)') + '\nPLAYED LONG:\n' + (long.map(d).slice(0, 12).join('\n') || '(none)') + '\nRECENT:\n' + (recent.map(d).slice(0, 12).join('\n') || '(none)') + '\nSEARCHES:\n' + (q.join(', ') || '(none)') }], { json: true, max: 120, feature: 'rec' });
@@ -3283,6 +3290,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['11.7', 'The silent age signals now work for everyone, even with no AI key: a plain check on your own device looks for clearly little-kid games and searches and makes the filters stricter. Nothing is shown and nothing is sent.'],
   ['11.6', 'Smart age signals replace the camera check. Quietly, with the same AI key as the recommendations (or the key you added), the site looks at the games you like, play and search for, and if you clearly look like a young child it makes the game filters stricter. It never makes them looser, shows nothing, and re-checks every 14 days. You can still pick your age by hand.'],
   ['11.5', 'Only one Settings now: it lives in the Hub (the extra top bar button is gone). How to use was rewritten with a picture for every part and new sections for the Hub, Settings, age filters and guest saving, and Sky photos.'],
   ['11.4', 'Touching empty space no longer makes the top bar buttons grow. Text glitch effects are now only on GLITCH GAME X and the logo; the blinking cursor and the 404 glitch were removed.'],
