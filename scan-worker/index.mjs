@@ -1,4 +1,4 @@
-/* build 7 */
+/* build 8 */
 /* Glitch Game X file scanner: a thin, locked-down proxy to VirusTotal. The API key is NOT in this file: it is the secret VT_KEY set in Cloudflare. */
 const ORIGINS = ['https://glitchgamex.com', 'https://www.glitchgamex.com'];
 const VT = 'https://www.virustotal.com/api/v3';
@@ -10,8 +10,6 @@ export default {
     const cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (!ORIGINS.includes(origin)) return json({ error: 'forbidden' }, 403, cors);
-    const u0 = new URL(req.url);
-    if (u0.pathname === '/health') return json({ hasKey: !!env.VT_KEY, keyLength: env.VT_KEY ? String(env.VT_KEY).length : 0, names: Object.keys(env || {}) }, 200, cors);   /* names only, never values */
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
     const u = new URL(req.url), h = { 'x-apikey': env.VT_KEY };
     try {
