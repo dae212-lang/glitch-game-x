@@ -1,4 +1,4 @@
-const V='gg-mxc2yo53',CORE=['./','play/','create/','index.html','style.css','script.js','sky.html','sky','404.html','manifest.webmanifest','favicon.ico','howimg.js'];
+const V='gg-mxc4w2d7',CORE=['./','play/','create/','index.html','style.css','script.js','sky.html','sky','404.html','manifest.webmanifest','favicon.ico','howimg.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;

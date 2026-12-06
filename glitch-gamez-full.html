@@ -3520,6 +3520,26 @@ function exeStrings(b) {
   for (let i = 0; i + 1 < n; i += 1) { /* UTF-16 text */ if (b[i + 1] === 0 && b[i] >= 32 && b[i] < 127) { let s = ''; let j = i; while (j + 1 < n && b[j + 1] === 0 && b[j] >= 32 && b[j] < 127) { s += String.fromCharCode(b[j]); j += 2; } if (s.length >= 5) out.add(s.slice(0, 120)); i = j; } }
   return [...out];
 }
+/* VirusTotal (70+ antivirus engines) through our own Cloudflare Worker, which holds the API key. Privacy: only the file's fingerprint (hash) is sent, never the file, EXCEPT unknown programs (exe), which are uploaded so they can be scanned. Pictures, videos, PDFs and text never leave your device. If the Worker is unreachable the older checks decide, as before. */
+const VT_WORKER = 'https://glitch-game-x.swstreem777.workers.dev';
+async function vtCheck(buf, kind, say) {
+  try {
+    const hash = hex(await sha256(buf));
+    const r = await fetchT(VT_WORKER + '/file?hash=' + hash, {}, 12000); if (!r.ok) return null; const d = await r.json();
+    if (d.error) return null;
+    if (!d.unknown) { const bad = (d.malicious || 0) + (d.suspicious || 0) >= (kind === 'exe' ? 1 : 3) ? ((d.malicious || 0) + ' antivirus engines flag this file') : ''; return bad ? { block: bad } : { clean: true }; }
+    if (kind !== 'exe' || buf.length > 30 * 1048576) return { unknown: true };      /* only unknown programs are uploaded */
+    say && say('Scanning the program with 70+ antivirus engines...');
+    const fd = new FormData(); fd.append('file', new Blob([buf]), 'file.bin');
+    const u = await fetchT(VT_WORKER + '/upload', { method: 'POST', body: fd }, 60000); if (!u.ok) return null; const uj = await u.json(); if (!uj.id) return null;
+    for (let i = 0; i < 9; i++) {
+      await new Promise(ok => setTimeout(ok, 5000));
+      const a = await fetchT(VT_WORKER + '/analysis?id=' + encodeURIComponent(uj.id), {}, 12000); if (!a.ok) continue; const aj = await a.json();
+      if (aj.done) return (aj.malicious || 0) + (aj.suspicious || 0) >= 1 ? { block: (aj.malicious || 0) + ' antivirus engines flag this file' } : { clean: true };
+    }
+    return { unknown: true };
+  } catch (e) { return null; }
+}
 async function scanFile(file, say) {
   const ext = (file.name.match(/\.([A-Za-z0-9]{1,5})$/) || [])[1]; const kind = FILE_EXT[(ext || '').toLowerCase()], e = (ext || '').toLowerCase();
   const bad = r => ({ ok: false, level: 'block', note: r });
@@ -3533,6 +3553,7 @@ async function scanFile(file, say) {
   if (kind !== 'exe' && ((buf[0] === 0x4D && buf[1] === 0x5A) || ascii(buf, 0, '\x7fELF'))) return bad('This is a program disguised as a ' + e + ' file.');
   if (e === 'pdf') { const t = new TextDecoder('latin1').decode(buf.subarray(0, 4e6)); if (/\/(JavaScript|JS|Launch|OpenAction|EmbeddedFile)\b/.test(t)) return bad('This PDF contains scripts or embedded programs.'); }
   if (hardBlock(file.name)) return bad('That file name is not allowed in chat.');
+  { say && say('Checking with VirusTotal...'); const vt = await vtCheck(buf, kind, say); if (vt && vt.block) return Object.assign(bad('Blocked by VirusTotal: ' + vt.block + '.'), { sha }); }
   if (kind === 'image' || kind === 'video') { say && say('Checking for explicit content...'); const mm = await moderateMedia(file, kind); if (!mm.ok) return bad(mm.note); return { ok: true, level: 'clean', note: 'Type, contents and explicit-content check passed', sha }; }
   if (e === 'pdf') { say && say('Checking the PDF for explicit content...'); const pm = await moderatePdf(buf); if (!pm.ok) return bad(pm.note); return { ok: true, level: 'clean', note: 'PDF text and pages passed the explicit-content check', sha }; }
   if (kind === 'audio') return { ok: true, level: 'clean', note: 'Type and contents checked', sha };
@@ -3677,6 +3698,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.0', 'File scanning with VirusTotal: files shared in chat are now checked against 70+ antivirus engines through our own scan server. Only a file fingerprint is sent (never pictures, videos, PDFs or text). Unknown programs are uploaded to be scanned. If the scan server is down, the older checks still run.'],
   ['12.9', 'k-ID was removed. AgeVerif is the only adult age check.'],
   ['12.8', 'System panel: a new AgeVerif row shows whether the age check is reachable. They are status only, with no shutdown button (they are not touched by the emergency shutdown either).'],
   ['12.7', 'Editing an HTML game now splits it into the HTML, CSS and JS tabs (it used to put everything in the HTML tab). Works offline too, since it all happens on your device.'],
