@@ -3210,6 +3210,7 @@ const MODS = [
   { id: 'gm2', name: 'SAFETY SCAN BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup // no switch of its own', kind: 'key', locked: true },
   { id: 'ga1', name: 'AI ABILITIES KEY', sub: 'GPT-OSS-120B on Groq // ability AI', kind: 'key' },
   { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
+  { id: 'vt', name: 'VIRUSTOTAL (FILE SCAN)', sub: 'antivirus check for chat files // status only, no switch', kind: 'vt', statusOnly: true },
   { id: 'ageverif', name: 'AGEVERIF (ADULT CHECK)', sub: 'age verification for adults // status only, no switch', kind: 'av', statusOnly: true }
 ];
 /* speed -> health 0..100: fast = full bar, slow = half, barely answering = almost empty, no answer = empty */
@@ -3242,6 +3243,12 @@ async function pingOnly(url) {
   const dt = Math.round(performance.now() - t0); return { score: latScore(dt), ms: dt };
 }
 async function probeMod(m) {
+  if (m.kind === 'vt') {      /* asks our scan Worker if it is up and holds the key (does NOT use a VirusTotal lookup) */
+    const t0 = performance.now(); let r; try { r = await fetchT(VT_WORKER + '/ping', { cache: 'no-store' }, 9000); } catch (e) { return { score: 0, note: 'NO ANSWER' }; }
+    const dt = Math.round(performance.now() - t0); if (!r.ok) return { score: 8, ms: dt, note: 'ERROR ' + r.status };
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    return j.keyed ? { score: latScore(dt), ms: dt } : { score: 15, ms: dt, note: 'NO VIRUSTOTAL KEY' };
+  }
   if (m.kind === 'av') { if (!CFG.AV) return { na: 'NOT SET UP YET' }; return pingOnly('https://www.ageverif.com/checker.js?key=' + encodeURIComponent(CFG.AV) + '&nostart'); }
   if (m.kind === 'srv') {
     const url = Sync.urls()[m.i]; if (!url) return { na: 'NOT CONFIGURED' };
@@ -3304,6 +3311,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.1', 'System panel: a new VirusTotal row shows whether the chat file scanner is up and has its key. Status only, no shutdown.'],
   ['13.0', 'File scanning with VirusTotal: files shared in chat are now checked against 70+ antivirus engines through our own scan server. Only a file fingerprint is sent (never pictures, videos, PDFs or text). Unknown programs are uploaded to be scanned. If the scan server is down, the older checks still run.'],
   ['12.9', 'k-ID was removed. AgeVerif is the only adult age check.'],
   ['12.8', 'System panel: a new AgeVerif row shows whether the age check is reachable. They are status only, with no shutdown button (they are not touched by the emergency shutdown either).'],
