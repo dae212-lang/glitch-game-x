@@ -1056,7 +1056,8 @@ let AGE = Store.get('gg.age', null); const RATE = Store.get('gg.rate', {});
 const ratingOf = g => g.ma != null ? g.ma : (RATE[g.id] != null ? RATE[g.id] : null);
 /* 22 and up: the age filters (game age locks, swear-word masking) do not apply. Safety checks that protect other people stay on: malware and sexual/grooming scans, and masking of phone numbers and addresses. */
 const isAdult = () => (typeof isStaff === 'function' && isStaff()) || (AGE != null && AGE >= 22 && Store.get('gg.vf', 0) === 1);   /* staff accounts: age limits never apply */   /* 22+ only counts after passing the adult verification */
-const effAge = () => AGE != null ? AGE : 13;   /* no age given yet: the filters of a 13 year old apply until you pick your age (no popup) */
+let AGESIG = (() => { const o = Store.get('gg.agesig', null); return o && o.age && Date.now() - o.t < 14 * 864e5 ? o.age : 99; })();   /* quiet signals can only make the filters stricter */
+const effAge = () => Math.min(AGE != null ? AGE : 13, AGESIG);   /* no age given yet: the filters of a 13 year old apply until you pick your age (no popup) */
 const blockedFor = g => (!isStaff() && !isAdult() && ratingOf(g) != null && ratingOf(g) > effAge()) || (!isStaff() && typeof SET !== 'undefined' && !!SET.safe && ratingOf(g) != null && ratingOf(g) >= 13);
 /* the System panel (module switches, emergency shutdown) belongs to one staff account only: SW */
 /* SW-level staff are recognised by scrambled id, so their names are not readable in the page */
@@ -1367,7 +1368,7 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
       h('div', { class: 'sec-t' }, '// ACCOUNT'),
       h('div', { class: 'tog' }, h('span', {}, acct() ? 'Signed in' + (acct().staff ? ' as STAFF' : '') + emailBadge(acct()) : 'Playing as guest ' + me().name + ' (your progress stays on this device)'), acct() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
     ];
-    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : h('button', { class: 'btn sm', id: 'vfBtn', onclick: () => { m.close(); ageGate(); } }, 'Verify 22+'), h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
+    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + (AGESIG < 99 ? ' // tightened to ' + AGESIG + ' by smart signals' : '') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : h('button', { class: 'btn sm', id: 'vfBtn', onclick: () => { m.close(); ageGate(); } }, 'Verify 22+'), h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
     if (acct() && acct().staff && (Store.get('gg.staff', null) || {}).g && CFG.EMAILJS) out.push(h('div', { class: 'sec-t' }, '// STAFF 2-STEP'), h('div', { class: 'tog' }, h('span', {}, 'Emailed code when you sign in with Google: ' + (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'ON' : 'OFF')), h('button', { class: 'btn sm', id: 'stfTfaBtn', onclick: async e => { e.target.disabled = true; try { const on = !(((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1); await Auth.setStaffTfa(on); toast(on ? '2-STEP TURNED ON' : '2-STEP TURNED OFF', 'ok'); draw(); } catch (x) { toast(x.message, 'bad'); e.target.disabled = false; } } }, (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'Turn off' : 'Turn on'))));
     if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
@@ -1662,7 +1663,7 @@ function fitUI(force) {
   placeMenu();
 }
 /* everything stored on this device that belongs to you (never passwords or API keys): Sky progress and settings, guest favorites, recently played, play times, blocked list */
-const LOCAL_KEEP = /^(sky\.(save\.[a-z0-9_]+|q|keys|swap|disc\.[a-z0-9_]+)|gg\.(favg|rate|blocked|settings|age|nseen\.[a-z0-9_]+|recent\.[a-z0-9_]+|play\.[a-z0-9_]+))$/;
+const LOCAL_KEEP = /^(sky\.(save\.[a-z0-9_]+|q|keys|swap|disc\.[a-z0-9_]+)|gg\.(favg|rate|blocked|settings|age|agesig|sq|nseen\.[a-z0-9_]+|recent\.[a-z0-9_]+|play\.[a-z0-9_]+))$/;
 function localBundle() {
   const o = {};
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (LOCAL_KEEP.test(k)) { const v = localStorage.getItem(k); if (v != null && v.length < 2e6) o[k] = v; } } } catch (e) {}
@@ -1721,37 +1722,11 @@ function ageBar() {
   if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
   const set = v => { AGE = v; Store.set('gg.age', v); Store.set('gg.vf', 0); bar.remove(); renderGames(); rateUnrated(); renderRecs(true); toast('AGE SET: ' + v + ' // FILTER ACTIVE', 'ok'); };
   const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:12px' },
-    h('button', { class: 'btn sm lime', id: 'ageCam', onclick: () => ageScan(bar) }, '\u{1F4F7} Check my age (automatic)'), h('span', {}, 'or pick:'),
+
     h('button', { class: 'btn sm', onclick: () => set(10) }, 'Under 13'), h('button', { class: 'btn sm', onclick: () => set(15) }, '13-17'), h('button', { class: 'btn sm', onclick: () => set(18) }, '18-21'),
     h('button', { class: 'btn sm', id: 'vfStart', onclick: () => { bar.remove(); ageGate(); } }, '22+ verify'),
     h('button', { class: 'btn sm ghost', title: 'Ask me later', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
   document.body.append(bar);
-}
-/* automatic age check: the camera estimates your age on this device (nothing is saved or sent) */
-async function ageScan(bar) {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('NO CAMERA AVAILABLE. PICK YOUR AGE INSTEAD', 'bad');
-  const vid = h('video', { autoplay: true, playsinline: true, style: 'width:100%;max-height:240px;background:#000;transform:scaleX(-1);display:block' }); vid.muted = true;
-  const st = h('p', { class: 'hint', style: 'text-align:center;margin:8px 0' }, 'Allow the camera. Look at the screen in good light.');
-  const m = openModal({ title: 'Automatic age check', body: [vid, st, h('p', { class: 'hint', style: 'text-align:center;font-size:11px' }, 'The estimate is made on your device. No picture or video is saved or sent anywhere.')] });
-  let stream = null; const alive = () => m.el.isConnected; const stop = () => { try { stream && stream.getTracks().forEach(t => t.stop()); } catch (e) {} };
-  const fin = () => { stop(); };
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 } }, audio: false });
-    if (!alive()) return fin(); vid.srcObject = stream; await vid.play().catch(() => {});
-    st.textContent = 'Loading the age checker...';
-    if (typeof faceapi === 'undefined') await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/agecheck/face-api.js'; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.append(s); });
-    await faceapi.nets.tinyFaceDetector.loadFromUri('/agecheck/models'); await faceapi.nets.ageGenderNet.loadFromUri('/agecheck/models');
-    if (!alive()) return fin();
-    st.textContent = 'Hold still...'; const ages = [], opt = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 });
-    for (let i = 0; i < 24 && ages.length < 10 && alive(); i++) { const r = await faceapi.detectSingleFace(vid, opt).withAgeAndGender(); if (r && isFinite(r.age)) ages.push(r.age); await new Promise(r => setTimeout(r, 250)); }
-    fin(); if (!alive()) return;
-    if (ages.length < 4) { st.className = 'hint err'; st.textContent = 'I could not see a face clearly. Try again in better light, or pick your age.'; m.setBody([st, h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { m.close(); ageScan(bar); } }, 'Try again'), h('button', { class: 'btn ghost', onclick: () => m.close() }, 'Pick my age'))]); return; }
-    ages.sort((a, b) => a - b); const est = ages[ages.length >> 1];
-    const adult = est >= 30, age = adult ? 22 : Math.min(21, Math.max(5, Math.round(est - 2)));
-    AGE = age; Store.set('gg.age', age); Store.set('gg.vf', adult ? 1 : 0); if (adult) Store.set('gg.vfl', { n: 0, until: 0 }); if (bar) bar.remove(); renderGames(); rateUnrated(); renderRecs(true);
-    m.setBody([h('div', { class: 'big-msg', style: 'color:var(--ac)' }, adult ? 'LOOKS 22+' : 'ABOUT ' + Math.round(est)), h('p', { style: 'text-align:center' }, adult ? 'Age filters are off. You can change this any time in Hub, Settings.' : 'Game filters are set for age ' + age + '. This is only an estimate, so you can change it in Hub, Settings.'),
-      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => m.close() }, 'Great'), h('button', { class: 'btn ghost', onclick: () => { m.close(); askAge(true); } }, 'Not right'))]);
-  } catch (e) { fin(); if (alive()) { m.close(); toast(e && e.name === 'NotAllowedError' ? 'CAMERA WAS NOT ALLOWED. PICK YOUR AGE INSTEAD' : 'AGE CHECK NOT AVAILABLE HERE. PICK YOUR AGE INSTEAD', 'bad'); } }
 }
 function needAgeGate() { return !isStaff() && (AGE == null || (AGE >= 22 && Store.get('gg.vf', 0) !== 1)); }
 function ageGate() {
@@ -3143,6 +3118,27 @@ const Rec = {
   }
 };
 
+/* ---- silent age signals: the same AI key as the recommendations reads what you play, like and search for and may make the age filters STRICTER (never looser). Nothing is shown, and the words never leave this device except to that AI call. ---- */
+function noteQuery(q) { q = String(q || '').trim().slice(0, 40); if (q.length < 3) return; const l = Store.get('gg.sq', []).filter(x => x !== q); l.unshift(q); Store.set('gg.sq', l.slice(0, 15)); }
+const AgeSig = {
+  busy: false,
+  async run() {
+    try {
+      const m = me(); if (this.busy || !m || isStaff() || isAdult() || !(CFG.RECK || aiOn() || CFG.SEALED)) return;
+      const prev = Store.get('gg.agesig', null); if (prev && Date.now() - prev.t < 12 * 3600e3) return;
+      const liked = likedBy(m.key), play = Store.get('gg.play.' + m.key, {}), recent = (Store.get('gg.recent.' + m.key, []) || []).map(x => DB.games[x.id]).filter(Boolean);
+      const long = Object.keys(play).filter(g => DB.games[g] && play[g] >= 60).map(g => DB.games[g]);
+      const q = Store.get('gg.sq', []); const n = liked.length + long.length + recent.length + q.length; if (n < 6) return;
+      this.busy = true; const d = g => g.ti.slice(0, 40) + ' [' + LANGS[g.l] + (g.ma != null ? ', rated ' + g.ma + '+' : '') + ']';
+      const txt = await AI.call([{ role: 'system', content: 'You help a kids-friendly arcade decide how strict its age filters should be. From ONLY the activity below (games the player liked, played a long time or opened recently, and things they searched for), judge whether the player is probably a young child. Reply ONLY with JSON {"band":"under13"|"13-17"|"unknown","conf":<0 to 1>}. Say unknown unless the evidence is clear: cartoon or toddler games, very simple words, kid topics. Adults can like simple games too, so never guess adult.' },
+        { role: 'user', content: 'LIKED:\n' + (liked.map(d).slice(0, 12).join('\n') || '(none)') + '\nPLAYED LONG:\n' + (long.map(d).slice(0, 12).join('\n') || '(none)') + '\nRECENT:\n' + (recent.map(d).slice(0, 12).join('\n') || '(none)') + '\nSEARCHES:\n' + (q.join(', ') || '(none)') }], { json: true, max: 120, feature: 'rec' });
+      const j = JSON.parse((txt.match(/\{[\s\S]*\}/) || [txt])[0]); const c = +j.conf || 0;
+      const age = j.band === 'under13' && c >= 0.6 ? 10 : j.band === '13-17' && c >= 0.7 ? 15 : 0;
+      Store.set('gg.agesig', { t: Date.now(), age });
+      const na = age || 99; if (na !== AGESIG) { AGESIG = na; renderGames(); renderRecs(true); }
+    } catch (e) { /* try again later */ } finally { this.busy = false; }
+  }
+};
 /* ---- "Recommended for you" on the home page: private to the signed-in account (kept under that account's key), never shown to anyone else ---- */
 let RECBUSY = false, RECSIG = '', RECV = '';
 async function renderRecs(force) {
@@ -3225,7 +3221,7 @@ function shrinkPhoto(file) {
 function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
 function fuzzy(text, q) { q = q.replace(/^#/, ''); const lim = q.length >= 7 ? 2 : 1; return String(text).toLowerCase().split(/[\s_\-.]+/).some(w => w.length >= 3 && (lev(w, q) <= lim || (w.length > q.length && lev(w.slice(0, q.length), q) <= lim))); }
 function runSearch(q) {
-  const box = $('#srRes'); q = q.trim().toLowerCase();
+  const box = $('#srRes'); q = q.trim().toLowerCase(); noteQuery(q);
   if (!q) { box.replaceChildren(h('div', { class: 'srow', style: 'cursor:default' }, 'Type to search profiles and games.')); box.classList.remove('hide'); return; }
   let users = people().filter(k => !isBlocked(k) && k.includes(q) || dispName(k).toLowerCase().includes(q)).sort((a, b) => followers(b) - followers(a) || a.localeCompare(b)).slice(0, 6);
   let games = Object.values(DB.games).filter(g => !isBlocked(g.an) && (g.ti.toLowerCase().includes(q) || g.an.toLowerCase().includes(q) || (g.tg || []).some(x => x.includes(q.replace(/^#/, ''))))).slice(0, 6);
@@ -3681,7 +3677,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
-  ['11.6', 'Automatic age check: press Check my age on the bar at the bottom and the camera estimates your age on your own device (no picture or video is saved or sent). It sets the game filters for you, and you can still pick your age by hand.'],
+  ['11.6', 'Smart age signals replace the camera check. Quietly, with the same AI key as the recommendations (or the key you added), the site looks at the games you like, play and search for, and if you clearly look like a young child it makes the game filters stricter. It never makes them looser, shows nothing, and re-checks every 14 days. You can still pick your age by hand.'],
   ['11.5', 'Only one Settings now: it lives in the Hub (the extra top bar button is gone). How to use was rewritten with a picture for every part and new sections for the Hub, Settings, age filters and guest saving, and Sky photos.'],
   ['11.4', 'Touching empty space no longer makes the top bar buttons grow. Text glitch effects are now only on GLITCH GAME X and the logo; the blinking cursor and the 404 glitch were removed.'],
   ['11.3', 'No more age popup: a slim bar at the bottom lets you pick Under 13, 13-17, 18-21 or verify 22+, and you can close it. Until you pick, the filters of a 13 year old apply. Guests are now saved too: without logging in, your progress is backed up (scrambled) on the server and can only be restored on the same device.'],
@@ -3783,7 +3779,7 @@ const HOWTO = [
   ['Hub: friends and messages', ['Press Hub in the top bar. FRIENDS: you can only add people who are on the same internet (Wi-Fi) as you, for safety; only a scrambled network fingerprint is used, never your address. People nearby show up in the list; press Add, and they accept to become friends. Friends show as online, can open Sky and fly straight to you, and you can message them in MESSAGES (messages go through the safety filter).'], ['hubfr', 'Hub > Friends: people on your internet, friend requests and your friends.']],
   ['Hub: collections, feed, awards and more', ['COLLECTIONS: make lists of games and share them. FEED: new games from people you follow. AWARDS: badges you earn. JAM: the current game jam theme. STATS: your plays, likes and time. On any game card, Options lets you remix a game, add it to a collection, keep it offline and see reviews and versions. You can also pin up to three games and set a bio and colour on your profile card.'], [['hubcols', 'Hub > Collections.'], ['hubfeed', 'Hub > Feed.'], ['hubstats', 'Hub > Stats.']]],
   ['Settings (one place)', ['There is only one Settings, inside the Hub: press Hub, then Settings. It holds the look (theme, light mode, text size, language), accessibility (reduce motion, colourblind colours, bigger top bar, glitch animations), safe mode, sound, your age, account tools, Download my data, the full save backup and the AI engine with your own keys. The install-as-app button is in your browser menu.'], ['setlook', 'Hub > Settings, top part: look and accessibility.']],
-  ['Age filters and guest saving', ['There is no age popup. A slim bar at the bottom has Check my age (automatic): the camera estimates your age on your own device (nothing is saved or sent) and sets the filters for you. Or pick Under 13, 13-17 or 18-21, or verify 22+ with a short quiz; press the X to hide it for a week. Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age bar at the bottom of the page.']],
+  ['Age filters and guest saving', ['There is no age popup. A slim bar at the bottom lets you pick Under 13, 13-17 or 18-21, or verify 22+ with a short quiz; press the X to hide it for a week. Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Quietly, the same AI key that makes your recommendations also looks at the games you like, play and search for; if you clearly look like a young child it makes the filters stricter (it never makes them looser). Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age bar at the bottom of the page.']],
   ['Sky: photos, emotes and shrines', ['PHOTO MODE: press the Photos button, frame the shot and take it; every photo goes into your album (the same Photos button), where you can add a caption, open it big and download it. EMOTES: open the emote wheel to wave, dance and more; other players see them. Daily quests, festival weekends and co-op shrines (some need two or three players standing together) give you extra rewards.'], ['skyphoto', 'Sky: the Photos button and album.']],
   ['Your data and offline', ['Hub, Settings has Download my data (your games, comments, votes and favorites as a file) and a full save backup. After one visit the site opens even with no connection; games and accounts sync again when you are back online.'], ['settings', 'Hub > Settings: look, accessibility, your data and the AI engine, all in one place.']],
   ['Rules and reporting', ['Be kind. Games, comments and chat are scanned for unsafe content. Press the flag button on a game, a comment or a chat message to report it; staff review reports. Read Rules and Privacy in the footer for the details.'], ['rules', 'Rules and Privacy, from the footer.']]
@@ -4270,7 +4266,7 @@ function init() {
   { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageBar(); } }, 250); }   /* age check without a popup: a slim bar at the bottom */
 }
 init();
-hubBoot();
+hubBoot(); setTimeout(() => AgeSig.run(), 25000); setInterval(() => { if (!document.hidden) AgeSig.run(); }, 3600e3);
 
 
 })();
