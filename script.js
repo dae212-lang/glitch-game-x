@@ -975,7 +975,7 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
       h('div', { class: 'sec-t' }, '// ACCOUNT'),
       h('div', { class: 'tog' }, h('span', {}, acct() ? 'Signed in' + (acct().staff ? ' as STAFF' : '') + emailBadge(acct()) : 'Playing as guest ' + me().name + ' (your progress stays on this device)'), acct() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
     ];
-    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + (AGESIG < 99 ? ' // tightened to ' + AGESIG + ' by smart signals' : '') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : CFG.AV ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); avVerify(); } }, 'Verify with AgeVerif') : null, isAdult() ? null : CFG.KID ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); kidVerify(); } }, 'Verify with k-ID') : null, isAdult() ? null : h('button', { class: 'btn sm', id: 'vfBtn', onclick: () => { m.close(); ageGate(); } }, 'Verify 22+'), h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
+    out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + (AGESIG < 99 ? ' // tightened to ' + AGESIG + ' by smart signals' : '') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : CFG.AV ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); avVerify(); } }, 'Verify with AgeVerif') : null, isAdult() ? null : CFG.KID ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); kidVerify(); } }, 'Verify with k-ID') : null, h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
     if (acct() && acct().staff && (Store.get('gg.staff', null) || {}).g && CFG.EMAILJS) out.push(h('div', { class: 'sec-t' }, '// STAFF 2-STEP'), h('div', { class: 'tog' }, h('span', {}, 'Emailed code when you sign in with Google: ' + (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'ON' : 'OFF')), h('button', { class: 'btn sm', id: 'stfTfaBtn', onclick: async e => { e.target.disabled = true; try { const on = !(((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1); await Auth.setStaffTfa(on); toast(on ? '2-STEP TURNED ON' : '2-STEP TURNED OFF', 'ok'); draw(); } catch (x) { toast(x.message, 'bad'); e.target.disabled = false; } } }, (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'Turn off' : 'Turn on'))));
     if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
@@ -1295,48 +1295,6 @@ async function importSave(f, done) {
   } catch (x) { toast(x.message || 'Could not read that file', 'bad'); }
 }
 /* ---- adult verification (22+) ---- */
-const VQ = [
-  ['What does APR stand for on a loan or credit card?', ['Annual Percentage Rate', 'Average Payment Return', 'Annual Purchase Receipt', 'Applied Principal Rate']],
-  ['Your NET pay is...', ['what you take home after taxes and deductions', 'your pay before anything is taken out', 'only your bonus', 'your hourly rate']],
-  ['A security deposit on a rented apartment is...', ['money the landlord holds and may return when you move out', 'a monthly fee that is never returned', 'a tax paid to the city', 'insurance you buy from the bank']],
-  ['An insurance deductible is...', ['what you pay yourself before the insurance starts paying', 'your monthly bill', 'a refund at year end', 'the most the insurer will ever pay']],
-  ['A mortgage is a loan used to...', ['buy a home', 'pay for a holiday', 'buy groceries', 'pay phone bills']],
-  ['Your credit score mostly affects...', ['whether you get loans and what interest you pay', 'how fast your internet is', 'your school grades', 'your car’s mileage']],
-  ['Compound interest means...', ['you earn interest on your interest too', 'the interest is always zero', 'the bank charges nothing', 'interest is paid once at the very end only']],
-  ['A bank overdraft happens when you...', ['spend more than the balance in your account', 'close your account', 'deposit too much', 'forget your PIN']],
-  ['A cosigner on a loan is someone who...', ['promises to pay if you don’t', 'lends you the money', 'works at the bank', 'checks your homework']],
-  ['A down payment is...', ['an up-front part of the price paid at purchase', 'the last payment of a loan', 'a fine for paying late', 'a bank fee for closing an account']],
-  ['A lease is normally...', ['a contract for renting a home or car for a set time', 'a type of tax form', 'a savings account', 'a kind of warranty on food']],
-  ['Which loan usually takes the longest to pay back?', ['a home mortgage', 'a payday advance', 'a library fine', 'a phone case purchase']],
-  ['If the interest rate on your loan goes up, the loan becomes...', ['more expensive', 'cheaper', 'free', 'tax exempt']],
-  ['A payslip (pay stub) shows...', ['your earnings and what was deducted', 'your phone contract', 'your school timetable', 'your rent receipt']],
-  ['Utility bills are for things like...', ['electricity, water and gas', 'movie tickets', 'new clothes', 'restaurant meals']],
-  ['A $60 item is 25% off. You pay...', ['$45', '$35', '$40', '$50']],
-  ['You leave a 20% tip on a $45 bill. The tip is...', ['$9', '$4.50', '$12', '$7']],
-  ['Rent is $1,100. You must pay the first month plus a 2-month deposit up front. Total?', ['$3,300', '$2,200', '$1,100', '$4,400']],
-  ['A $2,000 loan at 10% simple interest for 1 year costs how much interest?', ['$200', '$20', '$2,000', '$100']],
-  ['The “Y2K bug” scare was about computers and the year...', ['2000', '1990', '2010', '1985']],
-  ['The first iPhone came out in...', ['2007', '2001', '2004', '2012']],
-  ['To get online at home in the late 1990s, most people used...', ['a dial-up modem on the phone line', '5G', 'fibre-optic cable', 'satellite phones']],
-  ['A landline is a phone that...', ['connects by wire to your home', 'only works in cars', 'works only on Wi-Fi', 'is worn on the wrist']],
-  ['Before streaming, people often watched movies by renting...', ['VHS tapes or DVDs', 'laser harps', 'telegrams', 'floppy phones']]
-];
-const VNEED = 4, VASK = 5;
-function vfLock() { const f = Store.get('gg.vfl', { n: 0, until: 0 }); return { n: f.n || 0, left: Math.max(0, (f.until || 0) - Date.now()) }; }
-function vfFail() { const f = vfLock(); const n = f.n + 1; Store.set('gg.vfl', { n, until: Date.now() + (n === 1 ? 10 * 60e3 : n === 2 ? 3600e3 : 24 * 3600e3) }); }
-/* a slim, skippable bar instead of a blocking popup. Until an age is chosen the filters of a 13 year old apply. */
-function ageBar() {
-  if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
-  const set = v => { AGE = v; Store.set('gg.age', v); Store.set('gg.vf', 0); bar.remove(); renderGames(); rateUnrated(); renderRecs(true); toast('AGE SET: ' + v + ' // FILTER ACTIVE', 'ok'); };
-  const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:12px' },
-
-    h('button', { class: 'btn sm', onclick: () => set(10) }, 'Under 13'), h('button', { class: 'btn sm', onclick: () => set(15) }, '13-17'), h('button', { class: 'btn sm', onclick: () => set(18) }, '18-21'),
-    CFG.AV ? h('button', { class: 'btn sm lime', id: 'avBtn', onclick: () => { bar.remove(); avVerify(); } }, '\u2714 Verify I\u2019m an adult') : null,
-    CFG.KID ? h('button', { class: 'btn sm lime', id: 'kidBtn', onclick: () => { bar.remove(); kidVerify(); } }, '\u2714 Verify with k-ID') : null,
-    h('button', { class: 'btn sm', id: 'vfStart', onclick: () => { bar.remove(); ageGate(); } }, '22+ quiz'),
-    h('button', { class: 'btn sm ghost', title: 'Ask me later', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
-  document.body.append(bar);
-}
 /* real age check with k-ID (Kai): opens their age gate and, if the person proves they are an adult, switches the age filters off */
 function kidVerify() {
   if (!CFG.KID) return toast('THE K-ID CHECK IS NOT SET UP YET', 'bad');
@@ -1370,34 +1328,12 @@ function ageGate() {
   if ($('.modal.agegate')) return;
   const m = openModal({ title: 'Age check', esc: false, body: [] });
   m.el.classList.add('agegate');
-  const wt = setInterval(() => { if (!m.el.isConnected) clearInterval(wt); else if (isStaff()) { clearInterval(wt); m.close(); renderGames(); renderRecs(true); } }, 400);   /* staff are never age-checked: signing in as staff closes this */
-  const set = (...kids) => m.setBody(kids);
-  const mins = ms => ms >= 3600e3 ? Math.ceil(ms / 3600e3) + ' hour(s)' : Math.max(1, Math.ceil(ms / 60e3)) + ' minute(s)';
-  const home = () => {
-    const lk = vfLock();
-    set(h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'ARE YOU 22 OR OLDER?'),
-      h('p', { style: 'text-align:center' }, 'Adults (22+) get no age locks on games and unfiltered chat swearing. To unlock that, answer a few grown-up questions. Everyone else just enters their age and gets the filters that fit it.'),
-      h('div', { style: 'display:flex;flex-direction:column;gap:10px' },
-        lk.left > 0 ? h('p', { class: 'err', style: 'text-align:center', id: 'vfWait' }, 'Too many wrong answers. You can try the adult check again in ' + mins(lk.left) + '.') : h('button', { class: 'btn', id: 'vfStart', onclick: quiz }, 'I’m 22+ — verify me'),
-        h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I’m under 22')));
-  };
-  const quiz = () => {
-    const qs = VQ.map(q => [Math.random(), q]).sort((x, y) => x[0] - y[0]).slice(0, VASK).map(x => x[1]);
-    const ans = []; let i = 0;
-    const show = () => {
-      const [q, opts] = qs[i];
-      const order = opts.map((t, k) => [Math.random(), t, k]).sort((x, y) => x[0] - y[0]);
-      set(h('div', { class: 'big-msg', style: 'font-size:15px' }, 'QUESTION ' + (i + 1) + ' OF ' + VASK), h('p', { style: 'text-align:center;font-weight:600' }, q),
-        h('div', { style: 'display:flex;flex-direction:column;gap:8px' }, order.map(([, t, k]) => h('button', { class: 'btn vfopt', type: 'button', onclick: () => { ans.push(k === 0); if (++i < VASK) show(); else done(); } }, t))));
-    };
-    const done = () => {
-      const right = ans.filter(Boolean).length;
-      if (right >= VNEED) { AGE = 22; Store.set('gg.age', 22); Store.set('gg.vf', 1); Store.set('gg.vfl', { n: 0, until: 0 }); m.close(); renderGames(); rateUnrated(); renderRecs(true); toast('VERIFIED 22+ // NO AGE FILTERS', 'ok'); }
-      else { vfFail(); set(h('div', { class: 'big-msg', style: 'color:var(--red,#ff4d6d)' }, 'NOT VERIFIED'), h('p', { style: 'text-align:center' }, 'That wasn’t enough right answers. Enter your age to continue with the filters that fit it.'), h('button', { class: 'btn', id: 'vfUnder2', onclick: () => { m.close(); askAge(false); } }, 'Continue')); }
-    };
-    show();
-  };
-  home();
+  const wt = setInterval(() => { if (!m.el.isConnected) clearInterval(wt); else if (isStaff()) { clearInterval(wt); m.close(); renderGames(); renderRecs(true); } }, 400);   /* staff are never age-checked */
+  m.setBody([h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'ARE YOU AN ADULT?'),
+    h('p', { style: 'text-align:center' }, 'Adults get no age locks on games and unfiltered chat swearing. To unlock that, prove you are an adult with a quick check by AgeVerif (a selfie age estimate, card or ID wallet). Everyone else just enters their age and gets the filters that fit it.'),
+    h('div', { style: 'display:flex;flex-direction:column;gap:10px' },
+      CFG.AV ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); avVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : CFG.KID ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); kidVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : null,
+      h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I\u2019m under 18 / not verifying'))]);
 }
 function askAge(changing) {
   const a = field('Your age (3 to 21)', { name: 'age', max: 2, ph: 'e.g. 14' }); a.input.inputMode = 'numeric'; if (AGE != null && AGE < 22) a.input.value = AGE;
@@ -3323,6 +3259,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['12.3', 'The 22+ quiz is gone. The age popup is back on the first visit: adults verify with AgeVerif, everyone else enters their age. The silent smart signals still keep the filters strict for young players.'],
   ['12.2', 'The AgeVerif check now runs inside your own window on the site: you press Start, see live status and results in the site, and only the camera or card step opens in AgeVerif\u2019s secure pop-up (their page cannot be shown inside another site).'],
   ['12.1', 'Real age verification with AgeVerif is built in (selfie age estimate, ID wallet, card and more, many free) and switches on as soon as the site key is added. Adults who pass get the age filters turned off.'],
   ['12.0', 'Real age verification with k-ID (Kai) is built in and switches on as soon as the site key is added: a Verify with k-ID button runs their age gate and, for adults, lets them prove their age by email so the age filters turn off.'],
@@ -3431,7 +3368,7 @@ const HOWTO = [
   ['Hub: friends and messages', ['Press Hub in the top bar. FRIENDS: you can only add people who are on the same internet (Wi-Fi) as you, for safety; only a scrambled network fingerprint is used, never your address. People nearby show up in the list; press Add, and they accept to become friends. Friends show as online, can open Sky and fly straight to you, and you can message them in MESSAGES (messages go through the safety filter).'], ['hubfr', 'Hub > Friends: people on your internet, friend requests and your friends.']],
   ['Hub: collections, feed, awards and more', ['COLLECTIONS: make lists of games and share them. FEED: new games from people you follow. AWARDS: badges you earn. JAM: the current game jam theme. STATS: your plays, likes and time. On any game card, Options lets you remix a game, add it to a collection, keep it offline and see reviews and versions. You can also pin up to three games and set a bio and colour on your profile card.'], [['hubcols', 'Hub > Collections.'], ['hubfeed', 'Hub > Feed.'], ['hubstats', 'Hub > Stats.']]],
   ['Settings (one place)', ['There is only one Settings, inside the Hub: press Hub, then Settings. It holds the look (theme, light mode, text size, language), accessibility (reduce motion, colourblind colours, bigger top bar, glitch animations), safe mode, sound, your age, account tools, Download my data, the full save backup and the AI engine with your own keys. The install-as-app button is in your browser menu.'], ['setlook', 'Hub > Settings, top part: look and accessibility.']],
-  ['Age filters and guest saving', ['There is no age popup. A slim bar at the bottom lets you pick Under 13, 13-17 or 18-21, or verify 22+ with a short quiz; press the X to hide it for a week. Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Quietly, the same AI key that makes your recommendations also looks at the games you like, play and search for; if you clearly look like a young child it makes the filters stricter (it never makes them looser). Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age bar at the bottom of the page.']],
+  ['Age filters and guest saving', ['On your first visit a popup asks if you are an adult. Adults verify with AgeVerif (selfie age estimate, card or ID wallet); everyone else enters their age. Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Quietly, the same AI key that makes your recommendations also looks at the games you like, play and search for; if you clearly look like a young child it makes the filters stricter (it never makes them looser). Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age popup on your first visit.']],
   ['Sky: photos, emotes and shrines', ['PHOTO MODE: press the Photos button, frame the shot and take it; every photo goes into your album (the same Photos button), where you can add a caption, open it big and download it. EMOTES: open the emote wheel to wave, dance and more; other players see them. Daily quests, festival weekends and co-op shrines (some need two or three players standing together) give you extra rewards.'], ['skyphoto', 'Sky: the Photos button and album.']],
   ['Your data and offline', ['Hub, Settings has Download my data (your games, comments, votes and favorites as a file) and a full save backup. After one visit the site opens even with no connection; games and accounts sync again when you are back online.'], ['settings', 'Hub > Settings: look, accessibility, your data and the AI engine, all in one place.']],
   ['Rules and reporting', ['Be kind. Games, comments and chat are scanned for unsafe content. Press the flag button on a game, a comment or a chat message to report it; staff review reports. Read Rules and Privacy in the footer for the details.'], ['rules', 'Rules and Privacy, from the footer.']]
@@ -3915,7 +3852,7 @@ function init() {
   setInterval(() => { if (!document.hidden) UI.syncChip(); }, 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) UI.syncChip(); }); setInterval(() => { if (!document.hidden) rateUnrated(); }, 120000); addEventListener('offline', () => UI.syncChip());
   if (onCreatePath()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (me() || n > 25)) { clearInterval(t); if (AGE != null || true) Studio.resume(); } }, 200); }
   if (pathSlug()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (Object.keys(DB.games || {}).length || n > 40)) { clearInterval(t); openFromPath(); } else if (n > 60) clearInterval(t); }, 250); }   /* /play/<game name> opens that game */
-  { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageBar(); } }, 250); }   /* age check without a popup: a slim bar at the bottom */
+  { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') || n > 40) { clearInterval(t); if (needAgeGate()) ageGate(); } }, 250); }   /* age check popup */
 }
 init();
 hubBoot();
