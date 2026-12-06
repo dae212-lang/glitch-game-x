@@ -3321,6 +3321,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.5', 'Fixed the missing tab icon on game links and the Sky link: the pages that redirect now carry the icon too.'],
   ['13.4', 'Several additions: the scan server now limits each visitor so nobody can use up the VirusTotal quota; staff get a Blocked files list in the System panel (who, what kind, when, never the file); an adult check passed while logged in is remembered on the account and carries to other devices; chat shows a small spinner while a file is checked; you can drag a file onto the chat window.'],
   ['13.3', 'Chat file scanning is now silent: you only see a message if a file is blocked (virus, disguised program, bad content) or the upload fails.'],
   ['13.2', 'You can now paste pictures into chat (Ctrl+V, or Paste on a phone). A preview asks Send or Cancel, then the picture goes through the same scans as any file.'],
