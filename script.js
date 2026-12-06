@@ -3206,7 +3206,7 @@ const MODS = [
   { id: 'gb2', name: 'GLITCH-BOT BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
   { id: 'gr1', name: 'RECOMMENDATIONS KEY', sub: 'GPT-OSS-120B on Groq // profile recommendations', kind: 'key' },
   { id: 'gr2', name: 'RECOMMENDATIONS BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
-  { id: 'gm1', name: 'CHAT MODERATION KEY', sub: 'GPT-OSS-120B on Groq // chat messages, pictures and files (game scans too) // no switch of its own, stops only with the emergency shutdown', kind: 'key', locked: true },
+  { id: 'gm1', name: 'CHAT MODERATION KEY', sub: 'GPT-OSS-120B on Groq // chat messages, explicit-content checks on pictures, videos and PDFs, game scans // viruses in files are checked by VirusTotal // no switch of its own, stops only with the emergency shutdown', kind: 'key', locked: true },
   { id: 'gm2', name: 'CHAT MODERATION BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup // no switch of its own', kind: 'key', locked: true },
   { id: 'ga1', name: 'AI ABILITIES KEY', sub: 'GPT-OSS-120B on Groq // ability AI', kind: 'key' },
   { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
