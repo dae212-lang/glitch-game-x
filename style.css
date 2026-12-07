@@ -288,3 +288,11 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 
 .tpad{position:absolute;left:0;right:0;bottom:0;height:0;z-index:5;pointer-events:none}.tpad .tpb{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--ac);background:rgba(5,6,15,.55);color:var(--tx);font:700 18px var(--disp);pointer-events:auto;touch-action:none;opacity:.8}.tpad .tpb.on{background:var(--ac);color:#000}
 .play{position:relative}
+
+/* top bar: one Menu button next to Sky Game and +, everything else lives inside it */
+.dd .btn{clip-path:none;box-shadow:none;background:none;border:0;color:var(--tx);padding:11px 12px;font:700 16px var(--ui);letter-spacing:.1em;text-transform:uppercase;text-align:left;width:100%;justify-content:flex-start;white-space:nowrap}
+.dd .btn:hover,.dd .btn:focus-visible{background:rgba(0,240,255,.14);color:var(--ac);box-shadow:none}
+.dd .btn.hide{display:none!important}.dd .btn[disabled]{opacity:.45;cursor:not-allowed}
+.dd .btn.red{color:var(--red)}.dd .btn.amb{color:var(--amb)}.dd .btn.mg{color:var(--ac2)}.dd .btn.lime{color:var(--lime)}
+#navMenu{min-width:240px}
+#menuBtn.badge::after{content:"";display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:var(--ac2);box-shadow:0 0 8px var(--ac2)}

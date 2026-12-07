@@ -292,6 +292,14 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 
 .tpad{position:absolute;left:0;right:0;bottom:0;height:0;z-index:5;pointer-events:none}.tpad .tpb{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--ac);background:rgba(5,6,15,.55);color:var(--tx);font:700 18px var(--disp);pointer-events:auto;touch-action:none;opacity:.8}.tpad .tpb.on{background:var(--ac);color:#000}
 .play{position:relative}
+
+/* top bar: one Menu button next to Sky Game and +, everything else lives inside it */
+.dd .btn{clip-path:none;box-shadow:none;background:none;border:0;color:var(--tx);padding:11px 12px;font:700 16px var(--ui);letter-spacing:.1em;text-transform:uppercase;text-align:left;width:100%;justify-content:flex-start;white-space:nowrap}
+.dd .btn:hover,.dd .btn:focus-visible{background:rgba(0,240,255,.14);color:var(--ac);box-shadow:none}
+.dd .btn.hide{display:none!important}.dd .btn[disabled]{opacity:.45;cursor:not-allowed}
+.dd .btn.red{color:var(--red)}.dd .btn.amb{color:var(--amb)}.dd .btn.mg{color:var(--ac2)}.dd .btn.lime{color:var(--lime)}
+#navMenu{min-width:240px}
+#menuBtn.badge::after{content:"";display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:var(--ac2);box-shadow:0 0 8px var(--ac2)}
 </style>
 <link rel="preconnect" href="https://glitchgamez-5ca1d-default-rtdb.firebaseio.com" crossorigin><link rel="preconnect" href="https://ntfy.sh" crossorigin>
 </head><body>
@@ -326,9 +334,19 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
  <div class="navr">
   <div class="chipw"><span class="chip" id="syncChip" title="Cloud sync status"><i></i><span id="syncTxt">LINK</span></span><small id="syncSub"></small></div>
   <span class="who" id="who"></span>
-  <button class="btn" id="hubBtn" title="Friends, messages, collections, jams, awards and all Settings">🤝 Hub</button>
-  <button class="btn" id="bellBtn" title="Notifications" aria-label="Notifications">🔔</button>
-  <button class="btn" id="chatBtn" disabled title="Chat is offline">💬 Chat</button>
+ <div class="ddwrap">
+   <button class="btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" title="Menu: Hub, notifications, chat, profile, login">☰ Menu</button>
+   <div class="dd hide" id="navMenu" role="menu">
+    <button class="btn" id="hubBtn" title="Friends, messages, collections, jams, awards and all Settings">🤝 Hub</button>
+    <button class="btn" id="chatBtn" disabled title="Chat is offline">💬 Chat</button>
+    <button class="btn" id="bellBtn" title="Notifications" aria-label="Notifications">🔔</button>
+    <button class="btn" id="profBtn" title="Your profile">👤 Profile</button>
+    <button class="btn amb hide" id="sysBtn" title="System status (staff)">📡 System</button>
+    <button class="btn red hide" id="repBtn" title="Reports from players (staff)">🚩 Reports</button>
+    <button class="btn red hide" id="delBtn" title="Delete accounts (staff)">🗑 Delete Accounts</button>
+    <button class="btn mg" id="loginBtn">Login</button>
+   </div>
+  </div>
   <button class="btn lime" id="skyBtn" title="Sky: The Rise of the Glitch (3D game, needs an account)">☁ Sky Game</button>
   <div class="ddwrap">
    <button class="btn plus" id="plusBtn" aria-haspopup="true" aria-expanded="false" title="Post a game">+</button>
@@ -340,11 +358,6 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
     <button class="ai" role="menuitem" data-mode="ai"><em>AI</em> Code with AI</button>
    </div>
   </div>
-  <button class="btn amb hide" id="sysBtn" title="System status (staff)">📡 System</button>
-  <button class="btn red hide" id="repBtn" title="Reports from players (staff)">🚩 Reports</button>
-  <button class="btn" id="profBtn" title="Your profile">👤 Profile</button>
-  <button class="btn red hide" id="delBtn" title="Delete accounts (staff)">🗑 Delete Accounts</button>
-  <button class="btn mg" id="loginBtn">Login</button>
  </div>
 </header>
 
@@ -1218,7 +1231,7 @@ document.addEventListener('keydown', e => {
   else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { const t = modals[modals.length - 1]; if (t && t.esc) t.close(); else if (!t && $('#plusMenu') && !$('#plusMenu').classList.contains('hide')) closeMenu(); }
+  if (e.key === 'Escape') { const t = modals[modals.length - 1]; if (t && t.esc) t.close(); else if (!t && (($('#plusMenu') && !$('#plusMenu').classList.contains('hide')) || ($('#navMenu') && !$('#navMenu').classList.contains('hide')))) closeMenu(); }
 });
 function popup({ title, big, msg, buttons, cls = '', escValue }) {
   return new Promise(res => {
@@ -1598,7 +1611,9 @@ function refreshStat() {
   const c = $('#syncChip'), t = $('#syncTxt'), sub = $('#syncSub'), w = $('#who'); if (!c) return;
   document.querySelectorAll('.gg-stat').forEach(e => { e.firstChild.className = c.className; e.querySelector('.st-t').textContent = t.textContent; e.querySelector('.st-s').textContent = sub.textContent; const x = e.querySelector('.st-w'); x.textContent = w.textContent; x.className = 'who st-w' + (w.classList.contains('staff') ? ' staff' : ''); });
 }
-function closeMenu() { $('#plusMenu').classList.add('hide'); $('#plusBtn').setAttribute('aria-expanded', 'false'); }
+function closeMenu() { for (const [m, b] of [['#plusMenu', '#plusBtn'], ['#navMenu', '#menuBtn']]) { const mm = $(m), bb = $(b); if (mm) mm.classList.add('hide'); if (bb) bb.setAttribute('aria-expanded', 'false'); } }
+/* a dot on the Menu button while something inside it needs you (new notifications, friend requests) */
+function syncMenuDot() { const m = $('#menuBtn'); if (!m) return; const h = $('#hubBtn'), bl = $('#bellBtn'); m.classList.toggle('badge', !!((h && h.classList.contains('badge')) || (bl && bl.classList.contains('lime') && !bl.classList.contains('hide')))); }
 const UI = {
   mode() { const h = location.hostname; return location.protocol === 'file:' ? 'file' : (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1' || h.endsWith('.localhost')) ? 'localhost' : 'web'; },
   syncChip() {
@@ -1642,8 +1657,9 @@ function requireLogin() {
 }
 /* phone OR tablet: a touch-only device counts as mobile whatever its screen size (a big tablet screen is still a tablet). A touchscreen PC that also has a mouse or trackpad stays desktop. iPadOS pretends to be a Mac, so it is spotted by touch points. */
 const isPhone = () => (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches) || matchMedia('(max-width:760px)').matches || /Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1 && !matchMedia('(any-pointer:fine)').matches)
-function placeMenu() {
-  const mn = $('#plusMenu'); if (mn.classList.contains('hide')) return;
+function placeMenu() { for (const id of ['#plusMenu', '#navMenu']) placeOne($(id)); }
+function placeOne(mn) {
+  if (!mn || mn.classList.contains('hide')) return;
   if (isPhone()) {   /* phones and tablets: the menu opens to the LEFT of the + button (its right edge lines up with the button), kept on screen */
     mn.style.left = 'auto'; mn.style.right = '0'; const r = mn.getBoundingClientRect();
     if (r.left < 8) mn.style.right = (r.left - 8) + 'px'; else if (r.right > innerWidth - 8) mn.style.right = (r.right - (innerWidth - 8)) + 'px';
@@ -1756,7 +1772,10 @@ async function rateUnrated() {
 }
 function wireChrome() {
   addEventListener('resize', () => { clearTimeout(wireChrome.t); wireChrome.t = setTimeout(fitUI, 80); }); setTimeout(fitUI, 50); document.fonts && document.fonts.ready.then(fitUI);
-  $('#plusBtn').addEventListener('click', e => { e.stopPropagation(); const mn = $('#plusMenu'), open = mn.classList.contains('hide'); mn.classList.toggle('hide', !open); $('#plusBtn').setAttribute('aria-expanded', String(open)); if (open) { placeMenu(); mn.querySelector('button').focus(); } });
+  $('#menuBtn').addEventListener('click', e => { e.stopPropagation(); const mn = $('#navMenu'), open = mn.classList.contains('hide'); closeMenu(); mn.classList.toggle('hide', !open); $('#menuBtn').setAttribute('aria-expanded', String(open)); if (open) { placeMenu(); const f = mn.querySelector('button:not(.hide):not([disabled])'); if (f) f.focus(); } });
+  $('#navMenu').addEventListener('click', e => { if (e.target.closest('button')) closeMenu(); });
+  { const o = new MutationObserver(syncMenuDot); ['#hubBtn', '#bellBtn'].forEach(s => { const x = $(s); if (x) o.observe(x, { attributes: true, attributeFilter: ['class'] }); }); syncMenuDot(); }
+  $('#plusBtn').addEventListener('click', e => { e.stopPropagation(); const mn = $('#plusMenu'), open = mn.classList.contains('hide'); closeMenu(); mn.classList.toggle('hide', !open); $('#plusBtn').setAttribute('aria-expanded', String(open)); if (open) { placeMenu(); mn.querySelector('button').focus(); } });
   document.addEventListener('click', e => { if (!e.target.closest('.ddwrap')) closeMenu(); });
   $$('#plusMenu button').forEach(b => b.addEventListener('click', () => { closeMenu(); if (requireLogin()) Studio.open(b.dataset.mode); }));
   addEventListener('hashchange', routeSync); addEventListener('popstate', routeSync);
@@ -3291,7 +3310,7 @@ function notifs() {
 }
 const nseenKey = () => 'gg.nseen.' + me().key;
 function notifSeen() { const k = nseenKey(), v = Store.get(k, null); if (v == null) { Store.set(k, now()); return now(); } return v; }
-function renderBell() { const b = $('#bellBtn'); if (!b) return; const m = me(); if (!m) { b.classList.add('hide'); return; } b.classList.remove('hide'); const seen = notifSeen(), n = notifs().filter(x => x.t > seen).length; b.textContent = '\u{1F514}' + (n ? ' ' + (n > 9 ? '9+' : n) : ''); b.classList.toggle('lime', n > 0); b.title = n ? n + ' new notification' + (n > 1 ? 's' : '') : 'Notifications'; }
+function renderBell() { const b = $('#bellBtn'); if (!b) return; const m = me(); if (!m) { b.classList.add('hide'); return; } b.classList.remove('hide'); const seen = notifSeen(), n = notifs().filter(x => x.t > seen).length; b.textContent = '\u{1F514} Notifications' + (n ? ' ' + (n > 9 ? '9+' : n) : ''); b.classList.toggle('lime', n > 0); b.title = n ? n + ' new notification' + (n > 1 ? 's' : '') : 'Notifications'; }
 function openNotifs() {
   const m = me(); if (!m) return; const seen = notifSeen(), list = notifs();
   const mo = openModal({ title: 'Notifications', wide: true, body: [] });
@@ -3715,6 +3734,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.7', 'A cleaner top bar: one Menu button next to Sky Game and the + button now holds Hub, Chat, Notifications, Profile and Login (and the staff buttons). A dot on Menu shows when something needs you.'],
   ['13.6', 'Fixed: opening glitchgamex.com/create (or any address that redirects) could fail with ERR_FAILED once the offline cache was active. The offline cache now passes redirects straight through.'],
   ['13.5', 'Fixed the missing tab icon on game links and the Sky link: the pages that redirect now carry the icon too.'],
   ['13.4', 'Several additions: the scan server now limits each visitor so nobody can use up the VirusTotal quota; staff get a Blocked files list in the System panel (who, what kind, when, never the file); an adult check passed while logged in is remembered on the account and carries to other devices; chat shows a small spinner while a file is checked; you can drag a file onto the chat window.'],
@@ -3831,10 +3851,10 @@ const HOWTO = [
   ['The AI engine and your own keys', ['GLITCH-BOT, recommendations, abilities and the safety scans run on Groq with OpenAI\'s GPT-OSS-120B (pictures are checked with a vision model). It works out of the box, with no key needed.', 'You can use your own AI instead. Open Hub, then Settings, and find AI engine, paste a key (one per line, up to 100,000) and press Check & add keys. It works with Groq, OpenAI/ChatGPT, Google Gemini, Claude, Grok, Mistral, DeepSeek, OpenRouter, Together AI, Cerebras and Fireworks: the site finds out which service a key belongs to. The first key is the main one and the rest are backups, used when one is rate limited or rejected. Keys stay on your device, sealed.', 'Get a free key: Groq (console.groq.com/keys), Google AI Studio (aistudio.google.com/apikey), OpenRouter (openrouter.ai/keys), Mistral (console.mistral.ai), Cerebras (cloud.cerebras.ai), OpenAI (platform.openai.com/api-keys), Anthropic (console.anthropic.com), xAI (console.x.ai), DeepSeek (platform.deepseek.com), Together (api.together.ai), Fireworks (fireworks.ai). Free plans have limits and some services need a card or credit.'], ['keys', 'Hub > Settings > AI engine: paste your keys and press Check & add keys.']],
   ['Choose the model for a service', ['Right after you add a key, a window asks which model that service should use. Pick one from the list, or leave Best available to let the site choose. You can add a key again later to change it. Your choice is remembered on this device and used first for GLITCH-BOT and your other AI jobs; the safety scans always use their own checked models.'], ['model', 'After adding a key you pick the model for that service.']],
   ['Accounts, guests and Google', ['You never have to log in: without an account you play as a guest (Guest_ and 6 characters) and everything works on this device. Press Login for a permanent account with a username and password, or sign in with Google.', 'Turn on 2-step verification in Hub, Settings under Account tools: sign-ins then ask for a 6-digit code we email you. Tick trust this device to skip the code for 30 days.', 'Emails are sent on a free plan with a monthly limit. If the limit is used up, signing up with an email is paused and 2-step codes are skipped (so nobody gets locked out) until it resets; Google sign up and sign in keep working.'], ['login', 'Login: Google on top, username and password below. Or just keep playing as a guest.']],
-  ['Chat', ['Press Chat in the top bar. You can paste a picture with Ctrl+V (or Paste on a phone) and send it after a preview. Guests are called Guest, Guest 1, Guest 2 and so on in the order they joined. Use MUTE next to a message to hide a person on your device, and REPORT to tell staff about a message. Pictures, videos and files are checked before they are sent.']],
-  ['Notifications, search and tags', ['The bell shows likes on your games, comments, mentions and new followers. Type a name in the search box to find games and profiles. Click a #tag to see every game with it; the link in the address bar can be shared.'], ['bell', 'The bell shows likes, replies and new followers.']],
+  ['Chat', ['Open the Menu (top bar) and press Chat. You can paste a picture with Ctrl+V (or Paste on a phone) and send it after a preview. Guests are called Guest, Guest 1, Guest 2 and so on in the order they joined. Use MUTE next to a message to hide a person on your device, and REPORT to tell staff about a message. Pictures, videos and files are checked before they are sent.']],
+  ['Notifications, search and tags', ['The bell (in the Menu) shows likes on your games, comments, mentions and new followers. Type a name in the search box to find games and profiles. Click a #tag to see every game with it; the link in the address bar can be shared.'], ['bell', 'The bell (in the Menu) shows likes, replies and new followers.']],
   ['Sky: The Rise of the Glitch', ['Press Sky Game. Move with W A S D, hold Space to jump and fly (your stars are your energy). On a phone use the joystick and buttons. Collect red candles, free lights and visit the seven worlds. Keys can be changed in Sky Settings.', 'Settings in Sky also has Invite a friend (a link that drops them next to you), Respawn, graphics quality and Download progress. The Board button shows the top players for candles and longest time in the air. Guest progress stays on the device.'], ['sky', 'Sky: fly through the worlds, collect candles and winged lights.']],
-  ['Hub: friends and messages', ['Press Hub in the top bar. FRIENDS: you can only add people who are on the same internet (Wi-Fi) as you, for safety; only a scrambled network fingerprint is used, never your address. People nearby show up in the list; press Add, and they accept to become friends. Friends show as online, can open Sky and fly straight to you, and you can message them in MESSAGES (messages go through the safety filter).'], ['hubfr', 'Hub > Friends: people on your internet, friend requests and your friends.']],
+  ['Hub: friends and messages', ['Open the Menu (top bar) and press Hub. FRIENDS: you can only add people who are on the same internet (Wi-Fi) as you, for safety; only a scrambled network fingerprint is used, never your address. People nearby show up in the list; press Add, and they accept to become friends. Friends show as online, can open Sky and fly straight to you, and you can message them in MESSAGES (messages go through the safety filter).'], ['hubfr', 'Hub > Friends: people on your internet, friend requests and your friends.']],
   ['Hub: collections, feed, awards and more', ['COLLECTIONS: make lists of games and share them. FEED: new games from people you follow. AWARDS: badges you earn. JAM: the current game jam theme. STATS: your plays, likes and time. On any game card, Options lets you remix a game, add it to a collection, keep it offline and see reviews and versions. You can also pin up to three games and set a bio and colour on your profile card.'], [['hubcols', 'Hub > Collections.'], ['hubfeed', 'Hub > Feed.'], ['hubstats', 'Hub > Stats.']]],
   ['Settings (one place)', ['There is only one Settings, inside the Hub: press Hub, then Settings. It holds the look (theme, light mode, text size, language), accessibility (reduce motion, colourblind colours, bigger top bar, glitch animations), safe mode, sound, your age, account tools, Download my data, the full save backup and the AI engine with your own keys. The install-as-app button is in your browser menu.'], ['setlook', 'Hub > Settings, top part: look and accessibility.']],
   ['Age filters and guest saving', ['A small bar at the bottom has a Verify my age button. Adults verify with AgeVerif (selfie age estimate, card or ID wallet); if you cancel, you enter your age (3 to 17). Until you pick, the filters of a 13 year old apply. You can change it later in Hub, Settings. Quietly, the same AI key that makes your recommendations also looks at the games you like, play and search for; if you clearly look like a young child it makes the filters stricter (it never makes them looser). Without an account, your guest progress (Sky, favourites, settings) is saved to the server, scrambled, and can only be restored on the same device. Log in to use it anywhere.'], ['agebar', 'The age bar at the bottom of the page.']],
