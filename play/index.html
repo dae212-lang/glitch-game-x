@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Glitch Game X</title><meta name="description" content="Glitch Game X - play, post and AI-code games. Cyberpunk arcade.">
 <meta name="theme-color" content="#05060f"><meta name="pinterest" content="nopin"><link rel="canonical" href="https://glitchgamex.com/"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
-<link rel="stylesheet" href="/style.css?v=mxah2bro">
+<link rel="stylesheet" href="/style.css?v=mxdslkly">
 <link rel="preconnect" href="https://glitchgamez-5ca1d-default-rtdb.firebaseio.com" crossorigin><link rel="preconnect" href="https://ntfy.sh" crossorigin>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -36,8 +36,19 @@
  <div class="navr">
   <div class="chipw"><span class="chip" id="syncChip" title="Cloud sync status"><i></i><span id="syncTxt">LINK</span></span><small id="syncSub"></small></div>
   <span class="who" id="who"></span>
-  <button class="btn" id="bellBtn" title="Notifications" aria-label="Notifications">🔔</button>
-  <button class="btn" id="chatBtn" disabled title="Chat is offline">💬 Chat</button>
+ <div class="ddwrap">
+   <button class="btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" title="Menu: Hub, notifications, chat, profile, login">☰ Menu</button>
+   <div class="dd hide" id="navMenu" role="menu">
+    <button class="btn" id="hubBtn" title="Friends, messages, collections, jams, awards and all Settings">🤝 Hub</button>
+    <button class="btn" id="chatBtn" disabled title="Chat is offline">💬 Chat</button>
+    <button class="btn" id="bellBtn" title="Notifications" aria-label="Notifications">🔔</button>
+    <button class="btn" id="profBtn" title="Your profile">👤 Profile</button>
+    <button class="btn amb hide" id="sysBtn" title="System status (staff)">📡 System</button>
+    <button class="btn red hide" id="repBtn" title="Reports from players (staff)">🚩 Reports</button>
+    <button class="btn red hide" id="delBtn" title="Delete accounts (staff)">🗑 Delete Accounts</button>
+    <button class="btn mg" id="loginBtn">Login</button>
+   </div>
+  </div>
   <button class="btn lime" id="skyBtn" title="Sky: The Rise of the Glitch (3D game, needs an account)">☁ Sky Game</button>
   <div class="ddwrap">
    <button class="btn plus" id="plusBtn" aria-haspopup="true" aria-expanded="false" title="Post a game">+</button>
@@ -49,12 +60,6 @@
     <button class="ai" role="menuitem" data-mode="ai"><em>AI</em> Code with AI</button>
    </div>
   </div>
-  <button class="btn amb hide" id="sysBtn" title="System status (staff)">📡 System</button>
-  <button class="btn red hide" id="repBtn" title="Reports from players (staff)">🚩 Reports</button>
-  <button class="btn" id="profBtn" title="Your profile">👤 Profile</button>
-  <button class="btn red hide" id="delBtn" title="Delete accounts (staff)">🗑 Delete Accounts</button>
-  <button class="btn" id="settingsBtn">⚙ Settings</button>
-  <button class="btn mg" id="loginBtn">Login</button>
  </div>
 </header>
 
@@ -100,5 +105,5 @@
 <footer><span>© 2026 GLITCH GAME X // ALL SIGNALS RESERVED</span><span><button class="linkbtn" id="policyBtn" type="button">Rules &amp; Privacy</button> <button class="linkbtn" id="howBtn" type="button">How to use</button> <button class="linkbtn" id="logBtn" type="button">Changelog</button> <span id="footSync">LOCAL</span></span></footer>
 <div id="layer"></div><div id="toasts"></div>
 
-<script src="/script.js?v=mxah2bro"></script>
+<script src="/script.js?v=mxdslkly"></script>
 </body></html>
