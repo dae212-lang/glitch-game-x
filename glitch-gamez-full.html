@@ -3734,6 +3734,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['13.8', 'Fixed /create/ (and game links): their pages were out of date and could not find the new Menu button, so the page stopped loading. The offline cache now also starts from those pages.'],
   ['13.7', 'A cleaner top bar: one Menu button next to Sky Game and the + button now holds Hub, Chat, Notifications, Profile and Login (and the staff buttons). A dot on Menu shows when something needs you.'],
   ['13.6', 'Fixed: opening glitchgamex.com/create (or any address that redirects) could fail with ERR_FAILED once the offline cache was active. The offline cache now passes redirects straight through.'],
   ['13.5', 'Fixed the missing tab icon on game links and the Sky link: the pages that redirect now carry the icon too.'],
@@ -4356,7 +4357,7 @@ function init() {
     /* a new version took over: show it right away (no second reload), but never in the middle of playing or editing */
     const fresh = () => { if (done) return; if (Studio.el || modals.length || PLAYING) { setTimeout(fresh, 4000); return; } done = true; try { if (now() - (+sessionStorage.getItem('gg.upd') || 0) < 30000) return; sessionStorage.setItem('gg.upd', String(now())); } catch (e) {} location.reload(); };
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) fresh(); else had = true; });
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
+    navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(r => { r.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
   } } catch (e) {}
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
