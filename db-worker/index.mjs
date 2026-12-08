@@ -100,13 +100,14 @@ export default {
     try {
       if (req.method === 'GET') {
         const r = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first();
-        if (!r) { if (!sub && isPiece(name)) for (const fu of fbAll(env, name)) { try { const f = await fetch(fu); const t = f.ok ? await f.text() : 'null'; if (t && t !== 'null') return out(t, 200, cors); } catch (e) {} } if (!sub && isPiece(name) && m[1] === 'main') for (const d of fbd(env)) { try { const x = await d.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (x) return out(x.body, 200, cors); } catch (e) {} } return out('null', 200, cors); }
+        if (!r) { if (!sub && isPiece(name) && m[1] === 'main' && await db.prepare('SELECT 1 AS x FROM docs WHERE name = ?').bind('~del:' + name).first().catch(() => null)) return out('null', 200, cors); if (!sub && isPiece(name)) for (const fu of fbAll(env, name)) { try { const f = await fetch(fu); const t = f.ok ? await f.text() : 'null'; if (t && t !== 'null') return out(t, 200, cors); } catch (e) {} } if (!sub && isPiece(name) && m[1] === 'main') for (const d of fbd(env)) { try { const x = await d.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (x) return out(x.body, 200, cors); } catch (e) {} } return out('null', 200, cors); }
         let v = JSON.parse(r.body); for (const k of sub ? sub.split('/').map(decodeURIComponent) : []) { v = v && typeof v === 'object' ? v[k] : undefined; }
         if (v === undefined) return out('null', 200, cors);
         if (u.searchParams.get('shallow') === 'true') return out(v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).map(k => [k, true])) : v, 200, cors);
         return out(sub ? JSON.stringify(v) : r.body, 200, cors);
       }
-      if (req.method === 'DELETE') { if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); if (m[1] === 'main' && isPiece(name)) await Promise.all(fbd(env).map(d => d.prepare('DELETE FROM docs WHERE name = ?').bind(name).run().catch(() => {})));      /* Firebase pieces are write-once and cannot be removed */
+      if (req.method === 'DELETE') { if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); if (m[1] === 'main' && isPiece(name)) await db.prepare("INSERT OR REPLACE INTO docs (name, body, v, t) VALUES (?, '1', 1, ?)").bind('~del:' + name, Date.now()).run().catch(() => {});      /* remembers the delete: the Firebase copy cannot be removed, so reads skip it */
+          if (m[1] === 'main' && isPiece(name)) await Promise.all(fbd(env).map(d => d.prepare('DELETE FROM docs WHERE name = ?').bind(name).run().catch(() => {})));      /* Firebase pieces are write-once and cannot be removed */
           return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null)); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
       if ((+req.headers.get('content-length') || 0) > MAX) return out({ error: 'too big' }, 413, cors);
       const txt = await req.text(); if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);
@@ -118,6 +119,7 @@ export default {
           if (name.endsWith('-rev') && typeof body !== 'number') return out({ error: 'invalid' }, 400, cors);
           if (body === null) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
           if (gate && !pass) { const r0 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (newIds(r0 ? JSON.parse(r0.body) : {}, body).length) NEED(); }
+          if (m[1] === 'main' && isPiece(name)) await db.prepare('DELETE FROM docs WHERE name = ?').bind('~del:' + name).run().catch(() => {});
           if (m[1] === 'main' && isPiece(name) && fbUrl(env, name)) {      /* Firebase is the main store for pieces (write-once rules); D1 only takes a piece when Firebase cannot */
             let saved = false, clash = false;
             for (const fu of fbAll(env, name)) {
