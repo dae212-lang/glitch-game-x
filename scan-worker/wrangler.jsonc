@@ -6,6 +6,7 @@
   "kv_namespaces": [{ "binding": "ALERTS", "id": "88e6a9ddc019480592bfcf31931c39cd" }],
   "workers_dev": true,
   "observability": { "enabled": true },
+  // Deploys run plain `npx wrangler deploy` (Workers Builds, root scan-worker). Never pass --var VT_KEY=...: that turns the secret into an empty plain-text variable.
   // Names only. The values are encrypted secrets set in Cloudflare (or with ../sync-keys.sh) and never appear in this file or on the site.
   "secrets": { "required": ["VT_KEY", "GIPHY_KEY", "GROQ_KEYS"] }
 }
