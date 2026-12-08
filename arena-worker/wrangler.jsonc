@@ -3,6 +3,7 @@
   "main": "index.mjs",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "arena-scores", "database_id": "9b0de940-08f2-4de8-8dc5-f890e034608b" }],
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
 }
