@@ -1,0 +1,10 @@
+{
+  "name": "glitch-db",
+  "main": "index.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "MAIN", "database_name": "gg-main", "database_id": "4ed34052-39eb-4613-ac65-11868665c54b" },
+    { "binding": "BACKUP", "database_name": "gg-backup", "database_id": "a888513c-5459-4d70-876d-5fcec733d3f4" }
+  ]
+}
