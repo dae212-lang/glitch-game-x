@@ -16,13 +16,26 @@ function setPath(root, path, val) {
   const last = seg[seg.length - 1]; if (val === null) delete o[last]; else o[last] = val;
   for (let i = stack.length - 1; i >= 0; i--) { const [p, k] = stack[i]; if (p[k] && typeof p[k] === 'object' && !Object.keys(p[k]).length) delete p[k]; else break; }      /* like Firebase, empty branches disappear */
 }
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function sign(env, t) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.PASS_KEY || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('p' + t))); }
+async function goodPass(env, p) { if (!env.PASS_KEY) return true; const [t, h] = String(p || '').split('.'); if (!/^\d{10,14}$/.test(t || '') || !h || Date.now() - +t > 600000 || +t > Date.now() + 60000) return false; return (await sign(env, t)) === h; }
+const isNew = (doc, path) => { const s = path.split('/'); return (s[0] === 'users' || s[0] === 'games') && s.length >= 2 && !(doc[s[0]] && doc[s[0]][s[1]]); };
+function newIds(a, b) { const r = []; for (const k of ['users', 'games']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
 export default {
   async fetch(req, env) {
-    const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
+    const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const u = new URL(req.url);
     if (u.pathname === '/ping') return out({ ok: true, main: !!env.MAIN, backup: !!env.BACKUP }, 200, cors);
     if (!ORIGINS.includes(origin)) return out({ error: 'forbidden' }, 403, cors);
+    if (u.pathname === '/turnstile' && req.method === 'POST') {
+      if (await limited(req, 't', 20)) return out({ error: 'slow down' }, 429, cors);
+      let b = {}; try { b = await req.json(); } catch (e) {} if (!b.token || typeof b.token !== 'string' || b.token.length > 4096 || !env.TURNSTILE_SECRET) return out({ error: 'bad' }, 400, cors);
+      const f = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: b.token, remoteip: req.headers.get('CF-Connecting-IP') || '' });
+      let v = {}; try { v = await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: f })).json(); } catch (e) {}
+      if (!v.success) return out({ error: 'failed' }, 403, cors);
+      const t = String(Date.now()); return out({ pass: t + '.' + await sign(env, t) }, 200, cors);
+    }
     const m = /^\/(main|backup)\/([A-Za-z0-9_-]{1,40})((?:\/[^\/]{1,200}){0,12})\.json$/.exec(u.pathname); if (!m) return out({ error: 'not found' }, 404, cors);
     const db = m[1] === 'main' ? env.MAIN : env.BACKUP, name = m[2], sub = m[3].replace(/^\//, ''); if (!db) return out({ error: 'not configured' }, 503, cors);
     if (sub && sub.split('/').some(x => !SEG.test(decodeURIComponent(x)))) return out({ error: 'bad path' }, 400, cors);
@@ -38,6 +51,7 @@ export default {
       }
       return 409;
     };
+    const gate = name === 'glitchgamez' && write && req.method !== 'DELETE', pass = gate ? await goodPass(env, req.headers.get('X-Pass')) : true, NEED = () => { const e = new Error('verify'); e.verify = true; throw e; };
     try {
       if (req.method === 'GET') {
         const r = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (!r) return out('null', 200, cors);
@@ -55,15 +69,16 @@ export default {
           if (name === 'glitchgamez' && !(body && typeof body === 'object' && 'v' in body)) return out({ error: 'invalid' }, 400, cors);
           if (name.endsWith('-rev') && typeof body !== 'number') return out({ error: 'invalid' }, 400, cors);
           if (body === null) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
+          if (gate && !pass) { const r0 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (newIds(r0 ? JSON.parse(r0.body) : {}, body).length) NEED(); }
           await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, JSON.stringify(body), Date.now()).run(); return out(txt, 200, cors);
         }
-        const c = await mutate(d => setPath(d, sub, body)); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
+        const c = await mutate(d => { if (gate && !pass && body !== null && isNew(d, sub)) NEED(); setPath(d, sub, body); }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
       if (req.method === 'PATCH') {      /* multi-location update: { "games/abc": {...}, "votes/x": null } changes only those records, so two devices writing at once do not overwrite each other */
         if (!body || typeof body !== 'object' || Array.isArray(body)) return out({ error: 'invalid' }, 400, cors);
-        const c = await mutate(d => { for (const k of Object.keys(body)) setPath(d, (sub ? sub + '/' : '') + k, body[k]); }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
+        const c = await mutate(d => { for (const k of Object.keys(body)) { if (gate && !pass && body[k] !== null && isNew(d, (sub ? sub + '/' : '') + k)) NEED(); setPath(d, (sub ? sub + '/' : '') + k, body[k]); } }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
-    } catch (e) { return out({ error: 'failed' }, 500, cors); }
+    } catch (e) { if (e && e.verify) return out({ error: 'verify' }, 403, cors); return out({ error: 'failed' }, 500, cors); }
     return out({ error: 'not allowed' }, 405, cors);
   }
 };
