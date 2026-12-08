@@ -290,7 +290,7 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 .hubx{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hubx .revs{flex-basis:100%}
 .btn.on{outline:2px solid var(--ac)}
 
-.tpad{position:absolute;left:0;right:0;bottom:0;height:0;z-index:5;pointer-events:none}.tpad .tpb{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--ac);background:rgba(5,6,15,.55);color:var(--tx);font:700 18px var(--disp);pointer-events:auto;touch-action:none;opacity:.8}.tpad .tpb.on{background:var(--ac);color:#000}
+.tpad{position:absolute;left:0;right:0;bottom:0;height:0;z-index:5;pointer-events:none}.tpad .tpb{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--ac);background:rgba(5,6,15,.55);color:var(--tx);font:700 18px var(--disp);pointer-events:auto;touch-action:none;opacity:.8;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}.tpad .tpb.on{background:var(--ac);color:#000}
 .play{position:relative}
 
 /* top bar: one Menu button next to Sky Game and +, everything else lives inside it */
@@ -300,6 +300,9 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 .dd .btn.red{color:var(--red)}.dd .btn.amb{color:var(--amb)}.dd .btn.mg{color:var(--ac2)}.dd .btn.lime{color:var(--lime)}
 #navMenu{min-width:240px}
 #menuBtn.badge::after{content:"";display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:var(--ac2);box-shadow:0 0 8px var(--ac2)}
+
+/* phones: full-screen blur effects are expensive and make touch controls feel late, so touch devices skip them */
+@media (pointer:coarse){.ov,.nav{backdrop-filter:none}.ov{background:rgba(2,3,10,.9)}}
 </style>
 <link rel="preconnect" href="https://glitchgamez-5ca1d-default-rtdb.firebaseio.com" crossorigin><link rel="preconnect" href="https://ntfy.sh" crossorigin>
 </head><body>
@@ -1182,7 +1185,7 @@ function removeGame(gid) {
 function addGame(g) { DB.games[g.id] = g; commit(); }
 
 /* ============ UI ============ */
-const SET = Object.assign({ accent: '#00f0ff', fx: true, websearch: false, glitch: true, rain: true, sound: true, intro: true, navbig: false }, Store.get('gg.settings', {}));
+const SET = Object.assign({ accent: '#00f0ff', fx: true, websearch: false, deep: true, glitch: true, rain: true, sound: true, intro: true, navbig: false }, Store.get('gg.settings', {}));
 function applySettings() {
   document.documentElement.style.setProperty('--ac', SET.accent);
     document.body.classList.toggle('noglitch', !SET.glitch);
@@ -1384,7 +1387,7 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
     const out = [
       h('div', { class: 'sec-t' }, '// DISPLAY'),
       h('div', { class: 'sw' }, cols.map(c => h('button', { class: c === SET.accent ? 'on' : '', style: 'background:' + c + ';color:' + c, 'aria-label': 'Accent ' + c, onclick: () => { SET.accent = c; applySettings(); draw(); } }))),
-      tog('Larger top bar (bigger buttons and text)', 'navbig'), tog('Glitch animations', 'glitch'), tog('GLITCH-BOT web search (looks the idea up with ChatGPT search before building; off by default)', 'websearch'), tog('Digital rain background', 'rain'), tog('Intro animation', 'intro'), tog('Sound FX', 'sound'),
+      tog('Larger top bar (bigger buttons and text)', 'navbig'), tog('Glitch animations', 'glitch'), tog('GLITCH-BOT deep thinking (plans the game first, then reviews its own code like a senior developer and fixes what it finds; slower and uses more of your AI quota)', 'deep'), tog('GLITCH-BOT web search (looks the idea up with ChatGPT search before building; off by default)', 'websearch'), tog('Digital rain background', 'rain'), tog('Intro animation', 'intro'), tog('Sound FX', 'sound'),
       h('div', { class: 'sec-t' }, '// CLOUD SYNC'),
       h('div', { class: 'tog' }, h('span', { id: 'setSync' }, Sync.url() ? 'Status: ' + ({ ok: 'SYNCED ' + (Sync.last ? timeAgo(Sync.last) : ''), bad: 'ERROR (' + Sync.err + ')', busy: 'SYNCING...' }[Sync.st] || 'IDLE') : 'Not connected: this device only'), h('button', { class: 'btn sm', onclick: async () => { await Sync.run(); draw(); } }, 'Sync now')),
       h('div', { class: 'sec-t' }, '// ACCOUNT'),
@@ -1561,7 +1564,7 @@ document.addEventListener('keydown',function(e){if(['ArrowUp','ArrowDown','Arrow
 })();
 /* touch buttons and gamepads send key presses to the game */
 (function(){var KC={ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Space:32,Enter:13,KeyZ:90,KeyX:88,KeyA:65,KeyS:83,KeyD:68,KeyW:87,Escape:27};
-function fire(t,c){var k=c==='Space'?' ':c.indexOf('Key')===0?c.slice(3).toLowerCase():c;var o={key:k,code:c,keyCode:KC[c]||0,which:KC[c]||0,bubbles:true,cancelable:true};[document,window].forEach(function(x){try{var e=new KeyboardEvent(t,o);try{Object.defineProperty(e,'keyCode',{get:function(){return KC[c]||0}});Object.defineProperty(e,'which',{get:function(){return KC[c]||0}})}catch(z){}x.dispatchEvent(e)}catch(z){}})}
+function fire(t,c){var k=c==='Space'?' ':c.indexOf('Key')===0?c.slice(3).toLowerCase():c;var o={key:k,code:c,keyCode:KC[c]||0,which:KC[c]||0,bubbles:true,cancelable:true};try{var e=new KeyboardEvent(t,o);try{Object.defineProperty(e,'keyCode',{get:function(){return KC[c]||0}});Object.defineProperty(e,'which',{get:function(){return KC[c]||0}})}catch(z){}(document.activeElement&&document.activeElement!==document.body?document.activeElement:document).dispatchEvent(e)}catch(z){}}
 addEventListener('message',function(e){var d=e.data;if(d&&d.gg==='key'&&KC[d.c])fire(d.t==='up'?'keyup':'keydown',d.c)});
 var held={},MAP=[[12,'ArrowUp'],[13,'ArrowDown'],[14,'ArrowLeft'],[15,'ArrowRight'],[0,'Space'],[1,'KeyX'],[2,'KeyZ'],[9,'Enter']];
 function pad(){var gp=navigator.getGamepads?navigator.getGamepads():[];var p=null;for(var i=0;i<gp.length;i++)if(gp[i]){p=gp[i];break}
@@ -1596,8 +1599,18 @@ function gameFrame(g, extra) {
 /* on-screen buttons for touch screens: they press keys inside the game */
 function touchPad(f) {
   const send = (t, c) => { try { f.contentWindow.postMessage({ gg: 'key', t, c }, '*'); } catch (e) {} };
-  const btn = (l, c, st) => { const b = h('button', { type: 'button', class: 'tpb', style: st }, l); const dn = e => { e.preventDefault(); b.classList.add('on'); send('down', c); }, up = e => { e.preventDefault(); b.classList.remove('on'); send('up', c); }; b.addEventListener('touchstart', dn, { passive: false }); b.addEventListener('touchend', up); b.addEventListener('touchcancel', up); b.addEventListener('mousedown', dn); b.addEventListener('mouseup', up); return b; };
-  return h('div', { class: 'tpad' }, btn('\u25B2', 'ArrowUp', 'left:56px;bottom:112px'), btn('\u25BC', 'ArrowDown', 'left:56px;bottom:12px'), btn('\u25C0', 'ArrowLeft', 'left:6px;bottom:62px'), btn('\u25B6', 'ArrowRight', 'left:106px;bottom:62px'), btn('A', 'Space', 'right:14px;bottom:62px'), btn('B', 'KeyX', 'right:74px;bottom:18px'), btn('\u2630', 'Enter', 'right:14px;bottom:130px'));
+  /* pointer events: a press is sent the moment the finger lands (no 300 ms click delay), and sliding a thumb from one button to the next switches keys instantly without lifting */
+  const btns = [], ptr = new Map(), sent = new Set();
+  const btn = (l, c, st) => { const b = h('button', { type: 'button', class: 'tpb', 'data-c': c, style: st }, l); btns.push(b); return b; };
+  const sync = () => { const want = new Set(ptr.values()); want.delete(null); for (const c of want) if (!sent.has(c)) { sent.add(c); send('down', c); } for (const c of [...sent]) if (!want.has(c)) { sent.delete(c); send('up', c); } for (const b of btns) b.classList.toggle('on', want.has(b.dataset.c)); };
+  const hit = e => { const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest && el.closest('.tpb'); return b && b.dataset.c || null; };
+  const pad = h('div', { class: 'tpad' }, btn('\u25B2', 'ArrowUp', 'left:56px;bottom:112px'), btn('\u25BC', 'ArrowDown', 'left:56px;bottom:12px'), btn('\u25C0', 'ArrowLeft', 'left:6px;bottom:62px'), btn('\u25B6', 'ArrowRight', 'left:106px;bottom:62px'), btn('A', 'Space', 'right:14px;bottom:62px'), btn('B', 'KeyX', 'right:74px;bottom:18px'), btn('\u2630', 'Enter', 'right:14px;bottom:130px'));
+  pad.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('.tpb'); if (!t) return; e.preventDefault(); try { t.setPointerCapture(e.pointerId); } catch (x) {} ptr.set(e.pointerId, t.dataset.c); sync(); });
+  pad.addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; ptr.set(e.pointerId, hit(e)); sync(); });
+  const end = e => { if (ptr.delete(e.pointerId)) sync(); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pad.addEventListener(n, end));
+  addEventListener('blur', () => { ptr.clear(); sync(); });
+  return pad;
 }
 function openPlay(g) {
   if (blockedFor(g)) return toast('NOT SUITABLE FOR YOUR AGE (' + ratingOf(g) + '+)', 'bad');
@@ -2255,6 +2268,28 @@ const AI = {
     let v; try { v = await Verify.check(r.code, lang); } catch (e) { return null; }
     return v.errors.length || this.modernScore(r.code) <= this.modernScore(code) ? null : r.code;      /* keep the upgrade only if it still runs clean and really looks more modern */
   },
+  /* ---- agent steps (plan -> write -> test -> review -> fix -> retest), the same loop a coding agent runs ---- */
+  userAsk(hist) { for (let i = hist.length - 1; i >= 0; i--) if (hist[i].role === 'user') return String(hist[i].content).slice(0, 4000); return ''; },
+  async plan(hist, say) {
+    const ask = this.userAsk(hist); if (ask.length < 12) return '';
+    say && say('Planning the game before I write any code... \u{1F9E0}');
+    try {
+      const t = await this.call([{ role: 'system', content: 'You are a senior game designer and engineer planning a small browser game BEFORE it is coded. Reply with a SHORT plan (max 180 words, plain text, no code): 1) the core loop in one sentence; 2) controls for keyboard AND touch; 3) the game state variables; 4) win/lose/restart rules; 5) the three trickiest parts and how to avoid bugs in them; 6) what makes it look and feel polished. Do not ask questions.' }, { role: 'user', content: ask }], { max: 700, temp: .4, effort: 'medium', timeout: 60000 });
+      return String(t || '').trim().slice(0, 1800);
+    } catch (e) { return ''; }
+  },
+  async review(sys, hist, code, say, lang) {
+    const fn = lang === 'js' ? 'js' : 'html', ask = this.userAsk(hist); say && say('Reviewing my own code like a senior developer... \u{1F50D}');
+    let list; try {
+      list = String(await this.call([{ role: 'system', content: 'You are a strict code reviewer for browser games. You will be given a request and the finished game code. Find REAL defects that a player would notice: a requested feature that is missing or does nothing, controls that do not work (keyboard or touch), no game-over or no restart, score or lives never shown, things that can never be reached or won, the game softlocking, objects that fall off screen forever, bad performance (allocating every frame), or text unreadable on the background. Do NOT comment on style. Reply with EXACTLY the word OK if there are no real defects, otherwise a numbered list of at most 5 defects, each one sentence with the fix.' }, { role: 'user', content: 'REQUEST:\n' + ask + '\n\nCODE:\n```' + fn + '\n' + code.slice(0, 60000) + '\n```' }], { max: 900, temp: .1, effort: 'medium', timeout: 90000 })).trim();
+    } catch (e) { return null; }
+    if (!list || /^OK\b/i.test(list) || list.length < 8) return null;
+    say && say('Review found things to improve. Fixing them now... \u{1F6E0}');
+    let txt; try { txt = await this.call([{ role: 'system', content: sys }].concat(hist, [{ role: 'assistant', content: '```' + fn + '\n' + code + '\n```' }, { role: 'user', content: 'A code reviewer found these defects in your game:\n' + list.slice(0, 1500) + '\n\nFix every one that is real and return the COMPLETE corrected ' + (fn === 'js' ? 'script in ONE ```js block (JavaScript only).' : 'file in ONE ```html block.') + ' Keep everything that already works.' }]), { max: 14000, temp: .2, effort: 'medium', timeout: 140000 }); } catch (e) { return null; }
+    const r = splitCode(txt); if (!r.code || r.code.length < code.length * .6) return null;
+    let v; try { v = await Verify.check(r.code, lang); } catch (e) { return null; }
+    return v.errors.length ? null : r.code;      /* the reviewed version is kept only if it still passes the sandbox test */
+  },
   async build(hist, say, lang) {
     lang = lang || 'html';
     const last = hist[hist.length - 1];
@@ -2262,10 +2297,12 @@ const AI = {
       say && say('Searching the web for ideas... 🔎'); const note = await this.webSearch(last.content);
       if (note) hist = hist.slice(0, -1).concat([{ role: 'user', content: last.content + note }]);
     }
+    if (SET.deep !== false) { const pl = await this.plan(hist, say); if (pl) { const l2 = hist[hist.length - 1]; hist = hist.slice(0, -1).concat([{ role: l2.role, content: l2.content + '\n\n[Design plan to follow]\n' + pl }]); } }
     const r = await this.generate(hist, lang);
     if (!r.code) return r;
     if (lang === 'py' || lang === 'cpp') return Object.assign(r, { verified: null, fixes: 0, errors: [] });   /* tested when you press DONE (the web version is built and tested then) */
     const sys = lang === 'js' ? LANG_SYS.js : GEN_SYS, out = Object.assign(r, await this.refine(sys, hist, r.code, say, 2, true, lang));
+    if (out.verified && SET.deep !== false) { const rv = await this.review(sys, hist, out.code, say, lang); if (rv) { out.code = rv; out.reviewed = true; } }
     if (out.verified && this.modernScore(out.code) < 5) { const better = await this.polish(sys, hist, out.code, say, lang); if (better) { out.code = better; out.polished = true; } }
     return out;
   },

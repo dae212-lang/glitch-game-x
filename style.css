@@ -286,7 +286,7 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 .hubx{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hubx .revs{flex-basis:100%}
 .btn.on{outline:2px solid var(--ac)}
 
-.tpad{position:absolute;left:0;right:0;bottom:0;height:0;z-index:5;pointer-events:none}.tpad .tpb{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--ac);background:rgba(5,6,15,.55);color:var(--tx);font:700 18px var(--disp);pointer-events:auto;touch-action:none;opacity:.8}.tpad .tpb.on{background:var(--ac);color:#000}
+.tpad{position:absolute;left:0;right:0;bottom:0;height:0;z-index:5;pointer-events:none}.tpad .tpb{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--ac);background:rgba(5,6,15,.55);color:var(--tx);font:700 18px var(--disp);pointer-events:auto;touch-action:none;opacity:.8;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}.tpad .tpb.on{background:var(--ac);color:#000}
 .play{position:relative}
 
 /* top bar: one Menu button next to Sky Game and +, everything else lives inside it */
@@ -296,3 +296,6 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 .dd .btn.red{color:var(--red)}.dd .btn.amb{color:var(--amb)}.dd .btn.mg{color:var(--ac2)}.dd .btn.lime{color:var(--lime)}
 #navMenu{min-width:240px}
 #menuBtn.badge::after{content:"";display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:var(--ac2);box-shadow:0 0 8px var(--ac2)}
+
+/* phones: full-screen blur effects are expensive and make touch controls feel late, so touch devices skip them */
+@media (pointer:coarse){.ov,.nav{backdrop-filter:none}.ov{background:rgba(2,3,10,.9)}}
