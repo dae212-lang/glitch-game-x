@@ -19,8 +19,8 @@ function setPath(root, path, val) {
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function sign(env, t) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.PASS_KEY || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('p' + t))); }
 async function goodPass(env, p) { if (!env.PASS_KEY) return true; const [t, h] = String(p || '').split('.'); if (!/^\d{10,14}$/.test(t || '') || !h || Date.now() - +t > 600000 || +t > Date.now() + 60000) return false; return (await sign(env, t)) === h; }
-const isNew = (doc, path) => { const s = path.split('/'); return (s[0] === 'users' || s[0] === 'games') && s.length >= 2 && !(doc[s[0]] && doc[s[0]][s[1]]); };
-function newIds(a, b) { const r = []; for (const k of ['users', 'games']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
+const isNew = (doc, path) => { const s = path.split('/'); return s[0] === 'users' && s.length >= 2 && !(doc[s[0]] && doc[s[0]][s[1]]); };
+function newIds(a, b) { const r = []; for (const k of ['users']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
