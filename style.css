@@ -313,3 +313,6 @@ input,textarea,[contenteditable],.msg,.selectable{-webkit-user-select:text;user-
 
 footer .contact{flex:1 1 100%;order:9;border-top:1px dashed var(--line);padding-top:12px;line-height:1.55;max-width:900px}
 footer .contact b{color:var(--ac)}
+
+.skip{position:fixed;left:8px;top:-60px;z-index:200;padding:8px 12px;background:var(--ac);color:#000;border-radius:6px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
+#mainc:focus{outline:none}

@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxf6w66i";
+const BUILD_ID="mxf9z29a";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -905,8 +905,9 @@ async function needCode(g) {
 function dropPieces(z) { if (!z || !z.k) return; try { for (const b of codeBases()) for (let i = 0; i < z.n; i++) fetchT(b + '/' + pieceName(z.k, i) + '.json', { method: 'DELETE' }, 20000).catch(() => {}); } catch (e) {} BIGC.delete(z.k); }
 
 /* ============ UI ============ */
-const SET = Object.assign({ accent: '#00f0ff', fx: true, websearch: false, deep: true, glitch: true, rain: true, sound: true, intro: true, navbig: false }, Store.get('gg.settings', {}));
+const SET = Object.assign({ accent: '#00f0ff', fx: true, websearch: false, deep: true, glitch: true, rain: true, sound: true, intro: true, navbig: false, favoff: false }, Store.get('gg.settings', {}));
 function applySettings() {
+  try { if (typeof favOffSync === 'function') setTimeout(favOffSync, 0); } catch (e) {}
   document.documentElement.style.setProperty('--ac', SET.accent);
     document.body.classList.toggle('noglitch', !SET.glitch);
   Rain.toggle(SET.rain);
@@ -1107,8 +1108,8 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
     const out = [
       h('div', { class: 'sec-t' }, '// DISPLAY'),
       h('div', { class: 'sw' }, cols.map(c => h('button', { class: c === SET.accent ? 'on' : '', style: 'background:' + c + ';color:' + c, 'aria-label': 'Accent ' + c, onclick: () => { SET.accent = c; applySettings(); draw(); } }))),
-      tog('Larger top bar (bigger buttons and text)', 'navbig'), tog('Glitch animations', 'glitch'), tog('GLITCH-BOT deep thinking (plans the game first, then reviews its own code like a senior developer and fixes what it finds; slower and uses more of your AI quota)', 'deep'), tog('GLITCH-BOT web search (looks the idea up with ChatGPT search before building; off by default)', 'websearch'), tog('Digital rain background', 'rain'), tog('Intro animation', 'intro'), tog('Sound FX', 'sound'),
-      h('div', { class: 'sec-t' }, '// CLOUD SYNC'),
+      tog('Larger top bar (bigger buttons and text)', 'navbig'), tog('Keep my favourite games offline (saves up to 20 of them on this device so they play without internet)', 'favoff'), tog('Glitch animations', 'glitch'), tog('GLITCH-BOT deep thinking (plans the game first, then reviews its own code like a senior developer and fixes what it finds; slower and uses more of your AI quota)', 'deep'), tog('GLITCH-BOT web search (looks the idea up with ChatGPT search before building; off by default)', 'websearch'), tog('Digital rain background', 'rain'), tog('Intro animation', 'intro'), tog('Sound FX', 'sound'),
+      h('div', { class: 'sec-t' }, '// CLOUD SYNC'), h('div', { class: 'tog' }, h('span', {}, 'Check that sync, chat and the age check are working'), h('button', { class: 'btn sm', id: 'healthBtn', onclick: () => Health.open() }, '\u{1FA7A} Site check')),
       h('div', { class: 'tog' }, h('span', { id: 'setSync' }, Sync.url() ? 'Status: ' + ({ ok: 'SYNCED ' + (Sync.last ? timeAgo(Sync.last) : ''), bad: 'ERROR (' + Sync.err + ')', busy: 'SYNCING...' }[Sync.st] || 'IDLE') : 'Not connected: this device only'), h('button', { class: 'btn sm', onclick: async () => { await Sync.run(); draw(); } }, 'Sync now')),
       h('div', { class: 'sec-t' }, '// ACCOUNT'),
       h('div', { class: 'tog' }, h('span', {}, acct() ? 'Signed in' + (acct().staff ? (isCreatorName(acct().name) ? ' as CREATOR (STAFF)' : ' as STAFF') : '') + emailBadge(acct()) : 'Playing as guest ' + me().name + ' (your progress stays on this device)'), acct() ? h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, h('button', { class: 'btn sm red', onclick: () => { Auth.logout(); m.close(); toast('SIGNED OUT'); } }, 'Sign out')) : h('button', { class: 'btn sm', onclick: () => { m.close(); openLogin(); } }, 'Login'))
@@ -1479,7 +1480,7 @@ function ageBar() {
   if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
   const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:13px' },
     h('span', {}, 'Age check:'), h('button', { class: 'btn sm lime', id: 'vfStart', onclick: () => { bar.remove(); if (CFG.AV && !modOff('ageverif')) avVerify(); else askAge(false); } }, '\u2714 Verify my age'),
-    h('button', { class: 'btn sm ghost', title: 'Hide for a week', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
+    h('button', { class: 'btn sm ghost', title: 'Hide for a week', 'aria-label': 'Hide the age check for a week', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
   document.body.append(bar);
 }
 function needAgeGate() { return !isStaff() && (AGE == null || (AGE >= 22 && Store.get('gg.vf', 0) !== 1)); }
@@ -3802,6 +3803,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.17', 'Closing the tab with unpublished code in the editor now asks first. New Undo last edit button in a game\'s Options (it saves the current version first). New Keep my favourite games offline switch in Settings (saves up to 20 on this device). New Site check in Settings shows whether sync, chat, the age check and the offline cache are working. Deleted game data no longer comes back from the backup copy. Accessibility: a Skip to the games link and clearer button labels.'],
   ['14.16', 'Daily play streaks and achievements (see My Stats), a Report button on profiles, leaderboard scores are now checked by the server, and the AI game maker adds leaderboard scores to the games it writes.'],
   ['14.15', 'Alerts: turn on Menu > Alerts and your phone or browser pings you when someone likes your game, comments on it or follows you. Also: privacy-friendly Cloudflare Web Analytics (no cookies) now counts page visits.'],
   ['14.14', 'Leaderboards: every game can report scores with GG.score(number) and has a Leaderboard button in its Options. New My Stats page (plays, likes, comments per game) in the menu, and a Game of the Day banner on the home page.'],
@@ -4171,6 +4173,7 @@ function hubOptions(g, body, m) {
       const mm = openModal({ title: 'Version history', body: ks.length ? ks.map(k => h('div', { class: 'tog' }, h('span', {}, timeAgo(o[k].t) + ' // ' + (o[k].c.length / 1000).toFixed(1) + 'k chars'),
         h('button', { class: 'btn sm amb', onclick: () => { const cur = DB.games[g.id]; if (!cur) return; hubSnap(cur); DB.games[g.id] = Object.assign({}, cur, { c: o[k].c, l: o[k].l || cur.l, e: Math.max(now(), (cur.e || cur.t) + 1) }); commit(); mm.close(); toast('RESTORED THAT VERSION', 'ok'); } }, 'Restore'))) : [h('p', { class: 'hint' }, 'No older versions yet. They are saved each time you edit.')] });
     } }, '⏪ Versions'); add(vb);
+    add(h('button', { class: 'btn', id: 'undoEditBtn', onclick: async e => { const bt = e.currentTarget; bt.disabled = true; try { const o = await HB.get('ver/' + hsafe(g.id)).catch(() => null) || {}, ks = Object.keys(o).sort(), k = ks[ks.length - 1]; if (!k) return toast('NOTHING TO UNDO YET', 'bad'); if (!(await popup({ title: 'Undo last edit', big: 'Restore the previous version?', msg: 'The current version is saved in Versions first.', buttons: [{ label: 'Yes', value: true, cls: 'amb' }, { label: 'No', value: false }], escValue: false }))) return; const cur = DB.games[g.id]; if (!cur) return; hubSnap(cur); DB.games[g.id] = Object.assign({}, cur, { c: o[k].c, l: o[k].l || cur.l, e: Math.max(now(), (cur.e || cur.t) + 1) }); commit(); toast('PREVIOUS VERSION RESTORED', 'ok'); } finally { bt.disabled = false; } } }, '\u21A9 Undo last edit'));
   }
 }
 function hubReview(g, mine, done) {
@@ -4531,6 +4534,51 @@ const Ach = {
   }
 };
 { const _p = openPlay; openPlay = function (g) { const r = _p.apply(this, arguments); if (g && g.id && !isStub(g)) { try { Ach.played(); } catch (e) {} } return r; }; }
+
+/* ---- extras: keep favourites offline, unsaved-changes guard, site check ---- */
+function favOffSync() {
+  try {
+    if (!SET.favoff || !me()) return;
+    const o = Store.get('gg.off', {}) || {}, ids = favIds(); let ch = false;
+    for (const id of ids) {
+      const g = DB.games[id]; if (!g || isStub(g) || !g.c) continue;
+      if (o[id]) { if (o[id].fv && o[id].c !== g.c) { o[id].c = g.c; o[id].ti = g.ti; ch = true; } continue; }
+      if (Object.keys(o).length >= 20) break;
+      o[id] = { id: g.id, ti: g.ti, l: g.l, c: g.c, an: g.an, a: g.a, t: g.t, pt: g.pt, fv: 1 }; ch = true;
+    }
+    for (const id of Object.keys(o)) if (o[id].fv && !ids.includes(id)) { delete o[id]; ch = true; }      /* only the ones this feature saved are removed */
+    if (ch) Store.set('gg.off', o);
+  } catch (e) {}
+}
+{ const _t = toggleFav; toggleFav = function () { const r = _t.apply(this, arguments); setTimeout(favOffSync, 300); return r; }; }
+setTimeout(favOffSync, 5000); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(favOffSync, 1500); });
+/* closing the tab with unpublished code in the editor asks first */
+addEventListener('beforeunload', e => {
+  try {
+    if (!Studio.el || !Studio.s) return; const S = Studio.s, code = S.getCode ? S.getCode() : ''; if (!code || !code.trim()) return;
+    if (S.editId) { const g = DB.games[S.editId]; if (g && g.c === code) return; }
+    e.preventDefault(); e.returnValue = '';
+  } catch (x) {}
+});
+/* one page that shows whether sync, chat and the age check work right now */
+const Health = {
+  async rows() {
+    const r = [], add = (n, ok, t) => r.push({ n, ok, t });
+    add('Internet', navigator.onLine, navigator.onLine ? 'online' : 'no connection (saved games still play)');
+    const u = Sync.url();
+    if (!u) add('Cloud sync', false, 'not connected: this device only');
+    else { const t0 = performance.now(); let ok = false, why = ''; try { const x = await fetchT(u.replace(/\/(main|backup)\/[^\/]+$/, '') + '/ping', {}, 8000); ok = x.ok; why = ok ? Math.round(performance.now() - t0) + ' ms' : 'HTTP ' + x.status; } catch (e) { why = 'no answer'; } add('Cloud sync', ok, ok ? 'working (' + why + ')' + (Sync.st === 'bad' ? ', last sync had an error: ' + Sync.err : '') : why); }
+    add('Chat', !!Chat.online, Chat.online ? 'connected' : (Chat.rooms && Chat.rooms.length ? 'offline right now' : 'shut down by staff'));
+    add('Age check', !!CFG.AV && !modOff('ageverif'), !CFG.AV ? 'not set up on this site' : modOff('ageverif') ? 'switched off by staff' : (AGE == null ? 'ready (you have not set your age yet)' : isAdult() ? 'you are verified 22+' : 'age set to ' + AGE));
+    add('Offline cache', 'serviceWorker' in navigator && !!navigator.serviceWorker.controller, ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'active: the site opens without internet' : 'not active yet (reload once)');
+    return r;
+  },
+  async open() {
+    const box = h('div', {}, h('p', { class: 'hint', role: 'status' }, 'Checking...')), mm = openModal({ title: 'Site check', body: [box] });
+    const rows = await this.rows(); if (mm.closed) return;
+    box.replaceChildren(...rows.map(x => h('div', { class: 'tog' }, h('span', {}, (x.ok ? '✅ ' : '⚠️ ') + x.n), h('span', { class: 'hint', style: 'margin:0' }, x.t))), h('button', { class: 'btn sm', onclick: () => { mm.close(); Health.open(); } }, '↻ Check again'));
+  }
+};
 
 /* ============ FX + BOOT ============ */
 const SEEDS = CFG.SEEDS;
