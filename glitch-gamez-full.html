@@ -572,7 +572,7 @@ async function unseal0(o) {
 
 /* ============ DATA: shared DB, merge, cloud sync, accounts ============ */
 const LANGS = { js: 'JAVASCRIPT', py: 'PYTHON', cpp: 'C++', html: 'HTML', ai: 'AI' };
-const emptyDB = () => ({ v: 1, users: {}, games: {}, votes: {}, gone: {}, bans: {}, profiles: {}, follows: {}, sys: {}, plays: {}, comments: {}, reports: {}, favs: {}, stf: {}, ai: null });
+const emptyDB = () => ({ v: 1, users: {}, games: {}, votes: {}, gone: {}, bans: {}, profiles: {}, follows: {}, sys: {}, plays: {}, comments: {}, reports: {}, favs: {}, stf: {}, beta: {}, ai: null });
 const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
 const isStr = (s, n) => typeof s === 'string' && s.length <= n;
 const okUser = u => isObj(u) && isStr(u.n, 24) && ((isStr(u.s, 64) && isStr(u.h, 64) && Number.isFinite(u.i)) || (isStr(u.g, 80) && u.s == null && u.h == null)) && isStr(u.e, 128) && Number.isFinite(u.t) && (u.m == null || Number.isFinite(u.m)) && (u.rc == null || (isObj(u.rc) && isStr(u.rc.s, 64) && isStr(u.rc.h, 64) && Number.isFinite(u.rc.i)));
@@ -585,11 +585,12 @@ const okSys = (k, x) => (MOD_IDS.includes(k) || k === 'emerg') && isObj(x) && (x
 function mergeSys(a, b) { const o = {}; for (const s of [a, b]) for (const k in s) if (okSys(k, s[k]) && (!o[k] || s[k].t > o[k].t)) o[k] = s[k]; return o; }
 const okGame = g => isObj(g) && isStr(g.id, 40) && isStr(g.ti, 80) && LANGS[g.l] && isStr(g.c, CFG.MAXCODE + 10) && isStr(g.a, 24) && isStr(g.an, 24) && Number.isFinite(g.t) && (g.ma == null || Number.isFinite(g.ma)) && (g.pt == null || isStr(g.pt, CFG.MAXCODE * 2)) && (g.tg == null || (Array.isArray(g.tg) && g.tg.length <= 5 && g.tg.every(x => isStr(x, 16)))) && (g.th == null || (isStr(g.th, 24000) && /^data:image\/jpeg;base64,/.test(g.th))) && (g.sh == null || (Array.isArray(g.sh) && g.sh.length <= 4 && g.sh.every(x => isStr(x, 36000) && /^data:image\/jpeg;base64,/.test(x)))) && (g.ph == null || (Array.isArray(g.ph) && g.ph.length <= 80 && g.ph.every(x => isObj(x) && (x.role === 'user' || x.role === 'assistant') && isStr(x.content, 700)))) && (g.e == null || Number.isFinite(g.e));
 const okRep = r => isObj(r) && ['game', 'cmt', 'chat'].includes(r.k) && isStr(r.ref, 60) && isStr(r.who, 24) && isStr(r.by, 24) && isStr(r.tx, 200) && isStr(r.r, 100) && Number.isFinite(r.t) && (r.d == null || Number.isFinite(r.d)) && (r.dn == null || isStr(r.dn, 24));
+const okBeta = b => isObj(b) && Number.isFinite(b.t) && (b.s === 0 || b.s === 1 || b.s === 2) && isStr(b.u, 24) && (b.m == null || Number.isFinite(b.m)) && (b.dn == null || isStr(b.dn, 24));
 const okCmt = c => isObj(c) && isStr(c.u, 24) && isStr(c.m, 200) && c.m.length > 0 && Number.isFinite(c.t) && (c.x == null || c.x === 1);
 function norm(d) {
   const o = emptyDB();
   if (isObj(d)) {
-    for (const k of ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf']) if (isObj(d[k])) o[k] = d[k];
+    for (const k of ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta']) if (isObj(d[k])) o[k] = d[k];
     if (isObj(d.ai) && d.ai.ct && Number.isFinite(d.ai.t)) o.ai = d.ai;
   }
   for (const b of BUILTIN_GAMES) if (!o.games[b.id] && !o.gone[b.id]) o.games[b.id] = Object.assign({}, b);   /* built-in games are always there unless staff removed them */
@@ -616,6 +617,7 @@ function merge(a, b) {
     for (const k in s.profiles) { const p = s.profiles[k]; if (okProf(p) && (!p.st || (staffFind(p.u) && k === ukey(p.u))) && (!o.profiles[k] || p.t > o.profiles[k].t)) o.profiles[k] = p; }
     for (const k in s.follows) { const f = s.follows[k]; if (/^[a-z0-9_]{3,20}\|[a-z0-9_]{3,20}$/.test(k) && okFollow(f) && (!o.follows[k] || f.t > o.follows[k].t)) o.follows[k] = f; }
     for (const id in s.reports) { const r = s.reports[id]; if (!/^[A-Za-z0-9_-]{6,30}$/.test(id) || !okRep(r) || r.t < now() - 90 * 864e5) continue; const c = o.reports[id]; if (!c || (r.d && !c.d)) o.reports[id] = r; }   /* handled wins; reports expire after 90 days */
+    for (const k in s.beta) { const b = s.beta[k]; if (!/^[a-z0-9_]{3,20}$/.test(k) || !okBeta(b)) continue; const c = o.beta[k]; if (!c || b.t > c.t || (b.t === c.t && (b.m || 0) > (c.m || 0))) o.beta[k] = b; }   /* a newer request replaces an older answer; for the same request the staff answer wins */
     if (s.ai && (!o.ai || s.ai.t > o.ai.t)) o.ai = s.ai;
   }
   o.sys = mergeSys(a.sys || {}, b.sys || {});
@@ -641,6 +643,7 @@ function digest(d) {
   for (const g in d.favs) for (const u in d.favs[g]) p.push('F' + g + '|' + u + d.favs[g][u][1] + d.favs[g][u][0]);
   for (const k in d.stf) p.push('T' + k + d.stf[k].t);
   for (const k in d.reports) p.push('r' + k + (d.reports[k].d || 0));
+  for (const k in d.beta) p.push('B' + k + d.beta[k].t + ':' + d.beta[k].s);
   if (d.ai) p.push('a' + d.ai.t);
   return p.sort().join(',');
 }
@@ -686,7 +689,7 @@ const Sync = {
   /* only the parts of the database that changed are sent (PATCH on a Firebase-style .json address); anything else, or a server that refuses, gets the whole database as before */
   noPatch: {},
   async putDelta(url, d, rem) {
-    const secs = ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf'];
+    const secs = ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta'];
     if (!/\.json(\?|$)/.test(url) || this.noPatch[url] || !isObj(rem) || !Object.keys(rem).some(k => secs.includes(k) && isObj(rem[k]) && Object.keys(rem[k]).length)) return this.put(url, d);
     const ch = {}; let n = 0;
     /* a multi-location update: only the records that really differ are sent (games/<id>, votes/<id>, ...), so one new vote is a few bytes and two devices writing at once cannot overwrite each other */
@@ -1389,6 +1392,7 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
     out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + (AGESIG < 99 ? ' // tightened to ' + AGESIG + ' by smart signals' : '') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : CFG.AV ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); avVerify(); } }, 'Verify with AgeVerif') : null, h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
     if (acct() && acct().staff && (Store.get('gg.staff', null) || {}).g && CFG.EMAILJS) out.push(h('div', { class: 'sec-t' }, '// STAFF 2-STEP'), h('div', { class: 'tog' }, h('span', {}, 'Emailed code when you sign in with Google: ' + (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'ON' : 'OFF')), h('button', { class: 'btn sm', id: 'stfTfaBtn', onclick: async e => { e.target.disabled = true; try { const on = !(((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1); await Auth.setStaffTfa(on); toast(on ? '2-STEP TURNED ON' : '2-STEP TURNED OFF', 'ok'); draw(); } catch (x) { toast(x.message, 'bad'); e.target.disabled = false; } } }, (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'Turn off' : 'Turn on'))));
     if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
+    if (acct() && !acct().staff) { const bb = betaOf(acct().name), st = bb ? bb.s : -1; out.push(h('div', { class: 'sec-t' }, '// BETA TESTING'), h('div', { class: 'tog' }, h('span', {}, st === 1 ? 'You have beta testing access. New features that need testing show up for you first.' : st === 0 ? 'Request sent. Staff will see it the next time they are on the site.' : st === 2 ? 'Staff said no for now. You can ask again tomorrow.' : 'Want to try new features before everyone else?'), st === 1 || st === 0 ? null : h('button', { class: 'btn lime sm', id: 'betaReqBtn', type: 'button', onclick: () => { try { requestBeta(); toast('Request sent to staff', 'good'); } catch (e) { toast(e.message, 'bad'); } draw(); } }, 'Request beta testing access'))); }
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
     out.push(h('div', { class: 'sec-t' }, '// LOOK, ACCESSIBILITY & MORE'), ...hubSettingsNodes());
     out.push(h('div', { class: 'sec-t' }, '// AI ENGINE'));
@@ -3367,6 +3371,31 @@ function exportMyData() {
   const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(myData(), null, 2)], { type: 'application/json' })), download: 'glitch-game-x-my-data-' + new Date().toISOString().slice(0, 10) + '.json' });
   document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('YOUR DATA WAS DOWNLOADED', 'ok');
 }
+
+/* ---- beta testing access: players ask in Settings; staff get a popup on launch (and while the site is open) asking Yes / No ---- */
+const betaOf = k => (DB.beta || {})[ukey(k)] || null;
+const isBeta = () => { const m = acct(); if (!m) return false; if (m.staff) return true; const b = betaOf(m.name); return !!(b && b.s === 1); };
+function requestBeta() {
+  const m = acct(); if (!m || m.staff) throw new Error('Sign in with a normal account first.');
+  const b = betaOf(m.name); if (b && (b.s === 0 || b.s === 1)) return;
+  if (b && b.s === 2 && now() - (b.m || b.t) < 864e5) throw new Error('Staff said no. You can ask again tomorrow.');
+  DB.beta[m.key] = { u: m.name.slice(0, 24), t: now(), s: 0 }; commit();
+}
+function betaPending() { return Object.entries(DB.beta || {}).filter(([, b]) => b.s === 0).sort((a, b) => a[1].t - b[1].t); }
+function betaDecide(k, yes) { const b = DB.beta[k]; if (!b || b.s !== 0 || !isStaff()) return; DB.beta[k] = Object.assign({}, b, { s: yes ? 1 : 2, m: now(), dn: me().name.slice(0, 24) }); commit(); }
+const BETA_SKIP = new Set(); let BETA_BUSY = false;
+async function betaAsk() {
+  if (BETA_BUSY || !isStaff() || document.hidden) return;
+  const nxt = betaPending().find(([k, b]) => !BETA_SKIP.has(k + b.t)); if (!nxt) return;
+  BETA_BUSY = true; const [k, b] = nxt;
+  try {
+    const v = await popup({ title: 'Beta testing request', big: 'Allow @' + b.u + ' to have beta testing access?', msg: betaPending().length > 1 ? (betaPending().length - 1) + ' more waiting after this one.' : '', buttons: [{ label: 'Yes', value: true, cls: 'lime' }, { label: 'No', value: false, cls: 'red' }], escValue: null, cls: 'warn' });
+    if (v === true || v === false) betaDecide(k, v); else BETA_SKIP.add(k + b.t);   /* closed without answering: asked again next launch */
+  } finally { BETA_BUSY = false; }
+  setTimeout(betaAsk, 300);
+}
+function betaWatch() { setTimeout(betaAsk, 2500); setInterval(betaAsk, 8000); }
+
 /* ---- reports: any player can flag a game, a comment or a chat message; staff see them under the Reports button ---- */
 const REP_WHY = ['Adult or inappropriate', 'Harassment or bullying', 'Spam or scam', 'Cheating, malware or unsafe', 'Something else'];
 const openReps = () => Object.entries(DB.reports).filter(([, r]) => !r.d).sort((a, b) => b[1].t - a[1].t);
@@ -4365,7 +4394,7 @@ function init() {
     navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(r => { r.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {});
   } } catch (e) {}
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-  seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
+  seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); betaWatch(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
   setInterval(() => { if (!document.hidden) UI.syncChip(); }, 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) UI.syncChip(); }); setInterval(() => { if (!document.hidden) rateUnrated(); }, 120000); addEventListener('offline', () => UI.syncChip());
   if (onCreatePath()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (me() || n > 25)) { clearInterval(t); if (AGE != null || true) Studio.resume(); } }, 200); }
   if (pathSlug()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (Object.keys(DB.games || {}).length || n > 40)) { clearInterval(t); openFromPath(); } else if (n > 60) clearInterval(t); }, 250); }   /* /play/<game name> opens that game */
