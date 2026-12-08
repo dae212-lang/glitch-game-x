@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxerm2ol";
+const BUILD_ID="mxerxsx4";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"84kCkTgrpbEorPck47nbjw==","ct":"xTLCwnDhuEXkaz9U/US+Q7OWxIVaEDmLnj/Msb2+Zcw=","mac":"uQh0iRN7V0xWCjKYE0rkZDlz4ynKtvtAkGG3Ywbu/Ps="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[{"iv":"sW7bxcQwI9hYycDb8q/gAQ==","ct":"uK7JQIpbUSau7/IL1FrfpiVXbo+PKzKvFHOEK91yt1vLnq/pXwk7uEAQZUzyK5NmzqjLrQzfYfU=","mac":"IBqlaunhTrcCNZ7EP6Z6QpWKovUEjoyKcXtmNA6ggWc="},{"iv":"QJqDMt2lsoKqMHXyBfzNaw==","ct":"tbLy4ygLC+Q5vMKW9S2/XFr6cxzAPzi6XB2aiXROFdt2VusnErhwS7pnCmIgMFbppbPz8tx9IM0=","mac":"FVpgr1X3jF6dRV3Rzgiy565DRUxl+vtoUQ3fWrlZm2A="},{"iv":"bFEM6X87rg2NPpM3aWDuRg==","ct":"YoLL7JlK+Goldwmmcw0TTNiv2ueP4w5QMzM2XpidMYSjFB+Ed+tD2kCZ2piMI1BsrqoAbB23Swg=","mac":"CMjU7U2eH1NTLaeLzfR2/XgEp4xgrSi4kHkFurT4YPo="},{"iv":"d0+wPt+K+pZ5FFhOK4Ld0w==","ct":"+0zxXW0eanMLpZmYlgNCI2ohJexpHHmvwAZPw5uy/qPXRB5T4sRtpgCo+16pB3qr9EwnLuQWTNA=","mac":"TgLcxp2HNSvnjRTfQQIKDMYMhSvMRL4sJc0DtwTltUU="},{"iv":"xW1CpOIxNjUNe1q3j1Yzgg==","ct":"UjSXZXMfktGm2ul/QQ63/n/3A/ebRs8r0LxB4DPADL4QmxmvCeHCxUQb7ndgex6Lxmc+vcyJeaQ=","mac":"pBB+cSyCp/GHcxc15lawsp48zVt/sK9NFz3KbMVTvU0="},{"iv":"tXytC+Mv4/Pb9/qW6CilJA==","ct":"r54BZ8SIxagM6IoyioY8E3ofWCpv0bg+6PAHb1Vf+Fbs7x5JUFc5azFcuzzMrjnIeOUuPQ5gPh0=","mac":"LhQTyM8UJ4JBWFQUjCJwJEwnwtVY3qEs7TTvE+j69ak="},{"iv":"JVNfyqBYaIhU/2jar4Kdtw==","ct":"fQIWBT94W15TJygC13k5eSJaAXtZL/K4Y5VQ867OdGBLggnMie9PyR3apt3biiy9xxnqABDL1lQ=","mac":"2ldXTcXFn6t59N67fgAfBVVzPJbGcMJSq7sl5MS3C+k="}],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -163,6 +163,66 @@ async function unseal0(o) {
     return new TextDecoder().decode(await xorStream(ke, iv, ct));
   } catch (e) { return null; }
 }
+
+/* ============ NOSTR chat transport: free public relays on port 443 (no account, no key to buy). Each message is a signed Nostr event (BIP340 Schnorr, written here with BigInt)
+   whose content is encrypted (AES-GCM) with a key made from the room's secret, so a relay only ever stores unreadable text and the room is not a public feed.
+   Same small interface as EventSource (readyState, onopen, onerror, onmessage, close) plus publish(); it reconnects by itself. ============ */
+const NS = (() => {
+  const P = 2n ** 256n - 2n ** 32n - 977n, N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n;
+  const G = [0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n, 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n, 1n];
+  const KIND = 9876, enc = new TextEncoder(), dec = new TextDecoder();
+  const mod = (a, m = P) => { const r = a % m; return r >= 0n ? r : r + m; };
+  const inv = (a, m = P) => { let [r0, r1, s0, s1] = [mod(a, m), m, 1n, 0n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return mod(s0, m); };
+  const dbl = p => { if (!p) return null; const [X, Y, Z] = p; if (!Y) return null; const A = X * X % P, B = Y * Y % P, C = B * B % P, D = mod(2n * ((X + B) ** 2n - A - C)), E = 3n * A % P, F = E * E % P, X3 = mod(F - 2n * D); return [X3, mod(E * (D - X3) - 8n * C), 2n * Y * Z % P]; };
+  const add = (p, q) => { if (!p) return q; if (!q) return p; const [X1, Y1, Z1] = p, [X2, Y2, Z2] = q, Z1Z1 = Z1 * Z1 % P, Z2Z2 = Z2 * Z2 % P, U1 = X1 * Z2Z2 % P, U2 = X2 * Z1Z1 % P, S1 = Y1 * Z2 * Z2Z2 % P, S2 = Y2 * Z1 * Z1Z1 % P, H = mod(U2 - U1);
+    if (!H) return S1 === S2 ? dbl(p) : null; const I = 4n * H * H % P, J = H * I % P, r = mod(2n * (S2 - S1)), V = U1 * I % P, X3 = mod(r * r - J - 2n * V); return [X3, mod(r * (V - X3) - 2n * S1 * J), mod(((Z1 + Z2) ** 2n - Z1Z1 - Z2Z2) * H)]; };
+  const mul = (k, p) => { let r = null; while (k > 0n) { if (k & 1n) r = add(r, p); p = dbl(p); k >>= 1n; } return r; };
+  const aff = p => { const zi = inv(p[2]); return [p[0] * zi * zi % P, p[1] * zi * zi * zi % P]; };
+  const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join(''), unhex = h => Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16));
+  const b2i = b => BigInt('0x' + (hex(b) || '0')), i2b = n => unhex(n.toString(16).padStart(64, '0'));
+  const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+  const sha = async d => new Uint8Array(await crypto.subtle.digest('SHA-256', d));
+  const tagged = async (tag, ...parts) => { const t = await sha(enc.encode(tag)); return sha(cat(t, t, ...parts)); };
+  /* BIP340 Schnorr signature of a 32-byte message with a 32-byte secret key and 32 bytes of randomness */
+  async function schnorr(msg, sk, aux) {
+    let d = b2i(sk); if (d <= 0n || d >= N) throw new Error('bad key'); const Pt = aff(mul(d, G)); if (Pt[1] & 1n) d = N - d; const px = i2b(Pt[0]);
+    const t = i2b(d ^ b2i(await tagged('BIP0340/aux', aux))), k0 = mod(b2i(await tagged('BIP0340/nonce', t, px, msg)), N); if (!k0) throw new Error('bad nonce');
+    const R = aff(mul(k0, G)), k = (R[1] & 1n) ? N - k0 : k0, rx = i2b(R[0]), e = mod(b2i(await tagged('BIP0340/challenge', rx, px, msg)), N);
+    return { sig: cat(rx, i2b(mod(k + e * d, N))), pub: px };
+  }
+  /* the room: tag + AES key come from the secret; relays see only the tag and ciphertext */
+  async function room(secret) { const kb = await sha(enc.encode('gx-chat-key|' + secret)), tg = hex(await sha(enc.encode('gx-chat-room|' + secret))).slice(0, 32); return { tag: tg, key: await crypto.subtle.importKey('raw', kb, 'AES-GCM', false, ['encrypt', 'decrypt']) }; }
+  const b64 = b => btoa(String.fromCharCode(...b)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function seal(key, txt) { const iv = crypto.getRandomValues(new Uint8Array(12)); return b64(cat(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(txt))))); }
+  async function unseal(key, s) { const raw = unb64(s); return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12))); }
+  async function makeEvent(rm, sk, txt) {
+    const created = Math.floor(Date.now() / 1000), tags = [['t', rm.tag]], content = await seal(rm.key, txt);
+    const pub0 = await schnorr(new Uint8Array(32).fill(1), sk, new Uint8Array(32)), pubkey = hex(pub0.pub);
+    const id = await sha(enc.encode(JSON.stringify([0, pubkey, created, KIND, tags, content]))), s = await schnorr(id, sk, crypto.getRandomValues(new Uint8Array(32)));
+    return { id: hex(id), pubkey, created_at: created, kind: KIND, tags, content, sig: hex(s.sig) };
+  }
+  const newKey = () => { for (;;) { const k = crypto.getRandomValues(new Uint8Array(32)), n = b2i(k); if (n > 0n && n < N) return k; } };
+  class Source {
+    constructor(spec) { const [u, secret] = spec.slice(6).split('|'); this.room = spec; this.url = u; this.secret = secret; this.readyState = 0; this.dead = false; this.fails = 0; this.sk = newKey(); this.pend = new Map(); this.onopen = this.onerror = this.onmessage = null; this.rm = room(secret); this.connect(); }
+    async connect() {
+      if (this.dead) return; let ws; try { ws = new WebSocket(this.url); } catch (e) { return this.retry(); } this.ws = ws; this.readyState = 0; const rm = await this.rm;
+      ws.onopen = () => { this.fails = 0; this.readyState = 1; ws.send(JSON.stringify(['REQ', 'c', { kinds: [KIND], '#t': [rm.tag], since: Math.floor(Date.now() / 1000) - 6 * 3600, limit: 200 }])); this.onopen && this.onopen(); };
+      ws.onmessage = async e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (m[0] === 'EVENT' && m[2] && m[2].kind === KIND && typeof m[2].content === 'string' && m[2].content.length < 4000) { try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: await unseal(rm.key, m[2].content) }) }); } catch (x) {} }
+        else if (m[0] === 'OK' && this.pend.has(m[1])) { const p = this.pend.get(m[1]); this.pend.delete(m[1]); clearTimeout(p.t); m[2] ? p.ok() : p.no(new Error(String(m[3] || 'rejected'))); } };
+      ws.onclose = ws.onerror = () => { if (this.ws !== ws) return; this.ws = null; this.readyState = 0; for (const [, p] of this.pend) p.no(new Error('closed')); this.pend.clear(); this.onerror && this.onerror(); this.retry(); };
+    }
+    async publish(txt) {
+      if (this.readyState !== 1 || !this.ws) throw new Error('relay not ready'); const ev = await makeEvent(await this.rm, this.sk, txt);
+      return new Promise((ok, no) => { const t = setTimeout(() => { this.pend.delete(ev.id); no(new Error('relay did not answer')); }, 5000); this.pend.set(ev.id, { ok, no, t }); try { this.ws.send(JSON.stringify(['EVENT', ev])); } catch (e) { clearTimeout(t); this.pend.delete(ev.id); no(e); } });
+    }
+    retry() { if (this.dead || this.t) return; this.t = setTimeout(() => { this.t = 0; this.connect(); }, Math.min(20000, 1000 * 2 ** Math.min(this.fails++, 4))); }
+    close() { this.dead = true; this.readyState = 2; clearTimeout(this.t); try { this.ws && this.ws.close(); } catch (e) {} }
+  }
+  /* can this relay be reached right now? */
+  const up = u => new Promise(res => { let w; const t = setTimeout(() => { try { w.close(); } catch (e) {} res(false); }, 6000); try { w = new WebSocket(u.slice(6).split('|')[0]); } catch (e) { clearTimeout(t); return res(false); } w.onopen = () => { clearTimeout(t); try { w.close(); } catch (e) {} res(true); }; w.onerror = () => { clearTimeout(t); res(false); }; });
+  return { Source, schnorr, up, hex, unhex, aff, mul, G, makeEvent, room, unseal, newKey };
+})();
 
 /* ============ DATA: shared DB, merge, cloud sync, accounts ============ */
 const LANGS = { js: 'JAVASCRIPT', py: 'PYTHON', cpp: 'C++', html: 'HTML', ai: 'AI' };
@@ -2318,43 +2378,14 @@ function fileCard(f) {
   } }, '\u2B07 Download'));
   return c;
 }
-/* Free public MQTT brokers over WebSocket (no account, no key): messages arrive in a few milliseconds. This is a tiny MQTT 3.1.1 client with the same small
-   interface as EventSource (readyState, onopen, onerror, onmessage, close) that reconnects by itself, so the chat window does not care which kind of room it reads. */
-const MQ_ENC = new TextEncoder(), MQ_DEC = new TextDecoder();
-const mqCat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
-const mqStr = s => { const b = MQ_ENC.encode(s); return mqCat(Uint8Array.of(b.length >> 8, b.length & 255), b); };
-const mqPkt = (first, body) => { let n = body.length; const rl = []; do { let b = n % 128; n = Math.floor(n / 128); if (n) b |= 128; rl.push(b); } while (n); return mqCat(Uint8Array.of(first, ...rl), body); };
-class MqttSource {
-  constructor(room) { const [u, topic] = room.slice(5).split('|'); this.room = room; this.url = u; this.topic = topic; this.readyState = 0; this.dead = false; this.fails = 0; this.onopen = this.onerror = this.onmessage = null; this.connect(); }
-  connect() {
-    if (this.dead) return; let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch (e) { return this.retry(); }
-    ws.binaryType = 'arraybuffer'; this.ws = ws; this.readyState = 0; this.buf = new Uint8Array(0);
-    ws.onopen = () => ws.send(mqPkt(0x10, mqCat(Uint8Array.of(0, 4, 77, 81, 84, 84, 4, 2, 0, 30), mqStr('gx' + Math.random().toString(36).slice(2, 12)))));
-    ws.onmessage = e => { this.buf = mqCat(this.buf, new Uint8Array(e.data)); this.parse(); };
-    ws.onclose = ws.onerror = () => { if (this.ws !== ws) return; this.ws = null; clearInterval(this.ping); this.readyState = 0; this.onerror && this.onerror(); this.retry(); };
-  }
-  parse() {
-    for (;;) {
-      const b = this.buf; if (b.length < 2) return; let n = 0, m = 1, i = 1, d;
-      do { if (i >= b.length) return; d = b[i++]; n += (d & 127) * m; m *= 128; } while (d & 128 && i < 5);
-      if (b.length < i + n) return; const type = b[0] >> 4, body = b.subarray(i, i + n); this.buf = b.subarray(i + n);
-      if (type === 2) { if (body[1] !== 0) { try { this.ws.close(); } catch (e) {} return; } this.ws.send(mqPkt(0x82, mqCat(Uint8Array.of(0, 1), mqStr(this.topic), Uint8Array.of(0)))); }
-      else if (type === 9) { this.fails = 0; this.readyState = 1; this.ping = setInterval(() => { try { this.ws.send(Uint8Array.of(0xC0, 0)); } catch (e) {} }, 15000); this.onopen && this.onopen(); }
-      else if (type === 3) { const tl = (body[0] << 8) | body[1], pay = body.subarray(2 + tl + ((b[0] & 6) ? 2 : 0)); try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: MQ_DEC.decode(pay) }) }); } catch (e) {} }
-    }
-  }
-  publish(txt) { if (this.readyState !== 1 || !this.ws) return false; try { this.ws.send(mqPkt(0x30, mqCat(mqStr(this.topic), MQ_ENC.encode(txt)))); return true; } catch (e) { return false; } }
-  retry() { if (this.dead || this.t) return; this.t = setTimeout(() => { this.t = 0; this.connect(); }, Math.min(15000, 800 * 2 ** Math.min(this.fails++, 4))); }
-  close() { this.dead = true; this.readyState = 2; clearTimeout(this.t); clearInterval(this.ping); try { this.ws && this.ws.close(); } catch (e) {} }
-}
-/* can this room be reached right now? (a broker answers the WebSocket; ntfy answers its health address) */
-const roomUp = async u => u.startsWith('mqtt:') ? new Promise(res => { let w; const t = setTimeout(() => { try { w.close(); } catch (e) {} res(false); }, 6000); try { w = new WebSocket(u.slice(5).split('|')[0], 'mqtt'); } catch (e) { clearTimeout(t); return res(false); } w.onopen = () => { clearTimeout(t); try { w.close(); } catch (e) {} res(true); }; w.onerror = () => { clearTimeout(t); res(false); }; }) : (async () => { try { return (await fetchT(u.replace(/\/[^\/]+$/, '') + '/v1/health', { cache: 'no-store' }, 6000)).ok; } catch (e) { return false; } })();
+/* can this room be reached right now? (Nostr relay: its WebSocket opens; ntfy: its health address) */
+const roomUp = async u => u.startsWith('nostr:') ? NS.up(u) : (async () => { try { return (await fetchT(u.replace(/\/[^\/]+$/, '') + '/v1/health', { cache: 'no-store' }, 6000)).ok; } catch (e) { return false; } })();
 const Chat = {
   clearT: Store.get('gg.chatclear', 0) || 0,
   online: false, es: [], seen: new Set(), win: null, lastSend: 0, lastFile: 0, bad: {},
   /* main room first, backup room second (same listeners see both, messages are sent to the first room that works) */
-  /* rooms: two free public MQTT brokers (main, backup) for speed, plus ntfy.sh as a third (it also keeps the last 6 hours so a new visitor sees history). Without MQTT configured: the old two ntfy topics. */
-  get allRooms() { const T = [CFG.CHAT.TOPIC, CFG.CHAT.TOPIC2], mq = CFG.CHAT.MQ || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];      /* built-in defaults (the production config line does not carry them); CFG.CHAT.MQ = [] turns MQTT off */ if (!mq.length) return T.map(t => t ? CFG.CHAT.URL + '/' + t : null); return [0, 1].map(i => T[0] && mq[i] ? 'mqtt:' + mq[i] + '|gx/' + T[0] : null).concat([T[0] ? CFG.CHAT.URL + '/' + T[0] : null]); },
+  /* rooms: three free public Nostr relays on port 443 (main, backup, third). Messages are encrypted with a key made from the room secret, so relays store only unreadable text. ntfy.sh is now only used for files and the online count. CFG.CHAT.RELAYS = [] falls back to the old ntfy topics. */
+  get allRooms() { const T = [CFG.CHAT.TOPIC, CFG.CHAT.TOPIC2], rl = CFG.CHAT.RELAYS || ['wss://offchain.pub', 'wss://relay.snort.social', 'wss://nos.lol']; if (!rl.length) return T.map(t => t ? CFG.CHAT.URL + '/' + t : null); return rl.slice(0, 3).map(r => T[0] ? 'nostr:' + r + '|' + T[0] : null); },
   /* rooms staff have not switched off (main = module chat1, backup = chat2) */
   get rooms() { return this.allRooms.filter((u, i) => u && !(i === 2 ? modOff('chat1') && modOff('chat2') : modOff(i ? 'chat2' : 'chat1'))); },
   fbOk: [false, false],
@@ -2385,13 +2416,12 @@ const Chat = {
     else { this.probe(); if (this.win && this.mkEs) this.mkEs(); }
   },
   get base() { return this.rooms[0]; },
-  /* publish one message to one room. MQTT: through the open connection (or a short one if the window is closed); ntfy: a plain POST. A copy also goes to ntfy so new visitors can read recent history. */
+  /* publish one message to one room: Nostr = through the open relay connection (or a short one when the window is closed); ntfy = a plain POST */
   async pub(room, body) {
-    if (!room.startsWith('mqtt:')) { const r = await fetchT(room, { method: 'POST', body }, 10000); if (!r.ok) throw new Error('HTTP ' + r.status); return; }
+    if (!room.startsWith('nostr:')) { const r = await fetchT(room, { method: 'POST', body }, 10000); if (!r.ok) throw new Error('HTTP ' + r.status); return; }
     let src = this.es.find(e => e.room === room && e.readyState === 1), tmp = null;
-    if (!src) { tmp = src = new MqttSource(room); await new Promise(res => { src.onopen = res; setTimeout(res, 5000); }); }
-    const ok = src.publish(body); if (tmp) setTimeout(() => tmp.close(), 400); if (!ok) throw new Error('broker not ready');
-    const nt = this.allRooms[2]; if (nt && !modOff('chat1') && Math.random() < .5) fetchT(nt, { method: 'POST', body }, 8000).catch(() => {});      /* history copy, best effort (ntfy.sh allows a limited number a day) */
+    if (!src) { tmp = src = new NS.Source(room); await new Promise(res => { src.onopen = res; setTimeout(res, 6000); }); }
+    try { await src.publish(body); } finally { if (tmp) setTimeout(() => tmp.close(), 400); }
   },
   async postMsg(msg) {
     const fbs = this.fbSlots();
@@ -2546,7 +2576,7 @@ const Chat = {
           const on = e => { try { const j = JSON.parse(e.data); if (j.path === '/') { const d = j.data || {}; Object.keys(d).sort().forEach(k => put(d[k])); } else put(j.data); } catch (x) {} };
           es.addEventListener('put', on); es.addEventListener('patch', on); return es;
         });
-      } else this.es = this.rooms.map(u => { const es = u.startsWith('mqtt:') ? new MqttSource(u) : new EventSource(u + '/sse?since=6h'); es.onopen = es.onerror = () => this.win && this.win.status(); es.onmessage = e => { const p = this.parse(e.data); if (p) add(p); }; return es; });
+      } else this.es = this.rooms.map(u => { const es = u.startsWith('nostr:') ? new NS.Source(u) : new EventSource(u + '/sse?since=6h'); es.onopen = es.onerror = () => this.win && this.win.status(); es.onmessage = e => { const p = this.parse(e.data); if (p) add(p); }; return es; });
       this.win && this.win.status(); }; this.mkEs();
     this.win.status(); this.win.who(); this.win.refresh(); Presence.tick();
   }
@@ -3363,8 +3393,8 @@ const MODS = [
   { id: 'srv2', name: 'SERVER BACKUP', sub: 'fallback for the games and accounts', kind: 'srv', i: 1 },
   { id: 'mail', name: 'EMAILJS (EMAIL CODES)', sub: 'sign-up codes, password reset, 2-step // switched off = email sign-up paused, 2-step skipped, Google sign-in unaffected', kind: 'mail' },
   { id: 'giphy', name: 'GIPHY (GIFS)', sub: 'GIF picker // GIPHY allows only 100 per hour', kind: 'giphy' },
-  { id: 'chat1', name: 'CHAT', sub: 'free MQTT broker // main', kind: 'chat', i: 0 },
-  { id: 'chat2', name: 'BACKUP CHAT', sub: 'free MQTT broker // backup', kind: 'chat', i: 1 },
+  { id: 'chat1', name: 'CHAT', sub: 'free Nostr relay // main', kind: 'chat', i: 0 },
+  { id: 'chat2', name: 'BACKUP CHAT', sub: 'free Nostr relay // backup', kind: 'chat', i: 1 },
   { id: 'skydb', name: 'SKY DATABASE', sub: 'Firebase // Sky saves, players, bans', kind: 'sky' },
   { id: 'skydb2', name: 'SKY DATABASE BACKUP', sub: 'fallback for Sky (used if the Sky database fails)', kind: 'sky', i: 1 },
   { id: 'skychat1', name: 'SKY CHAT', sub: 'ntfy.sh // main topic', kind: 'skychat', i: 0 },
@@ -3434,7 +3464,7 @@ async function probeMod(m) {
   if (m.kind === 'chat') {
     const fr = Chat.fbRoots()[m.i]; if (fr && Chat.fbOk[m.i]) return timed(fr + '/chat.json?limitToLast=1&orderBy=%22%24key%22', { cache: 'no-store' });
     const t = [CFG.CHAT.TOPIC, CFG.CHAT.TOPIC2][m.i]; if (!t) return { na: 'NOT CONFIGURED' };
-    const room = Chat.allRooms[m.i]; if (room && room.startsWith('mqtt:')) { const t0 = performance.now(), up = await roomUp(room), dt = Math.round(performance.now() - t0); return up ? { score: latScore(dt), ms: dt } : { score: 0, note: 'NO ANSWER' }; }
+    const room = Chat.allRooms[m.i]; if (room && room.startsWith('nostr:')) { const t0 = performance.now(), up = await roomUp(room), dt = Math.round(performance.now() - t0); return up ? { score: latScore(dt), ms: dt } : { score: 0, note: 'NO ANSWER' }; }
     return timed(CFG.CHAT.URL + '/' + t + '/json?poll=1&since=1s', { cache: 'no-store' });
   }
   const gi = GK_LIST.findIndex(x => x[2] === m.id); let key = null;
@@ -3479,7 +3509,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
-  ['14.0', 'Faster, free chat with no Firebase or Cloudflare: the site chat and the Sky chat now run on free public MQTT brokers (messages arrive in a few milliseconds), with ntfy.sh kept as a third room that stores recent history. Staff can still switch the main and backup rooms off in System.'],
+  ['14.0', 'Faster, free chat with no Firebase or Cloudflare: the site chat and the Sky chat now run on free public Nostr relays (port 443, so they also work on school networks). Messages are encrypted, so the relays only store unreadable text, and they keep the recent history. Staff can still switch the main and backup rooms off in System.'],
   ['14.0', 'Beta testing: ask for access in Settings, staff approve or deny from a popup, and approved testers get a Beta Lab (Party Rooms with Tap Race). Menu reordered.'],
   ['14.0', 'Phones: the on-screen game pad reacts the moment a finger lands and lets you slide between buttons; every fast tap counts (no double-tap delay) and Tap Race shows your taps per second. Sky touch controls stay hidden on desktop. GLITCH-BOT now plans first and reviews its own code. /create and /play open without a redirect.'],
   ['13.9', 'New built-in game: JOOP, a side-view off-road crawler made by Claude (shown as CREATOR @Claude). Drive the lime-green Joop over the hills, grab fuel cans and don\u2019t flip. Staff can remove it like any game.'],

@@ -487,27 +487,72 @@ function renderChat(){var l=$('#chatlog');if(!l)return;var vis=NET.chat.filter(f
 /* Sky chat runs on ntfy.sh: a main topic and a backup topic. Messages go to both; both are read live (SSE) and merged. */
 var CHATT=['https://ntfy.sh/gx-sky-chat-7c41f09a2e5b','https://ntfy.sh/gx-sky-chat-b-3d9a60e8c1f7'],cmap={},cstarted=false;
 function addCM(raw){var m;try{m=JSON.parse(raw)}catch(e){return}if(!m||typeof m.m!=='string'||typeof m.n!=='string'||!m.u||cmap[m.u])return;m.m=m.m.slice(0,120);m.n=m.n.slice(0,20);cmap[m.u]=m;NET.chat=Object.keys(cmap).map(function(k){return cmap[k]}).sort(function(a,b){return a.t-b.t}).slice(-60);renderChat()}
-/* free public MQTT brokers over WebSocket (no account): main = EMQX, backup = HiveMQ; ntfy.sh stays as a third room and keeps a few hours of history. Tiny MQTT 3.1.1 client. */
-var MQB=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],MQS=[],MQT='gx/sky/'+CHATT[0].split('-').pop();
-function mqCat(){var n=0,i,o,k=0;for(i=0;i<arguments.length;i++)n+=arguments[i].length;o=new Uint8Array(n);for(i=0;i<arguments.length;i++){o.set(arguments[i],k);k+=arguments[i].length}return o}
-function mqStr(s){var b=new TextEncoder().encode(s);return mqCat(Uint8Array.of(b.length>>8,b.length&255),b)}
-function mqPkt(f,b){var n=b.length,rl=[],d;do{d=n%128;n=Math.floor(n/128);if(n)d|=128;rl.push(d)}while(n);return mqCat(Uint8Array.of.apply(Uint8Array,[f].concat(rl)),b)}
-function MQ(url,topic,on){var ws,buf=new Uint8Array(0),fails=0,ping=0,self={ready:false,dead:false};
-function conn(){if(self.dead)return;try{ws=new WebSocket(url,'mqtt')}catch(e){return again()}ws.binaryType='arraybuffer';var w=ws;
-w.onopen=function(){w.send(mqPkt(0x10,mqCat(Uint8Array.of(0,4,77,81,84,84,4,2,0,30),mqStr('gs'+Math.random().toString(36).slice(2,12)))))};
-w.onmessage=function(e){buf=mqCat(buf,new Uint8Array(e.data));pump()};
-w.onclose=w.onerror=function(){if(ws!==w)return;ws=null;self.ready=false;clearInterval(ping);again()}}
-function pump(){for(;;){var b=buf,n=0,m=1,i=1,d;if(b.length<2)return;do{if(i>=b.length)return;d=b[i++];n+=(d&127)*m;m*=128}while(d&128&&i<5);if(b.length<i+n)return;var t=b[0]>>4,body=b.subarray(i,i+n);buf=b.subarray(i+n);
-if(t===2){if(body[1]!==0){try{ws.close()}catch(e){}return}ws.send(mqPkt(0x82,mqCat(Uint8Array.of(0,1),mqStr(topic),Uint8Array.of(0))))}
-else if(t===9){fails=0;self.ready=true;ping=setInterval(function(){try{ws.send(Uint8Array.of(0xC0,0))}catch(e){}},15000)}
-else if(t===3){var tl=(body[0]<<8)|body[1];try{on(new TextDecoder().decode(body.subarray(2+tl+((b[0]&6)?2:0))))}catch(e){}}}}
-function again(){if(self.dead||self.t)return;self.t=setTimeout(function(){self.t=0;conn()},Math.min(15000,800*Math.pow(2,Math.min(fails++,4))))}
-self.pub=function(txt){if(!self.ready||!ws)return false;try{ws.send(mqPkt(0x30,mqCat(mqStr(topic),new TextEncoder().encode(txt))));return true}catch(e){return false}};
-conn();return self}
-function chatStart(){if(cstarted)return;cstarted=true;if(typeof WebSocket!=='undefined')MQB.forEach(function(u,i){try{MQS[i]=MQ(u,MQT,addCM)}catch(x){}});if(typeof EventSource==='undefined')return;CHATT.forEach(function(u){try{var es=new EventSource(u+'/sse?since=3h');es.onmessage=function(e){try{var d=JSON.parse(e.data);if(d.event==='message'||d.message)addCM(d.message)}catch(x){}}}catch(x){}})}
+/* Sky chat runs on free public Nostr relays (port 443, encrypted with a key made from the room secret); the first relay that accepts the message is enough because everyone reads all three. */
+/* ============ NOSTR chat transport: free public relays on port 443 (no account, no key to buy). Each message is a signed Nostr event (BIP340 Schnorr, written here with BigInt)
+   whose content is encrypted (AES-GCM) with a key made from the room's secret, so a relay only ever stores unreadable text and the room is not a public feed.
+   Same small interface as EventSource (readyState, onopen, onerror, onmessage, close) plus publish(); it reconnects by itself. ============ */
+const NS = (() => {
+  const P = 2n ** 256n - 2n ** 32n - 977n, N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n;
+  const G = [0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n, 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n, 1n];
+  const KIND = 9876, enc = new TextEncoder(), dec = new TextDecoder();
+  const mod = (a, m = P) => { const r = a % m; return r >= 0n ? r : r + m; };
+  const inv = (a, m = P) => { let [r0, r1, s0, s1] = [mod(a, m), m, 1n, 0n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return mod(s0, m); };
+  const dbl = p => { if (!p) return null; const [X, Y, Z] = p; if (!Y) return null; const A = X * X % P, B = Y * Y % P, C = B * B % P, D = mod(2n * ((X + B) ** 2n - A - C)), E = 3n * A % P, F = E * E % P, X3 = mod(F - 2n * D); return [X3, mod(E * (D - X3) - 8n * C), 2n * Y * Z % P]; };
+  const add = (p, q) => { if (!p) return q; if (!q) return p; const [X1, Y1, Z1] = p, [X2, Y2, Z2] = q, Z1Z1 = Z1 * Z1 % P, Z2Z2 = Z2 * Z2 % P, U1 = X1 * Z2Z2 % P, U2 = X2 * Z1Z1 % P, S1 = Y1 * Z2 * Z2Z2 % P, S2 = Y2 * Z1 * Z1Z1 % P, H = mod(U2 - U1);
+    if (!H) return S1 === S2 ? dbl(p) : null; const I = 4n * H * H % P, J = H * I % P, r = mod(2n * (S2 - S1)), V = U1 * I % P, X3 = mod(r * r - J - 2n * V); return [X3, mod(r * (V - X3) - 2n * S1 * J), mod(((Z1 + Z2) ** 2n - Z1Z1 - Z2Z2) * H)]; };
+  const mul = (k, p) => { let r = null; while (k > 0n) { if (k & 1n) r = add(r, p); p = dbl(p); k >>= 1n; } return r; };
+  const aff = p => { const zi = inv(p[2]); return [p[0] * zi * zi % P, p[1] * zi * zi * zi % P]; };
+  const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join(''), unhex = h => Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16));
+  const b2i = b => BigInt('0x' + (hex(b) || '0')), i2b = n => unhex(n.toString(16).padStart(64, '0'));
+  const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+  const sha = async d => new Uint8Array(await crypto.subtle.digest('SHA-256', d));
+  const tagged = async (tag, ...parts) => { const t = await sha(enc.encode(tag)); return sha(cat(t, t, ...parts)); };
+  /* BIP340 Schnorr signature of a 32-byte message with a 32-byte secret key and 32 bytes of randomness */
+  async function schnorr(msg, sk, aux) {
+    let d = b2i(sk); if (d <= 0n || d >= N) throw new Error('bad key'); const Pt = aff(mul(d, G)); if (Pt[1] & 1n) d = N - d; const px = i2b(Pt[0]);
+    const t = i2b(d ^ b2i(await tagged('BIP0340/aux', aux))), k0 = mod(b2i(await tagged('BIP0340/nonce', t, px, msg)), N); if (!k0) throw new Error('bad nonce');
+    const R = aff(mul(k0, G)), k = (R[1] & 1n) ? N - k0 : k0, rx = i2b(R[0]), e = mod(b2i(await tagged('BIP0340/challenge', rx, px, msg)), N);
+    return { sig: cat(rx, i2b(mod(k + e * d, N))), pub: px };
+  }
+  /* the room: tag + AES key come from the secret; relays see only the tag and ciphertext */
+  async function room(secret) { const kb = await sha(enc.encode('gx-chat-key|' + secret)), tg = hex(await sha(enc.encode('gx-chat-room|' + secret))).slice(0, 32); return { tag: tg, key: await crypto.subtle.importKey('raw', kb, 'AES-GCM', false, ['encrypt', 'decrypt']) }; }
+  const b64 = b => btoa(String.fromCharCode(...b)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function seal(key, txt) { const iv = crypto.getRandomValues(new Uint8Array(12)); return b64(cat(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(txt))))); }
+  async function unseal(key, s) { const raw = unb64(s); return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12))); }
+  async function makeEvent(rm, sk, txt) {
+    const created = Math.floor(Date.now() / 1000), tags = [['t', rm.tag]], content = await seal(rm.key, txt);
+    const pub0 = await schnorr(new Uint8Array(32).fill(1), sk, new Uint8Array(32)), pubkey = hex(pub0.pub);
+    const id = await sha(enc.encode(JSON.stringify([0, pubkey, created, KIND, tags, content]))), s = await schnorr(id, sk, crypto.getRandomValues(new Uint8Array(32)));
+    return { id: hex(id), pubkey, created_at: created, kind: KIND, tags, content, sig: hex(s.sig) };
+  }
+  const newKey = () => { for (;;) { const k = crypto.getRandomValues(new Uint8Array(32)), n = b2i(k); if (n > 0n && n < N) return k; } };
+  class Source {
+    constructor(spec) { const [u, secret] = spec.slice(6).split('|'); this.room = spec; this.url = u; this.secret = secret; this.readyState = 0; this.dead = false; this.fails = 0; this.sk = newKey(); this.pend = new Map(); this.onopen = this.onerror = this.onmessage = null; this.rm = room(secret); this.connect(); }
+    async connect() {
+      if (this.dead) return; let ws; try { ws = new WebSocket(this.url); } catch (e) { return this.retry(); } this.ws = ws; this.readyState = 0; const rm = await this.rm;
+      ws.onopen = () => { this.fails = 0; this.readyState = 1; ws.send(JSON.stringify(['REQ', 'c', { kinds: [KIND], '#t': [rm.tag], since: Math.floor(Date.now() / 1000) - 6 * 3600, limit: 200 }])); this.onopen && this.onopen(); };
+      ws.onmessage = async e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (m[0] === 'EVENT' && m[2] && m[2].kind === KIND && typeof m[2].content === 'string' && m[2].content.length < 4000) { try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: await unseal(rm.key, m[2].content) }) }); } catch (x) {} }
+        else if (m[0] === 'OK' && this.pend.has(m[1])) { const p = this.pend.get(m[1]); this.pend.delete(m[1]); clearTimeout(p.t); m[2] ? p.ok() : p.no(new Error(String(m[3] || 'rejected'))); } };
+      ws.onclose = ws.onerror = () => { if (this.ws !== ws) return; this.ws = null; this.readyState = 0; for (const [, p] of this.pend) p.no(new Error('closed')); this.pend.clear(); this.onerror && this.onerror(); this.retry(); };
+    }
+    async publish(txt) {
+      if (this.readyState !== 1 || !this.ws) throw new Error('relay not ready'); const ev = await makeEvent(await this.rm, this.sk, txt);
+      return new Promise((ok, no) => { const t = setTimeout(() => { this.pend.delete(ev.id); no(new Error('relay did not answer')); }, 5000); this.pend.set(ev.id, { ok, no, t }); try { this.ws.send(JSON.stringify(['EVENT', ev])); } catch (e) { clearTimeout(t); this.pend.delete(ev.id); no(e); } });
+    }
+    retry() { if (this.dead || this.t) return; this.t = setTimeout(() => { this.t = 0; this.connect(); }, Math.min(20000, 1000 * 2 ** Math.min(this.fails++, 4))); }
+    close() { this.dead = true; this.readyState = 2; clearTimeout(this.t); try { this.ws && this.ws.close(); } catch (e) {} }
+  }
+  /* can this relay be reached right now? */
+  const up = u => new Promise(res => { let w; const t = setTimeout(() => { try { w.close(); } catch (e) {} res(false); }, 6000); try { w = new WebSocket(u.slice(6).split('|')[0]); } catch (e) { clearTimeout(t); return res(false); } w.onopen = () => { clearTimeout(t); try { w.close(); } catch (e) {} res(true); }; w.onerror = () => { clearTimeout(t); res(false); }; });
+  return { Source, schnorr, up, hex, unhex, aff, mul, G, makeEvent, room, unseal, newKey };
+})();
+
+var NSR=['wss://nostr.bitcoiner.social','wss://nos.lol','wss://relay.snort.social'],NSS=[],NSEC=CHATT[0].split('-').pop();
+function chatStart(){if(cstarted)return;cstarted=true;if(typeof WebSocket==='undefined'||!window.crypto||!crypto.subtle)return;NSR.forEach(function(u,i){try{var q=new NS.Source('nostr:'+u+'|'+NSEC);q.onmessage=function(e){try{addCM(JSON.parse(e.data).message)}catch(x){}};NSS[i]=q}catch(x){}})}
 function pollChat(){chatStart()}
 function pollSys(){if(!SYSURL)return;fetch(SYSURL,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j!=='object')return;var was=off('skydb');SYS=j;if(off('skydb')&&!was)toast('Sky database was shut down by staff. Playing offline.',4000);if(!off('skydb')&&was)toast('Sky database is back online.',3000)}).catch(function(){})}
-function sendChat(){var i=$('#chatin'),t=i.value.trim().slice(0,120);if(!t)return;if(NET.ban)return;if(Date.now()-NET.sent<1500)return toast('Slow down a little.');if(!chatOk(t))return toast('That message was blocked by the chat filter.');NET.sent=Date.now();i.value='';var pl=JSON.stringify({u:Date.now().toString(36)+Math.random().toString(36).slice(2,8),n:ME.name,m:t,s:ME.staff?1:0,t:Date.now()});addCM(pl);var viaMq=false;MQS.forEach(function(q,qi){if(q&&!off('skychat'+(qi+1))&&q.pub(pl))viaMq=true});CHATT.forEach(function(u,ci){if(off('skychat'+(ci+1))||(viaMq&&ci>0))return;fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:u.split('/').pop(),message:pl,title:'Sky chat',tags:['speech_balloon']})}).catch(function(){})})}
+function sendChat(){var i=$('#chatin'),t=i.value.trim().slice(0,120);if(!t)return;if(NET.ban)return;if(Date.now()-NET.sent<1500)return toast('Slow down a little.');if(!chatOk(t))return toast('That message was blocked by the chat filter.');NET.sent=Date.now();i.value='';var pl=JSON.stringify({u:Date.now().toString(36)+Math.random().toString(36).slice(2,8),n:ME.name,m:t,s:ME.staff?1:0,t:Date.now()});addCM(pl);var order=[0,1,2].filter(function(i){return NSS[i]&&!(i===2?off('skychat1')&&off('skychat2'):off('skychat'+(i+1)))});(function next(n){if(n>=order.length)return;NSS[order[n]].publish(pl).catch(function(){next(n+1)})})(0)}
 $('#chatsend').onclick=sendChat;$('#chatin').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendChat()}});$('#chatx').onclick=function(){close('#chatov')};
 /* staff admin panel */
 var STSPD=1,STFLY=false;
@@ -606,7 +651,7 @@ function start(){applyQ();for(var ri=0;ri<RN;ri++)buildRealm(ri);coopBuild();bui
  function loop(fn,ms){(function t(){if(!document.hidden){try{fn()}catch(e){}}setTimeout(t,typeof ms==='function'?ms():ms)})()}
  loop(pushBoard,30000);addEventListener('pagehide',pushBoard);loop(pushMe,450);loop(pullOthers,function(){return Object.keys(NET.others).length?1000:2000});loop(pollCtl,6000);chatStart();pollSys();setInterval(function(){if(!document.hidden)pollSys()},30000);addEventListener('pagehide',function(){fbs('players/'+ME.key,'DELETE')});document.addEventListener('visibilitychange',function(){if(!document.hidden){PM.t=0;pushMe();pullOthers()}});pushMe();pullOthers();pollCtl();loadAi();loop(loadAi,120000);
  if(ME.staff){var need=ABIL.filter(function(a){return a.btn&&!S.keys[a.id]});if(need.length&&!touch){(function nx(i){if(i>=need.length)return;msg('Staff setup','You have every ability already. Choose your keys now.',[['Choose key for '+need[i].name,function(){close('#msg');askKey(need[i].id,function(){nx(i+1)})}]])})(0)}}
- if(TEST)window.__sky={coopStep:coopStep,dqGet:dqGet,getCoop:function(){return COOP&&COOP[0]},giveLightDo:giveLightDo,giveCandles:giveCandles,dress:dress,burstAll:burstAll,BSTAGE:BSTAGE,burstRock:burstRock,edenKind:edenKind,edenBorder:edenBorder,spawnRock:spawnRock,handLabels:handLabels,islandSolid:islandSolid,makeRemote:makeRemote,HAND:HAND,respawnHole:function(){edenRespawn(true)},look:look,REALMS:REALMS,SK:SK,setRealm:setRealm,get HOLE(){return HOLE},ROCKS:ROCKS,EDEN_TOP:EDEN_TOP,JOIN:JOIN,NET:NET,S:S,P:P,ME:ME,lights:lights,candles:candlesArr,tpTo:tpTo,unlock:unlockRandom,hud:hud,save:function(){saveNow(1)},useAbility:useAbility,islands:islands,toast:toast,dress:dress,shop:shop,KEYS:KEYS,ABIL:ABIL,groundAt:groundAt,blocks:blocks,norm:norm,addCM:addCM,renderChat:renderChat,muted:function(){return MUTED},qual:function(){return QUAL},cleanSpec:cleanSpec,simulate:simulate,runSpec:runSpec,mkAB:mkAB,AB:AB,setAiAbility:setAiAbility,aiDesign:aiDesign,gem:gem,AIK:AIK,abil:function(){return ABIL},aispec:function(){return AISPEC},aiPanel:aiPanel,NET:NET,startHole:startHole,resetMap:resetMap,pushMe:pushMe,pullOthers:pullOthers,pollCtl:pollCtl,lightsArr:lights}}
+ if(TEST)window.__sky={chatStart:chatStart,sendChat:sendChat,NET:NET,ME:ME,setNS:function(a){NSR=a;cstarted=false},getNSS:function(){return NSS},coopStep:coopStep,dqGet:dqGet,getCoop:function(){return COOP&&COOP[0]},giveLightDo:giveLightDo,giveCandles:giveCandles,dress:dress,burstAll:burstAll,BSTAGE:BSTAGE,burstRock:burstRock,edenKind:edenKind,edenBorder:edenBorder,spawnRock:spawnRock,handLabels:handLabels,islandSolid:islandSolid,makeRemote:makeRemote,HAND:HAND,respawnHole:function(){edenRespawn(true)},look:look,REALMS:REALMS,SK:SK,setRealm:setRealm,get HOLE(){return HOLE},ROCKS:ROCKS,EDEN_TOP:EDEN_TOP,JOIN:JOIN,NET:NET,S:S,P:P,ME:ME,lights:lights,candles:candlesArr,tpTo:tpTo,unlock:unlockRandom,hud:hud,save:function(){saveNow(1)},useAbility:useAbility,islands:islands,toast:toast,dress:dress,shop:shop,KEYS:KEYS,ABIL:ABIL,groundAt:groundAt,blocks:blocks,norm:norm,addCM:addCM,renderChat:renderChat,muted:function(){return MUTED},qual:function(){return QUAL},cleanSpec:cleanSpec,simulate:simulate,runSpec:runSpec,mkAB:mkAB,AB:AB,setAiAbility:setAiAbility,aiDesign:aiDesign,gem:gem,AIK:AIK,abil:function(){return ABIL},aispec:function(){return AISPEC},aiPanel:aiPanel,NET:NET,startHole:startHole,resetMap:resetMap,pushMe:pushMe,pullOthers:pullOthers,pollCtl:pollCtl,lightsArr:lights}}
 /* first launch on this account: the disclaimer shows straight away (before anything loads); the game starts after Continue */
 var discKey='sky.disc.'+ME.key,discOK=false,loaded=false,started=false;try{discOK=localStorage.getItem(discKey)==='1'||(TEST&&localStorage.getItem('sky.disc')==='1')}catch(e){}
 function maybeStart(){if(loaded&&discOK&&!started){started=true;start()}}
