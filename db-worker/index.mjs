@@ -30,7 +30,13 @@ export default {
     if (!ORIGINS.includes(origin)) return out({ error: 'forbidden' }, 403, cors);
     if (u.pathname === '/turnstile' && req.method === 'POST') {
       if (await limited(req, 't', 20)) return out({ error: 'slow down' }, 429, cors);
-      let b = {}; try { b = await req.json(); } catch (e) {} if (!b.token || typeof b.token !== 'string' || b.token.length > 4096 || !env.TURNSTILE_SECRET) return out({ error: 'bad' }, 400, cors);
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      if (b.gtoken && typeof b.gtoken === 'string' && b.gtoken.length < 4096) {
+        let j = null; try { j = await (await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(b.gtoken))).json(); } catch (e) {}
+        const CID = '628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com';
+        if (!j || (j.aud !== CID && j.azp !== CID) || String(j.email_verified) !== 'true' || !j.sub) return out({ error: 'failed' }, 403, cors);
+        const t = String(Date.now()); return out({ pass: t + '.' + await sign(env, t) }, 200, cors);
+      } if (!b.token || typeof b.token !== 'string' || b.token.length > 4096 || !env.TURNSTILE_SECRET) return out({ error: 'bad' }, 400, cors);
       const f = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: b.token, remoteip: req.headers.get('CF-Connecting-IP') || '' });
       let v = {}; try { v = await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: f })).json(); } catch (e) {}
       if (!v.success) return out({ error: 'failed' }, 403, cors);
