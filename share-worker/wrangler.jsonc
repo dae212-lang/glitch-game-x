@@ -1,0 +1,13 @@
+{
+  "name": "glitch-share",
+  "main": "index.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "glitchgamex.com/play/*", "zone_name": "glitchgamex.com" },
+    { "pattern": "glitchgamex.com/og/*", "zone_name": "glitchgamex.com" }
+  ],
+  "d1_databases": [
+    { "binding": "MAIN", "database_name": "gg-main", "database_id": "4ed34052-39eb-4613-ac65-11868665c54b" }
+  ]
+}
