@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glitch Game X</title><meta name="description" content="Glitch Game X - play, post and AI-code games. Cyberpunk arcade.">
+<meta name="theme-color" content="#05060f"><meta name="pinterest" content="nopin"><link rel="canonical" href="https://glitchgamex.com/"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css?v=mxeqve6h">
+<link rel="preconnect" href="https://glitchgamez-5ca1d-default-rtdb.firebaseio.com" crossorigin><link rel="preconnect" href="https://ntfy.sh" crossorigin>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="lgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1a3a"/><stop offset="1" stop-color="#1a0b33"/></linearGradient>
+  <path id="lgBody" d="M30 44C20 44 14 54 12 70C10 84 14 92 22 92C30 92 34 84 40 78L88 78C94 84 98 92 106 92C114 92 118 84 116 70C114 54 108 44 98 44Z"/>
+  <path id="lgPad" d="M36 52h8v6h6v8h-6v6h-8v-6h-6v-8h6z"/>
+  <g id="lgCtl"><use href="#lgBody"/><use href="#lgPad"/><circle cx="86" cy="54" r="4.5"/><circle cx="96" cy="62" r="4.5"/><circle cx="86" cy="70" r="4.5"/><circle cx="76" cy="62" r="4.5"/></g>
+  <clipPath id="lgS1"><rect x="0" y="50" width="128" height="9"/></clipPath>
+  <clipPath id="lgS2"><rect x="0" y="68" width="128" height="7"/></clipPath>
+  <symbol id="gg-logo" viewBox="0 0 128 128">
+   <path d="M18 3H110L125 18V110L110 125H18L3 110V18Z" fill="url(#lgF)" stroke="#00f0ff" stroke-width="2.5"/>
+   <path d="M3 30V18L18 3H34M125 98V110L110 125H94" fill="none" stroke="#ff2bd6" stroke-width="4"/>
+   <path d="M14 112h16M98 16h16" stroke="#00f0ff" stroke-width="2" opacity=".6"/>
+   <g class="lg-r" fill="none" stroke="#ff2bd6" stroke-width="3"><use href="#lgCtl"/></g>
+   <g class="lg-c" fill="none" stroke="#00f0ff" stroke-width="3"><use href="#lgCtl"/></g>
+   <g fill="#06091a" stroke="#e8fdff" stroke-width="2.4" stroke-linejoin="round"><use href="#lgCtl"/></g>
+   <g clip-path="url(#lgS1)"><g class="lg-t1" fill="#06091a" stroke="#00f0ff" stroke-width="2.4"><use href="#lgCtl"/></g></g>
+   <g clip-path="url(#lgS2)"><g class="lg-t2" fill="#06091a" stroke="#ff2bd6" stroke-width="2.4"><use href="#lgCtl"/></g></g>
+   <g fill="#00f0ff" stroke="none"><use href="#lgPad"/><circle cx="86" cy="54" r="4.5" fill="#ff2bd6"/><circle cx="96" cy="62" r="4.5" fill="#b6ff00"/><circle cx="86" cy="70" r="4.5" fill="#ffd400"/><circle cx="76" cy="62" r="4.5" fill="#00f0ff"/></g>
+   <path d="M52 96l6-8h12l6-8" fill="none" stroke="#b6ff00" stroke-width="2" opacity=".7"/>
+  </symbol>
+ </defs>
+</svg>
+<canvas id="rain"></canvas>
+<div id="boot"><div><svg class="lg" viewBox="0 0 128 128"><use href="#gg-logo"/></svg><pre id="bootTxt"></pre><div class="bar"><i id="bootBar"></i></div></div></div>
+
+<header class="nav">
+ <a class="brand" href="/./" id="homeLink" aria-label="Glitch Game X home"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="#gg-logo"/></svg><b class="glitch" data-t="GLITCH GAME X">GLITCH GAME X</b></a>
+ <form class="srch" id="srchForm" role="search" autocomplete="off"><input id="srchIn" type="search" placeholder="Search profiles & games..." maxlength="40" aria-label="Search profiles and games"><div class="srres hide" id="srRes"></div></form>
+ <div class="navr">
+  <div class="chipw"><span class="chip" id="syncChip" title="Cloud sync status"><i></i><span id="syncTxt">LINK</span></span><small id="syncSub"></small></div>
+  <span class="who" id="who"></span>
+ <div class="ddwrap">
+   <button class="btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" title="Menu: Hub, notifications, chat, profile, login">☰ Menu</button>
+   <div class="dd hide" id="navMenu" role="menu">
+    <button class="btn" id="profBtn" title="Your profile">👤 Profile</button>
+    <button class="btn" id="hubBtn" title="Friends, messages, collections, jams, awards and all Settings">🤝 Hub</button>
+    <button class="btn" id="chatBtn" disabled title="Chat is offline">💬 Chat</button>
+    <button class="btn" id="bellBtn" title="Notifications" aria-label="Notifications">🔔</button>
+    <button class="btn lime hide" id="betaBtn" title="Beta Lab: new features for approved testers">🧪 Beta Lab</button>
+    <button class="btn amb hide" id="sysBtn" title="System status (staff)">📡 System</button>
+    <button class="btn red hide" id="repBtn" title="Reports from players (staff)">🚩 Reports</button>
+    <button class="btn red hide" id="delBtn" title="Delete accounts (staff)">🗑 Delete Accounts</button>
+    <button class="btn mg" id="loginBtn">Login</button>
+   </div>
+  </div>
+  <button class="btn lime" id="skyBtn" title="Sky: The Rise of the Glitch (3D game, needs an account)">☁ Sky Game</button>
+  <div class="ddwrap">
+   <button class="btn plus" id="plusBtn" aria-haspopup="true" aria-expanded="false" title="Post a game">+</button>
+   <div class="dd hide" id="plusMenu" role="menu">
+    <button class="jj" role="menuitem" data-mode="js"><em>JS</em> JavaScript</button>
+    <button class="pp" role="menuitem" data-mode="py"><em>PY</em> Python / pygame</button>
+    <button class="cc" role="menuitem" data-mode="cpp"><em>C++</em> C++</button>
+    <button class="hh" role="menuitem" data-mode="html"><em>HTML</em> HTML</button>
+    <button class="ai" role="menuitem" data-mode="ai"><em>AI</em> Code with AI</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <div>
+   <div class="kick">// SIGNAL DETECTED :: ARCADE ONLINE</div>
+   <h1 class="glitch" data-t="GLITCH GAME X">GLITCH GAME X</h1>
+   <div class="tag" id="tagline"></div>
+   <div class="stats">
+    <div class="stat"><b id="stGames">0</b><span>GAMES ONLINE</span></div>
+    <div class="stat"><b id="stUsers">0</b><span>SIGNED UP</span></div>
+    <div class="stat"><b id="stLink">--</b><span id="stLbl">ONLINE NOW</span></div>
+   </div>
+   <div class="cta"><a class="btn big" href="/./" id="browseBtn">▶ Browse Games</a></div>
+  </div>
+  <div class="heroart"><div class="ring"></div><div class="ring r2"></div>
+   <svg viewBox="0 0 128 128" role="img" aria-label="Glitch Game X icon"><use href="#gg-logo"/></svg>
+  </div>
+ </section>
+ <section class="sect" id="games">
+  <div class="sh"><h2>ARCADE <span>//</span> PUBLISHED GAMES</h2>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div class="tagcloud" id="tagCloud" aria-label="Tags"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section class="sect hide" id="recSect" aria-label="Recommended for you">
+  <div class="sh"><h2>RECOMMENDED <span>//</span> FOR YOU</h2><div class="filters"><button class="btn sm" id="recRefresh" type="button">↻ Refresh</button></div></div>
+  <p class="hint" id="recHint"></p>
+  <div class="grid" id="recGrid"></div>
+ </section>
+ <section class="sect hide" id="contSect" aria-label="Continue playing">
+  <div class="sh"><h2>CONTINUE <span>//</span> PLAYING</h2></div>
+  <div class="grid" id="contGrid"></div>
+ </section>
+ <section class="sect hide" id="favSect" aria-label="Your favorites">
+  <div class="sh"><h2>YOUR <span>//</span> FAVORITES</h2></div>
+  <p class="hint" id="favHint"></p>
+  <div class="grid" id="favGrid"></div>
+ </section>
+</main>
+<footer><span>© 2026 GLITCH GAME X // ALL SIGNALS RESERVED</span><span><button class="linkbtn" id="policyBtn" type="button">Rules &amp; Privacy</button> <button class="linkbtn" id="howBtn" type="button">How to use</button> <button class="linkbtn" id="logBtn" type="button">Changelog</button> <span id="footSync">LOCAL</span></span></footer>
+<div id="layer"></div><div id="toasts"></div>
+
+<script src="/script.js?v=mxeqve6h"></script>
+</body></html>
