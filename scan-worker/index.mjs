@@ -1,7 +1,36 @@
-/* build 10 */
+/* build 11 */
 /* Glitch Game X file scanner: a thin, locked-down proxy to VirusTotal. The API key is NOT in this file: it is the secret VT_KEY set in Cloudflare. */
 const ORIGINS = ['https://glitchgamex.com', 'https://www.glitchgamex.com'];
 const VT = 'https://www.virustotal.com/api/v3';
+const keysOf = env => String(env.GROQ_KEYS || '').split(',').map(x => x.trim()).filter(Boolean);
+const MODELS = new Set(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'qwen/qwen3.8-27b']);
+/* GIPHY: the key is the secret GIPHY_KEY; the page only sends a search word. Always rated G. */
+async function giphy(u, env, cors) {
+  if (!env.GIPHY_KEY) return json({ error: 'not configured' }, 503, cors);
+  const q = (u.searchParams.get('q') || '').slice(0, 60), n = Math.min(24, Math.max(1, +u.searchParams.get('limit') || 24));
+  const url = 'https://api.giphy.com/v1/gifs/' + (q ? 'search?q=' + encodeURIComponent(q) + '&' : 'trending?') + 'api_key=' + encodeURIComponent(env.GIPHY_KEY) + '&limit=' + n + '&rating=g&lang=en&bundle=messaging_non_clips';
+  try { const r = await fetch(url, { cf: { cacheTtl: 120, cacheEverything: true } }); return new Response(r.ok ? await r.text() : JSON.stringify({ error: 'upstream ' + r.status }), { status: r.ok ? 200 : 502, headers: { ...cors, 'content-type': 'application/json' } }); } catch (e) { return json({ error: 'failed' }, 502, cors); }
+}
+/* AI: the Groq keys are the secret GROQ_KEYS (comma separated). The page sends a chat request without any key; only fixed models and capped sizes are forwarded, and a busy or refused key moves on to the next. */
+async function ai(req, u, env, cors) {
+  const keys = keysOf(env); if (!keys.length) return json({ error: 'not configured' }, 503, cors);
+  const G = 'https://api.groq.com/openai/v1', start = Math.floor(Math.random() * keys.length);
+  if (u.pathname === '/ai/models') { const r = await fetch(G + '/models', { headers: { Authorization: 'Bearer ' + keys[start] } }); return json({ ok: r.ok }, r.ok ? 200 : 502, cors); }
+  if ((+req.headers.get('content-length') || 0) > 600000) return json({ error: 'too big' }, 413, cors);
+  let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
+  if (!b || !MODELS.has(b.model) || !Array.isArray(b.messages) || !b.messages.length || b.messages.length > 60) return json({ error: 'bad request' }, 400, cors);
+  const o = { model: b.model, messages: b.messages, max_tokens: Math.min(+b.max_tokens || 1200, 6000), temperature: Math.min(Math.max(+b.temperature || 0, 0), 1.5) };
+  if (b.reasoning_effort && /^(low|medium|high)$/.test(b.reasoning_effort)) o.reasoning_effort = b.reasoning_effort;
+  if (b.response_format && b.response_format.type === 'json_object') o.response_format = { type: 'json_object' };
+  if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
+  let last = null;
+  for (let i = 0; i < Math.min(keys.length, 4); i++) {
+    let r; try { r = await fetch(G + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + keys[(start + i) % keys.length], 'content-type': 'application/json' }, body: JSON.stringify(o) }); } catch (e) { continue; }
+    if (r.ok || (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500)) return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
+    last = r;
+  }
+  return last ? new Response(await last.text(), { status: last.status === 401 || last.status === 403 ? 503 : last.status, headers: { ...cors, 'content-type': 'application/json', 'Retry-After': last.headers.get('retry-after') || '5' } }) : json({ error: 'failed' }, 502, cors);
+}
 const json = (body, status, cors) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: status || 200, headers: { ...cors, 'content-type': 'application/json' } });
 
 export default {
@@ -11,14 +40,17 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (!ORIGINS.includes(origin)) return json({ error: 'forbidden' }, 403, cors);
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/ai/chat/completions': 60, '/ai/models': 10 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
     }
-    if (new URL(req.url).pathname === '/ping') return json({ ok: true, keyed: !!env.VT_KEY }, 200, cors);   /* for the System panel: no VirusTotal lookup is used */
+    if (new URL(req.url).pathname === '/ping') return json({ ok: true, keyed: !!env.VT_KEY, giphy: !!env.GIPHY_KEY, ai: !!keysOf(env).length }, 200, cors);   /* for the System panel: no VirusTotal lookup is used */
+    const u = new URL(req.url);
+    if (u.pathname === '/giphy') return giphy(u, env, cors);
+    if (u.pathname === '/ai/models' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors);
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
-    const u = new URL(req.url), h = { 'x-apikey': env.VT_KEY };
+    const h = { 'x-apikey': env.VT_KEY };
     try {
       if (u.pathname === '/file') {                                  // GET /file?hash=<sha256>
         const hash = u.searchParams.get('hash') || ''; if (!/^[a-f0-9]{64}$/i.test(hash)) return json({ error: 'bad hash' }, 400, cors);
