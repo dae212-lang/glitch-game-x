@@ -1,0 +1,12 @@
+{
+  "name": "glitch-sky",
+  "main": "index.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "MAIN", "database_name": "sky-main", "database_id": "TBD" },
+    { "binding": "BACKUP", "database_name": "sky-backup", "database_id": "TBD" }
+  ],
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }]
+}
