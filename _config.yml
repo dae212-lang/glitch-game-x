@@ -5,3 +5,4 @@ exclude:
   - FIREBASE-RULES-BACKUP.json
   - FIREBASE-RULES-SKY.json
   - scan-worker
+  - sync-keys.sh
