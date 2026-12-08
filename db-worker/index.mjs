@@ -42,6 +42,35 @@ export default {
       if (!v.success) return out({ error: 'failed' }, 403, cors);
       const t = String(Date.now()); return out({ pass: t + '.' + await sign(env, t) }, 200, cors);
     }
+    if (u.pathname.startsWith('/push/') && req.method === 'POST') {
+      if (await limited(req, 'p', 40)) return out({ error: 'slow down' }, 429, cors);
+      let b = {}; try { b = await req.json(); } catch (e) {}
+      const uk = String(b.u || ''); if (!/^[a-z0-9_]{3,40}$/.test(uk) || !env.MAIN || !env.VAPID_PRIVATE) return out({ error: 'bad' }, 400, cors);
+      const OKH = /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9.-]+\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)\/[^\s]{5,500}$/;
+      const load = async () => { const r = await env.MAIN.prepare("SELECT body, v FROM docs WHERE name = 'pushsubs'").first(); return { d: r ? JSON.parse(r.body) : {}, v: r ? r.v : 0, has: !!r }; };
+      const save = async (d, v, has) => { const s = JSON.stringify(d); const x = has ? await env.MAIN.prepare("UPDATE docs SET body = ?, v = v + 1, t = ? WHERE name = 'pushsubs' AND v = ?").bind(s, Date.now(), v).run() : await env.MAIN.prepare("INSERT OR IGNORE INTO docs (name, body, v, t) VALUES ('pushsubs', ?, 1, ?)").bind(s, Date.now()).run(); return !!(x.meta && x.meta.changes); };
+      const b64 = x => btoa(String.fromCharCode(...new Uint8Array(x))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), enc = s => b64(new TextEncoder().encode(s));
+      if (u.pathname === '/push/sub') {
+        const ep = String(b.e || ''); if (!OKH.test(ep)) return out({ error: 'bad endpoint' }, 400, cors);
+        for (let i = 0; i < 6; i++) { const { d, v, has } = await load(); if (!d[uk] && Object.keys(d).length > 4000) return out({ error: 'full' }, 507, cors); d[uk] = [...(d[uk] || []).filter(x => x !== ep), ep].slice(-5); if (await save(d, v, has)) return out({ ok: true }, 200, cors); await new Promise(r => setTimeout(r, 20 + Math.random() * 80)); }
+        return out({ error: 'busy' }, 409, cors);
+      }
+      if (u.pathname === '/push/off') { const ep = String(b.e || ''); for (let i = 0; i < 6; i++) { const { d, v, has } = await load(); if (!d[uk]) return out({ ok: true }, 200, cors); d[uk] = d[uk].filter(x => x !== ep); if (!d[uk].length) delete d[uk]; if (await save(d, v, has)) return out({ ok: true }, 200, cors); } return out({ error: 'busy' }, 409, cors); }
+      if (u.pathname === '/push/send') {
+        const ck = new Request('https://rl.db/pt/' + uk + '/' + Math.floor(Date.now() / 120000)), cc = caches.default;
+        if (await cc.match(ck)) return out({ sent: 0, wait: true }, 200, cors); await cc.put(ck, new Response('1', { headers: { 'Cache-Control': 'max-age=130' } }));
+        const { d, v, has } = await load(), eps = d[uk] || []; if (!eps.length) return out({ sent: 0 }, 200, cors);
+        const key = await crypto.subtle.importKey('jwk', JSON.parse(env.VAPID_PRIVATE), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']); let sent = 0; const dead = [];
+        for (const ep of eps) { try {
+          const head = enc(JSON.stringify({ typ: 'JWT', alg: 'ES256' })) + '.' + enc(JSON.stringify({ aud: new URL(ep).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: 'https://glitchgamex.com' }));
+          const sig = b64(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(head)));
+          const r = await fetch(ep, { method: 'POST', headers: { Authorization: 'vapid t=' + head + '.' + sig + ', k=' + env.VAPID_PUBLIC, TTL: '86400' } });
+          if (r.status === 404 || r.status === 410) dead.push(ep); else if (r.ok) sent++; } catch (e) {} }
+        if (dead.length) for (let i = 0; i < 4; i++) { const L = await load(); L.d[uk] = (L.d[uk] || []).filter(x => !dead.includes(x)); if (!L.d[uk].length) delete L.d[uk]; if (await save(L.d, L.v, L.has)) break; }
+        return out({ sent }, 200, cors);
+      }
+      return out({ error: 'not found' }, 404, cors);
+    }
     const m = /^\/(main|backup)\/([A-Za-z0-9_-]{1,40})((?:\/[^\/]{1,200}){0,12})\.json$/.exec(u.pathname); if (!m) return out({ error: 'not found' }, 404, cors);
     const db = m[1] === 'main' ? env.MAIN : env.BACKUP, name = m[2], sub = m[3].replace(/^\//, ''); if (!db) return out({ error: 'not configured' }, 503, cors);
     if (sub && sub.split('/').some(x => !SEG.test(decodeURIComponent(x)))) return out({ error: 'bad path' }, 400, cors);
