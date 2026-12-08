@@ -21,8 +21,9 @@ async function sign(env, t) { const k = await crypto.subtle.importKey('raw', new
 async function goodPass(env, p) { if (!env.PASS_KEY) return true; const [t, h] = String(p || '').split('.'); if (!/^\d{10,14}$/.test(t || '') || !h || Date.now() - +t > 600000 || +t > Date.now() + 60000) return false; return (await sign(env, t)) === h; }
 const isNew = (doc, path) => { const s = path.split('/'); return s[0] === 'users' && s.length >= 2 && !(doc[s[0]] && doc[s[0]][s[1]]); };
 function newIds(a, b) { const r = []; for (const k of ['users']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
-const fbBases = env => String(env.FB_URLS || '').split(/[\s,]+/).filter(u => /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u));
-const fbUrl = (env, name) => { const b = fbBases(env); if (!b.length) return null; let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return b[h % b.length] + '/pieces/' + name + '.json' + (env.FB_AUTH ? '?auth=' + encodeURIComponent(env.FB_AUTH) : ''); };
+const fbBases = env => String(env.FB_URLS || '').split(/[\s,]+/).map(x => x.split('|')).filter(([u]) => /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u));
+const fbAll = (env, name) => { const b = fbBases(env); if (!b.length) return []; let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; const i = h % b.length; return [...b.slice(i), ...b.slice(0, i)].map(([u, a]) => u + '/pieces/' + name + '.json' + ((a || env.FB_AUTH) ? '?auth=' + encodeURIComponent(a || env.FB_AUTH) : '')); };
+const fbUrl = (env, name) => fbAll(env, name)[0] || null;
 const isPiece = n => /^gc[A-Za-z0-9]+_[a-z0-9]{1,3}$/.test(n);
 export default {
   async fetch(req, env, ctx) {
@@ -94,13 +95,13 @@ export default {
     try {
       if (req.method === 'GET') {
         const r = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first();
-        if (!r) { const fu = !sub && isPiece(name) && fbUrl(env, name); if (fu) { try { const f = await fetch(fu); const t = f.ok ? await f.text() : 'null'; if (t && t !== 'null') return out(t, 200, cors); } catch (e) {} } return out('null', 200, cors); }
+        if (!r) { if (!sub && isPiece(name)) for (const fu of fbAll(env, name)) { try { const f = await fetch(fu); const t = f.ok ? await f.text() : 'null'; if (t && t !== 'null') return out(t, 200, cors); } catch (e) {} } return out('null', 200, cors); }
         let v = JSON.parse(r.body); for (const k of sub ? sub.split('/').map(decodeURIComponent) : []) { v = v && typeof v === 'object' ? v[k] : undefined; }
         if (v === undefined) return out('null', 200, cors);
         if (u.searchParams.get('shallow') === 'true') return out(v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).map(k => [k, true])) : v, 200, cors);
         return out(sub ? JSON.stringify(v) : r.body, 200, cors);
       }
-      if (req.method === 'DELETE') { if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); if (m[1] === 'main' && isPiece(name) && fbUrl(env, name)) ctx.waitUntil(fetch(fbUrl(env, name), { method: 'DELETE' }).catch(() => {})); return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null)); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
+      if (req.method === 'DELETE') { if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); if (m[1] === 'main' && isPiece(name) && fbUrl(env, name)) ctx.waitUntil(Promise.all(fbAll(env, name).map(u => fetch(u, { method: 'DELETE' }).catch(() => {})))); return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null)); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
       if ((+req.headers.get('content-length') || 0) > MAX) return out({ error: 'too big' }, 413, cors);
       const txt = await req.text(); if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);
       let body; try { body = JSON.parse(txt); } catch (e) { return out({ error: 'bad json' }, 400, cors); }
@@ -111,6 +112,10 @@ export default {
           if (name.endsWith('-rev') && typeof body !== 'number') return out({ error: 'invalid' }, 400, cors);
           if (body === null) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
           if (gate && !pass) { const r0 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (newIds(r0 ? JSON.parse(r0.body) : {}, body).length) NEED(); }
+          if (isPiece(name) && fbUrl(env, name)) {      /* a D1 database holds about 500 MB on the free plan: past ~350 MB of pieces, new ones go to the Firebase databases instead (reads fall back to them) */
+            const t = await db.prepare("SELECT COALESCE(SUM(length(body)), 0) AS n FROM docs WHERE substr(name, 1, 2) = 'gc'").first();
+            if (t && t.n > (+env.D1_CAP || 350e6)) { const f = await fetch(fbUrl(env, name), { method: 'PUT', body: txt }).catch(() => null); return f && f.ok ? out(txt, 200, cors) : out({ error: 'storage full' }, 507, cors); }
+          }
           await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, JSON.stringify(body), Date.now()).run(); if (m[1] === 'main' && isPiece(name) && fbUrl(env, name)) ctx.waitUntil(fetch(fbUrl(env, name), { method: 'PUT', body: txt }).catch(() => {})); return out(txt, 200, cors);
         }
         const c = await mutate(d => { if (gate && !pass && body !== null && isNew(d, sub)) NEED(); setPath(d, sub, body); }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
