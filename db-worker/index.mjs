@@ -117,7 +117,7 @@ export default {
           if (gate && !pass) { const r0 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (newIds(r0 ? JSON.parse(r0.body) : {}, body).length) NEED(); }
           if (isPiece(name) && fbUrl(env, name)) {      /* a D1 database holds about 500 MB on the free plan: past ~350 MB of pieces, new ones go to the Firebase databases instead (reads fall back to them) */
             const t = await db.prepare("SELECT COALESCE(SUM(length(body)), 0) AS n FROM docs WHERE substr(name, 1, 2) = 'gc'").first();
-            if (t && t.n > (+env.D1_CAP || 350e6)) { const f = await fetch(fbUrl(env, name), { method: 'PUT', body: txt }).catch(() => null); return f && f.ok ? out(txt, 200, cors) : out({ error: 'storage full' }, 507, cors); }
+            if (t && t.n > (+env.D1_CAP || 350e6)) { const f = await fetch(fbUrl(env, name), { method: 'PUT', body: txt }).catch(() => null); let ok = !!(f && f.ok); if (!ok) { try { const g = await (await fetch(fbUrl(env, name))).json(); ok = !!g && g.c === JSON.parse(txt).c; } catch (e) {} } return ok ? out(txt, 200, cors) : out({ error: 'storage full' }, 507, cors); }      /* write-once rules: a retry of a piece that is already there counts as saved */
           }
           await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, JSON.stringify(body), Date.now()).run(); if (m[1] === 'main' && isPiece(name) && fbUrl(env, name)) ctx.waitUntil(fetch(fbUrl(env, name), { method: 'PUT', body: txt }).catch(() => {})); return out(txt, 200, cors);
         }
