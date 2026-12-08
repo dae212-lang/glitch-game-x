@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxf5tm5g";
+const BUILD_ID="mxf6w66i";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -240,7 +240,7 @@ const MOD_IDS = ['srv1', 'srv2', 'giphy', 'chat1', 'chat2', 'gb1', 'gb2', 'gr1',
 const okSys = (k, x) => (MOD_IDS.includes(k) || k === 'emerg') && isObj(x) && (x.off === 0 || x.off === 1) && Number.isFinite(x.t);
 function mergeSys(a, b) { const o = {}; for (const s of [a, b]) for (const k in s) if (okSys(k, s[k]) && (!o[k] || s[k].t > o[k].t)) o[k] = s[k]; return o; }
 const okGame = g => isObj(g) && isStr(g.id, 40) && isStr(g.ti, 80) && LANGS[g.l] && isStr(g.c, CFG.MAXCODE + 10) && isStr(g.a, 24) && isStr(g.an, 24) && Number.isFinite(g.t) && (g.ma == null || Number.isFinite(g.ma)) && (g.cz == null || (isObj(g.cz) && isStr(g.cz.k, 24) && Number.isInteger(g.cz.n) && g.cz.n >= 1 && g.cz.n <= 90 && Number.isInteger(g.cz.l) && g.cz.l > 0)) && (g.pt == null || isStr(g.pt, CFG.MAXCODE * 2)) && (g.tg == null || (Array.isArray(g.tg) && g.tg.length <= 5 && g.tg.every(x => isStr(x, 16)))) && (g.th == null || (isStr(g.th, 24000) && /^data:image\/jpeg;base64,/.test(g.th))) && (g.sh == null || (Array.isArray(g.sh) && g.sh.length <= 4 && g.sh.every(x => isStr(x, 36000) && /^data:image\/jpeg;base64,/.test(x)))) && (g.ph == null || (Array.isArray(g.ph) && g.ph.length <= 80 && g.ph.every(x => isObj(x) && (x.role === 'user' || x.role === 'assistant') && isStr(x.content, 700)))) && (g.e == null || Number.isFinite(g.e));
-const okRep = r => isObj(r) && ['game', 'cmt', 'chat'].includes(r.k) && isStr(r.ref, 60) && isStr(r.who, 24) && isStr(r.by, 24) && isStr(r.tx, 200) && isStr(r.r, 100) && Number.isFinite(r.t) && (r.d == null || Number.isFinite(r.d)) && (r.dn == null || isStr(r.dn, 24));
+const okRep = r => isObj(r) && ['game', 'cmt', 'chat', 'prof'].includes(r.k) && isStr(r.ref, 60) && isStr(r.who, 24) && isStr(r.by, 24) && isStr(r.tx, 200) && isStr(r.r, 100) && Number.isFinite(r.t) && (r.d == null || Number.isFinite(r.d)) && (r.dn == null || isStr(r.dn, 24));
 const okBeta = b => isObj(b) && Number.isFinite(b.t) && (b.s === 0 || b.s === 1 || b.s === 2) && isStr(b.u, 24) && (b.m == null || Number.isFinite(b.m)) && (b.dn == null || isStr(b.dn, 24));
 const okCmt = c => isObj(c) && isStr(c.u, 24) && isStr(c.m, 200) && c.m.length > 0 && Number.isFinite(c.t) && (c.x == null || c.x === 1);
 function norm(d) {
@@ -1573,6 +1573,8 @@ HOW TO BUILD IT (follow every point)
 6. LOOK & FEEL - it must feel like a modern, polished game of today, NOT retro or pixel-art: smooth gradients, soft glows and shadows, rounded shapes, layered parallax backgrounds, particle effects (trails, bursts, sparks), easing/tweened animation, screen shake and hit-flash on impacts, floating score pop-ups, a styled HUD with a clean modern font stack (system-ui, 'Segoe UI', Roboto, sans-serif), animated title/menu screens, and satisfying juice on every action. Pick a cohesive colour palette that fits the theme (not always neon). Never use blocky 8-bit pixel sprites or chunky rectangles-only art unless the user asks for retro: build characters and objects from smooth vector shapes (paths, arcs, gradients).
 7. BE CREATIVE: give the game a memorable twist beyond the bare basics - a signature mechanic, power-ups or abilities, enemy/obstacle variety, combo or risk-reward scoring, escalating events or boss moments, and a fun theme with personality (names, flavour text). Surprise the player, but keep it simple enough to work first time. Honour the user's request exactly: every feature they list must really exist and work. For vague requests choose an inventive concept and sensible defaults and do not ask questions.
 8. Keep it compact (under about 400 lines) and clear. Declare every variable with const/let, define every function you call, and make sure every HTML element you query by id actually exists in your markup.
+
+SCORES: the site gives every game a global function GG.score(n). Whenever the player's score or best result goes up (and again at game over), call GG.score(Math.floor(score)) so it shows on the game's leaderboard. It is safe to call often; never define GG yourself.
 
 MODERN VISUAL KIT (use it; this is what makes it feel like a game made today, not 1985):
 - Background: animated gradient or layered parallax (2-3 depth layers moving at different speeds), soft drifting particles/stars/clouds, subtle vignette. Never a flat single colour.
@@ -3055,7 +3057,7 @@ function openProfile(key) {
     const p = profOf(key), liked = likedBy(key), fl = followers(key), fg = followingN(key);
     const follow = !own && m0 && !m0.staff ? h('button', { class: 'btn ' + (isFollowing(key) ? '' : 'lime'), onclick: () => { toggleFollow(key); draw(); } }, isFollowing(key) ? '✓ Following' : '+ Follow') : (!own && !m0 ? h('button', { class: 'btn', onclick: () => { m.close(); toast('LOG IN TO FOLLOW', 'bad'); openLogin(); } }, '+ Follow') : null);
     const head = h('div', { class: 'pr-head' }, avatar(key, 96), h('div', { style: 'flex:1;min-width:160px' }, h('b', {}, '@' + dispName(key)), isSt ? h('span', { class: 'chip warn', style: 'margin-left:8px' }, 'STAFF') : null, isCreatorName(key) ? h('span', { class: 'chip ok creator', style: 'margin-left:6px', title: 'Made Glitch Game X' }, '\u2605 CREATOR') : null, h('div', { class: 'hint' }, fl + ' follower' + (fl === 1 ? '' : 's') + ' // ' + fg + ' following'), h('p', { style: 'margin:6px 0 0;color:var(--tx)' }, maskText((p && p.b) || (own ? 'No bio yet. Press Edit profile!' : '')))),
-      follow, own ? h('button', { class: 'btn', onclick: edit }, '✎ Edit profile') : null);
+      follow, own ? h('button', { class: 'btn', onclick: edit }, '✎ Edit profile') : null, !own && m0 && !m0.staff && !isSt ? h('button', { class: 'btn amb sm', id: 'repProfBtn', onclick: () => { m.close(); openReportDialog('prof', key, dispName(key), (p && p.b) || ''); } }, '\u{1F6A9} Report') : null);
     const tabs = h('div', { class: 'pr-tabs' }, h('button', { class: 'btn sm' + (tab === 'liked' ? ' sel' : ''), onclick: () => { tab = 'liked'; draw(); } }, '👍 Liked games (' + liked.length + ')'), own && !m0.staff ? h('button', { class: 'btn sm' + (tab === 'rec' ? ' sel' : ''), onclick: () => { tab = 'rec'; draw(); } }, '✨ Recommended') : null);
     const out = [head, hubProfileExtra(key), tabs];
     if (tab === 'liked') out.push(...(liked.length ? liked.map(gameRow) : [h('p', { class: 'hint' }, own ? 'Games you like will show up here.' : 'No liked games yet.')]));
@@ -3317,7 +3319,7 @@ function fileReport(k, ref, who, tx, reason, note) {
 function openReportDialog(k, ref, who, tx) {
   let why = REP_WHY[0]; const note = field('Anything staff should know? (optional)', { name: 'repnote', max: 60 }), err = h('div', { class: 'err', role: 'alert' });
   const chips = h('div', { class: 'row' }, REP_WHY.map(w => h('button', { class: 'btn sm' + (w === why ? ' sel' : ''), type: 'button', 'data-why': w, onclick: e => { why = w; chips.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === e.currentTarget)); } }, w)));
-  const m = openModal({ title: 'Report ' + (k === 'game' ? 'game' : k === 'cmt' ? 'comment' : 'message'), body: [h('p', { class: 'hint' }, 'Staff will look at this. Reporting @' + who + (tx ? ': "' + tx.slice(0, 80) + '"' : '')), chips, note.wrap, err,
+  const m = openModal({ title: 'Report ' + (k === 'game' ? 'game' : k === 'cmt' ? 'comment' : k === 'prof' ? 'profile' : 'message'), body: [h('p', { class: 'hint' }, 'Staff will look at this. Reporting @' + who + (tx ? ': "' + tx.slice(0, 80) + '"' : '')), chips, note.wrap, err,
     h('div', { class: 'row' }, h('button', { class: 'btn red', id: 'repSend', type: 'button', onclick: () => { try { fileReport(k, ref, who, tx, why, note.input.value.trim()); toast('REPORT SENT TO STAFF', 'ok'); m.close(); } catch (x) { err.textContent = '✗ ' + x.message; shakeIt(m.el); } } }, 'Send report'), h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, 'Cancel'))] });
 }
 function openReportsPanel() {
@@ -3326,7 +3328,7 @@ function openReportsPanel() {
   const draw = () => {
     const list = openReps(), done = Object.values(DB.reports).filter(r => r.d).length;
     const row = ([id, r]) => {
-      const kind = { game: 'GAME', cmt: 'COMMENT', chat: 'CHAT' }[r.k], g = r.k !== 'chat' && DB.games[r.ref];
+      const kind = { game: 'GAME', cmt: 'COMMENT', chat: 'CHAT', prof: 'PROFILE' }[r.k], g = r.k !== 'chat' && r.k !== 'prof' && DB.games[r.ref];
       const dismiss = () => { DB.reports[id] = Object.assign({}, DB.reports[id], { d: now(), dn: me().name.slice(0, 24) }); commit(); draw(); };
       return h('div', { class: 'tog rep', 'data-id': id, style: 'flex-direction:column;align-items:stretch;gap:8px' }, h('span', {}, h('b', { style: 'color:var(--red)' }, kind), ' // @' + r.who + ' // ' + timeAgo(r.t) + ' // by ' + r.by), h('span', { class: 'hint', style: 'margin:0' }, '"' + r.tx + '" // ' + r.r),
         h('span', { class: 'row', style: 'flex-wrap:wrap' },
@@ -3800,6 +3802,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.16', 'Daily play streaks and achievements (see My Stats), a Report button on profiles, leaderboard scores are now checked by the server, and the AI game maker adds leaderboard scores to the games it writes.'],
   ['14.15', 'Alerts: turn on Menu > Alerts and your phone or browser pings you when someone likes your game, comments on it or follows you. Also: privacy-friendly Cloudflare Web Analytics (no cookies) now counts page visits.'],
   ['14.14', 'Leaderboards: every game can report scores with GG.score(number) and has a Leaderboard button in its Options. New My Stats page (plays, likes, comments per game) in the menu, and a Game of the Day banner on the home page.'],
   ['14.13', 'Bot protection: before a new email account is created, a quick Cloudflare security check (Turnstile) runs first. Nothing is created until it passes. Email sign-ups are checked every time; Google sign-ups skip the check. Normal play and sync are unchanged.'],
@@ -4435,10 +4438,11 @@ const Boards = {
   },
   /* stats for the games a creator posted: plays, likes, comments */
   stats() {
-    const m0 = me(); if (!m0 || m0.guest) { toast('LOG IN TO SEE YOUR GAME STATS', 'bad'); return openLogin(); }
+    const m0 = me(); if (!m0 || m0.guest) { openModal({ title: 'My stats', body: [...Ach.rows(), h('p', { class: 'hint' }, 'Log in to see stats for the games you post.')] }); return; }
     const gs = Object.values(DB.games).filter(g => g.a === m0.key).sort((a, b) => playsOf(b.id) - playsOf(a.id));
     const tot = gs.reduce((a, g) => { const t = tally(g.id); a.p += playsOf(g.id); a.l += t.up; a.d += t.dn; a.c += Object.values(DB.comments[g.id] || {}).filter(c => !c.x).length; return a; }, { p: 0, l: 0, d: 0, c: 0 });
-    const body = [h('p', { class: 'hint' }, gs.length + ' games // ▶ ' + tot.p + ' plays // \u{1F44D} ' + tot.l + ' // \u{1F44E} ' + tot.d + ' // \u{1F4AC} ' + tot.c)];
+    Ach.check(true);
+    const body = [...Ach.rows(), h('p', { class: 'hint' }, gs.length + ' games // ▶ ' + tot.p + ' plays // \u{1F44D} ' + tot.l + ' // \u{1F44E} ' + tot.d + ' // \u{1F4AC} ' + tot.c)];
     if (!gs.length) body.push(h('p', { class: 'hint' }, 'You have not posted a game yet.'));
     for (const g of gs) {
       const t = tally(g.id), p = playsOf(g.id), dev = Object.keys(DB.plays[g.id] || {}).length, c = Object.values(DB.comments[g.id] || {}).filter(x => !x.x).length;
@@ -4493,6 +4497,40 @@ const Push = {
 { const _a = addComment; addComment = function (gid, text) { const r = _a.apply(this, arguments); const g = DB.games[gid]; if (g && g.a && DB.users[g.a]) Push.tell(g.a); return r; }; }
 { const setup = () => { const b = $('#pushBtn'); if (!b) return; b.addEventListener('click', async () => { try { if (b.dataset.on) { await Push.off(); toast('ALERTS OFF', 'ok'); } else { await Push.on(); toast('ALERTS ON', 'ok'); } } catch (e) { toast(String(e.message || e).toUpperCase(), 'bad'); } Push.btn(); }); Push.btn(); setInterval(() => Push.btn(), 5000); };
   if (document.readyState !== 'loading') setup(); else document.addEventListener('DOMContentLoaded', setup); }
+
+/* ---- daily streak + achievements (kept on this device; the ones about your games count what is on the server) ---- */
+const Ach = {
+  LIST: [
+    ['first', 'First play', 'Play any game', s => s.plays >= 1], ['p10', '10 plays', 'Play 10 games', s => s.plays >= 10], ['p50', '50 plays', 'Play 50 games', s => s.plays >= 50], ['p200', 'Arcade regular', 'Play 200 games', s => s.plays >= 200],
+    ['s3', '3-day streak', 'Play 3 days in a row', s => s.best >= 3], ['s7', '7-day streak', 'Play 7 days in a row', s => s.best >= 7], ['s30', '30-day streak', 'Play 30 days in a row', s => s.best >= 30],
+    ['pub1', 'Creator', 'Post a game', s => s.mine >= 1], ['pub5', 'Studio', 'Post 5 games', s => s.mine >= 5],
+    ['like10', 'Crowd pleaser', 'Get 10 likes on your games', s => s.likes >= 10], ['pl100', 'Hit maker', 'Get 100 plays on your games', s => s.gplays >= 100]
+  ],
+  st() { return Object.assign({ plays: 0, d: 0, n: 0, best: 0, got: {} }, Store.get('gg.ach', {}) || {}); },
+  today: () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5),
+  stats() {
+    const v = this.st(), m = me(), k = m && !m.guest ? m.key : null, mine = k ? Object.values(DB.games).filter(g => g.a === k) : [];
+    return Object.assign(v, { mine: mine.length, likes: mine.reduce((a, g) => a + tally(g.id).up, 0), gplays: mine.reduce((a, g) => a + playsOf(g.id), 0) });
+  },
+  check(quiet) {
+    const v = this.stats(), got = v.got || {}; let fresh = [];
+    for (const [id, t, , ok] of this.LIST) if (!got[id] && ok(v)) { got[id] = Date.now(); fresh.push(t); }
+    if (fresh.length) { const s = this.st(); s.got = got; Store.set('gg.ach', s); if (!quiet) toast('\u{1F3C6} ACHIEVEMENT: ' + fresh.join(', ').toUpperCase(), 'ok'); }
+  },
+  played() {
+    const s = this.st(), t = this.today(); s.plays++;
+    if (s.d !== t) { s.n = s.d === t - 1 ? s.n + 1 : 1; s.d = t; s.best = Math.max(s.best, s.n); }
+    Store.set('gg.ach', s); this.check();
+  },
+  /* the streak counts only while you keep playing: a missed day resets it */
+  live() { const s = this.st(), t = this.today(); return s.d === t || s.d === t - 1 ? s.n : 0; },
+  rows() {
+    const v = this.stats(), got = v.got || {};
+    return [h('p', { class: 'hint' }, '\u{1F525} Streak: ' + this.live() + ' day' + (this.live() === 1 ? '' : 's') + ' (best ' + v.best + ') // ▶ ' + v.plays + ' plays on this device'),
+      h('div', { style: 'display:flex;flex-wrap:wrap;gap:6px' }, this.LIST.map(([id, t, d]) => h('span', { class: 'chip' + (got[id] ? '' : ' warn'), title: d, style: got[id] ? '' : 'opacity:.45' }, (got[id] ? '✓ ' : '\u{1F512} ') + t)))];
+  }
+};
+{ const _p = openPlay; openPlay = function (g) { const r = _p.apply(this, arguments); if (g && g.id && !isStub(g)) { try { Ach.played(); } catch (e) {} } return r; }; }
 
 /* ============ FX + BOOT ============ */
 const SEEDS = CFG.SEEDS;
