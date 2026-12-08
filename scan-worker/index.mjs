@@ -43,6 +43,17 @@ async function alertOut(req, env, origin) {
     await env.ALERTS.put('a', JSON.stringify(l.slice(0, 30)));
   } catch (e) {}
 }
+/* Cloud save (beta): the page encrypts the save with a secret code only the player has, so this only ever stores unreadable text under a hash of that code. Kept a year. */
+async function cloud(req, u, env, cors) {
+  if (!env.ALERTS) return json({ error: 'not configured' }, 503, cors);
+  const id = u.searchParams.get('id') || ''; if (!/^[a-f0-9]{64}$/.test(id)) return json({ error: 'bad id' }, 400, cors);
+  if (req.method === 'POST') {
+    if ((+req.headers.get('content-length') || 0) > 300000) return json({ error: 'too big' }, 413, cors);
+    const body = await req.text(); if (body.length > 300000 || !/^[A-Za-z0-9+\/=_-]+$/.test(body)) return json({ error: 'bad data' }, 400, cors);
+    await env.ALERTS.put('c:' + id, body, { expirationTtl: 31536000 }); return json({ ok: true }, 200, cors);
+  }
+  const v = await env.ALERTS.get('c:' + id); return v ? json({ d: v }, 200, cors) : json({ error: 'none' }, 404, cors);
+}
 const json = (body, status, cors) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: status || 200, headers: { ...cors, 'content-type': 'application/json' } });
 
 export default {
@@ -53,7 +64,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/ai/chat/completions': 60, '/ai/models': 10 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
@@ -61,6 +72,7 @@ export default {
     if (new URL(req.url).pathname === '/ping') return json({ ok: true, keyed: !!env.VT_KEY, giphy: !!env.GIPHY_KEY, ai: !!keysOf(env).length }, 200, cors);   /* for the System panel: no VirusTotal lookup is used */
     const u = new URL(req.url);
     if (u.pathname === '/giphy') return giphy(u, env, cors);
+    if (u.pathname === '/cloud') return cloud(req, u, env, cors);
     if (u.pathname === '/ai/models' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors);
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
     const h = { 'x-apikey': env.VT_KEY };
