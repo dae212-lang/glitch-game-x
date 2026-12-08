@@ -30,7 +30,10 @@ export default {
     const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const u = new URL(req.url);
-    if (u.pathname === '/ping') return out({ ok: true, main: !!env.MAIN, backup: !!env.BACKUP }, 200, cors);
+    if (u.pathname === '/ping') {
+      const fb = u.searchParams.get('fb') ? await Promise.all(fbBases(env).map(async ([base, a]) => { const k = a || env.FB_AUTH; let st = 0; try { st = (await fetch(base + '/pieces.json?shallow=true&limitToFirst=1' + (k ? '&auth=' + encodeURIComponent(k) : ''))).status; } catch (e) {} return { db: base.replace(/^https:\/\//, '').split('.')[0], secret: !!k, status: st }; })) : undefined;
+      return out({ ok: true, main: !!env.MAIN, backup: !!env.BACKUP, fb }, 200, cors);
+    }
     if (!ORIGINS.includes(origin)) return out({ error: 'forbidden' }, 403, cors);
     if (u.pathname === '/turnstile' && req.method === 'POST') {
       if (await limited(req, 't', 20)) return out({ error: 'slow down' }, 429, cors);
