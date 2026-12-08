@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxeqve6h";
+const BUILD_ID="mxerjxc7";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"84kCkTgrpbEorPck47nbjw==","ct":"xTLCwnDhuEXkaz9U/US+Q7OWxIVaEDmLnj/Msb2+Zcw=","mac":"uQh0iRN7V0xWCjKYE0rkZDlz4ynKtvtAkGG3Ywbu/Ps="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[{"iv":"sW7bxcQwI9hYycDb8q/gAQ==","ct":"uK7JQIpbUSau7/IL1FrfpiVXbo+PKzKvFHOEK91yt1vLnq/pXwk7uEAQZUzyK5NmzqjLrQzfYfU=","mac":"IBqlaunhTrcCNZ7EP6Z6QpWKovUEjoyKcXtmNA6ggWc="},{"iv":"QJqDMt2lsoKqMHXyBfzNaw==","ct":"tbLy4ygLC+Q5vMKW9S2/XFr6cxzAPzi6XB2aiXROFdt2VusnErhwS7pnCmIgMFbppbPz8tx9IM0=","mac":"FVpgr1X3jF6dRV3Rzgiy565DRUxl+vtoUQ3fWrlZm2A="},{"iv":"bFEM6X87rg2NPpM3aWDuRg==","ct":"YoLL7JlK+Goldwmmcw0TTNiv2ueP4w5QMzM2XpidMYSjFB+Ed+tD2kCZ2piMI1BsrqoAbB23Swg=","mac":"CMjU7U2eH1NTLaeLzfR2/XgEp4xgrSi4kHkFurT4YPo="},{"iv":"d0+wPt+K+pZ5FFhOK4Ld0w==","ct":"+0zxXW0eanMLpZmYlgNCI2ohJexpHHmvwAZPw5uy/qPXRB5T4sRtpgCo+16pB3qr9EwnLuQWTNA=","mac":"TgLcxp2HNSvnjRTfQQIKDMYMhSvMRL4sJc0DtwTltUU="},{"iv":"xW1CpOIxNjUNe1q3j1Yzgg==","ct":"UjSXZXMfktGm2ul/QQ63/n/3A/ebRs8r0LxB4DPADL4QmxmvCeHCxUQb7ndgex6Lxmc+vcyJeaQ=","mac":"pBB+cSyCp/GHcxc15lawsp48zVt/sK9NFz3KbMVTvU0="},{"iv":"tXytC+Mv4/Pb9/qW6CilJA==","ct":"r54BZ8SIxagM6IoyioY8E3ofWCpv0bg+6PAHb1Vf+Fbs7x5JUFc5azFcuzzMrjnIeOUuPQ5gPh0=","mac":"LhQTyM8UJ4JBWFQUjCJwJEwnwtVY3qEs7TTvE+j69ak="},{"iv":"JVNfyqBYaIhU/2jar4Kdtw==","ct":"fQIWBT94W15TJygC13k5eSJaAXtZL/K4Y5VQ867OdGBLggnMie9PyR3apt3biiy9xxnqABDL1lQ=","mac":"2ldXTcXFn6t59N67fgAfBVVzPJbGcMJSq7sl5MS3C+k="}],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -1162,7 +1162,7 @@ if(p){var ax=p.axes||[],now={};MAP.forEach(function(m){if(p.buttons[m[0]]&&p.but
 for(var c in now)if(!held[c]){held[c]=1;fire('keydown',c)}for(var c2 in held)if(!now[c2]){delete held[c2];fire('keyup',c2)}}requestAnimationFrame(pad)}requestAnimationFrame(pad)})();`;
 const NOSCRIPT = s => s.replace(/<\/(script)/gi, '<\\/$1');
 function gameDoc(lang, code, port, extra, jar) {
-  const head = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + GAME_CSP + '"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;min-height:100%;background:#04050d;color:#9ff;font:14px monospace}</style><script>window.__GGCK=' + JSON.stringify(jar || {}).replace(/</g, '\\u003c') + ';' + SHIM + '<\/script></head><body>';
+  const head = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + GAME_CSP + '"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;min-height:100%;background:#04050d;color:#9ff;font:14px monospace;touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style><script>window.__GGCK=' + JSON.stringify(jar || {}).replace(/</g, '\\u003c') + ';' + SHIM + '<\/script></head><body>';
   if (lang === 'cpp' || lang === 'py') return head + (port || '<p style="padding:20px">No web build for this game.</p>') + '</body></html>';
   if (lang === 'js') {
     const vivify = `(function(){var src=${JSON.stringify(code.slice(0, 200000))},wantsCanvas=/getContext\\s*\\(/.test(src),made=false,gid=document.getElementById.bind(document),qs=document.querySelector.bind(document);
@@ -2318,13 +2318,45 @@ function fileCard(f) {
   } }, '\u2B07 Download'));
   return c;
 }
+/* Free public MQTT brokers over WebSocket (no account, no key): messages arrive in a few milliseconds. This is a tiny MQTT 3.1.1 client with the same small
+   interface as EventSource (readyState, onopen, onerror, onmessage, close) that reconnects by itself, so the chat window does not care which kind of room it reads. */
+const MQ_ENC = new TextEncoder(), MQ_DEC = new TextDecoder();
+const mqCat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const mqStr = s => { const b = MQ_ENC.encode(s); return mqCat(Uint8Array.of(b.length >> 8, b.length & 255), b); };
+const mqPkt = (first, body) => { let n = body.length; const rl = []; do { let b = n % 128; n = Math.floor(n / 128); if (n) b |= 128; rl.push(b); } while (n); return mqCat(Uint8Array.of(first, ...rl), body); };
+class MqttSource {
+  constructor(room) { const [u, topic] = room.slice(5).split('|'); this.room = room; this.url = u; this.topic = topic; this.readyState = 0; this.dead = false; this.fails = 0; this.onopen = this.onerror = this.onmessage = null; this.connect(); }
+  connect() {
+    if (this.dead) return; let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch (e) { return this.retry(); }
+    ws.binaryType = 'arraybuffer'; this.ws = ws; this.readyState = 0; this.buf = new Uint8Array(0);
+    ws.onopen = () => ws.send(mqPkt(0x10, mqCat(Uint8Array.of(0, 4, 77, 81, 84, 84, 4, 2, 0, 30), mqStr('gx' + Math.random().toString(36).slice(2, 12)))));
+    ws.onmessage = e => { this.buf = mqCat(this.buf, new Uint8Array(e.data)); this.parse(); };
+    ws.onclose = ws.onerror = () => { if (this.ws !== ws) return; this.ws = null; clearInterval(this.ping); this.readyState = 0; this.onerror && this.onerror(); this.retry(); };
+  }
+  parse() {
+    for (;;) {
+      const b = this.buf; if (b.length < 2) return; let n = 0, m = 1, i = 1, d;
+      do { if (i >= b.length) return; d = b[i++]; n += (d & 127) * m; m *= 128; } while (d & 128 && i < 5);
+      if (b.length < i + n) return; const type = b[0] >> 4, body = b.subarray(i, i + n); this.buf = b.subarray(i + n);
+      if (type === 2) { if (body[1] !== 0) { try { this.ws.close(); } catch (e) {} return; } this.ws.send(mqPkt(0x82, mqCat(Uint8Array.of(0, 1), mqStr(this.topic), Uint8Array.of(0)))); }
+      else if (type === 9) { this.fails = 0; this.readyState = 1; this.ping = setInterval(() => { try { this.ws.send(Uint8Array.of(0xC0, 0)); } catch (e) {} }, 15000); this.onopen && this.onopen(); }
+      else if (type === 3) { const tl = (body[0] << 8) | body[1], pay = body.subarray(2 + tl + ((b[0] & 6) ? 2 : 0)); try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: MQ_DEC.decode(pay) }) }); } catch (e) {} }
+    }
+  }
+  publish(txt) { if (this.readyState !== 1 || !this.ws) return false; try { this.ws.send(mqPkt(0x30, mqCat(mqStr(this.topic), MQ_ENC.encode(txt)))); return true; } catch (e) { return false; } }
+  retry() { if (this.dead || this.t) return; this.t = setTimeout(() => { this.t = 0; this.connect(); }, Math.min(15000, 800 * 2 ** Math.min(this.fails++, 4))); }
+  close() { this.dead = true; this.readyState = 2; clearTimeout(this.t); clearInterval(this.ping); try { this.ws && this.ws.close(); } catch (e) {} }
+}
+/* can this room be reached right now? (a broker answers the WebSocket; ntfy answers its health address) */
+const roomUp = async u => u.startsWith('mqtt:') ? new Promise(res => { let w; const t = setTimeout(() => { try { w.close(); } catch (e) {} res(false); }, 6000); try { w = new WebSocket(u.slice(5).split('|')[0], 'mqtt'); } catch (e) { clearTimeout(t); return res(false); } w.onopen = () => { clearTimeout(t); try { w.close(); } catch (e) {} res(true); }; w.onerror = () => { clearTimeout(t); res(false); }; }) : (async () => { try { return (await fetchT(u.replace(/\/[^\/]+$/, '') + '/v1/health', { cache: 'no-store' }, 6000)).ok; } catch (e) { return false; } })();
 const Chat = {
   clearT: Store.get('gg.chatclear', 0) || 0,
   online: false, es: [], seen: new Set(), win: null, lastSend: 0, lastFile: 0, bad: {},
   /* main room first, backup room second (same listeners see both, messages are sent to the first room that works) */
-  get allRooms() { return [CFG.CHAT.TOPIC, CFG.CHAT.TOPIC2].map(t => t ? CFG.CHAT.URL + '/' + t : null); },
+  /* rooms: two free public MQTT brokers (main, backup) for speed, plus ntfy.sh as a third (it also keeps the last 6 hours so a new visitor sees history). Without MQTT configured: the old two ntfy topics. */
+  get allRooms() { const T = [CFG.CHAT.TOPIC, CFG.CHAT.TOPIC2], mq = CFG.CHAT.MQ || []; if (!mq.length) return T.map(t => t ? CFG.CHAT.URL + '/' + t : null); return [0, 1].map(i => T[0] && mq[i] ? 'mqtt:' + mq[i] + '|gx/' + T[0] : null).concat([T[0] ? CFG.CHAT.URL + '/' + T[0] : null]); },
   /* rooms staff have not switched off (main = module chat1, backup = chat2) */
-  get rooms() { return this.allRooms.filter((u, i) => u && !modOff(i ? 'chat2' : 'chat1')); },
+  get rooms() { return this.allRooms.filter((u, i) => u && !(i === 2 ? modOff('chat1') && modOff('chat2') : modOff(i ? 'chat2' : 'chat1'))); },
   fbOk: [false, false],
   fbRoots() { if (!CFG.CHAT.FB) return [null, null]; /* all chat runs on ntfy.sh (main topic + backup topic); Firebase chat only if built with CHAT_FB=1 */ const u = Sync.urls(); return [fbRootOf(u[0]), fbRootOf(u[1])]; },
   /* Firebase rooms that work right now and are not switched off by staff */
@@ -2343,7 +2375,7 @@ const Chat = {
     const t = now(), body = JSON.stringify({ u: me().name, m: '\u{1F9F9} chat cleared', t, clr: t }); let sent = 0;
     const fbs = this.fbSlots();
     if (fbs.length) { const roots = this.fbRoots(); for (const i of fbs) { try { const r = await fetchT(roots[i] + '/chat/' + pushId(t) + '.json', { method: 'PUT', body }, 10000); if (r.ok) sent++; } catch (e) {} } }
-    else for (const u of this.allRooms.filter(Boolean)) { try { const r = await fetchT(u, { method: 'POST', body }, 10000); if (r.ok) sent++; } catch (e) {} }
+    else for (const u of this.allRooms.filter(Boolean)) { try { await this.pub(u, body); sent++; } catch (e) {} }
     if (!sent) throw new Error('Could not reach either chat server.');
     return { t, sent };
   },
@@ -2353,6 +2385,14 @@ const Chat = {
     else { this.probe(); if (this.win && this.mkEs) this.mkEs(); }
   },
   get base() { return this.rooms[0]; },
+  /* publish one message to one room. MQTT: through the open connection (or a short one if the window is closed); ntfy: a plain POST. A copy also goes to ntfy so new visitors can read recent history. */
+  async pub(room, body) {
+    if (!room.startsWith('mqtt:')) { const r = await fetchT(room, { method: 'POST', body }, 10000); if (!r.ok) throw new Error('HTTP ' + r.status); return; }
+    let src = this.es.find(e => e.room === room && e.readyState === 1), tmp = null;
+    if (!src) { tmp = src = new MqttSource(room); await new Promise(res => { src.onopen = res; setTimeout(res, 5000); }); }
+    const ok = src.publish(body); if (tmp) setTimeout(() => tmp.close(), 400); if (!ok) throw new Error('broker not ready');
+    const nt = this.allRooms[2]; if (nt && !modOff('chat1') && Math.random() < .5) fetchT(nt, { method: 'POST', body }, 8000).catch(() => {});      /* history copy, best effort (ntfy.sh allows a limited number a day) */
+  },
   async postMsg(msg) {
     const fbs = this.fbSlots();
     if (fbs.length) {
@@ -2364,7 +2404,7 @@ const Chat = {
       if (!this.rooms.length) throw last || new Error('no room');
     }
     const t = now(); let order = this.rooms.map((u, i) => i).filter(i => !(this.bad[i] > t)); if (!order.length) order = this.rooms.map((u, i) => i); let last;
-    for (const i of order) { try { const r = await fetchT(this.rooms[i], { method: 'POST', body: JSON.stringify(msg) }, 10000); if (!r.ok) throw new Error('HTTP ' + r.status); delete this.bad[i]; return i; } catch (e) { last = e; this.bad[i] = now() + 120000; } }
+    for (const i of order) { try { await this.pub(this.rooms[i], JSON.stringify(msg)); delete this.bad[i]; return i; } catch (e) { last = e; this.bad[i] = now() + 120000; } }
     throw last || new Error('no room');
   },
   async probe() {
@@ -2374,7 +2414,7 @@ const Chat = {
       const before = this.fbOk.join(); this.fbOk = res;
       if (before !== this.fbOk.join()) { this._sig = null; if (this.win && this.mkEs) this.mkEs(); }
       if (this.fbSlots().length) { this.set(true); return; }
-      ok = this.rooms.length > 0; if (ok) { try { ok = (await fetchT(CFG.CHAT.URL + '/v1/health', { cache: 'no-store' }, 6000)).ok; } catch (e) { ok = false; } }
+      ok = this.rooms.length > 0; if (ok) ok = (await Promise.all(this.rooms.map(roomUp))).some(Boolean);
     }
     this.set(ok);
   },
@@ -2506,7 +2546,7 @@ const Chat = {
           const on = e => { try { const j = JSON.parse(e.data); if (j.path === '/') { const d = j.data || {}; Object.keys(d).sort().forEach(k => put(d[k])); } else put(j.data); } catch (x) {} };
           es.addEventListener('put', on); es.addEventListener('patch', on); return es;
         });
-      } else this.es = this.rooms.map(u => { const es = new EventSource(u + '/sse?since=6h'); es.onopen = es.onerror = () => this.win && this.win.status(); es.onmessage = e => { const p = this.parse(e.data); if (p) add(p); }; return es; });
+      } else this.es = this.rooms.map(u => { const es = u.startsWith('mqtt:') ? new MqttSource(u) : new EventSource(u + '/sse?since=6h'); es.onopen = es.onerror = () => this.win && this.win.status(); es.onmessage = e => { const p = this.parse(e.data); if (p) add(p); }; return es; });
       this.win && this.win.status(); }; this.mkEs();
     this.win.status(); this.win.who(); this.win.refresh(); Presence.tick();
   }
@@ -3048,7 +3088,8 @@ function openParty(codeStr) {
   const m = openModal({ title: '\u{1F389} PARTY ROOM ' + codeStr, wide: true, body: [h('p', { class: 'hint' }, 'Share this code with friends: ', h('b', {}, codeStr)), big, tap, h('div', { class: 'row' }, go), board], onClose: () => { dead = true; clearInterval(tick); clearInterval(hb); if (es) es.close(); send({ k: 'bye' }); } });
   const draw = () => { const live = Object.entries(P).filter(([, p]) => now() - p.seen < 40000).sort((a, b) => b[1].n - a[1].n); board.replaceChildren(...live.map(([u, p], i) => h('div', { class: 'tog' }, h('span', {}, (i + 1) + '. @' + u + (u === name ? ' (you)' : '')), h('b', {}, String(p.n))))); };
   const ensure = u => P[u] || (P[u] = { n: 0, seen: 0 });
-  const hit = () => { if (!round || now() < round.t0 || now() > round.t0 + DUR) return; mine++; ensure(name).n = mine; ensure(name).seen = now(); pend = 1; flush(); draw(); };
+  const taps = []; let cps = 0;      /* every pointer press counts, however fast: each finger and each tap is its own event */
+  const hit = () => { if (!round || now() < round.t0 || now() > round.t0 + DUR) return; taps.push(now()); mine++; ensure(name).n = mine; ensure(name).seen = now(); pend = 1; flush(); draw(); };
   const flush = () => { if (pend && now() - lastSend > 900) { lastSend = now(); pend = 0; send({ k: 'score', n: mine, r: round.id }); } };
   tap.addEventListener('pointerdown', e => { e.preventDefault(); hit(); });
   const key = e => { if (e.code === 'Space' && !e.repeat && m.el.isConnected) { e.preventDefault(); hit(); } }; addEventListener('keydown', key);
@@ -3056,7 +3097,7 @@ function openParty(codeStr) {
   const begin = id => { if (round && round.id === id) return; round = { id, t0: now() + 3000 }; mine = 0; for (const u in P) P[u].n = 0; ensure(name).n = 0; draw(); };
   tick = setInterval(() => {
     if (!m.el.isConnected) { removeEventListener('keydown', key); return; }
-    if (round) { const t = now() - round.t0; if (t < 0) { big.textContent = 'Get ready ' + Math.ceil(-t / 1000); tap.disabled = true; } else if (t <= DUR) { big.textContent = 'GO! ' + Math.ceil((DUR - t) / 1000) + 's'; tap.disabled = false; flush(); } else { if (!round.done) { round.done = 1; pend = 1; lastSend = 0; flush(); } tap.disabled = true; const top = Object.entries(P).sort((a, b) => b[1].n - a[1].n)[0]; big.textContent = top && top[1].n ? 'Winner: @' + top[0] + ' (' + top[1].n + ')' : 'Race over'; } }
+    if (round) { const t = now() - round.t0; if (t < 0) { big.textContent = 'Get ready ' + Math.ceil(-t / 1000); tap.disabled = true; } else if (t <= DUR) { while (taps.length && taps[0] < now() - 1000) taps.shift(); cps = taps.length; big.textContent = 'GO! ' + Math.ceil((DUR - t) / 1000) + 's \u00B7 ' + cps + ' taps/s'; tap.disabled = false; flush(); } else { if (!round.done) { round.done = 1; pend = 1; lastSend = 0; flush(); } tap.disabled = true; const top = Object.entries(P).sort((a, b) => b[1].n - a[1].n)[0]; big.textContent = top && top[1].n ? 'Winner: @' + top[0] + ' (' + top[1].n + ')' : 'Race over'; } }
     else { big.textContent = 'Waiting for the race to start'; }
     draw();
   }, 200);
@@ -3322,8 +3363,8 @@ const MODS = [
   { id: 'srv2', name: 'SERVER BACKUP', sub: 'fallback for the games and accounts', kind: 'srv', i: 1 },
   { id: 'mail', name: 'EMAILJS (EMAIL CODES)', sub: 'sign-up codes, password reset, 2-step // switched off = email sign-up paused, 2-step skipped, Google sign-in unaffected', kind: 'mail' },
   { id: 'giphy', name: 'GIPHY (GIFS)', sub: 'GIF picker // GIPHY allows only 100 per hour', kind: 'giphy' },
-  { id: 'chat1', name: 'CHAT', sub: 'main chat room', kind: 'chat', i: 0 },
-  { id: 'chat2', name: 'BACKUP CHAT', sub: 'backup chat room', kind: 'chat', i: 1 },
+  { id: 'chat1', name: 'CHAT', sub: 'free MQTT broker // main', kind: 'chat', i: 0 },
+  { id: 'chat2', name: 'BACKUP CHAT', sub: 'free MQTT broker // backup', kind: 'chat', i: 1 },
   { id: 'skydb', name: 'SKY DATABASE', sub: 'Firebase // Sky saves, players, bans', kind: 'sky' },
   { id: 'skydb2', name: 'SKY DATABASE BACKUP', sub: 'fallback for Sky (used if the Sky database fails)', kind: 'sky', i: 1 },
   { id: 'skychat1', name: 'SKY CHAT', sub: 'ntfy.sh // main topic', kind: 'skychat', i: 0 },
@@ -3393,6 +3434,7 @@ async function probeMod(m) {
   if (m.kind === 'chat') {
     const fr = Chat.fbRoots()[m.i]; if (fr && Chat.fbOk[m.i]) return timed(fr + '/chat.json?limitToLast=1&orderBy=%22%24key%22', { cache: 'no-store' });
     const t = [CFG.CHAT.TOPIC, CFG.CHAT.TOPIC2][m.i]; if (!t) return { na: 'NOT CONFIGURED' };
+    const room = Chat.allRooms[m.i]; if (room && room.startsWith('mqtt:')) { const t0 = performance.now(), up = await roomUp(room), dt = Math.round(performance.now() - t0); return up ? { score: latScore(dt), ms: dt } : { score: 0, note: 'NO ANSWER' }; }
     return timed(CFG.CHAT.URL + '/' + t + '/json?poll=1&since=1s', { cache: 'no-store' });
   }
   const gi = GK_LIST.findIndex(x => x[2] === m.id); let key = null;
@@ -3437,6 +3479,9 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.0', 'Faster, free chat with no Firebase or Cloudflare: the site chat and the Sky chat now run on free public MQTT brokers (messages arrive in a few milliseconds), with ntfy.sh kept as a third room that stores recent history. Staff can still switch the main and backup rooms off in System.'],
+  ['14.0', 'Beta testing: ask for access in Settings, staff approve or deny from a popup, and approved testers get a Beta Lab (Party Rooms with Tap Race). Menu reordered.'],
+  ['14.0', 'Phones: the on-screen game pad reacts the moment a finger lands and lets you slide between buttons; every fast tap counts (no double-tap delay) and Tap Race shows your taps per second. Sky touch controls stay hidden on desktop. GLITCH-BOT now plans first and reviews its own code. /create and /play open without a redirect.'],
   ['13.9', 'New built-in game: JOOP, a side-view off-road crawler made by Claude (shown as CREATOR @Claude). Drive the lime-green Joop over the hills, grab fuel cans and don\u2019t flip. Staff can remove it like any game.'],
   ['13.8', 'Fixed /create/ (and game links): their pages were out of date and could not find the new Menu button, so the page stopped loading. The offline cache now also starts from those pages.'],
   ['13.7', 'A cleaner top bar: one Menu button next to Sky Game and the + button now holds Hub, Chat, Notifications, Profile and Login (and the staff buttons). A dot on Menu shows when something needs you.'],

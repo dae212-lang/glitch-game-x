@@ -299,3 +299,6 @@ body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!importan
 
 /* phones: full-screen blur effects are expensive and make touch controls feel late, so touch devices skip them */
 @media (pointer:coarse){.ov,.nav{backdrop-filter:none}.ov{background:rgba(2,3,10,.9)}}
+
+/* fast tapping: no double-tap-zoom wait, no text selection or callout while spamming a button, every tap becomes its own click */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,.btn,[role=button],a,input,select,summary{touch-action:manipulation}button,.btn,.tpb,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
