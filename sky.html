@@ -494,7 +494,7 @@ function addCM(raw){var m;try{m=JSON.parse(raw)}catch(e){return}if(!m||typeof m.
 const NS = (() => {
   const P = 2n ** 256n - 2n ** 32n - 977n, N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n;
   const G = [0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n, 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n, 1n];
-  const KIND = 9876, enc = new TextEncoder(), dec = new TextDecoder();
+  const KIND = 9876, FKIND = 9877, enc = new TextEncoder(), dec = new TextDecoder();
   const mod = (a, m = P) => { const r = a % m; return r >= 0n ? r : r + m; };
   const inv = (a, m = P) => { let [r0, r1, s0, s1] = [mod(a, m), m, 1n, 0n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return mod(s0, m); };
   const dbl = p => { if (!p) return null; const [X, Y, Z] = p; if (!Y) return null; const A = X * X % P, B = Y * Y % P, C = B * B % P, D = mod(2n * ((X + B) ** 2n - A - C)), E = 3n * A % P, F = E * E % P, X3 = mod(F - 2n * D); return [X3, mod(E * (D - X3) - 8n * C), 2n * Y * Z % P]; };
@@ -519,25 +519,26 @@ const NS = (() => {
   const b64 = b => btoa(String.fromCharCode(...b)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   async function seal(key, txt) { const iv = crypto.getRandomValues(new Uint8Array(12)); return b64(cat(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(txt))))); }
   async function unseal(key, s) { const raw = unb64(s); return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12))); }
-  async function makeEvent(rm, sk, txt) {
-    const created = Math.floor(Date.now() / 1000), tags = [['t', rm.tag]], content = await seal(rm.key, txt);
+  async function makeEvent(rm, sk, txt, kind = KIND, extra = []) {
+    const created = Math.floor(Date.now() / 1000), tags = [['t', rm.tag], ...extra], content = await seal(rm.key, txt);
     const pub0 = await schnorr(new Uint8Array(32).fill(1), sk, new Uint8Array(32)), pubkey = hex(pub0.pub);
-    const id = await sha(enc.encode(JSON.stringify([0, pubkey, created, KIND, tags, content]))), s = await schnorr(id, sk, crypto.getRandomValues(new Uint8Array(32)));
-    return { id: hex(id), pubkey, created_at: created, kind: KIND, tags, content, sig: hex(s.sig) };
+    const id = await sha(enc.encode(JSON.stringify([0, pubkey, created, kind, tags, content]))), s = await schnorr(id, sk, crypto.getRandomValues(new Uint8Array(32)));
+    return { id: hex(id), pubkey, created_at: created, kind, tags, content, sig: hex(s.sig) };
   }
   const newKey = () => { for (;;) { const k = crypto.getRandomValues(new Uint8Array(32)), n = b2i(k); if (n > 0n && n < N) return k; } };
   class Source {
     constructor(spec) { const [u, secret] = spec.slice(6).split('|'); this.room = spec; this.url = u; this.secret = secret; this.readyState = 0; this.dead = false; this.fails = 0; this.sk = newKey(); this.pend = new Map(); this.onopen = this.onerror = this.onmessage = null; this.rm = room(secret); this.connect(); }
     async connect() {
       if (this.dead) return; let ws; try { ws = new WebSocket(this.url); } catch (e) { return this.retry(); } this.ws = ws; this.readyState = 0; const rm = await this.rm;
-      ws.onopen = () => { this.fails = 0; this.readyState = 1; ws.send(JSON.stringify(['REQ', 'c', { kinds: [KIND], '#t': [rm.tag], since: Math.floor(Date.now() / 1000) - 6 * 3600, limit: 200 }])); this.onopen && this.onopen(); };
+      ws.onopen = () => { this.fails = 0; this.readyState = 1; ws.send(JSON.stringify(['REQ', 'c', { kinds: [KIND, FKIND], '#t': [rm.tag], since: Math.floor(Date.now() / 1000) - 6 * 3600, limit: 200 }])); this.onopen && this.onopen(); };
       ws.onmessage = async e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; }
-        if (m[0] === 'EVENT' && m[2] && m[2].kind === KIND && typeof m[2].content === 'string' && m[2].content.length < 4000) { try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: await unseal(rm.key, m[2].content) }) }); } catch (x) {} }
+        if (m[0] === 'EVENT' && m[2] && m[2].kind === FKIND && typeof m[2].content === 'string' && m[2].content.length < 60000 && Array.isArray(m[2].tags)) { const tg = k => (m[2].tags.find(t => t[0] === k) || [])[1]; try { this.onchunk && this.onchunk({ id: String(tg('f')), i: +tg('i'), n: +tg('n'), data: await unseal(rm.key, m[2].content) }); } catch (x) {} }
+        else if (m[0] === 'EVENT' && m[2] && m[2].kind === KIND && typeof m[2].content === 'string' && m[2].content.length < 4000) { try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: await unseal(rm.key, m[2].content) }) }); } catch (x) {} }
         else if (m[0] === 'OK' && this.pend.has(m[1])) { const p = this.pend.get(m[1]); this.pend.delete(m[1]); clearTimeout(p.t); m[2] ? p.ok() : p.no(new Error(String(m[3] || 'rejected'))); } };
       ws.onclose = ws.onerror = () => { if (this.ws !== ws) return; this.ws = null; this.readyState = 0; for (const [, p] of this.pend) p.no(new Error('closed')); this.pend.clear(); this.onerror && this.onerror(); this.retry(); };
     }
-    async publish(txt) {
-      if (this.readyState !== 1 || !this.ws) throw new Error('relay not ready'); const ev = await makeEvent(await this.rm, this.sk, txt);
+    async publish(txt, kind = KIND, extra = []) {
+      if (this.readyState !== 1 || !this.ws) throw new Error('relay not ready'); const ev = await makeEvent(await this.rm, this.sk, txt, kind, extra);
       return new Promise((ok, no) => { const t = setTimeout(() => { this.pend.delete(ev.id); no(new Error('relay did not answer')); }, 5000); this.pend.set(ev.id, { ok, no, t }); try { this.ws.send(JSON.stringify(['EVENT', ev])); } catch (e) { clearTimeout(t); this.pend.delete(ev.id); no(e); } });
     }
     retry() { if (this.dead || this.t) return; this.t = setTimeout(() => { this.t = 0; this.connect(); }, Math.min(20000, 1000 * 2 ** Math.min(this.fails++, 4))); }
@@ -545,7 +546,7 @@ const NS = (() => {
   }
   /* can this relay be reached right now? */
   const up = u => new Promise(res => { let w; const t = setTimeout(() => { try { w.close(); } catch (e) {} res(false); }, 6000); try { w = new WebSocket(u.slice(6).split('|')[0]); } catch (e) { clearTimeout(t); return res(false); } w.onopen = () => { clearTimeout(t); try { w.close(); } catch (e) {} res(true); }; w.onerror = () => { clearTimeout(t); res(false); }; });
-  return { Source, schnorr, up, hex, unhex, aff, mul, G, makeEvent, room, unseal, newKey };
+  return { FKIND, Source, schnorr, up, hex, unhex, aff, mul, G, makeEvent, room, unseal, newKey };
 })();
 
 var NSR=['wss://nostr.bitcoiner.social','wss://nos.lol','wss://relay.snort.social'],NSS=[],NSEC=CHATT[0].split('-').pop();

@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxerxsx4";
+const BUILD_ID="mxesk7pj";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":{"iv":"84kCkTgrpbEorPck47nbjw==","ct":"xTLCwnDhuEXkaz9U/US+Q7OWxIVaEDmLnj/Msb2+Zcw=","mac":"uQh0iRN7V0xWCjKYE0rkZDlz4ynKtvtAkGG3Ywbu/Ps="},"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[{"iv":"sW7bxcQwI9hYycDb8q/gAQ==","ct":"uK7JQIpbUSau7/IL1FrfpiVXbo+PKzKvFHOEK91yt1vLnq/pXwk7uEAQZUzyK5NmzqjLrQzfYfU=","mac":"IBqlaunhTrcCNZ7EP6Z6QpWKovUEjoyKcXtmNA6ggWc="},{"iv":"QJqDMt2lsoKqMHXyBfzNaw==","ct":"tbLy4ygLC+Q5vMKW9S2/XFr6cxzAPzi6XB2aiXROFdt2VusnErhwS7pnCmIgMFbppbPz8tx9IM0=","mac":"FVpgr1X3jF6dRV3Rzgiy565DRUxl+vtoUQ3fWrlZm2A="},{"iv":"bFEM6X87rg2NPpM3aWDuRg==","ct":"YoLL7JlK+Goldwmmcw0TTNiv2ueP4w5QMzM2XpidMYSjFB+Ed+tD2kCZ2piMI1BsrqoAbB23Swg=","mac":"CMjU7U2eH1NTLaeLzfR2/XgEp4xgrSi4kHkFurT4YPo="},{"iv":"d0+wPt+K+pZ5FFhOK4Ld0w==","ct":"+0zxXW0eanMLpZmYlgNCI2ohJexpHHmvwAZPw5uy/qPXRB5T4sRtpgCo+16pB3qr9EwnLuQWTNA=","mac":"TgLcxp2HNSvnjRTfQQIKDMYMhSvMRL4sJc0DtwTltUU="},{"iv":"xW1CpOIxNjUNe1q3j1Yzgg==","ct":"UjSXZXMfktGm2ul/QQ63/n/3A/ebRs8r0LxB4DPADL4QmxmvCeHCxUQb7ndgex6Lxmc+vcyJeaQ=","mac":"pBB+cSyCp/GHcxc15lawsp48zVt/sK9NFz3KbMVTvU0="},{"iv":"tXytC+Mv4/Pb9/qW6CilJA==","ct":"r54BZ8SIxagM6IoyioY8E3ofWCpv0bg+6PAHb1Vf+Fbs7x5JUFc5azFcuzzMrjnIeOUuPQ5gPh0=","mac":"LhQTyM8UJ4JBWFQUjCJwJEwnwtVY3qEs7TTvE+j69ak="},{"iv":"JVNfyqBYaIhU/2jar4Kdtw==","ct":"fQIWBT94W15TJygC13k5eSJaAXtZL/K4Y5VQ867OdGBLggnMie9PyR3apt3biiy9xxnqABDL1lQ=","mac":"2ldXTcXFn6t59N67fgAfBVVzPJbGcMJSq7sl5MS3C+k="}],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -170,7 +170,7 @@ async function unseal0(o) {
 const NS = (() => {
   const P = 2n ** 256n - 2n ** 32n - 977n, N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n;
   const G = [0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n, 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n, 1n];
-  const KIND = 9876, enc = new TextEncoder(), dec = new TextDecoder();
+  const KIND = 9876, FKIND = 9877, enc = new TextEncoder(), dec = new TextDecoder();
   const mod = (a, m = P) => { const r = a % m; return r >= 0n ? r : r + m; };
   const inv = (a, m = P) => { let [r0, r1, s0, s1] = [mod(a, m), m, 1n, 0n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return mod(s0, m); };
   const dbl = p => { if (!p) return null; const [X, Y, Z] = p; if (!Y) return null; const A = X * X % P, B = Y * Y % P, C = B * B % P, D = mod(2n * ((X + B) ** 2n - A - C)), E = 3n * A % P, F = E * E % P, X3 = mod(F - 2n * D); return [X3, mod(E * (D - X3) - 8n * C), 2n * Y * Z % P]; };
@@ -195,25 +195,26 @@ const NS = (() => {
   const b64 = b => btoa(String.fromCharCode(...b)), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   async function seal(key, txt) { const iv = crypto.getRandomValues(new Uint8Array(12)); return b64(cat(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(txt))))); }
   async function unseal(key, s) { const raw = unb64(s); return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12))); }
-  async function makeEvent(rm, sk, txt) {
-    const created = Math.floor(Date.now() / 1000), tags = [['t', rm.tag]], content = await seal(rm.key, txt);
+  async function makeEvent(rm, sk, txt, kind = KIND, extra = []) {
+    const created = Math.floor(Date.now() / 1000), tags = [['t', rm.tag], ...extra], content = await seal(rm.key, txt);
     const pub0 = await schnorr(new Uint8Array(32).fill(1), sk, new Uint8Array(32)), pubkey = hex(pub0.pub);
-    const id = await sha(enc.encode(JSON.stringify([0, pubkey, created, KIND, tags, content]))), s = await schnorr(id, sk, crypto.getRandomValues(new Uint8Array(32)));
-    return { id: hex(id), pubkey, created_at: created, kind: KIND, tags, content, sig: hex(s.sig) };
+    const id = await sha(enc.encode(JSON.stringify([0, pubkey, created, kind, tags, content]))), s = await schnorr(id, sk, crypto.getRandomValues(new Uint8Array(32)));
+    return { id: hex(id), pubkey, created_at: created, kind, tags, content, sig: hex(s.sig) };
   }
   const newKey = () => { for (;;) { const k = crypto.getRandomValues(new Uint8Array(32)), n = b2i(k); if (n > 0n && n < N) return k; } };
   class Source {
     constructor(spec) { const [u, secret] = spec.slice(6).split('|'); this.room = spec; this.url = u; this.secret = secret; this.readyState = 0; this.dead = false; this.fails = 0; this.sk = newKey(); this.pend = new Map(); this.onopen = this.onerror = this.onmessage = null; this.rm = room(secret); this.connect(); }
     async connect() {
       if (this.dead) return; let ws; try { ws = new WebSocket(this.url); } catch (e) { return this.retry(); } this.ws = ws; this.readyState = 0; const rm = await this.rm;
-      ws.onopen = () => { this.fails = 0; this.readyState = 1; ws.send(JSON.stringify(['REQ', 'c', { kinds: [KIND], '#t': [rm.tag], since: Math.floor(Date.now() / 1000) - 6 * 3600, limit: 200 }])); this.onopen && this.onopen(); };
+      ws.onopen = () => { this.fails = 0; this.readyState = 1; ws.send(JSON.stringify(['REQ', 'c', { kinds: [KIND, FKIND], '#t': [rm.tag], since: Math.floor(Date.now() / 1000) - 6 * 3600, limit: 200 }])); this.onopen && this.onopen(); };
       ws.onmessage = async e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; }
-        if (m[0] === 'EVENT' && m[2] && m[2].kind === KIND && typeof m[2].content === 'string' && m[2].content.length < 4000) { try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: await unseal(rm.key, m[2].content) }) }); } catch (x) {} }
+        if (m[0] === 'EVENT' && m[2] && m[2].kind === FKIND && typeof m[2].content === 'string' && m[2].content.length < 60000 && Array.isArray(m[2].tags)) { const tg = k => (m[2].tags.find(t => t[0] === k) || [])[1]; try { this.onchunk && this.onchunk({ id: String(tg('f')), i: +tg('i'), n: +tg('n'), data: await unseal(rm.key, m[2].content) }); } catch (x) {} }
+        else if (m[0] === 'EVENT' && m[2] && m[2].kind === KIND && typeof m[2].content === 'string' && m[2].content.length < 4000) { try { this.onmessage && this.onmessage({ data: JSON.stringify({ event: 'message', message: await unseal(rm.key, m[2].content) }) }); } catch (x) {} }
         else if (m[0] === 'OK' && this.pend.has(m[1])) { const p = this.pend.get(m[1]); this.pend.delete(m[1]); clearTimeout(p.t); m[2] ? p.ok() : p.no(new Error(String(m[3] || 'rejected'))); } };
       ws.onclose = ws.onerror = () => { if (this.ws !== ws) return; this.ws = null; this.readyState = 0; for (const [, p] of this.pend) p.no(new Error('closed')); this.pend.clear(); this.onerror && this.onerror(); this.retry(); };
     }
-    async publish(txt) {
-      if (this.readyState !== 1 || !this.ws) throw new Error('relay not ready'); const ev = await makeEvent(await this.rm, this.sk, txt);
+    async publish(txt, kind = KIND, extra = []) {
+      if (this.readyState !== 1 || !this.ws) throw new Error('relay not ready'); const ev = await makeEvent(await this.rm, this.sk, txt, kind, extra);
       return new Promise((ok, no) => { const t = setTimeout(() => { this.pend.delete(ev.id); no(new Error('relay did not answer')); }, 5000); this.pend.set(ev.id, { ok, no, t }); try { this.ws.send(JSON.stringify(['EVENT', ev])); } catch (e) { clearTimeout(t); this.pend.delete(ev.id); no(e); } });
     }
     retry() { if (this.dead || this.t) return; this.t = setTimeout(() => { this.t = 0; this.connect(); }, Math.min(20000, 1000 * 2 ** Math.min(this.fails++, 4))); }
@@ -221,7 +222,7 @@ const NS = (() => {
   }
   /* can this relay be reached right now? */
   const up = u => new Promise(res => { let w; const t = setTimeout(() => { try { w.close(); } catch (e) {} res(false); }, 6000); try { w = new WebSocket(u.slice(6).split('|')[0]); } catch (e) { clearTimeout(t); return res(false); } w.onopen = () => { clearTimeout(t); try { w.close(); } catch (e) {} res(true); }; w.onerror = () => { clearTimeout(t); res(false); }; });
-  return { Source, schnorr, up, hex, unhex, aff, mul, G, makeEvent, room, unseal, newKey };
+  return { FKIND, Source, schnorr, up, hex, unhex, aff, mul, G, makeEvent, room, unseal, newKey };
 })();
 
 /* ============ DATA: shared DB, merge, cloud sync, accounts ============ */
@@ -2367,17 +2368,40 @@ function openPolicy(needAccept) {
       h('p', { class: 'hint', style: 'margin-top:12px' }, 'This is a small hobby site. By using chat you agree to these rules. Breaking them can get you banned.')), h('div', { class: 'row', style: 'margin-top:12px' }, needAccept ? agree : null, no)] });
   });
 }
+/* files travel through the relays as small encrypted pieces; this puts them back together (and checks the size and SHA-256 the sender announced) */
+const FILE_CHUNK = 24000, FILE_CHUNKS = 90, FILE_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg', ogg: 'audio/ogg', pdf: 'application/pdf', txt: 'text/plain', html: 'application/octet-stream', js: 'application/octet-stream', css: 'text/plain' };
+const Files = {
+  m: new Map(), w: new Map(),
+  local(id, bytes) { this.m.set(id, { n: 1, got: 1, parts: [], bytes }); },
+  add(c) {
+    if (!/^[A-Za-z0-9]{8,24}$/.test(c.id) || !(c.n >= 1 && c.n <= FILE_CHUNKS) || !(c.i >= 0 && c.i < c.n) || typeof c.data !== 'string' || c.data.length > 40000) return;
+    let e = this.m.get(c.id); if (!e) { if (this.m.size >= 24) this.m.delete(this.m.keys().next().value); e = { n: c.n, got: 0, parts: new Array(c.n), bytes: null }; this.m.set(c.id, e); }
+    if (e.n !== c.n || e.parts[c.i] || e.bytes) return; e.parts[c.i] = c.data; e.got++;
+    if (e.got === e.n) { try { const ps = e.parts.map(p => Uint8Array.from(atob(p), ch => ch.charCodeAt(0))), out = new Uint8Array(ps.reduce((n, x) => n + x.length, 0)); let o = 0; for (const x of ps) { out.set(x, o); o += x.length; } e.bytes = out; e.parts = []; } catch (x) { e.err = 'damaged'; } }
+    this.fire(c.id);
+  },
+  fire(id) { const e = this.m.get(id); (this.w.get(id) || []).forEach(cb => cb(e)); },
+  watch(id, cb) { (this.w.get(id) || this.w.set(id, []).get(id)).push(cb); cb(this.m.get(id) || { n: 0, got: 0 }); },
+};
 function fileCard(f) {
-  const c = h('div', { class: 'fcard' }), badge = h('span', { class: 'chip ' + (f.s === 'clean' ? 'ok' : 'busy') }, h('i'), f.s === 'clean' ? 'SCANNED' : 'CHECKED');
-  if (f.k === 'image') c.append(h('img', { src: f.url, alt: f.n, loading: 'lazy' }));
-  else if (f.k === 'audio') c.append(h('audio', { controls: true, preload: 'none', src: f.url }));
-  else if (f.k === 'video') c.append(h('video', { controls: true, preload: 'none', src: f.url }));
-  c.append(h('b', {}, f.n), h('i', {}, fmtSize(f.z)), badge, h('button', { class: 'btn sm', type: 'button', onclick: async () => {
-    if (f.k === 'exe' || /\.(js|html)$/i.test(f.n)) { const ok = await popup({ title: 'Download file', big: 'Careful!', msg: 'Files from other people can harm your computer. Only open ' + f.n + ' if you trust who sent it. The scan is a safety check, not a guarantee.', buttons: [{ label: 'Download', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' }); if (!ok) return; }
-    window.open(f.url, '_blank', 'noopener,noreferrer');
-  } }, '\u2B07 Download'));
+  const c = h('div', { class: 'fcard' }), badge = h('span', { class: 'chip ' + (f.s === 'clean' ? 'ok' : 'busy') }, h('i'), f.s === 'clean' ? 'SCANNED' : 'CHECKED'), ext = f.n.split('.').pop().toLowerCase();
+  const dl = h('button', { class: 'btn sm', type: 'button', disabled: !!f.id }, f.id ? 'Receiving...' : '⬇ Download'), media = h('div', {});
+  const risky = () => f.k === 'exe' || /\.(js|html)$/i.test(f.n);
+  const give = async href => { if (risky()) { const ok = await popup({ title: 'Download file', big: 'Careful!', msg: 'Files from other people can harm your computer. Only open ' + f.n + ' if you trust who sent it. The scan is a safety check, not a guarantee.', buttons: [{ label: 'Download', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' }); if (!ok) return; }
+    if (/^blob:/.test(href)) { const a = h('a', { href, download: f.n.replace(/[^A-Za-z0-9._-]/g, '_') }); document.body.append(a); a.click(); a.remove(); } else window.open(href, '_blank', 'noopener,noreferrer'); };
+  const show = href => { media.replaceChildren(); if (f.k === 'image') media.append(h('img', { src: href, alt: f.n })); else if (f.k === 'audio') media.append(h('audio', { controls: true, preload: 'none', src: href })); else if (f.k === 'video') media.append(h('video', { controls: true, preload: 'none', src: href })); dl.disabled = false; dl.textContent = '⬇ Download'; dl.onclick = () => give(href); };
+  if (f.url) show(f.url);
+  else if (f.id) Files.watch(f.id, async e => {
+    if (e.err) { dl.textContent = 'File damaged'; return; }
+    if (!e.bytes) { dl.textContent = e.got ? 'Receiving ' + e.got + '/' + f.c : 'Waiting for the file...'; return; }
+    if (e.url) return; e.url = '#'; const ok = e.bytes.length === f.z && hex32(await crypto.subtle.digest('SHA-256', e.bytes)) === f.h;
+    if (!ok) { e.err = 'damaged'; dl.textContent = 'File damaged'; return; }
+    e.url = URL.createObjectURL(new Blob([e.bytes], { type: FILE_MIME[ext] || 'application/octet-stream' })); show(e.url);
+  });
+  c.append(media, h('b', {}, f.n), h('i', {}, fmtSize(f.z)), badge, dl);
   return c;
 }
+const hex32 = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
 /* can this room be reached right now? (Nostr relay: its WebSocket opens; ntfy: its health address) */
 const roomUp = async u => u.startsWith('nostr:') ? NS.up(u) : (async () => { try { return (await fetchT(u.replace(/\/[^\/]+$/, '') + '/v1/health', { cache: 'no-store' }, 6000)).ok; } catch (e) { return false; } })();
 const Chat = {
@@ -2423,6 +2447,17 @@ const Chat = {
     if (!src) { tmp = src = new NS.Source(room); await new Promise(res => { src.onopen = res; setTimeout(res, 6000); }); }
     try { await src.publish(body); } finally { if (tmp) setTimeout(() => tmp.close(), 400); }
   },
+  /* a file piece goes to the first relay that accepts big events (some free relays only take tiny ones from new senders; those are skipped from then on) */
+  noFile: new Set(),
+  async pubFile(body, kind, tags) {
+    let last; const rooms = this.rooms.filter(r => r.startsWith('nostr:'));
+    for (const room of rooms.filter(r => !this.noFile.has(r)).concat(rooms.filter(r => this.noFile.has(r)))) {
+      let src = this.es.find(e => e.room === room && e.readyState === 1), tmp = null;
+      if (!src) { tmp = src = new NS.Source(room); await new Promise(res => { src.onopen = res; setTimeout(res, 6000); }); }
+      try { await src.publish(body, kind, tags); this.noFile.delete(room); return; } catch (e) { last = e; if (/policy|large|blocked|restricted|rate/i.test(String(e.message))) this.noFile.add(room); } finally { if (tmp) setTimeout(() => tmp.close(), 400); }
+    }
+    throw last || new Error('no relay accepted the file');
+  },
   async postMsg(msg) {
     const fbs = this.fbSlots();
     if (fbs.length) {
@@ -2465,7 +2500,11 @@ const Chat = {
       if (typeof m.u === 'string' && (/^[A-Za-z0-9_]{1,24}$/.test(m.u) || GUEST_RE.test(m.u)) && typeof m.m === 'string' && m.m.length > 0 && m.m.length <= 300 && Number.isFinite(m.t) && !hardBlock(m.m) && !(m.g && hardBlock(String((m.g || {}).ti || ''))) && !(m.f && hardBlock(String((m.f || {}).n || '')))) { const o = { id: m.u + '|' + m.t + '|' + m.m, u: m.u, m: maskText(m.m), t: m.t };
         if (m.g && isObj(m.g) && typeof m.g.id === 'string' && m.g.id.length <= 40 && typeof m.g.ti === 'string') o.g = { id: m.g.id, ti: maskText(m.g.ti).slice(0, 80), l: LANGS[m.g.l] ? m.g.l : 'html' };
         if (m.gif && isObj(m.gif) && typeof m.gif.url === 'string' && GIF_URL.test(m.gif.url) && typeof m.gif.id === 'string' && m.gif.id.length <= 40 && !hardBlock(String(m.gif.t || ''))) o.gif = { id: m.gif.id, url: m.gif.url, w: Math.max(0, Math.min(600, +m.gif.w || 0)), h: Math.max(0, Math.min(600, +m.gif.h || 0)), t: maskText(String(m.gif.t || 'GIF')).slice(0, 80) };
-        if (m.f && isObj(m.f) && typeof m.f.url === 'string' && /^https:\/\/ntfy\.sh\/file\/[A-Za-z0-9_-]{4,40}(?:\.[A-Za-z0-9]{1,5})?$/.test(m.f.url) && typeof m.f.n === 'string' && Number.isFinite(m.f.z) && FILE_EXT[String(m.f.n).split('.').pop().toLowerCase()]) o.f = { n: maskText(m.f.n).slice(0, 60), z: m.f.z, k: FILE_EXT[String(m.f.n).split('.').pop().toLowerCase()], url: m.f.url, s: m.f.s === 'clean' ? 'clean' : 'basic' };
+        if (m.f && isObj(m.f) && typeof m.f.n === 'string' && Number.isFinite(m.f.z) && m.f.z > 0 && m.f.z <= FILE_MAX && FILE_EXT[String(m.f.n).split('.').pop().toLowerCase()]) {
+          const x = String(m.f.n).split('.').pop().toLowerCase(), base = { n: maskText(m.f.n).slice(0, 60), z: m.f.z, k: FILE_EXT[x], s: m.f.s === 'clean' ? 'clean' : 'basic' };
+          if (typeof m.f.id === 'string' && /^[A-Za-z0-9]{8,24}$/.test(m.f.id) && typeof m.f.h === 'string' && /^[0-9a-f]{64}$/.test(m.f.h) && Number.isFinite(m.f.c) && m.f.c >= 1 && m.f.c <= FILE_CHUNKS) o.f = Object.assign(base, { id: m.f.id, h: m.f.h, c: m.f.c });      /* a file carried by the relays in encrypted pieces */
+          else if (typeof m.f.url === 'string' && /^https:\/\/ntfy\.sh\/file\/[A-Za-z0-9_-]{4,40}(?:\.[A-Za-z0-9]{1,5})?$/.test(m.f.url)) o.f = Object.assign(base, { url: m.f.url });      /* older files kept on ntfy.sh */
+        }
         return o; }
     } catch (e) {}
     return null;
@@ -2504,10 +2543,14 @@ const Chat = {
       let r; try { r = await scanFile(f); } catch (x) { r = { ok: false, note: 'The scan failed: ' + x.message }; } finally { wait.remove(); }
       if (!r.ok) { logBlock(myName(), f.name, r.note); return sysLine('\u26D4 ' + f.name + ' was NOT shared. ' + r.note, true); }
       try {
-        const nm = f.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-50);
-        const rr = await fetchT(CFG.CHAT.URL + '/' + CFG.CHAT.TOPIC + '-files', { method: 'PUT', headers: { Filename: nm }, body: f }, 120000);
-        if (!rr.ok) throw new Error('HTTP ' + rr.status); const j = await rr.json(); const url = j.attachment && j.attachment.url; if (!url) throw new Error('no link');
-        await post({ u: myName(), m: '\u{1F4CE} ' + nm, t: now(), f: { n: nm, z: f.size, url, s: r.level === 'clean' ? 'clean' : 'basic' } });
+        const nm = f.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-50), bytes = new Uint8Array(await f.arrayBuffer()), id = Array.from(crypto.getRandomValues(new Uint8Array(10)), x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join(''), hh = hex32(await crypto.subtle.digest('SHA-256', bytes)), cnt = Math.ceil(bytes.length / FILE_CHUNK);
+        if (cnt > FILE_CHUNKS) throw new Error('file too big for chat');
+        Files.local(id, bytes);
+        const prog = h('div', { class: 'hint' }, 'Sending ' + nm + ' 0/' + cnt); box.append(prog); box.scrollTop = 1e9;
+        await post({ u: myName(), m: '\u{1F4CE} ' + nm, t: now(), f: { n: nm, z: f.size, id, h: hh, c: cnt, s: r.level === 'clean' ? 'clean' : 'basic' } });
+        let done = 0, next = 0; const worker = async () => { while (next < cnt) { const i = next++, part = bytes.subarray(i * FILE_CHUNK, (i + 1) * FILE_CHUNK); let b = ''; for (let k = 0; k < part.length; k += 8192) b += String.fromCharCode(...part.subarray(k, k + 8192));
+          for (let t = 0; ; t++) { try { await this.pubFile(btoa(b), NS.FKIND, [['f', id], ['i', String(i)], ['n', String(cnt)]]); break; } catch (e) { if (t >= 2) throw e; await sleep(800 * (t + 1)); } } prog.textContent = 'Sending ' + nm + ' ' + (++done) + '/' + cnt; } };
+        try { await Promise.all([worker(), worker(), worker()]); } finally { setTimeout(() => prog.remove(), 1500); }
       } catch (x) { sysLine('\u26D4 Upload failed (' + x.message + ').', true); }
     };
     /* paste a picture (Ctrl+V / long-press Paste) into the chat: shows a preview, then it goes through the same scans as any file */
@@ -2576,7 +2619,7 @@ const Chat = {
           const on = e => { try { const j = JSON.parse(e.data); if (j.path === '/') { const d = j.data || {}; Object.keys(d).sort().forEach(k => put(d[k])); } else put(j.data); } catch (x) {} };
           es.addEventListener('put', on); es.addEventListener('patch', on); return es;
         });
-      } else this.es = this.rooms.map(u => { const es = u.startsWith('nostr:') ? new NS.Source(u) : new EventSource(u + '/sse?since=6h'); es.onopen = es.onerror = () => this.win && this.win.status(); es.onmessage = e => { const p = this.parse(e.data); if (p) add(p); }; return es; });
+      } else this.es = this.rooms.map(u => { const es = u.startsWith('nostr:') ? new NS.Source(u) : new EventSource(u + '/sse?since=6h'); es.onchunk = c => Files.add(c); es.onopen = es.onerror = () => this.win && this.win.status(); es.onmessage = e => { const p = this.parse(e.data); if (p) add(p); }; return es; });
       this.win && this.win.status(); }; this.mkEs();
     this.win.status(); this.win.who(); this.win.refresh(); Presence.tick();
   }
@@ -3199,7 +3242,7 @@ function wireSocial() {
 const FILE_EXT = { py: 'text', cpp: 'text', cc: 'text', cxx: 'text', c: 'text', h: 'text', hpp: 'text', jpg: 'image', jpeg: 'image', webp: 'image', mp4: 'video', mov: 'video', mp3: 'audio', ogg: 'audio', pdf: 'doc', png: 'image', txt: 'text', html: 'text', js: 'text', css: 'text', exe: 'exe' };
 const UNSUPPORTED = "Sorry, this type of file isn't supported. Sorry for the inconvenience.";
 const MB = 1024 * 1024, GB = 1024 * MB;
-const FILE_MAX = 15 * MB; /* the most the chat file host (ntfy.sh) actually accepts per file, whatever the limits below say */
+const FILE_MAX = 2 * MB; /* files travel through the free relays in encrypted 24 KB pieces: 2 MB is about 90 pieces */
 /* the size limit per file type */
 const FILE_LIMITS = { mp4: 500 * MB, mov: 39 * MB, mp3: 2.2 * GB, ogg: 2 * GB, exe: 1 * GB, html: Infinity, js: 90 * MB, png: 1.7 * MB, jpg: 1.7 * MB, jpeg: 1.7 * MB, webp: 1.7 * MB, cpp: FILE_MAX, cc: FILE_MAX, cxx: FILE_MAX, c: FILE_MAX, h: FILE_MAX, hpp: FILE_MAX, pdf: FILE_MAX, txt: FILE_MAX, css: FILE_MAX, py: FILE_MAX };
 const fmtSize = n => n < 1024 ? n + ' B' : n < 1048576 ? Math.round(n / 1024) + ' KB' : n < 1073741824 ? (n / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB' : (n / 1073741824).toFixed(1).replace(/\.0$/, '') + ' GB';
@@ -3349,7 +3392,7 @@ async function scanFile(file, say) {
   if (!kind) return bad(UNSUPPORTED);
   if (!file.size) return bad('That file is empty.');
   const lim = FILE_LIMITS[e]; if (file.size > lim) return bad('Sorry, .' + e + ' files can be up to ' + fmtSize(lim) + '.');
-  if (file.size > FILE_MAX) return bad('This file is within the .' + e + ' limit (' + (lim === Infinity ? 'no limit' : fmtSize(lim)) + '), but the chat file server only accepts files up to ' + fmtSize(FILE_MAX) + ' right now.');
+  if (file.size > FILE_MAX) return bad('This file is within the .' + e + ' limit (' + (lim === Infinity ? 'no limit' : fmtSize(lim)) + '), but files sent through chat can be up to ' + fmtSize(FILE_MAX) + '.');
   say && say('Reading the file...');
   const buf = new Uint8Array(await file.arrayBuffer()); const sha = (await sha256Hex(Array.from(buf.subarray(0, 4096)).join(',') + ':' + file.size)).slice(0, 16);
   if (!magicOk(e, buf)) return bad('The file contents do not match its ".' + e + '" name (it may be disguised).');
@@ -3510,6 +3553,7 @@ function openSystemStatus() {
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
   ['14.0', 'Faster, free chat with no Firebase or Cloudflare: the site chat and the Sky chat now run on free public Nostr relays (port 443, so they also work on school networks). Messages are encrypted, so the relays only store unreadable text, and they keep the recent history. Staff can still switch the main and backup rooms off in System.'],
+  ['14.0', 'Files in chat now travel through the relays too (encrypted pieces that are put back together and checked), so ntfy.sh is no longer needed for files. Files can be up to 2 MB.'],
   ['14.0', 'Beta testing: ask for access in Settings, staff approve or deny from a popup, and approved testers get a Beta Lab (Party Rooms with Tap Race). Menu reordered.'],
   ['14.0', 'Phones: the on-screen game pad reacts the moment a finger lands and lets you slide between buttons; every fast tap counts (no double-tap delay) and Tap Race shows your taps per second. Sky touch controls stay hidden on desktop. GLITCH-BOT now plans first and reviews its own code. /create and /play open without a redirect.'],
   ['13.9', 'New built-in game: JOOP, a side-view off-road crawler made by Claude (shown as CREATOR @Claude). Drive the lime-green Joop over the hills, grab fuel cans and don\u2019t flip. Staff can remove it like any game.'],
