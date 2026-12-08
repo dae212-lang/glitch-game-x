@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxf08jir";
+const BUILD_ID="mxf4txfh";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -338,12 +338,28 @@ const Sync = {
   },
   async put(url, d) {
     const body = JSON.stringify(d); let r;
-    try { r = await fetchT(url, { method: 'PUT', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body }); }
+    const go = () => fetchT(url, { method: 'PUT', headers: this.hdr({ 'Content-Type': 'application/json', Accept: 'application/json' }), body });
+    try { r = await go(); }
     catch (e) { r = await fetchT(url, { method: 'PUT', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body }); }
+    if (r.status === 403 && /\.json/.test(url)) { await this.verify(); r = await go(); }
     if (!r.ok) throw new Error('HTTP ' + r.status);
   },
   /* only the parts of the database that changed are sent (PATCH on a multi-location .json address); anything else, or a server that refuses, gets the whole database as before */
   noPatch: {},
+  /* Cloudflare Turnstile: a short-lived pass (10 min) is needed only to create a NEW account or game record; the worker checks it */
+  pass: '', passAt: 0, pend: null,
+  hdr(h) { if (this.pass && now() - this.passAt < 540000) h['X-Pass'] = this.pass; return h; },
+  verify() {
+    if (this.pend) return this.pend;
+    const root = (this.url() || '').replace(/\/(main|backup)\/[^\/]+$/, '');
+    return this.pend = new Promise((res, rej) => {
+      const box = document.createElement('div'); box.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99999;background:#0b0f1a;border:1px solid #2de2ff;padding:8px;border-radius:8px;font:12px system-ui;color:#cfe;max-width:340px';
+      box.innerHTML = '<div style="margin-bottom:6px">SECURITY CHECK (keeps bots out)</div><div id="tsBox"></div>'; document.body.appendChild(box);
+      const done = (e, v) => { box.remove(); this.pend = null; e ? rej(e) : res(v); }, to = setTimeout(() => done(new Error('verify timeout')), 120000);
+      const go = () => { try { window.turnstile.render(box.lastChild, { sitekey: '0x4AAAAAAGmhu3U8-dbtAfp6', callback: async tok => { try { const r = await fetchT(root + '/turnstile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: tok }) }); const j = await r.json(); if (!r.ok || !j.pass) throw new Error('verify failed'); this.pass = j.pass; this.passAt = now(); clearTimeout(to); done(null, 1); } catch (e) { clearTimeout(to); done(e); } }, 'error-callback': () => { clearTimeout(to); done(new Error('verify error')); } }); } catch (e) { clearTimeout(to); done(e); } };
+      if (window.turnstile) go(); else { const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.onload = go; sc.onerror = () => { clearTimeout(to); done(new Error('verify blocked')); }; document.head.appendChild(sc); }
+    });
+  },
   async putDelta(url, d, rem) {
     const secs = ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta'];
     if (!/\.json(\?|$)/.test(url) || this.noPatch[url] || !isObj(rem) || !Object.keys(rem).some(k => secs.includes(k) && isObj(rem[k]) && Object.keys(rem[k]).length)) return this.put(url, d);
@@ -356,8 +372,9 @@ const Sync = {
     }
     if ((d.ai ? JSON.stringify(d.ai) : '') !== (rem.ai ? JSON.stringify(rem.ai) : '')) { ch.ai = d.ai || null; n++; }
     if (!n) return;
-    try { const r = await fetchT(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(ch) }); if (!r.ok) throw new Error('HTTP ' + r.status); }
-    catch (e) { this.noPatch[url] = 1; return this.put(url, d); }
+    const pt = () => fetchT(url, { method: 'PATCH', headers: this.hdr({ 'Content-Type': 'application/json', Accept: 'application/json' }), body: JSON.stringify(ch) });
+    try { let r = await pt(); if (r.status === 403) { await this.verify(); r = await pt(); } if (!r.ok) throw new Error('HTTP ' + r.status); }
+    catch (e) { if (/verify/.test(e.message || '')) throw e; this.noPatch[url] = 1; return this.put(url, d); }
   },
   /* "x.json" address: a tiny "x-rev.json" number says whether anything changed, so idle polls cost a few bytes, not the whole database */
   revUrl(url) { return /\.json(\?|$)/.test(url) ? url.replace(/\.json(\?.*)?$/, '-rev.json$1') : null; },
@@ -3770,6 +3787,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.13', 'Bot protection: creating a new account or publishing a new game now shows a quick Cloudflare security check (Turnstile). Normal play and sync are unchanged.'],
   ['14.12', 'Big games: a game can now be up to 36 MB of code. Anything over 120 KB is stored as separate pieces in both D1 databases (the same free D1 you already have, no extra service) and is only downloaded when someone plays, edits, remixes or exports it, so big games no longer slow down or fill the main database. Deleting or replacing a game removes its old pieces. The safety scan now reads code in small parts (it failed on big files before with "could not read the whole file"); a very large file is checked by the pattern rules over everything, the AI over the start, the end and every part that matched a rule, and a sealed test run.'],
   ['14.11', 'Sky animations: candles and winged lights burst into sparkles when you collect them (winged lights also send out a glowing ring), candle flames flicker and glow, respawned candles pop back in, landing from a high fall kicks up a little puff, and the candle counter pops when it goes up. Everything is skipped if your device asks for reduced motion, and low quality uses fewer sparkles.'],
   ['14.10', 'Arena now has its own Cloudflare D1 database, arena-scores. A player\u2019s score is saved when they leave a room and the all-time top 10 is kept. The Arena health bar in the System panel was also fixed (it was checking the wrong address and showed dead).'],
