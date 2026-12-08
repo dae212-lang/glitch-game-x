@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxexp4cl";
+const BUILD_ID="mxezzz5n";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -239,7 +239,7 @@ const okFollow = f => isObj(f) && Number.isFinite(f.t) && (f.on === 0 || f.on ==
 const MOD_IDS = ['srv1', 'srv2', 'giphy', 'chat1', 'chat2', 'gb1', 'gb2', 'gr1', 'gr2', 'gm1', 'gm2', 'ga1', 'ga2', 'skydb', 'skydb2', 'skylive', 'ggw', 'arena', 'skychat1', 'skychat2', 'mail', 'chatmod', 'vt', 'ageverif'];
 const okSys = (k, x) => (MOD_IDS.includes(k) || k === 'emerg') && isObj(x) && (x.off === 0 || x.off === 1) && Number.isFinite(x.t);
 function mergeSys(a, b) { const o = {}; for (const s of [a, b]) for (const k in s) if (okSys(k, s[k]) && (!o[k] || s[k].t > o[k].t)) o[k] = s[k]; return o; }
-const okGame = g => isObj(g) && isStr(g.id, 40) && isStr(g.ti, 80) && LANGS[g.l] && isStr(g.c, CFG.MAXCODE + 10) && isStr(g.a, 24) && isStr(g.an, 24) && Number.isFinite(g.t) && (g.ma == null || Number.isFinite(g.ma)) && (g.pt == null || isStr(g.pt, CFG.MAXCODE * 2)) && (g.tg == null || (Array.isArray(g.tg) && g.tg.length <= 5 && g.tg.every(x => isStr(x, 16)))) && (g.th == null || (isStr(g.th, 24000) && /^data:image\/jpeg;base64,/.test(g.th))) && (g.sh == null || (Array.isArray(g.sh) && g.sh.length <= 4 && g.sh.every(x => isStr(x, 36000) && /^data:image\/jpeg;base64,/.test(x)))) && (g.ph == null || (Array.isArray(g.ph) && g.ph.length <= 80 && g.ph.every(x => isObj(x) && (x.role === 'user' || x.role === 'assistant') && isStr(x.content, 700)))) && (g.e == null || Number.isFinite(g.e));
+const okGame = g => isObj(g) && isStr(g.id, 40) && isStr(g.ti, 80) && LANGS[g.l] && isStr(g.c, CFG.MAXCODE + 10) && isStr(g.a, 24) && isStr(g.an, 24) && Number.isFinite(g.t) && (g.ma == null || Number.isFinite(g.ma)) && (g.cz == null || (isObj(g.cz) && isStr(g.cz.k, 24) && Number.isInteger(g.cz.n) && g.cz.n >= 1 && g.cz.n <= 90 && Number.isInteger(g.cz.l) && g.cz.l > 0)) && (g.pt == null || isStr(g.pt, CFG.MAXCODE * 2)) && (g.tg == null || (Array.isArray(g.tg) && g.tg.length <= 5 && g.tg.every(x => isStr(x, 16)))) && (g.th == null || (isStr(g.th, 24000) && /^data:image\/jpeg;base64,/.test(g.th))) && (g.sh == null || (Array.isArray(g.sh) && g.sh.length <= 4 && g.sh.every(x => isStr(x, 36000) && /^data:image\/jpeg;base64,/.test(x)))) && (g.ph == null || (Array.isArray(g.ph) && g.ph.length <= 80 && g.ph.every(x => isObj(x) && (x.role === 'user' || x.role === 'assistant') && isStr(x.content, 700)))) && (g.e == null || Number.isFinite(g.e));
 const okRep = r => isObj(r) && ['game', 'cmt', 'chat'].includes(r.k) && isStr(r.ref, 60) && isStr(r.who, 24) && isStr(r.by, 24) && isStr(r.tx, 200) && isStr(r.r, 100) && Number.isFinite(r.t) && (r.d == null || Number.isFinite(r.d)) && (r.dn == null || isStr(r.dn, 24));
 const okBeta = b => isObj(b) && Number.isFinite(b.t) && (b.s === 0 || b.s === 1 || b.s === 2) && isStr(b.u, 24) && (b.m == null || Number.isFinite(b.m)) && (b.dn == null || isStr(b.dn, 24));
 const okCmt = c => isObj(c) && isStr(c.u, 24) && isStr(c.m, 200) && c.m.length > 0 && Number.isFinite(c.t) && (c.x == null || c.x === 1);
@@ -722,7 +722,7 @@ const Auth = {
   },
   async deleteSelf(pw, withGames, prog) {
     const u = await this.verifyPw(pw, prog), k = ukey(u.n);
-    if (withGames) for (const g of Object.values(DB.games)) if (g.a === k) { DB.gone[g.id] = ['creator', now()]; delete DB.games[g.id]; delete DB.votes[g.id]; }
+    if (withGames) for (const g of Object.values(DB.games)) if (g.a === k) { DB.gone[g.id] = ['creator', now()]; try { dropPieces(g.cz); } catch (e) {} delete DB.games[g.id]; delete DB.votes[g.id]; }
     for (const gid in DB.favs) if (DB.favs[gid][k]) DB.favs[gid][k] = [0, now()];
     DB.gone['usr-' + k] = ['self', now()]; delete DB.users[k]; delete DB.profiles[k]; for (const f in DB.follows) if (f.split('|').includes(k)) delete DB.follows[f];
     commit(); setSess(null);
@@ -836,9 +836,45 @@ function castVote(gid, val) {
 const canRemove = g => { const m = me(); return !!(m && (m.staff || (g.a === m.key && (g.ag == null || g.ag === m.t)))); };
 function removeGame(gid) {
   const m = me(), g = DB.games[gid]; if (!m || !g || !canRemove(g)) return false;
-  if (m.staff) try { hubAudit('removed game ' + g.ti + ' by ' + g.an); } catch (e) {} DB.gone[gid] = [m.staff ? 'staff' : 'creator', now()]; delete DB.games[gid]; delete DB.votes[gid]; commit(); return true;
+  if (m.staff) try { hubAudit('removed game ' + g.ti + ' by ' + g.an); } catch (e) {} DB.gone[gid] = [m.staff ? 'staff' : 'creator', now()]; delete DB.games[gid]; delete DB.votes[gid]; commit(); try { dropPieces(g.cz); } catch (e) {} return true;
 }
 function addGame(g) { DB.games[g.id] = g; commit(); }
+/* ---- big games: code over BIG_AT is kept as separate pieces (one D1 row is capped at about 2 MB), uploaded when you publish and downloaded only when someone plays, edits or exports it ---- */
+const BIG_AT = 120000, PIECE = 400000, BIGC = new Map();
+const isStub = g => !!(g && g.cz && !g.c);
+const pieceName = (k, i) => 'gc' + k + '_' + i.toString(36);
+function codeBases() { return Sync.urls().map(u => u.replace(/\/[A-Za-z0-9_-]+\.json(\?.*)?$/, '')).filter(u => /^https?:\/\//i.test(u)); }
+async function putPiece(base, name, c) {
+  for (let a = 0; a < 4; a++) {
+    try { const r = await fetchT(base + '/' + name + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ c }) }, 60000); if (r.ok) return true; if (r.status === 429) await sleep(9000); } catch (e) {}
+    await sleep(600 * (a + 1));
+  }
+  return false;
+}
+function bigCache(k, c) { BIGC.set(k, c); while (BIGC.size > 2) BIGC.delete(BIGC.keys().next().value); }
+async function bigify(g, onProg) {
+  if (!g.c || g.c.length <= BIG_AT) return g;
+  const bases = codeBases(); if (!bases.length) throw new Error('A game this big needs the online database, and this device has none.');
+  const k = hex(rnd(6)) + now().toString(36).slice(-4), n = Math.ceil(g.c.length / PIECE), ok = bases.map(() => true); let done = 0;
+  await mapLimit(Array.from({ length: n }, (_, i) => i), 3, async i => { const part = g.c.slice(i * PIECE, (i + 1) * PIECE); const rs = await Promise.all(bases.map(b => putPiece(b, pieceName(k, i), part))); rs.forEach((r, j) => { if (!r) ok[j] = false; }); onProg && onProg(++done, n); });
+  if (!ok.some(Boolean)) throw new Error('The big game could not be uploaded. Check your connection and try again.');
+  bigCache(k, g.c);
+  return Object.assign({}, g, { c: '', cz: { k, n, l: g.c.length } });
+}
+async function needCode(g) {
+  if (!isStub(g)) return g; const z = g.cz;
+  if (BIGC.has(z.k)) return Object.assign({}, g, { c: BIGC.get(z.k) });
+  const bases = codeBases(), parts = new Array(z.n);
+  await mapLimit(Array.from({ length: z.n }, (_, i) => i), 4, async i => {
+    for (let a = 0; a < 2; a++) for (const b of bases) {
+      try { const r = await fetchT(b + '/' + pieceName(z.k, i) + '.json', { headers: { Accept: 'application/json' }, cache: 'no-store' }, 60000); if (r.ok) { const j = JSON.parse(await r.text()); if (j && typeof j.c === 'string') { parts[i] = j.c; return; } } } catch (e) {}
+    }
+    throw new Error('Part ' + (i + 1) + ' of ' + z.n + ' of this game could not be loaded.');
+  });
+  const c = parts.join(''); if (c.length !== z.l) throw new Error('This game did not load completely. Try again.');
+  bigCache(z.k, c); return Object.assign({}, g, { c });
+}
+function dropPieces(z) { if (!z || !z.k) return; try { for (const b of codeBases()) for (let i = 0; i < z.n; i++) fetchT(b + '/' + pieceName(z.k, i) + '.json', { method: 'DELETE' }, 20000).catch(() => {}); } catch (e) {} BIGC.delete(z.k); }
 
 /* ============ UI ============ */
 const SET = Object.assign({ accent: '#00f0ff', fx: true, websearch: false, deep: true, glitch: true, rain: true, sound: true, intro: true, navbig: false }, Store.get('gg.settings', {}));
@@ -1186,7 +1222,7 @@ function openOptions(gid) {
     if (me() && g2.a !== me().key) body.push(h('button', { class: 'btn amb', id: 'repGameBtn', onclick: () => { m.close(); openReportDialog('game', gid, g2.an, g2.ti); } }, '\u{1F6A9} Report'));
     if (canRemove(g2)) body.push(h('button', { class: 'btn lime', id: 'editGameBtn', onclick: () => { m.close(); Studio.openEdit(gid); } }, '\u270E Edit game'));
     if (canRemove(g2) && g2.l !== 'ai' && !(Array.isArray(g2.ph) && g2.ph.length)) body.push(h('button', { class: 'btn sm', id: 'editAiBtn', onclick: () => { m.close(); Studio.openEdit(gid, true); } }, '\u2728 Edit with AI help'));
-    body.push(h('button', { class: 'btn', onclick: () => openExport(g2) }, '⬇ Export'));
+    body.push(h('button', { class: 'btn', onclick: async () => { try { openExport(await needCode(g2)); } catch (e) { toast(String(e.message || e).toUpperCase(), 'bad'); } } }, '⬇ Export'));
     if (!g2.ng) hubOptions(g2, body, m);
     if (canRemove(g2)) body.push(h('button', { class: 'btn red', onclick: async () => {
       const ok = await popup({ title: 'Remove game', big: 'Remove it?', msg: '"' + g2.ti + '" will be deleted from every device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' });
@@ -1270,6 +1306,7 @@ function touchPad(f) {
 }
 function openPlay(g) {
   if (blockedFor(g)) return toast('NOT SUITABLE FOR YOUR AGE (' + ratingOf(g) + '+)', 'bad');
+  if (isStub(g)) { toast('LOADING BIG GAME (' + Math.round(g.cz.l / 1e6 * 10) / 10 + ' MB)...', 'ok'); needCode(g).then(openPlay).catch(e => toast(String(e.message || e).toUpperCase(), 'bad')); return; }
   const f = gameFrame(g), body = h('div', { class: 'play' }, h('div', { class: 'mh' }, h('h3', {}, g.ti), h('span', { class: 'chip' }, 'by @' + g.an), statEl(),
     h('button', { class: 'x', title: 'Fullscreen', 'aria-label': 'Fullscreen', onclick: () => { const b = f.parentNode; if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document); } else { (b.requestFullscreen || b.webkitRequestFullscreen || f.requestFullscreen || (() => {})).call(b); } } }, '⛶'),
     h('button', { class: 'x', 'aria-label': 'Close', onclick: () => api.close() }, '✕')), f);
@@ -1444,7 +1481,7 @@ async function rateUnrated() {
   if (rating || !aiOn()) return; rating = true; let rated = 0;
   try {
     for (const g of Object.values(DB.games)) {
-      if (g.ma != null || RATE[g.id] != null) continue;
+      if (g.ma != null || RATE[g.id] != null || isStub(g)) continue;
       if (++rated > 4) break;      /* at most 4 AI age ratings per round (saves AI quota) */
       try { const r = await AI.rate(g.l, g.pt || g.c); if (r != null) { RATE[g.id] = r; Store.set('gg.rate', RATE); renderGames(); } } catch (e) { if (e.kind === 'auth' || e.kind === 'rate' || e.kind === 'net') break; }
     }
@@ -2227,6 +2264,11 @@ const Studio = {
   openEdit(gid, forceAi) {
     const g = DB.games[gid]; if (!g) return toast('THAT GAME IS GONE', 'bad'); if (!canRemove(g)) return toast('ONLY ITS CREATOR OR STAFF CAN EDIT IT', 'bad');
     if (this.el) return;
+    if (isStub(g)) { toast('LOADING BIG GAME...', 'ok'); needCode(g).then(f => this.openEdit2(f, forceAi)).catch(e => toast(String(e.message || e).toUpperCase(), 'bad')); return; }
+    this.openEdit2(g, forceAi);
+  },
+  openEdit2(g, forceAi) {
+    if (this.el) return;
     /* a game opens the way it was made: AI games in the AI chat, hand-coded games in that language's code editor (or in the AI chat if you ask for it) */
     const viaAi = forceAi || g.l === 'ai' || (Array.isArray(g.ph) && g.ph.length > 0);
     if (viaAi) this.open('ai', { edit: g, lang: g.l === 'ai' ? 'html' : g.l }); else this.open(g.l, { edit: g, lang: g.l });
@@ -2236,6 +2278,7 @@ const Studio = {
   saveEdit() {
     const a = this.api, S = this.s, id = S.editId, g = DB.games[id]; if (!g) return;
     const code = S.getCode(), hist = compactHist(S.hist), same = code === g.c && a.title.value === g.ti && JSON.stringify(hist) === JSON.stringify(compactHist((g.ph || []).map(m => ({ role: m.role, content: m.content, msg: m.content }))));
+    if (code.length > 2e6) return;                  /* a big game is not copied into the small local cache */
     if (same) return edDrop(id);                    /* nothing changed from the published game: no cache needed */
     edPut(id, { u: me().key, c: code.slice(0, CFG.MAXCODE + 1000), ti: a.title.value, hist, t: now() });
   },
@@ -2294,7 +2337,7 @@ const Studio = {
     pub.classList.remove('hide'); beep(1200, .1, 'sine');
     setStat(S.ng ? '✓ SCANNED AS NOT A GAME // CAN BE PUBLISHED (NO LIKES) // RATED ' + (S.age ? S.age + '+' : 'ALL AGES') + ' // READY TO PUBLISH' : r.skipped ? '✓ SCAN SKIPPED // AI OFFLINE // READY TO PUBLISH (age rating added later)' : '✓ ' + (S.multi ? 'MULTI-GAME CONFIRMED' : 'GAME DETECTED') + ' // ' + r.via + ' // RATED ' + (S.age ? S.age + '+' : 'ALL AGES') + ' // READY TO PUBLISH', 'ok');
   },
-  publish() {
+  async publish() {
     const { ta, title } = this.api, S = this.s, m = me();
     if (!S.reviewed) return toast('PRESS DONE FIRST', 'bad');
     if (!m) return requireLogin();
@@ -2305,7 +2348,7 @@ const Studio = {
     let g;
     if (S.editId) {   /* update the same game: same id, so its likes, plays and comments stay */
       const old = DB.games[S.editId]; if (!old) return toast('THAT GAME IS GONE', 'bad'); if (!canRemove(old)) return toast('ONLY ITS CREATOR OR STAFF CAN EDIT IT', 'bad');
-      if (typeof hubSnap === 'function') hubSnap(old); g = Object.assign({}, old, { ti, l: S.eff(), c: S.getCode(), e: Math.max(now(), (old.e || old.t) + 1) }); delete g.pt; delete g.ng; delete g.ma;
+      if (typeof hubSnap === 'function') hubSnap(old); g = Object.assign({}, old, { ti, l: S.eff(), c: S.getCode(), e: Math.max(now(), (old.e || old.t) + 1) }); delete g.pt; delete g.ng; delete g.ma; delete g.cz;
     } else { g = { id: uid(), ti, l: S.eff(), c: S.getCode(), a: m.key, an: m.name, t: now() }; if (m.t != null) g.ag = m.t; }
     if (S.eff() === 'cpp' || S.eff() === 'py') g.pt = S.port;
     if (S.age != null) g.ma = S.age;
@@ -2314,6 +2357,13 @@ const Studio = {
     if (S.th) g.th = S.th; else delete g.th;
     if (S.sh && S.sh.length) g.sh = S.sh.slice(0, 4); else delete g.sh;
     { const ph = S.mode === 'ai' ? compactHist(S.hist) : []; if (ph.length) g.ph = ph; else delete g.ph; }
+    if (g.c.length > BIG_AT) {      /* big game: the code goes up in pieces first */
+      this.busy(true, 'UPLOADING BIG GAME...');
+      try { g = await bigify(g, (d, n) => this.api && this.api.setStat('UPLOADING BIG GAME ' + d + '/' + n + '...', '')); }
+      catch (e) { this.busy(false); return toast(String(e.message || e).toUpperCase(), 'bad'); }
+      this.busy(false);
+    }
+    if (S.editId) { const od = DB.games[S.editId]; if (od && od.cz && (!g.cz || g.cz.k !== od.cz.k)) dropPieces(od.cz); }
     if (!S.editId) Store.del('gg.draft'); else edDrop(S.editId); addGame(g); FRESH = new Set([g.id]); setTimeout(() => { FRESH = new Set(); }, 6000);
     const wasEdit = !!S.editId; this.close(); renderGames(); toast(wasEdit ? (Sync.url() ? 'GAME UPDATED // SYNCING TO ALL DEVICES' : 'GAME UPDATED ON THIS DEVICE') : (Sync.url() ? 'PUBLISHED // SYNCING TO ALL DEVICES' : 'PUBLISHED ON THIS DEVICE'), 'ok');
     setTimeout(() => { const c = $('.card[data-id="' + g.id + '"]'); c && c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
@@ -3714,6 +3764,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.12', 'Big games: a game can now be up to 30 MB of code. Anything over 120 KB is stored as separate pieces in both D1 databases (the same free D1 you already have, no extra service) and is only downloaded when someone plays, edits, remixes or exports it, so big games no longer slow down or fill the main database. Deleting or replacing a game removes its old pieces.'],
   ['14.11', 'Sky animations: candles and winged lights burst into sparkles when you collect them (winged lights also send out a glowing ring), candle flames flicker and glow, respawned candles pop back in, landing from a high fall kicks up a little puff, and the candle counter pops when it goes up. Everything is skipped if your device asks for reduced motion, and low quality uses fewer sparkles.'],
   ['14.10', 'Arena now has its own Cloudflare D1 database, arena-scores. A player\u2019s score is saved when they leave a room and the all-time top 10 is kept. The Arena health bar in the System panel was also fixed (it was checking the wrong address and showed dead).'],
   ['14.9', 'The site\u2019s creator now has a CREATOR tag on their profile, next to the STAFF tag.'],
@@ -4049,9 +4100,11 @@ function hubAudit(act) { try { const m = me(); if (HB.on && m && m.staff) HB.put
 const stars = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 
 /* Remix: your own copy (credited to the original) that opens in the editor. With AI it opens in the GLITCH-BOT chat, so you can say what to change ("make it night time", "add a second player"). */
-function remixGame(g, m, ai) {
+async function remixGame(g, m, ai) {
   const me0 = me(); if (!me0) return toast('LOG IN FIRST', 'bad'); if (g.ng) return toast('NOT A GAME', 'bad');
-  const id = uid(), c = Object.assign({}, g, { id, ti: ('Remix of ' + g.ti).slice(0, CFG.MAXTITLE || 40), a: me0.key, an: me0.name, t: now(), rx: { id: g.id, an: g.an } }); delete c.e; delete c.ng; delete c.ma; delete c.sh;
+  if (isStub(g)) { try { toast('LOADING BIG GAME...', 'ok'); g = await needCode(g); g = Object.assign({}, g); delete g.cz; } catch (e) { return toast(String(e.message || e).toUpperCase(), 'bad'); } }
+  let id = uid(), c = Object.assign({}, g, { id, ti: ('Remix of ' + g.ti).slice(0, CFG.MAXTITLE || 40), a: me0.key, an: me0.name, t: now(), rx: { id: g.id, an: g.an } }); delete c.e; delete c.ng; delete c.ma; delete c.sh;
+  if (c.c && c.c.length > BIG_AT) { try { c = await bigify(c); } catch (e) { return toast(String(e.message || e).toUpperCase(), 'bad'); } }
   addGame(c); m.close(); toast(ai ? 'REMIX CREATED. OPENING THE AI' : 'REMIX CREATED. OPENING THE EDITOR', 'ok'); setTimeout(() => Studio.openEdit(id, !!ai), 200);
 }
 /* ---- extras shown inside a game's Options window: rating, reviews, remix, collections, versions ---- */
@@ -4060,7 +4113,7 @@ function hubOptions(g, body, m) {
   const add = (...k) => box.append(...k);
   add(h('button', { class: 'btn', onclick: () => remixGame(g, m, false) }, '\u{1F500} Remix'), h('button', { class: 'btn lime', id: 'remixAiBtn', onclick: () => remixGame(g, m, true) }, '\u2728 Remix with AI'));
   add(h('button', { class: 'btn', onclick: () => hubAddToCollection(g) }, '\u{1F4C1} Add to collection'));
-  { const sv = Store.get('gg.off', {}) || {}; add(h('button', { class: 'btn', onclick: e => { const o = Store.get('gg.off', {}) || {}; if (o[g.id]) { delete o[g.id]; e.target.textContent = '\u{1F4F4} Keep offline'; toast('REMOVED FROM OFFLINE', 'ok'); } else { if (Object.keys(o).length >= 20) return toast('YOU CAN KEEP 20 GAMES OFFLINE', 'bad'); o[g.id] = { id: g.id, ti: g.ti, l: g.l, c: g.c, an: g.an, a: g.a, t: g.t, pt: g.pt }; e.target.textContent = '\u2713 Kept offline'; toast('SAVED ON THIS DEVICE FOR OFFLINE PLAY', 'ok'); } try { Store.set('gg.off', o); } catch (x) { toast('NOT ENOUGH SPACE', 'bad'); } } }, sv[g.id] ? '\u2713 Kept offline' : '\u{1F4F4} Keep offline')); }
+  { const sv = Store.get('gg.off', {}) || {}; add(h('button', { class: 'btn', onclick: e => { const o = Store.get('gg.off', {}) || {}; if (o[g.id]) { delete o[g.id]; e.target.textContent = '\u{1F4F4} Keep offline'; toast('REMOVED FROM OFFLINE', 'ok'); } else { if (Object.keys(o).length >= 20) return toast('YOU CAN KEEP 20 GAMES OFFLINE', 'bad'); if (isStub(g)) return toast('BIG GAMES CAN\'T BE KEPT OFFLINE YET', 'bad'); o[g.id] = { id: g.id, ti: g.ti, l: g.l, c: g.c, an: g.an, a: g.a, t: g.t, pt: g.pt }; e.target.textContent = '\u2713 Kept offline'; toast('SAVED ON THIS DEVICE FOR OFFLINE PLAY', 'ok'); } try { Store.set('gg.off', o); } catch (x) { toast('NOT ENOUGH SPACE', 'bad'); } } }, sv[g.id] ? '\u2713 Kept offline' : '\u{1F4F4} Keep offline')); }
   if (g.rx) add(h('p', { class: 'hint' }, 'Remix of @' + g.rx.an));
   const rv = h('div', { class: 'revs' }, h('p', { class: 'hint' }, 'Loading reviews...')); add(rv);
   HB.get('rev/' + hsafe(g.id)).then(o => {
