@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxetp18h";
+const BUILD_ID="mxeu8d45";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -3052,13 +3052,15 @@ function openAccountTool(kind) {
   } }, kind === 'delete' ? h('p', { style: 'margin:0;color:var(--tx)' }, 'Type your password to delete your account for good.') : kind === 'tfa' ? h('p', { class: 'hint', style: 'margin:0' }, tfOn ? 'Turning it off means only your password (or Google) is needed to sign in.' : 'Every new sign-in will ask for a 6-digit code we email you. Tick "trust this device" to skip it on devices you use a lot.' + (goog ? ' You will confirm with Google first.' : ' Type your password, then your email.')) : null, (kind === 'tfa' && goog) ? null : cur.wrap, np ? np.wrap : null, cf ? cf.wrap : null, em ? em.wrap : null, wg, err, h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, 'Cancel')))] });
 }
 /* ---- notifications: worked out from the shared data (likes on your games, comments and @mentions, new followers); "new" = since you last opened the bell ---- */
-let NF = { v: -1, k: '', r: [] };
+let NF = { v: -1, k: '', r: [] }, ALERTS = [];
+async function alertPoll() { try { if (!(me() && me().staff)) return; const r = await fetchT(GGW + '/alerts', { cache: 'no-store' }, 8000); if (!r.ok) return; const j = await r.json(), l = (j.alerts || []).filter(a => a && +a.t); if (JSON.stringify(l) !== JSON.stringify(ALERTS)) { ALERTS = l; NF = { v: -1, k: '', r: [] }; renderBell(); } } catch (e) {} }
 function notifs() {
   const m = me(); if (!m) return []; if (NF.v === DBV && NF.k === m.key) return NF.r; const out = [], k = m.key, re = new RegExp('@' + m.name.replace(/[^A-Za-z0-9_]/g, '') + '(?![A-Za-z0-9_])', 'i');
   for (const gid in DB.votes) { const g = DB.games[gid]; if (!g || g.a !== k) continue; for (const u in DB.votes[gid]) { const v = DB.votes[gid][u]; if (u !== k && v[0] === 1) out.push({ t: v[1], k: 'like', who: u, gid, tx: 'liked your game "' + g.ti + '"' }); } }
   for (const gid in DB.comments) { const g = DB.games[gid]; if (!g) continue; for (const cid in DB.comments[gid]) { const c = DB.comments[gid][cid]; if (c.x || ukey(c.u) === k) continue; const mention = re.test(c.m); if (mention) out.push({ t: c.t, k: 'reply', who: c.u, gid, tx: 'mentioned you on "' + g.ti + '": ' + c.m.slice(0, 80) }); else if (g.a === k) out.push({ t: c.t, k: 'comment', who: c.u, gid, tx: 'commented on "' + g.ti + '": ' + c.m.slice(0, 80) }); } }
   for (const f in DB.follows) { const [a, b] = f.split('|'); if (b === k && DB.follows[f].on === 1) out.push({ t: DB.follows[f].t, k: 'follow', who: a, tx: 'started following you' }); }
-  const res = out.filter(n => !isBlocked(n.who)).sort((a, b) => b.t - a.t).slice(0, 60); NF = { v: DBV, k: m.key, r: res }; return res;
+  if (m.staff) for (const a of ALERTS) out.push({ t: a.t, k: 'alert', who: '', tx: 'SECURITY: ' + a.p + ' was used from outside the site (' + (a.o === 'none' ? 'no website' : a.o.replace(/^https?:\/\//, '')) + ', ' + a.c + ', visitor ' + a.v + ')' });
+  const res = out.filter(n => !n.who || !isBlocked(n.who)).sort((a, b) => b.t - a.t).slice(0, 60); NF = { v: DBV, k: m.key, r: res }; return res;
 }
 const nseenKey = () => 'gg.nseen.' + me().key;
 function notifSeen() { const k = nseenKey(), v = Store.get(k, null); if (v == null) { Store.set(k, now()); return now(); } return v; }
@@ -3066,8 +3068,8 @@ function renderBell() { betaBtnSync(); const b = $('#bellBtn'); if (!b) return; 
 function openNotifs() {
   const m = me(); if (!m) return; const seen = notifSeen(), list = notifs();
   const mo = openModal({ title: 'Notifications', wide: true, body: [] });
-  const ic = { like: '\u{1F44D}', comment: '\u{1F4AC}', reply: '↩', follow: '➕' };
-  mo.setBody(list.length ? list.map(n => h('div', { class: 'tog notif' + (n.t > seen ? ' new' : ''), 'data-k': n.k, style: 'cursor:pointer', onclick: () => { mo.close(); if (n.gid && DB.games[n.gid]) openOptions(n.gid); else if (n.k === 'follow') openProfile(ukey(n.who)); } }, h('span', {}, ic[n.k] + ' ', h('b', {}, '@' + dispName(n.who)), ' ' + n.tx), h('small', {}, timeAgo(n.t)))) : [h('div', { class: 'empty' }, h('b', {}, 'NOTHING NEW'), 'Likes, comments, @mentions and new followers show up here.')]);
+  const ic = { like: '\u{1F44D}', comment: '\u{1F4AC}', reply: '↩', follow: '➕', alert: '\u{1F6A8}' };
+  mo.setBody(list.length ? list.map(n => h('div', { class: 'tog notif' + (n.t > seen ? ' new' : ''), 'data-k': n.k, style: 'cursor:pointer', onclick: () => { mo.close(); if (n.gid && DB.games[n.gid]) openOptions(n.gid); else if (n.k === 'follow') openProfile(ukey(n.who)); } }, h('span', {}, ic[n.k] + ' ', n.who ? h('b', {}, '@' + dispName(n.who)) : null, (n.who ? ' ' : '') + n.tx), h('small', {}, timeAgo(n.t)))) : [h('div', { class: 'empty' }, h('b', {}, 'NOTHING NEW'), 'Likes, comments, @mentions and new followers show up here.')]);
   Store.set(nseenKey(), now()); renderBell();
 }
 /* ---- favorites + continue playing. Favorites of an account go with the account (shared database); a guest's stay on this device. ---- */
@@ -3138,7 +3140,7 @@ async function betaAsk() {
   } finally { BETA_BUSY = false; }
   setTimeout(betaAsk, 300);
 }
-function betaWatch() { setTimeout(betaAsk, 2500); setInterval(betaAsk, 8000); }
+function betaWatch() { setTimeout(betaAsk, 2500); setInterval(betaAsk, 8000); setTimeout(alertPoll, 4000); setInterval(alertPoll, 60000); }
 
 
 /* ---- BETA LAB (testers + staff only): new features that need real players to shake out the bugs ---- */
@@ -3154,6 +3156,12 @@ function openBetaLab() {
     h('p', {}, 'Make a room, share the 5-letter code, and race friends in TAP RACE (10 seconds, most taps wins). No chat, just names and scores.'),
     h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'partyNew', type: 'button', onclick: () => { m.close(); openParty(partyCode()); } }, 'Create a room')),
     code.wrap, h('div', { class: 'row' }, h('button', { class: 'btn', id: 'partyJoin', type: 'button', onclick: () => { const c = code.input.value.toUpperCase().replace(/[^A-Z2-9]/g, ''); if (c.length !== 5) return toast('Room codes are 5 letters/numbers', 'bad'); m.close(); openParty(c); } }, 'Join room')),
+    h('div', { class: 'sec-t' }, '// AI GAME EDITOR'),
+    h('p', {}, 'Describe a game and GLITCH-BOT plans it, writes it, tests it in a sandbox, reviews it and fixes it. Every game is scanned before it can be published.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'betaAI', type: 'button', onclick: () => { m.close(); location.hash = '#create'; } }, 'Open the AI game editor')),
+    h('div', { class: 'sec-t' }, '// GLITCH SCRIPT IN THE BROWSER'),
+    h('p', {}, 'Write and run Glitch Script programs right here. Nothing to install.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn', id: 'betaGlsc', type: 'button', onclick: () => { m.close(); openGlsc(); } }, 'Open the playground')),
     h('p', { class: 'hint' }, 'Rooms run over the free ntfy.sh service, which allows each device about 250 messages a day. That is roughly 10 races. Scores are counted on each player’s own device, so this is for fun, not for prizes.')]);
 }
 function openParty(codeStr) {
@@ -3432,6 +3440,67 @@ async function scanFile(file, say) {
   return { ok: true, level: 'clean', note: 'Malware scan passed' + (kind === 'exe' ? ' (heuristic: no guarantee)' : ''), sha };
 }
 
+/* ---- BETA: GLITCH SCRIPT IN THE BROWSER. The program is turned into JavaScript and runs in a Web Worker (no page access, no network), so nothing is installed. A small part of the language works here; bots, files and web calls need the real tool. ---- */
+function glscWorker() {
+  const AF = Object.getPrototypeOf(async function () {}).constructor; let pend = null;
+  const out = t => postMessage({ o: String(t) }), C = (n, t) => '\u0003' + n + '\u0004' + t + '\u0005';
+  const say = (...a) => out(a.join(' ') + '\n'), show = (...a) => out(a.join(' '));
+  const lib = { say, show, len: x => x.length, random: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), wait: s => new Promise(r => setTimeout(r, s * 1000)), glitchy: w => w, upper: s => String(s).toUpperCase(), lower: s => String(s).toLowerCase(),
+    banner: s => say(C('cyan', '=== ' + s + ' ===')), ask: () => new Promise(r => { pend = r; postMessage({ ask: 1 }); }) };
+  ['cyan', 'pink', 'lime', 'amber', 'red', 'blue', 'green', 'white'].forEach(n => lib[n] = t => C(n, t));
+  function tr(src) {
+    const st = []; let o = '', i = 0;
+    while (i < src.length) { const c = src[i], n = src[i + 1];
+      if ((c === '#' && n === '#') || (c === '/' && n === '/')) { while (i < src.length && src[i] !== '\n') i++; continue; }
+      if (c === '"' || c === "'") { let j = i + 1; while (j < src.length && src[j] !== c && src[j] !== '\n') { if (src[j] === '\\') j++; j++; } const inner = src.slice(i + 1, j); st.push(c === '"' ? '"' + inner + '"' : '"' + inner.replace(/"/g, '\\"') + '"'); o += '\u0001' + (st.length - 1) + '\u0002'; i = j + 1; continue; }
+      o += c; i++; }
+    let t = o; const fns = []; t.replace(/\bfunc\s+([A-Za-z_]\w*)/g, (m, n) => fns.push(n));
+    if (/\bbot\s+[A-Za-z_]\w*/.test(t)) throw new Error('"bot" is not supported in the browser yet. Use the real Glitch Script tool for that.');
+    t = t.replace(/\bfunc\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*(->\s*[^{]+?)?\s*\{/g, (m, n, p) => 'async function ' + n + '(' + p.split(',').map(x => x.trim().split(/\s+/).pop()).filter(Boolean).join(', ') + ') {');
+    fns.forEach(n => { t = t.replace(new RegExp('(?<!function\\s)(?<![\\w.])' + n + '\\s*\\(', 'g'), m => /^function/.test(t.slice(0, 0)) ? m : 'await ' + m); });
+    t = t.replace(/\bboot\s*(\(\s*\))?\s*\{/, 'async function __boot() {');
+    t = t.replace(/\bloop\s+forever\s*\{/g, 'while (true) {').replace(/\bloop\s+each\s+(\w+)\s+in\s+([^\n{]+?)\s*\{/g, 'for (const $1 of $2) {')
+      .replace(/\bloop\s+(\w+)\s+from\s+([^\n{]+?)\s+down\s+to\s+([^\n{]+?)\s*\{/g, 'for (let $1 = $2; $1 >= ($3); $1--) {')
+      .replace(/\bloop\s+(\w+)\s+from\s+([^\n{]+?)\s+to\s+([^\n{]+?)(?:\s+step\s+([^\n{]+?))?\s*\{/g, (m, v, a, b, s) => 'for (let ' + v + ' = ' + a + '; ' + v + ' <= (' + b + '); ' + v + ' += ' + (s || 1) + ') {')
+      .replace(/\bloop\s+([^\n{]+?)\s+times\s*\{/g, (m, c) => 'for (let _i = 0; _i < (' + c + '); _i++) {');
+    t = t.replace(/\blist\s*<[^>]*>\s*(\w+)\s*=\s*\{/g, 'let $1 = [').replace(/\b(num|words|flag|letter)\s+(\w+)/g, 'let $2').replace(/\blet\s+(\w+)\s*=\s*\[([^;]*?)\}\s*;/g, 'let $1 = [$2];');
+    t = t.replace(/\bask\s+line\s+(\w+)\s*;/g, '$1 = await ask();').replace(/\bask\s+(\w+)\s*;/g, '$1 = await ask(); if ($1 !== "" && !isNaN($1)) $1 = Number($1);');
+    t = t.replace(/(?<![\w.])(say|show)\b\s*([^;]*);/g, '$1($2);');
+    t = t.replace(/\botherwise\s+if\b/g, 'else if').replace(/\belsewhen\b/g, 'else if').replace(/\botherwise\b/g, 'else').replace(/\bnot\b/g, '!').replace(/\band\b/g, '&&').replace(/\bor\b/g, '||').replace(/\bon\b/g, 'true').replace(/\boff\b/g, 'false');
+    t = t.replace(/\u0001(\d+)\u0002/g, (m, k) => st[+k]);
+    return t + '\nawait __boot();';
+  }
+  onmessage = async e => {
+    const d = e.data;
+    if (d.answer !== undefined) { const r = pend; pend = null; if (r) r(d.answer); return; }
+    try { const js = tr(d.src); await new AF(...Object.keys(lib), js)(...Object.values(lib)); await new Promise(r => setTimeout(r, 30)); postMessage({ done: 1 }); } catch (x) { postMessage({ err: String(x && x.message || x) }); }
+  };
+}
+const GLSC_EX = {
+  hello: 'boot {\n    banner("HELLO FROM GLITCH SCRIPT");\n    let name = "player";\n    say "welcome,", name;\n    loop 3 times {\n        say pink("beep boop");\n    }\n}\n',
+  lists: 'func shout(words w) -> words { return w + "!"; }\n\nboot {\n    list<words> crew = {"neon", "pixel", "byte"};\n    loop each who in crew {\n        say shout(who);\n    }\n    list<num> scores = {5, 9, 2};\n    num total = 0;\n    loop i from 0 to len(scores) - 1 {\n        total += scores[i];\n    }\n    say "total score:", total;\n}\n',
+  guess: 'func check(num guess, num secret) -> words {\n    if (guess < secret) { return "too low"; }\n    otherwise if (guess > secret) { return "too high"; }\n    return "match";\n}\n\nboot {\n    banner("GUESS THE NUMBER");\n    let secret = random(1, 20);\n    flag won = off;\n    loop tries from 1 to 5 {\n        show "try", tries, "of 5: ";\n        num guess;\n        ask guess;\n        let answer = check(guess, secret);\n        if (answer == "match") {\n            say lime("YES! You got it!");\n            won = on;\n            break;\n        }\n        say amber(answer);\n    }\n    if (not won) { say red("out of tries. it was"), secret; }\n}\n'
+};
+function openGlsc() {
+  if (!isBeta()) return toast('Beta testing is for approved testers.', 'bad');
+  const ta = h('textarea', { id: 'glscSrc', class: 'keybox', rows: 14, spellcheck: 'false', style: 'font-family:monospace;width:100%' }), outp = h('pre', { id: 'glscOut', style: 'min-height:90px;max-height:220px;overflow:auto;white-space:pre-wrap;background:#05060f;border:1px solid #234;padding:8px;margin:8px 0' });
+  ta.value = GLSC_EX.hello; let wk = null, tm = 0;
+  const ans = h('input', { id: 'glscIn', type: 'text', style: 'flex:1', placeholder: 'type your answer, then Enter', autocomplete: 'off' }), askRow = h('div', { class: 'row hide', id: 'glscAsk' }, ans);
+  const COL = { cyan: '#2ff', pink: '#f6c', lime: '#bf0', amber: '#fb0', red: '#f55', blue: '#58f', green: '#3d6', white: '#fff' };
+  const add = txt => { String(txt).split(/(\u0003\w+\u0004[\s\S]*?\u0005)/).forEach(p => { const m = /^\u0003(\w+)\u0004([\s\S]*)\u0005$/.exec(p); if (m) outp.append(h('span', { style: 'color:' + (COL[m[1]] || '#fff') }, m[2])); else if (p) outp.append(document.createTextNode(p)); }); outp.scrollTop = 1e9; };
+  const stop = () => { if (wk) { wk.terminate(); wk = null; } clearTimeout(tm); askRow.classList.add('hide'); };
+  const run = () => {
+    stop(); outp.textContent = ''; const url = URL.createObjectURL(new Blob(['(' + glscWorker.toString() + ')()'], { type: 'text/javascript' })); wk = new Worker(url); URL.revokeObjectURL(url);
+    wk.onmessage = e => { const d = e.data; if (d.o !== undefined) add(d.o); if (d.ask) { askRow.classList.remove('hide'); ans.value = ''; ans.focus(); } if (d.done) { add('\n[finished]'); stop(); } if (d.err) { add('\n[stopped] ' + d.err); stop(); } };
+    wk.postMessage({ src: ta.value }); tm = setTimeout(() => { if (wk) { add('\n[stopped: ran longer than 2 minutes]'); stop(); } }, 120000);
+  };
+  ans.addEventListener('keydown', e => { if (e.key === 'Enter' && wk) { add(ans.value + '\n'); wk.postMessage({ answer: ans.value }); askRow.classList.add('hide'); } });
+  const m = openModal({ title: '\u{1F9EA} GLITCH SCRIPT (BETA)', wide: true, body: [h('p', { class: 'hint' }, 'Write Glitch Script and run it right here, nothing to install. say, show, ask, let, loops, if/otherwise, func and lists work. Bots, files and web calls need the real tool.'),
+    h('div', { class: 'row' }, ...Object.keys(GLSC_EX).map(k => h('button', { class: 'btn sm', type: 'button', onclick: () => { ta.value = GLSC_EX[k]; } }, k))), ta,
+    h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'glscRun', type: 'button', onclick: run }, 'Run'), h('button', { class: 'btn red', type: 'button', onclick: stop }, 'Stop')), outp, askRow], onClose: stop });
+  return m;
+}
+
 /* ============ STAFF SYSTEM STATUS: health bars, per-module shutdown / startup, EMERGENCY SHUTDOWN ============ */
 const SKY_DB = 'https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com', SKY_CHAT = ['https://ntfy.sh/gx-sky-chat-7c41f09a2e5b', 'https://ntfy.sh/gx-sky-chat-b-3d9a60e8c1f7'];
 const MODS = [
@@ -3555,6 +3624,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.1', 'Beta Lab grows: an AI game editor entry and Glitch Script in the browser (write and run programs with nothing to install). Staff now get a security notification whenever the site\u2019s AI, GIF or scan service is used from anywhere except glitchgamex.com. The AI and GIF keys moved out of the page into the server, so nobody can read them from the code.'],
   ['14.0', 'Faster, free chat with no Firebase or Cloudflare: the site chat and the Sky chat now run on free public Nostr relays (port 443, so they also work on school networks). Messages are encrypted, so the relays only store unreadable text, and they keep the recent history. Staff can still switch the main and backup rooms off in System.'],
   ['14.0', 'Files in chat now travel through the relays too (encrypted pieces that are put back together and checked), so ntfy.sh is no longer needed for files. Files can be up to 2 MB.'],
   ['14.0', 'Beta testing: ask for access in Settings, staff approve or deny from a popup, and approved testers get a Beta Lab (Party Rooms with Tap Race). Menu reordered.'],
