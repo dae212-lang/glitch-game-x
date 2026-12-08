@@ -1,4 +1,6 @@
-const V='gg-mxf5oswx',CORE=['./','play','create','play/','create/','index.html','style.css','script.js','sky.html','sky','privacy','terms','privacy.html','terms.html','404.html','manifest.webmanifest','favicon.ico','howimg.js'];
+const V='gg-mxf5tm5g',CORE=['./','play','create','play/','create/','index.html','style.css','script.js','sky.html','sky','privacy','terms','privacy.html','terms.html','404.html','manifest.webmanifest','favicon.ico','howimg.js'];
+self.addEventListener('push',e=>{e.waitUntil(self.registration.showNotification('Glitch Game X',{body:'You have new activity. Open the bell to see it.',tag:'gg-activity',icon:'/favicon.ico'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c)return c.focus()}return clients.openWindow('/')}))});
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;

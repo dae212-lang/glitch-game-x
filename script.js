@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxf5oswx";
+const BUILD_ID="mxf5tm5g";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -3800,6 +3800,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.15', 'Alerts: turn on Menu > Alerts and your phone or browser pings you when someone likes your game, comments on it or follows you. Also: privacy-friendly Cloudflare Web Analytics (no cookies) now counts page visits.'],
   ['14.14', 'Leaderboards: every game can report scores with GG.score(number) and has a Leaderboard button in its Options. New My Stats page (plays, likes, comments per game) in the menu, and a Game of the Day banner on the home page.'],
   ['14.13', 'Bot protection: before a new email account is created, a quick Cloudflare security check (Turnstile) runs first. Nothing is created until it passes. Email sign-ups are checked every time; Google sign-ups skip the check. Normal play and sync are unchanged.'],
   ['14.12', 'Big games: a game can now be up to 36 MB of code. Anything over 120 KB is stored as separate pieces in both D1 databases (the same free D1 you already have, no extra service) and is only downloaded when someone plays, edits, remixes or exports it, so big games no longer slow down or fill the main database. Deleting or replacing a game removes its old pieces. The safety scan now reads code in small parts (it failed on big files before with "could not read the whole file"); a very large file is checked by the pattern rules over everything, the AI over the start, the end and every part that matched a rule, and a sealed test run.'],
@@ -4463,6 +4464,35 @@ addEventListener('message', e => {
 });
 document.addEventListener('DOMContentLoaded', () => { const b = $('#statsBtn'); if (b) b.addEventListener('click', () => { closeMenu(); Boards.stats(); }); });
 if (document.readyState !== 'loading') { const b = $('#statsBtn'); if (b) b.addEventListener('click', () => { closeMenu(); Boards.stats(); }); }
+
+/* ---- push alerts: when someone likes, comments on or follows you, your phone / browser gets a "new activity" ping (no private content travels through the push service) ---- */
+const Push = {
+  PUB: 'BB0NL9_yT4FvgD5WAzTmsJZNO4jwm_cj1aLtR2khmpITxO8oGcyEmyp8ZkwMSZ1r7IRW5mJbfdQFcF-ShfAXwA8',
+  root() { const u = (Boards.base() || '').replace(/\/(main|backup)$/, ''); return /^https:/.test(u) ? u : ''; },
+  ok() { return !!(window.PushManager && navigator.serviceWorker && window.Notification && Push.root()); },
+  async sub() { try { const r = await navigator.serviceWorker.ready; return await r.pushManager.getSubscription(); } catch (e) { return null; } },
+  async call(path, o) { return fetchT(Push.root() + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }, 10000); },
+  async on() {
+    const m = me(); if (!m || m.guest || m.staff) throw new Error('Log in to an account first.');
+    if (await Notification.requestPermission() !== 'granted') throw new Error('Notifications are blocked in your browser settings.');
+    const r = await navigator.serviceWorker.ready, k = Uint8Array.from(atob(this.PUB.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const s = (await r.pushManager.getSubscription()) || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k });
+    const res = await this.call('/push/sub', { u: m.key, e: s.endpoint }); if (!res.ok) throw new Error('Could not save the alert subscription.');
+    Store.set('gg.push', m.key);
+  },
+  async off() { const s = await this.sub(), m = me(); if (s) { try { if (m) await this.call('/push/off', { u: m.key, e: s.endpoint }); } catch (e) {} try { await s.unsubscribe(); } catch (e) {} } Store.set('gg.push', null); },
+  tell(key) { try { const m = me(); if (!key || !m || key === m.key || !this.ok()) return; this.call('/push/send', { u: String(key) }).catch(() => {}); } catch (e) {} },
+  async btn() {
+    const b = $('#pushBtn'); if (!b) return; const m = me();
+    if (!this.ok() || !m || m.guest || m.staff) { b.classList.add('hide'); return; } b.classList.remove('hide');
+    const on = !!(await this.sub()) && Store.get('gg.push', null) === m.key; b.textContent = '\u{1F514} Alerts: ' + (on ? 'on' : 'off'); b.dataset.on = on ? '1' : '';
+  }
+};
+{ const _f = toggleFollow; toggleFollow = function (k) { const r = _f.apply(this, arguments); if (r === true) Push.tell(k); return r; }; }
+{ const _c = castVote; castVote = function (gid, val) { const r = _c.apply(this, arguments); if (r === 1 && DB.games[gid]) { const a = DB.games[gid].a; if (a && DB.users[a]) Push.tell(a); } return r; }; }
+{ const _a = addComment; addComment = function (gid, text) { const r = _a.apply(this, arguments); const g = DB.games[gid]; if (g && g.a && DB.users[g.a]) Push.tell(g.a); return r; }; }
+{ const setup = () => { const b = $('#pushBtn'); if (!b) return; b.addEventListener('click', async () => { try { if (b.dataset.on) { await Push.off(); toast('ALERTS OFF', 'ok'); } else { await Push.on(); toast('ALERTS ON', 'ok'); } } catch (e) { toast(String(e.message || e).toUpperCase(), 'bad'); } Push.btn(); }); Push.btn(); setInterval(() => Push.btn(), 5000); };
+  if (document.readyState !== 'loading') setup(); else document.addEventListener('DOMContentLoaded', setup); }
 
 /* ============ FX + BOOT ============ */
 const SEEDS = CFG.SEEDS;
