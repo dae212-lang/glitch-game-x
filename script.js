@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxf5m6kj";
+const BUILD_ID="mxf5oswx";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -1232,6 +1232,7 @@ function renderGames() {
   /* nothing a card shows has changed: keep the cards that are already on the page (no rebuild, no flicker, no wasted work) */
   const sig = view.lang + '|' + view.fav + '|' + view.fol + '|' + view.tag + '|' + view.sort + '|' + AGE + '|' + total + '|' + list.map(g => [g.id, g.e || g.t, g.ti, TL[g.id].up, TL[g.id].dn, PL[g.id], CM[g.id], blockedFor(g) ? 1 : 0, isFav(g.id) ? 1 : 0, ratingOf(g), FRESH.has(g.id) ? 1 : 0].join(',')).join(';');
   if (sig === renderGames.sig) return; renderGames.sig = sig;
+  Boards.banner();
   grid.replaceChildren(); renderTagCloud(list);
   if (!list.length) grid.append(h('div', { class: 'empty' }, h('b', {}, total ? 'NO MATCHES' : 'NO GAMES YET'), total ? 'Try another filter.' : 'Hit the + button and post the first game.'));
   list.forEach((g, i) => grid.append(gameCard(g, i)));
@@ -1251,6 +1252,7 @@ function openOptions(gid) {
     if (canRemove(g2)) body.push(h('button', { class: 'btn lime', id: 'editGameBtn', onclick: () => { m.close(); Studio.openEdit(gid); } }, '\u270E Edit game'));
     if (canRemove(g2) && g2.l !== 'ai' && !(Array.isArray(g2.ph) && g2.ph.length)) body.push(h('button', { class: 'btn sm', id: 'editAiBtn', onclick: () => { m.close(); Studio.openEdit(gid, true); } }, '\u2728 Edit with AI help'));
     body.push(h('button', { class: 'btn', onclick: async () => { try { openExport(await needCode(g2)); } catch (e) { toast(String(e.message || e).toUpperCase(), 'bad'); } } }, '⬇ Export'));
+    body.push(h('button', { class: 'btn', id: 'boardBtn', onclick: () => Boards.open(g2) }, '\u{1F3C6} Leaderboard'));
     if (!g2.ng) hubOptions(g2, body, m);
     if (canRemove(g2)) body.push(h('button', { class: 'btn red', onclick: async () => {
       const ok = await popup({ title: 'Remove game', big: 'Remove it?', msg: '"' + g2.ti + '" will be deleted from every device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' });
@@ -1270,7 +1272,7 @@ function openOptions(gid) {
 
 /* ---- sandboxed game documents ---- */
 const GAME_CSP = "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src data: blob: https:; media-src data: blob: https:; connect-src data: blob:; worker-src blob:; frame-src 'none'; form-action 'none'; base-uri 'none'";
-const SHIM = `(function(){var E=function(m){try{parent.postMessage({gg:'err',m:String(m)},'*')}catch(e){}};
+const SHIM = `(function(){window.GG=window.GG||{score:function(v){try{parent.postMessage({gg:'score',v:+v},'*')}catch(e){}}};var E=function(m){try{parent.postMessage({gg:'err',m:String(m)},'*')}catch(e){}};
 window.addEventListener('error',function(e){E((e.message||'error')+(e.lineno?' (line '+e.lineno+')':''));var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#300;color:#ff8080;font:12px monospace;padding:6px 10px;z-index:99999;white-space:pre-wrap';d.textContent='ERROR: '+(e.message||'')+(e.lineno?' (line '+e.lineno+')':'');(document.body||document.documentElement).appendChild(d)});
 window.addEventListener('unhandledrejection',function(e){E('Promise: '+(e.reason&&e.reason.message||e.reason))});
 window.addEventListener('message',function(e){if(e.data&&e.data.gg==='snap'){var d=null;try{var c=document.querySelector('canvas');if(c)d=c.toDataURL('image/jpeg',.8)}catch(x){}try{parent.postMessage({gg:'snapres',d:d},'*')}catch(x){}}});
@@ -3798,6 +3800,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.14', 'Leaderboards: every game can report scores with GG.score(number) and has a Leaderboard button in its Options. New My Stats page (plays, likes, comments per game) in the menu, and a Game of the Day banner on the home page.'],
   ['14.13', 'Bot protection: before a new email account is created, a quick Cloudflare security check (Turnstile) runs first. Nothing is created until it passes. Email sign-ups are checked every time; Google sign-ups skip the check. Normal play and sync are unchanged.'],
   ['14.12', 'Big games: a game can now be up to 36 MB of code. Anything over 120 KB is stored as separate pieces in both D1 databases (the same free D1 you already have, no extra service) and is only downloaded when someone plays, edits, remixes or exports it, so big games no longer slow down or fill the main database. Deleting or replacing a game removes its old pieces. The safety scan now reads code in small parts (it failed on big files before with "could not read the whole file"); a very large file is checked by the pattern rules over everything, the AI over the start, the end and every part that matched a rule, and a sealed test run.'],
   ['14.11', 'Sky animations: candles and winged lights burst into sparkles when you collect them (winged lights also send out a glowing ring), candle flames flicker and glow, respawned candles pop back in, landing from a high fall kicks up a little puff, and the candle counter pops when it goes up. Everything is skipped if your device asks for reduced motion, and low quality uses fewer sparkles.'],
@@ -4401,6 +4404,65 @@ function hubBoot() {
   const b = $('#hubBtn'); if (b) b.addEventListener('click', () => openHub());
   Hub.beat(); setInterval(() => Hub.beat(), 75000); setTimeout(() => { Hub.poll(); hubSessions(); }, 4000); setInterval(() => { if (!document.hidden && !document.querySelector('.modal.hubm')) Hub.poll(); }, 45000); setInterval(hubSessions, 120000);
 }
+
+/* ---- leaderboards, creator stats, game of the day ----
+   A game reports a score with GG.score(123) (it is added to every game by the sandbox shim). Scores live in one small document per game ("scores_<id>") on the same database server, one entry per player, best score only. */
+const Boards = {
+  base() { const u = (typeof codeBases === 'function' ? codeBases() : [])[0]; return u || ''; },
+  doc: gid => 'scores_' + String(gid).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 30),
+  who() { const m = me(); if (m && !m.guest) return { k: m.key, n: m.name }; const d = Store.get('gg.dev', null); return /^[0-9a-f]{12}$/.test(d || '') ? { k: 'g' + d, n: 'Guest' } : null; },
+  async post(gid, v) {
+    v = Math.round(+v); if (!isFinite(v) || v < 0 || v > 1e12 || !DB.games[gid]) return;
+    const w = this.who(), b = this.base(); if (!w || !b) return;
+    const best = Store.get('gg.best', {}) || {}; const key = gid + '|' + w.k; if (best[key] != null && v <= best[key]) return;
+    best[key] = v; Store.set('gg.best', best);
+    try { await fetchT(b + '/' + this.doc(gid) + '/' + encodeURIComponent(w.k) + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: String(w.n).slice(0, 24), s: v, t: now() }) }, 10000); } catch (e) {}
+  },
+  async top(gid) {
+    const b = this.base(); if (!b) return [];
+    const r = await fetchT(b + '/' + this.doc(gid) + '.json', { cache: 'no-store' }, 10000); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); return Object.entries(j || {}).filter(([, x]) => x && typeof x.s === 'number').map(([k, x]) => ({ k, n: String(x.n || '?').slice(0, 24), s: x.s })).sort((a, b) => b.s - a.s).slice(0, 20);
+  },
+  open(g) {
+    const list = h('div', { class: 'hint' }, 'Loading...'), m = openModal({ title: '\u{1F3C6} ' + g.ti, body: [list] });
+    this.top(g.id).then(rows => {
+      if (!rows.length) { list.replaceChildren(h('p', { class: 'hint' }, 'No scores yet. If this game reports scores, play it and your best one shows up here.'), h('p', { class: 'hint', style: 'opacity:.7' }, 'Creators: call GG.score(number) from your game to add a score.')); return; }
+      const mine = (this.who() || {}).k;
+      list.replaceChildren(...rows.map((r, i) => h('div', { style: 'display:flex;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)' + (r.k === mine ? ';color:var(--lime,#9f9)' : '') }, h('b', { style: 'width:28px' }, '#' + (i + 1)), h('span', { style: 'flex:1' }, r.n), h('b', {}, r.s.toLocaleString()))));
+    }).catch(() => list.replaceChildren(h('p', { class: 'hint' }, 'Could not load the leaderboard. Try again later.')));
+    return m;
+  },
+  /* stats for the games a creator posted: plays, likes, comments */
+  stats() {
+    const m0 = me(); if (!m0 || m0.guest) { toast('LOG IN TO SEE YOUR GAME STATS', 'bad'); return openLogin(); }
+    const gs = Object.values(DB.games).filter(g => g.a === m0.key).sort((a, b) => playsOf(b.id) - playsOf(a.id));
+    const tot = gs.reduce((a, g) => { const t = tally(g.id); a.p += playsOf(g.id); a.l += t.up; a.d += t.dn; a.c += Object.values(DB.comments[g.id] || {}).filter(c => !c.x).length; return a; }, { p: 0, l: 0, d: 0, c: 0 });
+    const body = [h('p', { class: 'hint' }, gs.length + ' games // ▶ ' + tot.p + ' plays // \u{1F44D} ' + tot.l + ' // \u{1F44E} ' + tot.d + ' // \u{1F4AC} ' + tot.c)];
+    if (!gs.length) body.push(h('p', { class: 'hint' }, 'You have not posted a game yet.'));
+    for (const g of gs) {
+      const t = tally(g.id), p = playsOf(g.id), dev = Object.keys(DB.plays[g.id] || {}).length, c = Object.values(DB.comments[g.id] || {}).filter(x => !x.x).length;
+      body.push(h('div', { style: 'padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)' }, h('b', {}, g.ti), h('div', { class: 'hint', style: 'margin:2px 0' }, '▶ ' + p + ' plays (' + dev + ' devices) // \u{1F44D} ' + t.up + ' // \u{1F44E} ' + t.dn + ' // \u{1F4AC} ' + c + (p ? ' // like rate ' + Math.round(100 * t.up / Math.max(1, t.up + t.dn)) + '%' : '')), h('button', { class: 'btn sm', onclick: () => Boards.open(g) }, '\u{1F3C6} Leaderboard')));
+    }
+    openModal({ title: 'My game stats', body });
+  },
+  /* game of the day: the same pick for everybody on a given day, from games people actually play and like */
+  pick() {
+    const day = Math.floor(Date.now() / 86400e3), pool = Object.values(DB.games).filter(g => !g.ng && !blockedFor(g) && !isStub(g) && tally(g.id).net >= 0 && playsOf(g.id) >= 1).sort((a, b) => a.id < b.id ? -1 : 1);
+    return pool.length ? pool[(day * 2654435761 >>> 0) % pool.length] : null;
+  },
+  banner() {
+    const host = $('#dayGame'); if (!host) return; const g = this.pick(), sig = g ? g.id + '|' + g.ti : '';
+    if (host.dataset.sig === sig) return; host.dataset.sig = sig; host.replaceChildren();
+    if (!g) { host.style.display = 'none'; return; } host.style.display = 'flex';
+    host.append(h('div', { class: 'hint', style: 'margin:0' }, '⭐ GAME OF THE DAY'), h('b', { style: 'font:700 18px var(--disp)' }, g.ti), h('span', { class: 'hint', style: 'margin:0' }, 'by @' + g.an + ' // ▶ ' + playsOf(g.id) + ' plays'), h('button', { class: 'btn lime', onclick: () => openPlay(g) }, '▶ Play'));
+  }
+};
+addEventListener('message', e => {
+  const d = e.data; if (!d || d.gg !== 'score') return;
+  for (const [f, id] of CK_FRAMES) if (f.contentWindow === e.source) { Boards.post(id, d.v); break; }
+});
+document.addEventListener('DOMContentLoaded', () => { const b = $('#statsBtn'); if (b) b.addEventListener('click', () => { closeMenu(); Boards.stats(); }); });
+if (document.readyState !== 'loading') { const b = $('#statsBtn'); if (b) b.addEventListener('click', () => { closeMenu(); Boards.stats(); }); }
 
 /* ============ FX + BOOT ============ */
 const SEEDS = CFG.SEEDS;
