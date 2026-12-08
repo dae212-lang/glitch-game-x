@@ -1,0 +1,7 @@
+exclude:
+  - LICENSE
+  - rules.json
+  - FIREBASE-RULES.json
+  - FIREBASE-RULES-BACKUP.json
+  - FIREBASE-RULES-SKY.json
+  - scan-worker
