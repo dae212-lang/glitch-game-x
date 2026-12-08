@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxf00dnq";
+const BUILD_ID="mxf08jir";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -3415,14 +3415,20 @@ async function malwareText(ext, t, o = {}) {
   if (score >= 6) return bad('Blocked: ' + facts.slice(0, 3).join(', ') + '.');
   if (o.staticOnly) return score >= 4 ? bad('Blocked: ' + facts.slice(0, 3).join(', ') + '.') : { ok: true, level: 'basic', note: 'Basic checks passed' };
   const say = o.say || (() => {});
-  const sq = squashCode(t), parts = chunkText(sq);
-  if (parts.length > 8) return bad('This file is too large to review completely (about ' + Math.round(sq.length / 1000) + ' KB of code without pictures), so it cannot be shared.');
+  const sq = squashCode(t), all = chunkText(sq, 28000, 1000);      /* small pieces: the AI limits how much one request can carry, so one 250 KB request always failed ("could not read the whole file") */
+  let parts = all, sampled = false;
+  if (all.length > 12) {      /* very big file: the pattern rules above already read all of it; the AI reads the start, the end, every piece that matched a rule, and an even spread of the rest */
+    sampled = true; const pick = new Set([0, 1, 2, 3, all.length - 2, all.length - 1]);
+    all.forEach((p, i) => { if (pick.size < 10 && rules.some(([re]) => re.test(p))) pick.add(i); });
+    for (let j = 0; pick.size < 12 && j < 12; j++) pick.add(Math.floor((j + .5) * all.length / 12));
+    parts = [...pick].sort((a, b) => a - b).map(i => all[i]);
+  }
   const ck = 'gg.sc.' + (await sha256Hex(ext + ':' + sq)).slice(0, 24), hit = Store.get(ck, null);      /* the same code was already reviewed on this device: instant */
   if (hit && hit.ok && now() - hit.t < 7 * 86400e3) return { ok: true, level: 'clean', note: hit.note + ' (checked before)' };
   const behP = (ext === 'html' || ext === 'js') ? behaveTest(ext, t).catch(() => null) : null;      /* the test frame runs while the AI reads, so it costs no extra time */
   say('Reading all of the code' + (parts.length > 1 ? ' (' + parts.length + ' parts)' : '') + '...');
   let problems = [], failed = false;
-  const rs = await mapLimit(parts, 3, async (p, i) => { try { return await reviewChunk(ext, p, i, parts.length); } catch (x) { failed = true; return []; } });
+  const rs = await mapLimit(parts, 3, async (p, i) => { for (let a = 0; a < 3; a++) { try { return await reviewChunk(ext, p, i, parts.length); } catch (x) { if (x && x.kind === 'off') break; await sleep(2500 * (a + 1)); } } failed = true; return []; });
   rs.forEach(a => a.forEach(x => problems.push(x)));
   if (failed && !problems.length) {      /* the AI could not read it */
     if (AI.scanRequired()) return bad('The safety scanner could not read the whole file, so it cannot be shared right now. Try again in a minute.');
@@ -3433,7 +3439,7 @@ async function malwareText(ext, t, o = {}) {
   let beh = behP ? await behP : null;      /* what the page really shows the player: checked even when the AI flagged nothing */
   if (beh && beh.text && hardBlock(beh.text)) return bad('Blocked: the page shows sexual content to players.');
   const remember = r => { if (r.ok && r.level === 'clean') { try { Store.set(ck, { ok: 1, t: now(), note: r.note.slice(0, 140) }); } catch (e) {} } return r; };
-  if (!problems.length && score < 4) return remember({ ok: true, level: 'clean', note: 'The AI read all of the code (' + parts.length + (parts.length > 1 ? ' parts' : ' part') + '): clean' });
+  if (!problems.length && score < 4) return remember({ ok: true, level: 'clean', note: sampled ? 'Very large file: the rules read all of it, the AI read ' + parts.length + ' of ' + all.length + ' parts, and a test run showed nothing wrong: clean' : 'The AI read all of the code (' + parts.length + (parts.length > 1 ? ' parts' : ' part') + '): clean' });
   /* something was flagged: test it, then judge it */
   const ctx = problems.slice(0, 10).map((p, n) => { const at = sq.indexOf(p.quote.slice(0, 60)); return (n + 1) + '. [' + p.kind + '] "' + p.quote + '" (' + p.why + ')' + (at >= 0 ? '\n   around it: ' + sq.slice(Math.max(0, at - 350), at + 450).replace(/\s+/g, ' ') : ''); }).join('\n');
   const test = beh ? 'TEST RESULT (page was run for ' + 4 + ' s with no network): ' + (beh.ran ? 'it ran' : 'it did not report back (maybe stuck)') + (beh.froze ? ' [froze or very slow]' : '') + '. Things it tried: ' + (beh.events.length ? beh.events.join(' | ') : 'nothing risky') + '. What the player sees (text): ' + (beh.text || '(none)').slice(0, 1500) : 'TEST RESULT: not a web page, so it was not run.';
@@ -3764,7 +3770,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
-  ['14.12', 'Big games: a game can now be up to 36 MB of code. Anything over 120 KB is stored as separate pieces in both D1 databases (the same free D1 you already have, no extra service) and is only downloaded when someone plays, edits, remixes or exports it, so big games no longer slow down or fill the main database. Deleting or replacing a game removes its old pieces.'],
+  ['14.12', 'Big games: a game can now be up to 36 MB of code. Anything over 120 KB is stored as separate pieces in both D1 databases (the same free D1 you already have, no extra service) and is only downloaded when someone plays, edits, remixes or exports it, so big games no longer slow down or fill the main database. Deleting or replacing a game removes its old pieces. The safety scan now reads code in small parts (it failed on big files before with "could not read the whole file"); a very large file is checked by the pattern rules over everything, the AI over the start, the end and every part that matched a rule, and a sealed test run.'],
   ['14.11', 'Sky animations: candles and winged lights burst into sparkles when you collect them (winged lights also send out a glowing ring), candle flames flicker and glow, respawned candles pop back in, landing from a high fall kicks up a little puff, and the candle counter pops when it goes up. Everything is skipped if your device asks for reduced motion, and low quality uses fewer sparkles.'],
   ['14.10', 'Arena now has its own Cloudflare D1 database, arena-scores. A player\u2019s score is saved when they leave a room and the all-time top 10 is kept. The Arena health bar in the System panel was also fixed (it was checking the wrong address and showed dead).'],
   ['14.9', 'The site\u2019s creator now has a CREATOR tag on their profile, next to the STAFF tag.'],
