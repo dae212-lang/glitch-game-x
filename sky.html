@@ -51,7 +51,7 @@
 <script>
 window.leaveSite=function(){try{if(parent!==window){parent.postMessage({sky:'leave'},'*');return}}catch(e){}location.href=/\/sky\/?$/.test(location.pathname)?'../':'./'};
 (function(){'use strict';
-var SWIDS=["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"];var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYDB='https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com',SKYDB2='https://sky-database-9ed8d-default-rtdb.firebaseio.com';
+var SWIDS=["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"];var $=function(s){return document.querySelector(s)},TEST=/[?&]test=1/.test(location.search),SKYW='https://glitch-sky.swstreem777.workers.dev',SKYDB=SKYW+'/main',SKYDB2=SKYW+'/backup';
 function dbBases(){var a=[];if(!off('skydb'))a.push(SKYDB);if(SKYDB2&&!off('skydb2'))a.push(SKYDB2);return a}
 /* realtime: one WebSocket to the Sky Durable Object (glitch-sky /live). It carries everybody's position about 4 times a second; the D1 databases hold the saves, board, bans and gifts. */
 var LIVE={ws:null,p:null,at:0,tries:0,ok:function(){return !!(LIVE.ws&&LIVE.ws.readyState===1&&LIVE.p&&Date.now()-LIVE.at<6000)},
