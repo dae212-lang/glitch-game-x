@@ -4,5 +4,7 @@
   "compatibility_date": "2026-01-01",
   "keep_vars": true,
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Names only. The values are encrypted secrets set in Cloudflare (or with ../sync-keys.sh) and never appear in this file or on the site.
+  "secrets": { "required": ["VT_KEY", "GIPHY_KEY", "GROQ_KEYS"] }
 }
