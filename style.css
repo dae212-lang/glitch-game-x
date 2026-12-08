@@ -310,3 +310,6 @@ body.fitting .dd{display:none!important}
 .nav,.btn,.card,.tpb,.chip,.dd,.modal .tog,.hrow,.brand,img,canvas,svg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 img,svg,a{-webkit-user-drag:none}
 input,textarea,[contenteditable],.msg,.selectable{-webkit-user-select:text;user-select:text}
+
+footer .contact{flex:1 1 100%;order:9;border-top:1px dashed var(--line);padding-top:12px;line-height:1.55;max-width:900px}
+footer .contact b{color:var(--ac)}
