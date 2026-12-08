@@ -2911,7 +2911,7 @@ function notifs() {
 }
 const nseenKey = () => 'gg.nseen.' + me().key;
 function notifSeen() { const k = nseenKey(), v = Store.get(k, null); if (v == null) { Store.set(k, now()); return now(); } return v; }
-function renderBell() { const b = $('#bellBtn'); if (!b) return; const m = me(); if (!m) { b.classList.add('hide'); return; } b.classList.remove('hide'); const seen = notifSeen(), n = notifs().filter(x => x.t > seen).length; b.textContent = '\u{1F514} Notifications' + (n ? ' ' + (n > 9 ? '9+' : n) : ''); b.classList.toggle('lime', n > 0); b.title = n ? n + ' new notification' + (n > 1 ? 's' : '') : 'Notifications'; }
+function renderBell() { betaBtnSync(); const b = $('#bellBtn'); if (!b) return; const m = me(); if (!m) { b.classList.add('hide'); return; } b.classList.remove('hide'); const seen = notifSeen(), n = notifs().filter(x => x.t > seen).length; b.textContent = '\u{1F514} Notifications' + (n ? ' ' + (n > 9 ? '9+' : n) : ''); b.classList.toggle('lime', n > 0); b.title = n ? n + ' new notification' + (n > 1 ? 's' : '') : 'Notifications'; }
 function openNotifs() {
   const m = me(); if (!m) return; const seen = notifSeen(), list = notifs();
   const mo = openModal({ title: 'Notifications', wide: true, body: [] });
@@ -2988,6 +2988,48 @@ async function betaAsk() {
   setTimeout(betaAsk, 300);
 }
 function betaWatch() { setTimeout(betaAsk, 2500); setInterval(betaAsk, 8000); }
+
+
+/* ---- BETA LAB (testers + staff only): new features that need real players to shake out the bugs ---- */
+const PARTY_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', partyUrl = c => 'https://ntfy.sh/gx-party-' + c + '-9f3b1c';
+const partyCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), x => PARTY_ALPHA[x % 32]).join('');
+function betaBtnSync() { const b = $('#betaBtn'); if (b) b.classList.toggle('hide', !isBeta()); }
+function openBetaLab() {
+  if (!isBeta()) return toast('Beta testing is for approved testers. Ask for access in Settings.', 'bad');
+  const m = openModal({ title: '\u{1F9EA} BETA LAB', wide: true, body: [] });
+  const code = field('Room code', { max: 5, ph: 'ABCDE' });
+  m.setBody([h('p', { class: 'hint' }, 'Beta features can break. Tell staff what goes wrong. Only approved testers and staff can see this.'),
+    h('div', { class: 'sec-t' }, '// PARTY ROOMS: PRIVATE ROOMS FOR FRIENDS'),
+    h('p', {}, 'Make a room, share the 5-letter code, and race friends in TAP RACE (10 seconds, most taps wins). No chat, just names and scores.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'partyNew', type: 'button', onclick: () => { m.close(); openParty(partyCode()); } }, 'Create a room')),
+    code.wrap, h('div', { class: 'row' }, h('button', { class: 'btn', id: 'partyJoin', type: 'button', onclick: () => { const c = code.input.value.toUpperCase().replace(/[^A-Z2-9]/g, ''); if (c.length !== 5) return toast('Room codes are 5 letters/numbers', 'bad'); m.close(); openParty(c); } }, 'Join room')),
+    h('p', { class: 'hint' }, 'Rooms run over the free ntfy.sh service, which allows each device about 250 messages a day. That is roughly 10 races. Scores are counted on each player’s own device, so this is for fun, not for prizes.')]);
+}
+function openParty(codeStr) {
+  const me0 = acct(); if (!me0) return; const url = partyUrl(codeStr), name = me0.name, DUR = 10000;
+  const P = {}; let round = null, mine = 0, lastSend = 0, pend = 0, es = null, tick = 0, hb = 0, dead = false;
+  const send = o => fetch(url, { method: 'POST', body: JSON.stringify(Object.assign({ u: name }, o)) }).catch(() => {});
+  const board = h('div', {}), big = h('div', { class: 'big-msg', id: 'partyBig' }, 'Waiting'), tap = h('button', { class: 'btn lime', id: 'partyTap', type: 'button', style: 'width:100%;font-size:28px;padding:22px', disabled: true }, 'TAP!'), go = h('button', { class: 'btn amb', id: 'partyGo', type: 'button' }, 'Start race');
+  const m = openModal({ title: '\u{1F389} PARTY ROOM ' + codeStr, wide: true, body: [h('p', { class: 'hint' }, 'Share this code with friends: ', h('b', {}, codeStr)), big, tap, h('div', { class: 'row' }, go), board], onClose: () => { dead = true; clearInterval(tick); clearInterval(hb); if (es) es.close(); send({ k: 'bye' }); } });
+  const draw = () => { const live = Object.entries(P).filter(([, p]) => now() - p.seen < 40000).sort((a, b) => b[1].n - a[1].n); board.replaceChildren(...live.map(([u, p], i) => h('div', { class: 'tog' }, h('span', {}, (i + 1) + '. @' + u + (u === name ? ' (you)' : '')), h('b', {}, String(p.n))))); };
+  const ensure = u => P[u] || (P[u] = { n: 0, seen: 0 });
+  const hit = () => { if (!round || now() < round.t0 || now() > round.t0 + DUR) return; mine++; ensure(name).n = mine; ensure(name).seen = now(); pend = 1; flush(); draw(); };
+  const flush = () => { if (pend && now() - lastSend > 900) { lastSend = now(); pend = 0; send({ k: 'score', n: mine, r: round.id }); } };
+  tap.addEventListener('pointerdown', e => { e.preventDefault(); hit(); });
+  const key = e => { if (e.code === 'Space' && !e.repeat && m.el.isConnected) { e.preventDefault(); hit(); } }; addEventListener('keydown', key);
+  go.onclick = () => { if (round && now() < round.t0 + DUR + 1000) return; const id = pushId(now()); send({ k: 'start', id, in: 3000 }); begin(id); };
+  const begin = id => { if (round && round.id === id) return; round = { id, t0: now() + 3000 }; mine = 0; for (const u in P) P[u].n = 0; ensure(name).n = 0; draw(); };
+  tick = setInterval(() => {
+    if (!m.el.isConnected) { removeEventListener('keydown', key); return; }
+    if (round) { const t = now() - round.t0; if (t < 0) { big.textContent = 'Get ready ' + Math.ceil(-t / 1000); tap.disabled = true; } else if (t <= DUR) { big.textContent = 'GO! ' + Math.ceil((DUR - t) / 1000) + 's'; tap.disabled = false; flush(); } else { if (!round.done) { round.done = 1; pend = 1; lastSend = 0; flush(); } tap.disabled = true; const top = Object.entries(P).sort((a, b) => b[1].n - a[1].n)[0]; big.textContent = top && top[1].n ? 'Winner: @' + top[0] + ' (' + top[1].n + ')' : 'Race over'; } }
+    else { big.textContent = 'Waiting for the race to start'; }
+    draw();
+  }, 200);
+  const onMsg = ev => { let o; try { o = JSON.parse(JSON.parse(ev.data).message); } catch (e) { return; } if (!isObj(o) || typeof o.u !== 'string' || !NAME_RE.test(o.u) || dead) return; const p = ensure(o.u); p.seen = now();
+    if (o.k === 'bye') p.seen = 0; else if (o.k === 'start' && typeof o.id === 'string' && o.id.length < 40) begin(o.id); else if (o.k === 'score' && round && o.r === round.id && Number.isFinite(o.n) && o.n >= 0 && o.n < 400 && o.u !== name) p.n = Math.max(p.n, o.n | 0); };
+  try { es = new EventSource(url + '/sse?since=20s'); es.onmessage = onMsg; } catch (e) { toast('Could not open the room', 'bad'); }
+  hb = setInterval(() => send({ k: 'hi' }), 15000); send({ k: 'hi' }); ensure(name).seen = now(); draw();
+}
 
 /* ---- reports: any player can flag a game, a comment or a chat message; staff see them under the Reports button ---- */
 const REP_WHY = ['Adult or inappropriate', 'Harassment or bullying', 'Spam or scam', 'Cheating, malware or unsafe', 'Something else'];
@@ -3514,7 +3556,7 @@ function openSky() {   /* guests can play too: their progress stays on their dev
   location.href = 'sky';
 }
 addEventListener('hashchange', () => { const j = skyJoin(); if (j !== null) { window.__SKYJOIN = j; if (window.__SKYSRC) openSkyFrame(); else location.replace('sky' + (j ? '?join=' + j : '')); } else if ($('#skyFrame')) closeSkyFrame(); });
-function wireStatus() { { const j = skyJoin(); if (j !== null) { window.__SKYJOIN = j; if (window.__SKYSRC) setTimeout(openSkyFrame, 0); else location.replace('sky' + (j ? '?join=' + j : '')); } } const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const hb = $('#howBtn'); if (hb) hb.addEventListener('click', openHowTo); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', openSky); $('#sysBtn').addEventListener('click', openSystemStatus); }
+function wireStatus() { { const j = skyJoin(); if (j !== null) { window.__SKYJOIN = j; if (window.__SKYSRC) setTimeout(openSkyFrame, 0); else location.replace('sky' + (j ? '?join=' + j : '')); } } const lb = $('#logBtn'); if (lb) lb.addEventListener('click', openChangelog); const hb = $('#howBtn'); if (hb) hb.addEventListener('click', openHowTo); const bb = $('#betaBtn'); if (bb) bb.addEventListener('click', openBetaLab); const sb = $('#skyBtn'); if (sb) sb.addEventListener('click', openSky); $('#sysBtn').addEventListener('click', openSystemStatus); }
 
 /* ============ EXPORT: download any project, or convert it to another language ============ */
 const EXPORT_EXT = { html: 'html', ai: 'html', js: 'js', py: 'py', cpp: 'cpp' };
