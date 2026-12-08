@@ -23,36 +23,45 @@ export default {
     const u = new URL(req.url);
     if (u.pathname === '/ping') return out({ ok: true, main: !!env.MAIN, backup: !!env.BACKUP }, 200, cors);
     if (!ORIGINS.includes(origin)) return out({ error: 'forbidden' }, 403, cors);
-    const m = /^\/(main|backup)\/([A-Za-z0-9_-]{1,40})\.json$/.exec(u.pathname); if (!m) return out({ error: 'not found' }, 404, cors);
-    const db = m[1] === 'main' ? env.MAIN : env.BACKUP, name = m[2]; if (!db) return out({ error: 'not configured' }, 503, cors);
-    const write = req.method !== 'GET'; if (await limited(req, write ? 'w' : 'r', write ? 90 : 240)) return out({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '30' });
+    const m = /^\/(main|backup)\/([A-Za-z0-9_-]{1,40})((?:\/[^\/]{1,200}){0,12})\.json$/.exec(u.pathname); if (!m) return out({ error: 'not found' }, 404, cors);
+    const db = m[1] === 'main' ? env.MAIN : env.BACKUP, name = m[2], sub = m[3].replace(/^\//, ''); if (!db) return out({ error: 'not configured' }, 503, cors);
+    if (sub && sub.split('/').some(x => !SEG.test(decodeURIComponent(x)))) return out({ error: 'bad path' }, 400, cors);
+    const write = req.method !== 'GET'; if (await limited(req, write ? 'w' : 'r', write ? 240 : 480)) return out({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '30' });
+    /* read, change, write back only if nobody else wrote in between (a version number), and try again if someone did */
+    const mutate = async fn => {
+      for (let at = 0; at < 10; at++) {
+        if (at) await new Promise(r => setTimeout(r, 15 + Math.random() * 60 * at));
+        const r = await db.prepare('SELECT body, v FROM docs WHERE name = ?').bind(name).first(); let doc = r ? JSON.parse(r.body) : {}; if (!doc || typeof doc !== 'object' || Array.isArray(doc)) doc = {};
+        fn(doc); const s = JSON.stringify(doc); if (s.length > MAX * 2) return 413;
+        const res = r ? await db.prepare('UPDATE docs SET body = ?, v = v + 1, t = ? WHERE name = ? AND v = ?').bind(s, Date.now(), name, r.v).run() : await db.prepare('INSERT OR IGNORE INTO docs (name, body, v, t) VALUES (?, ?, 1, ?)').bind(name, s, Date.now()).run();
+        if (res.meta && res.meta.changes) return 200;
+      }
+      return 409;
+    };
     try {
       if (req.method === 'GET') {
         const r = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (!r) return out('null', 200, cors);
-        if (u.searchParams.get('shallow') === 'true') { const v = JSON.parse(r.body); return out(v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).map(k => [k, true])) : v, 200, cors); }
-        return out(r.body, 200, cors);
+        let v = JSON.parse(r.body); for (const k of sub ? sub.split('/').map(decodeURIComponent) : []) { v = v && typeof v === 'object' ? v[k] : undefined; }
+        if (v === undefined) return out('null', 200, cors);
+        if (u.searchParams.get('shallow') === 'true') return out(v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).map(k => [k, true])) : v, 200, cors);
+        return out(sub ? JSON.stringify(v) : r.body, 200, cors);
       }
-      if (req.method === 'DELETE') { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
+      if (req.method === 'DELETE') { if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null)); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
       if ((+req.headers.get('content-length') || 0) > MAX) return out({ error: 'too big' }, 413, cors);
       const txt = await req.text(); if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);
       let body; try { body = JSON.parse(txt); } catch (e) { return out({ error: 'bad json' }, 400, cors); }
       if (req.method === 'PUT') {
-        if (name === 'glitchgamez' && !(body && typeof body === 'object' && 'v' in body)) return out({ error: 'invalid' }, 400, cors);
-        if (name.endsWith('-rev') && typeof body !== 'number') return out({ error: 'invalid' }, 400, cors);
-        if (body === null) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
-        await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, JSON.stringify(body), Date.now()).run(); return out(txt, 200, cors);
+        if (!sub) {
+          if (name === 'glitchgamez' && !(body && typeof body === 'object' && 'v' in body)) return out({ error: 'invalid' }, 400, cors);
+          if (name.endsWith('-rev') && typeof body !== 'number') return out({ error: 'invalid' }, 400, cors);
+          if (body === null) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
+          await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, JSON.stringify(body), Date.now()).run(); return out(txt, 200, cors);
+        }
+        const c = await mutate(d => setPath(d, sub, body)); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
       if (req.method === 'PATCH') {      /* multi-location update: { "games/abc": {...}, "votes/x": null } changes only those records, so two devices writing at once do not overwrite each other */
         if (!body || typeof body !== 'object' || Array.isArray(body)) return out({ error: 'invalid' }, 400, cors);
-        for (let at = 0; at < 10; at++) {
-          if (at) await new Promise(r => setTimeout(r, 15 + Math.random() * 60 * at));
-          const r = await db.prepare('SELECT body, v FROM docs WHERE name = ?').bind(name).first(); let doc = r ? JSON.parse(r.body) : {}; if (!doc || typeof doc !== 'object' || Array.isArray(doc)) doc = {};
-          for (const k of Object.keys(body)) setPath(doc, k, body[k]);
-          const s = JSON.stringify(doc); if (s.length > MAX * 2) return out({ error: 'too big' }, 413, cors);
-          const res = r ? await db.prepare('UPDATE docs SET body = ?, v = v + 1, t = ? WHERE name = ? AND v = ?').bind(s, Date.now(), name, r.v).run() : await db.prepare('INSERT OR IGNORE INTO docs (name, body, v, t) VALUES (?, ?, 1, ?)').bind(name, s, Date.now()).run();
-          if (res.meta && res.meta.changes) return out(txt, 200, cors);
-        }
-        return out({ error: 'busy, try again' }, 409, cors);
+        const c = await mutate(d => { for (const k of Object.keys(body)) setPath(d, (sub ? sub + '/' : '') + k, body[k]); }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
     } catch (e) { return out({ error: 'failed' }, 500, cors); }
     return out({ error: 'not allowed' }, 405, cors);
