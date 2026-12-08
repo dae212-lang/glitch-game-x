@@ -20,6 +20,7 @@ export default {
       if (!/^[a-z0-9_-]{1,24}$/.test(room)) return new Response('bad room code', { status: 400 });
       return env.ROOM.get(env.ROOM.idFromName(room)).fetch(req);          // hand the connection to that room
     }
+    if (url.pathname === '/ping') return new Response(JSON.stringify({ ok: true, rooms: !!env.ROOM, scores: !!env.DB }), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });      // for the System panel
     if (url.pathname === '/top' && env.DB) {                                 // the all-time top 10 (public, read-only)
       const { results } = await env.DB.prepare('SELECT name, score FROM arena_scores ORDER BY score DESC LIMIT 10').all();
       return new Response(JSON.stringify(results), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
