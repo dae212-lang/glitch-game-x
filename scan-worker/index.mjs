@@ -31,6 +31,18 @@ async function ai(req, u, env, cors) {
   }
   return last ? new Response(await last.text(), { status: last.status === 401 || last.status === 403 ? 503 : last.status, headers: { ...cors, 'content-type': 'application/json', 'Retry-After': last.headers.get('retry-after') || '5' } }) : json({ error: 'failed' }, 502, cors);
 }
+/* Staff alerts: a request to this Worker from anywhere except glitchgamex.com is written down (no keys, no full IP) so staff see it in their Notifications. */
+async function alertOut(req, env, origin) {
+  try {
+    if (!env.ALERTS) return;
+    const ip = req.headers.get('CF-Connecting-IP') || 'x', h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip)))).slice(0, 4).map(b => b.toString(16).padStart(2, '0')).join('');
+    const c = typeof caches !== 'undefined' && caches.default, k = new Request('https://al.local/' + h + '/' + Math.floor(Date.now() / 600000));
+    if (c) { if (await c.match(k)) return; await c.put(k, new Response('1', { headers: { 'Cache-Control': 'max-age=600' } })); }      /* one alert per visitor per 10 minutes */
+    const l = JSON.parse((await env.ALERTS.get('a')) || '[]');
+    l.unshift({ t: Date.now(), p: new URL(req.url).pathname.slice(0, 40), o: origin ? origin.slice(0, 60) : 'none', c: (req.cf && req.cf.country) || '?', v: h, u: (req.headers.get('User-Agent') || '').slice(0, 50) });
+    await env.ALERTS.put('a', JSON.stringify(l.slice(0, 30)));
+  } catch (e) {}
+}
 const json = (body, status, cors) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: status || 200, headers: { ...cors, 'content-type': 'application/json' } });
 
 export default {
@@ -38,7 +50,8 @@ export default {
     const origin = req.headers.get('Origin') || '';
     const cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (!ORIGINS.includes(origin)) return json({ error: 'forbidden' }, 403, cors);
+    if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
+    if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
     const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/ai/chat/completions': 60, '/ai/models': 10 }[path0];
     if (lim) {
