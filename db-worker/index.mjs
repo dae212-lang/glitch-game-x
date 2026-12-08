@@ -115,5 +115,13 @@ export default {
       }
     } catch (e) { if (e && e.verify) return out({ error: 'verify' }, 403, cors); return out({ error: 'failed' }, 500, cors); }
     return out({ error: 'not allowed' }, 405, cors);
+  },
+  /* once a day: copy the site data from the main database into a "snaps" table in the backup database and keep the last 7 days (big-game pieces and scores are left out) */
+  async scheduled(event, env) {
+    const day = new Date().toISOString().slice(0, 10);
+    await env.BACKUP.prepare('CREATE TABLE IF NOT EXISTS snaps (day TEXT NOT NULL, name TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (day, name))').run();
+    const rows = await env.MAIN.prepare("SELECT name, body FROM docs WHERE substr(name, 1, 2) != 'gc' AND substr(name, 1, 7) != 'scores_'").all();
+    for (const r of rows.results || []) { try { await env.BACKUP.prepare('INSERT OR REPLACE INTO snaps (day, name, body) VALUES (?, ?, ?)').bind(day, r.name, r.body).run(); } catch (e) {} }
+    await env.BACKUP.prepare('DELETE FROM snaps WHERE day <= ?').bind(new Date(Date.now() - 7 * 86400e3).toISOString().slice(0, 10)).run();
   }
 };
