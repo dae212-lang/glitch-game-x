@@ -87,6 +87,7 @@ export default {
       return 409;
     };
     const gate = name === 'glitchgamez' && write && req.method !== 'DELETE', pass = gate ? await goodPass(env, req.headers.get('X-Pass')) : true, NEED = () => { const e = new Error('verify'); e.verify = true; throw e; };
+    if (name.startsWith('scores_') && write && (req.method !== 'PUT' || !sub || sub.includes('/'))) return out({ error: 'not allowed' }, 405, cors);
     try {
       if (req.method === 'GET') {
         const r = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (!r) return out('null', 200, cors);
@@ -99,6 +100,7 @@ export default {
       if ((+req.headers.get('content-length') || 0) > MAX) return out({ error: 'too big' }, 413, cors);
       const txt = await req.text(); if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);
       let body; try { body = JSON.parse(txt); } catch (e) { return out({ error: 'bad json' }, 400, cors); }
+      if (name.startsWith('scores_') && !(body && typeof body === 'object' && typeof body.n === 'string' && body.n.length <= 24 && Number.isFinite(body.s) && body.s >= 0 && body.s <= 1e12 && Object.keys(body).length <= 3)) return out({ error: 'invalid' }, 400, cors);
       if (req.method === 'PUT') {
         if (!sub) {
           if (name === 'glitchgamez' && !(body && typeof body === 'object' && 'v' in body)) return out({ error: 'invalid' }, 400, cors);
