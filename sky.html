@@ -579,6 +579,7 @@ function adminPanel(){if(!ME.staff)return;var sw=!!ME.sw,h='<p style="font-size:
  open('#admov')}
 $('#bBoard').onclick=boardOpen;$('#bEmo').onclick=emoOpen;$('#bQuest').onclick=dqOpen;$('#bPhoto').onclick=albumOpen;phCount();$('#bMap').onclick=mapOpen;$('#bGift').onclick=giftOpen;$('#giftx').onclick=function(){close('#giftov')};$('#mapx').onclick=mapClose;$('#bdx').onclick=function(){close('#boardov')};$('#bdC').onclick=function(){bdTab='c';boardDraw()};$('#bdG').onclick=function(){bdTab='g';boardDraw()};$('#bdW').onclick=function(){bdTab='w';boardDraw()};$('#bdE').onclick=function(){bdTab='e';boardDraw()};$('#bdF').onclick=function(){bdTab='f';boardDraw()};$('#bAdmin').onclick=adminPanel;$('#aigen').onclick=aiGo;$('#aix').onclick=function(){close('#aiov')};$('#admx').onclick=function(){close('#admov')};
 /* ================= AI-made ability (the 6th). The AI writes a small JSON recipe of allowed effects, never code. ================= */
+document.addEventListener('contextmenu',function(e){if(!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()});
 var AIK={"p":"","k":[0,0,0,0,0,0,0]},AISPEC=null,aiLast=null;
 var EFX={boost:{mult:[1.2,3],secs:[.5,10]},launch:{up:[5,40]},dash:{dist:[3,60]},lowgravity:{mult:[.1,.9],secs:[1,15]},magnet:{radius:[5,60],secs:[1,20]},energy:{add:[.5,12]},blocks:{count:[1,12],shape:['line','ring','stairs']},trail:{secs:[1,20]},sparkle:{}};
 function num(v,r){v=+v;if(!isFinite(v))return null;return Math.max(r[0],Math.min(r[1],v))}

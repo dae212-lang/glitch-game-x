@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxeu8d45";
+const BUILD_ID="mxeunaen";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitchgamez-5ca1d-default-rtdb.firebaseio.com/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitchgamez-backup-95a0e-default-rtdb.firebaseio.com/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"SKY2":"https://sky-database-9ed8d-default-rtdb.firebaseio.com","GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -236,7 +236,7 @@ const okBan = b => isObj(b) && isStr(b.u, 24) && Number.isFinite(b.s) && Number.
 const okProf = p => isObj(p) && isStr(p.u, 24) && (p.st == null || p.st === 1) && Number.isFinite(p.t) && (p.b == null || isStr(p.b, 160)) && (p.ph == null || (isStr(p.ph, 16000) && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(p.ph)));
 const okFollow = f => isObj(f) && Number.isFinite(f.t) && (f.on === 0 || f.on === 1);
 /* module switches set by staff: sys[id] = { off: 0|1, t }. 'emerg' = the emergency-shutdown state */
-const MOD_IDS = ['srv1', 'srv2', 'giphy', 'chat1', 'chat2', 'gb1', 'gb2', 'gr1', 'gr2', 'gm1', 'gm2', 'ga1', 'ga2', 'skydb', 'skydb2', 'skychat1', 'skychat2', 'mail'];
+const MOD_IDS = ['srv1', 'srv2', 'giphy', 'chat1', 'chat2', 'gb1', 'gb2', 'gr1', 'gr2', 'gm1', 'gm2', 'ga1', 'ga2', 'skydb', 'skydb2', 'skychat1', 'skychat2', 'mail', 'chatmod', 'vt', 'ageverif'];
 const okSys = (k, x) => (MOD_IDS.includes(k) || k === 'emerg') && isObj(x) && (x.off === 0 || x.off === 1) && Number.isFinite(x.t);
 function mergeSys(a, b) { const o = {}; for (const s of [a, b]) for (const k in s) if (okSys(k, s[k]) && (!o[k] || s[k].t > o[k].t)) o[k] = s[k]; return o; }
 const okGame = g => isObj(g) && isStr(g.id, 40) && isStr(g.ti, 80) && LANGS[g.l] && isStr(g.c, CFG.MAXCODE + 10) && isStr(g.a, 24) && isStr(g.an, 24) && Number.isFinite(g.t) && (g.ma == null || Number.isFinite(g.ma)) && (g.pt == null || isStr(g.pt, CFG.MAXCODE * 2)) && (g.tg == null || (Array.isArray(g.tg) && g.tg.length <= 5 && g.tg.every(x => isStr(x, 16)))) && (g.th == null || (isStr(g.th, 24000) && /^data:image\/jpeg;base64,/.test(g.th))) && (g.sh == null || (Array.isArray(g.sh) && g.sh.length <= 4 && g.sh.every(x => isStr(x, 36000) && /^data:image\/jpeg;base64,/.test(x)))) && (g.ph == null || (Array.isArray(g.ph) && g.ph.length <= 80 && g.ph.every(x => isObj(x) && (x.role === 'user' || x.role === 'assistant') && isStr(x.content, 700)))) && (g.e == null || Number.isFinite(g.e));
@@ -1224,7 +1224,7 @@ if(p){var ax=p.axes||[],now={};MAP.forEach(function(m){if(p.buttons[m[0]]&&p.but
 for(var c in now)if(!held[c]){held[c]=1;fire('keydown',c)}for(var c2 in held)if(!now[c2]){delete held[c2];fire('keyup',c2)}}requestAnimationFrame(pad)}requestAnimationFrame(pad)})();`;
 const NOSCRIPT = s => s.replace(/<\/(script)/gi, '<\\/$1');
 function gameDoc(lang, code, port, extra, jar) {
-  const head = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + GAME_CSP + '"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;min-height:100%;background:#04050d;color:#9ff;font:14px monospace;touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style><script>window.__GGCK=' + JSON.stringify(jar || {}).replace(/</g, '\\u003c') + ';' + SHIM + '<\/script></head><body>';
+  const head = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + GAME_CSP + '"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;min-height:100%;background:#04050d;color:#9ff;font:14px monospace;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}</style><script>addEventListener("contextmenu",function(e){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});window.__GGCK=' + JSON.stringify(jar || {}).replace(/</g, '\\u003c') + ';' + SHIM + '<\/script></head><body>';
   if (lang === 'cpp' || lang === 'py') return head + (port || '<p style="padding:20px">No web build for this game.</p>') + '</body></html>';
   if (lang === 'js') {
     const vivify = `(function(){var src=${JSON.stringify(code.slice(0, 200000))},wantsCanvas=/getContext\\s*\\(/.test(src),made=false,gid=document.getElementById.bind(document),qs=document.querySelector.bind(document);
@@ -1334,7 +1334,7 @@ const isPhone = () => (matchMedia('(pointer:coarse)').matches && !matchMedia('(a
 function placeMenu() { for (const id of ['#plusMenu', '#navMenu']) placeOne($(id)); }
 function placeOne(mn) {
   if (!mn || mn.classList.contains('hide')) return;
-  if (isPhone()) {   /* phones and tablets: the menu opens to the LEFT of the + button (its right edge lines up with the button), kept on screen */
+  if (isPhone() || mn.id === 'plusMenu') {   /* the + menu always (and every menu on phones and tablets) opens to the LEFT of the + button (its right edge lines up with the button), kept on screen */
     mn.style.left = 'auto'; mn.style.right = '0'; const r = mn.getBoundingClientRect();
     if (r.left < 8) mn.style.right = (r.left - 8) + 'px'; else if (r.right > innerWidth - 8) mn.style.right = (r.right - (innerWidth - 8)) + 'px';
     return;
@@ -1346,6 +1346,7 @@ function placeOne(mn) {
 /* the top bar only switches to its small "compact" form when the window WIDTH changes (or you sign in/out), never because the page scrolled:
    phones fire resize events while scrolling (the address bar slides away), and re-measuring then made the bar jump between sizes. */
 function fitUI(force) {
+  if (document.querySelector('.dd:not(.hide)')) return;      /* never re-measure while a dropdown is open: the open menu must not shrink the bar */
   if (!force && innerWidth === fitUI.w) return; fitUI.w = innerWidth;
   const nav = $('.nav'), B = document.body; B.classList.add('fitting'); B.classList.remove('compact');   /* measured with transitions off, so a touch never leaves the buttons half-grown */
   if (SET.navbig) { B.classList.remove('fitting'); placeMenu(); return; }          /* "Larger top bar" is on: always the normal (bigger) size */
@@ -1383,6 +1384,7 @@ async function importSave(f, done) {
 /* real age verification with AgeVerif, shown in our own window: we explain and track it here; AgeVerif's own pop-up is only used for the camera / card step (their page cannot be shown inside another site) */
 function avVerify() {
   if (!CFG.AV) return toast('THE AGEVERIF CHECK IS NOT SET UP YET', 'bad');
+  if (modOff('ageverif')) return toast('The adult check is switched off right now.', 'bad');
   const msg = h('p', { style: 'text-align:center;margin:8px 0' }), act = h('div', { class: 'row', style: 'justify-content:center;gap:8px;flex-wrap:wrap' });
   const m = openModal({ title: 'Verify I’m an adult', body: [h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'PROVE YOU’RE AN ADULT'), msg, act, h('p', { class: 'hint', style: 'text-align:center;font-size:12px' }, 'Done by AgeVerif. We only learn “adult: yes or no”, never your face, ID or card. Passing turns the age filters off on this device.')] });
   const show = (t, btns) => { msg.textContent = t; act.replaceChildren(...btns); };
@@ -1405,7 +1407,7 @@ function avVerify() {
 function ageBar() {
   if ($('#ageBar') || Store.get('gg.agebar', 0) > Date.now()) return;
   const bar = h('div', { id: 'ageBar', role: 'region', 'aria-label': 'Age', style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 10px;border:1px solid var(--ac);border-radius:10px;background:rgba(8,12,24,.94);font-size:13px' },
-    h('span', {}, 'Age check:'), h('button', { class: 'btn sm lime', id: 'vfStart', onclick: () => { bar.remove(); if (CFG.AV) avVerify(); else askAge(false); } }, '\u2714 Verify my age'),
+    h('span', {}, 'Age check:'), h('button', { class: 'btn sm lime', id: 'vfStart', onclick: () => { bar.remove(); if (CFG.AV && !modOff('ageverif')) avVerify(); else askAge(false); } }, '\u2714 Verify my age'),
     h('button', { class: 'btn sm ghost', title: 'Hide for a week', onclick: () => { Store.set('gg.agebar', Date.now() + 7 * 864e5); bar.remove(); } }, '\u2715'));
   document.body.append(bar);
 }
@@ -1418,7 +1420,7 @@ function ageGate() {
   m.setBody([h('div', { class: 'big-msg', style: 'color:var(--ac);text-shadow:0 0 18px var(--ac)' }, 'ARE YOU AN ADULT?'),
     h('p', { style: 'text-align:center' }, 'Adults get no age locks on games and unfiltered chat swearing. To unlock that, prove you are an adult with a quick check by AgeVerif (a selfie age estimate, card or ID wallet). Everyone else just enters their age and gets the filters that fit it.'),
     h('div', { style: 'display:flex;flex-direction:column;gap:10px' },
-      CFG.AV ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); avVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : null,
+      CFG.AV && !modOff('ageverif') ? h('button', { class: 'btn', id: 'vfStart', onclick: () => { m.close(); avVerify(); } }, '\u2714 I\u2019m an adult \u2014 verify me') : null,
       h('button', { class: 'btn ghost', id: 'vfUnder', onclick: () => { m.close(); askAge(false); } }, 'I\u2019m under 18'))]);
 }
 function askAge(changing) {
@@ -2730,6 +2732,7 @@ const HARD = [
 function hardBlock(t) { const a = String(t).toLowerCase(), n = normChat(a); return HARD.some(re => re.test(a) || re.test(n)); }
 const WATCH = /\b(?:naked|nude|nudes|sex\w*|horny|boob\w*|butt\w*|booty|cheeks?|twerk\w*|tits?|ass|asses|dick|cock|pussy|penis|vagina|private|strip\w*|undress\w*|bra|panty|panties|thong|underwear|body|bod|hot|sexy|kiss\w*|date\s+me|love\s+me|pic|pics|picture|photo|selfie|cam|webcam|how\s+old|age|alone|secret|snap|snapchat|insta|discord|whatsapp|dm|meet)\b/i;
 async function moderateText(t) {
+  if (modOff('chatmod')) return { ok: true, skipped: true };      /* staff switched chat moderation off */
   if (hardBlock(t)) return { ok: false, why: 'sexual request' };
   if (!WATCH.test(String(t).toLowerCase()) && !WATCH.test(normChat(t))) return { ok: true };
   try {
@@ -3156,6 +3159,12 @@ function openBetaLab() {
     h('p', {}, 'Make a room, share the 5-letter code, and race friends in TAP RACE (10 seconds, most taps wins). No chat, just names and scores.'),
     h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'partyNew', type: 'button', onclick: () => { m.close(); openParty(partyCode()); } }, 'Create a room')),
     code.wrap, h('div', { class: 'row' }, h('button', { class: 'btn', id: 'partyJoin', type: 'button', onclick: () => { const c = code.input.value.toUpperCase().replace(/[^A-Z2-9]/g, ''); if (c.length !== 5) return toast('Room codes are 5 letters/numbers', 'bad'); m.close(); openParty(c); } }, 'Join room')),
+    h('div', { class: 'sec-t' }, '// ARENA: REAL-TIME MULTIPLAYER'),
+    h('p', {}, 'Race friends in live rooms: grab glowing orbs, most orbs wins. Real servers, 12 players per room, cheat-proof.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'arenaNew', type: 'button', onclick: () => { m.close(); openArena(partyCode()); } }, 'Create an arena'), h('button', { class: 'btn', id: 'arenaJoin', type: 'button', onclick: () => { const c = code.input.value.toUpperCase().replace(/[^A-Z2-9]/g, ''); if (c.length !== 5) return toast('Type the 5-letter room code above first', 'bad'); m.close(); openArena(c); } }, 'Join with the code above')),
+    h('div', { class: 'sec-t' }, '// CLOUD SAVE'),
+    h('p', {}, 'Take your Sky progress to another device with a secret code. Encrypted, nobody can read it.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn', id: 'betaCloud', type: 'button', onclick: () => { m.close(); openCloudSave(); } }, 'Open cloud save')),
     h('div', { class: 'sec-t' }, '// AI GAME EDITOR'),
     h('p', {}, 'Describe a game and GLITCH-BOT plans it, writes it, tests it in a sandbox, reviews it and fixes it. Every game is scanned before it can be published.'),
     h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'betaAI', type: 'button', onclick: () => { m.close(); location.hash = '#create'; } }, 'Open the AI game editor')),
@@ -3410,8 +3419,10 @@ async function scanFile(file, say) {
   if (kind !== 'exe' && ((buf[0] === 0x4D && buf[1] === 0x5A) || ascii(buf, 0, '\x7fELF'))) return bad('This is a program disguised as a ' + e + ' file.');
   if (e === 'pdf') { const t = new TextDecoder('latin1').decode(buf.subarray(0, 4e6)); if (/\/(JavaScript|JS|Launch|OpenAction|EmbeddedFile)\b/.test(t)) return bad('This PDF contains scripts or embedded programs.'); }
   if (hardBlock(file.name)) return bad('That file name is not allowed in chat.');
-  { say && say('Checking with VirusTotal...'); const vt = await vtCheck(buf, kind, say); if (vt && vt.block) return Object.assign(bad('Blocked by VirusTotal: ' + vt.block + '.'), { sha }); }
+  if (!modOff('vt')) { say && say('Checking with VirusTotal...'); const vt = await vtCheck(buf, kind, say); if (vt && vt.block) return Object.assign(bad('Blocked by VirusTotal: ' + vt.block + '.'), { sha }); }
+  if ((kind === 'image' || kind === 'video') && modOff('chatmod')) return { ok: true, level: 'clean', note: 'Chat moderation is switched off', sha };
   if (kind === 'image' || kind === 'video') { say && say('Checking for explicit content...'); const mm = await moderateMedia(file, kind); if (!mm.ok) return bad(mm.note); return { ok: true, level: 'clean', note: 'Type, contents and explicit-content check passed', sha }; }
+  if (e === 'pdf' && modOff('chatmod')) return { ok: true, level: 'clean', note: 'Chat moderation is switched off', sha };
   if (e === 'pdf') { say && say('Checking the PDF for explicit content...'); const pm = await moderatePdf(buf); if (!pm.ok) return bad(pm.note); return { ok: true, level: 'clean', note: 'PDF text and pages passed the explicit-content check', sha }; }
   if (kind === 'audio') return { ok: true, level: 'clean', note: 'Type and contents checked', sha };
   if (kind === 'text' && e === 'txt' && hardBlock(new TextDecoder().decode(buf.subarray(0, 2e6)))) return bad('Blocked: this file contains sexual content.');      /* plain text: the words ARE the content. For code the AI reads everything and judges what it does and shows. */
@@ -3501,6 +3512,56 @@ function openGlsc() {
   return m;
 }
 
+/* ---- BETA: ARENA (real-time multiplayer on a Cloudflare Durable Object). Everyone in a room sees the same orbs; the server decides who picks them up. ---- */
+const ARENA = 'wss://glitch-arena.swstreem777.workers.dev/ws';
+function openArena(code) {
+  const me0 = acct(); if (!me0) return toast('Log in or play as a guest first', 'bad');
+  const cv = h('canvas', { id: 'arenaCv', width: 800, height: 500, style: 'width:100%;max-width:800px;background:#05060f;border:1px solid var(--ac);touch-action:none;display:block;margin:0 auto' }), st = h('p', { class: 'hint', id: 'arenaSt' }, 'Connecting...'), board = h('div', {});
+  let ws = null, world = null, myId = '', tx = 400, ty = 250, loop = 0, send = 0, dead = false;
+  const g = cv.getContext('2d');
+  const m = openModal({ title: '\u{1F3AE} ARENA ' + code, wide: true, body: [h('p', { class: 'hint' }, 'Share the code ', h('b', {}, code), ' with friends. Move your mouse or finger to grab glowing orbs. Most orbs wins. Up to 12 players.'), cv, st, board], onClose: () => { dead = true; clearInterval(loop); clearInterval(send); try { ws && ws.close(); } catch (e) {} } });
+  const pos = e => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 800; ty = (e.clientY - r.top) / r.height * 500; };
+  cv.addEventListener('pointermove', pos); cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pos(e); });
+  const connect = () => {
+    try { ws = new WebSocket(ARENA + '?room=' + encodeURIComponent(code.toLowerCase()) + '&name=' + encodeURIComponent((me0.name || 'Player').replace(/[^\w \-]/g, '').slice(0, 16) || 'Player')); } catch (e) { st.textContent = 'Could not connect.'; return; }
+    ws.onmessage = e => { let d; try { d = JSON.parse(e.data); } catch (x) { return; } if (d.t === 'welcome') { myId = d.id; st.textContent = 'Connected. Grab the orbs!'; } else if (d.t === 'state') world = d; };
+    ws.onclose = () => { if (!dead) st.textContent = 'Disconnected (the room may be full, or the server is busy). Close and try again.'; }; ws.onerror = () => { if (!dead) st.textContent = 'Could not reach the arena server.'; };
+  };
+  connect();
+  send = setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ t: 'move', x: Math.round(tx), y: Math.round(ty) })); }, 50);
+  loop = setInterval(() => {
+    g.fillStyle = '#05060f'; g.fillRect(0, 0, 800, 500); if (!world) return;
+    g.shadowBlur = 14; for (const o of world.orbs) { g.shadowColor = '#bf0'; g.fillStyle = '#bf0'; g.beginPath(); g.arc(o.x, o.y, 8, 0, 7); g.fill(); }
+    for (const p of world.players) { g.shadowColor = p.color; g.fillStyle = p.color; g.beginPath(); g.arc(p.x, p.y, p.id === myId ? 14 : 11, 0, 7); g.fill(); g.shadowBlur = 0; g.fillStyle = '#fff'; g.font = '12px sans-serif'; g.textAlign = 'center'; g.fillText(p.name, p.x, p.y - 18); g.shadowBlur = 14; }
+    g.shadowBlur = 0;
+    board.replaceChildren(...world.players.slice().sort((a, b) => b.score - a.score).map((p, i) => h('div', { class: 'tog' }, h('span', { style: 'color:' + p.color }, (i + 1) + '. ' + p.name + (p.id === myId ? ' (you)' : '')), h('b', {}, String(p.score)))));
+  }, 50);
+  return m;
+}
+
+/* ---- BETA: CLOUD SAVE. Your progress is encrypted on this device with a secret code only you have, then stored; type the code on another device to get it back. The server never sees what is inside. ---- */
+const CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', cloudCode = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), x => CODE_ALPHA[x % 32]).join('').replace(/(.{4})/g, '$1-').slice(0, 19);
+async function cloudKeys(code) { const c = String(code).toUpperCase().replace(/[^A-Z2-9]/g, ''); if (c.length < 16) throw new Error('A cloud code has 16 letters and numbers.'); const id = hex(await sha256(enc.encode('gg-cloud-id|' + c))), raw = await sha256(enc.encode('gg-cloud-key|' + c)); return { id, key: await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']) }; }
+async function cloudSave(code) {
+  const { id, key } = await cloudKeys(code), iv = crypto.getRandomValues(new Uint8Array(12)), pt = enc.encode(JSON.stringify({ app: 'glitch-game-x', v: 2, saved: now(), local: localBundle(), settings: SET })), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, pt));
+  if (ct.length > 220000) throw new Error('Your save is too big for the cloud (over 200 KB).');
+  const all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12); let s = ''; for (let i = 0; i < all.length; i += 8192) s += String.fromCharCode.apply(null, all.subarray(i, i + 8192));
+  const r = await fetchT(GGW + '/cloud?id=' + id, { method: 'POST', body: btoa(s) }, 15000); if (!r.ok) throw new Error('The cloud is busy, try again.'); return ct.length;
+}
+async function cloudLoad(code) {
+  const { id, key } = await cloudKeys(code), r = await fetchT(GGW + '/cloud?id=' + id, {}, 15000); if (r.status === 404) throw new Error('No save found for that code.'); if (!r.ok) throw new Error('The cloud is busy, try again.');
+  const all = Uint8Array.from(atob((await r.json()).d), c => c.charCodeAt(0)); let pt; try { pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, key, all.slice(12)); } catch (e) { throw new Error('That save could not be opened.'); }
+  const j = JSON.parse(new TextDecoder().decode(pt)); await importSave(new File([JSON.stringify({ app: 'glitch-game-x', v: 2, db: emptyDB(), local: j.local })], 'cloud.json'));
+}
+function openCloudSave() {
+  if (!isBeta()) return toast('Beta testing is for approved testers.', 'bad');
+  const saved = Store.get('gg.cloudcode', ''), code = field('Cloud code', { max: 24, ph: 'XXXX-XXXX-XXXX-XXXX' }), msg = h('p', { class: 'hint' }); code.input.value = saved || '';
+  const m = openModal({ title: '☁ CLOUD SAVE (BETA)', wide: true, body: [h('p', { class: 'hint' }, 'Saves your Sky progress, favorites and settings, encrypted, so you can pick them up on another device. Write the code down: it is the only key, and nobody (not even staff) can recover it.'), code.wrap,
+    h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'cloudSave', type: 'button', onclick: async e => { e.target.disabled = true; try { let c = code.input.value.trim(); if (!c) { c = cloudCode(); code.input.value = c; } const n = await cloudSave(c); Store.set('gg.cloudcode', c); msg.textContent = '✓ Saved (' + Math.round(n / 1024) + ' KB). Your code: ' + c; } catch (x) { msg.textContent = '✗ ' + x.message; } e.target.disabled = false; } }, 'Save to the cloud'),
+      h('button', { class: 'btn', id: 'cloudLoad', type: 'button', onclick: async e => { e.target.disabled = true; try { await cloudLoad(code.input.value); msg.textContent = '✓ Loaded.'; } catch (x) { msg.textContent = '✗ ' + x.message; } e.target.disabled = false; } }, 'Load from the cloud')), msg] });
+  return m;
+}
+
 /* ============ STAFF SYSTEM STATUS: health bars, per-module shutdown / startup, EMERGENCY SHUTDOWN ============ */
 const SKY_DB = 'https://sky-the-rise-of-the-glitch-default-rtdb.firebaseio.com', SKY_CHAT = ['https://ntfy.sh/gx-sky-chat-7c41f09a2e5b', 'https://ntfy.sh/gx-sky-chat-b-3d9a60e8c1f7'];
 const MODS = [
@@ -3522,8 +3583,9 @@ const MODS = [
   { id: 'gm2', name: 'CHAT MODERATION BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup // no switch of its own', kind: 'key', locked: true },
   { id: 'ga1', name: 'AI ABILITIES KEY', sub: 'GPT-OSS-120B on Groq // ability AI', kind: 'key' },
   { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
-  { id: 'vt', name: 'VIRUSTOTAL (FILE SCAN)', sub: 'antivirus check for chat files // status only, no switch', kind: 'vt', statusOnly: true },
-  { id: 'ageverif', name: 'AGEVERIF (ADULT CHECK)', sub: 'age verification for adults // status only, no switch', kind: 'av', statusOnly: true }
+  { id: 'chatmod', name: 'CHAT MODERATION (TEXT AND PICTURES)', sub: 'blocks sexual requests, meet-up lures and explicit pictures // switched off = chat text and chat pictures are NOT checked', kind: 'flag', protect: 'the chat safety checks' },
+  { id: 'vt', name: 'VIRUSTOTAL (FILE SCAN)', sub: 'antivirus check for chat files // switched off = files are not sent to VirusTotal', kind: 'vt', protect: 'the antivirus check on chat files' },
+  { id: 'ageverif', name: 'AGEVERIF (ADULT CHECK)', sub: 'age verification for adults // switched off = no adult check offered, everyone enters an age', kind: 'av', protect: 'the adult age check' }
 ];
 /* speed -> health 0..100: fast = full bar, slow = half, barely answering = almost empty, no answer = empty */
 const PTS = [[250, 100], [1000, 78], [2500, 52], [5000, 28], [9000, 8]];
@@ -3569,6 +3631,7 @@ async function probeMod(m) {
     else if (r.score > 0 && (Sync.fails[url] || 0) > 0) { r.score = Math.min(r.score, 35); r.note = r.note || 'RECENT FAILURES'; }
     return r;
   }
+  if (m.kind === 'flag') return { score: 100, note: 'ON' };
   if (m.kind === 'mail') { if (!CFG.EMAILJS) return { na: 'NOT SET UP YET' }; return mailOut() ? { score: 15, note: 'PAUSED / LIMIT USED UP' } : { score: 100, note: 'READY (not pinged: a check would send a real email)' }; }
   if (m.kind === 'giphy') {   /* one cheap request; GIPHY only allows 100 an hour, so this is NOT repeated every 30 seconds */
     let key = ''; try { key = await giphyKey(); } catch (e) {} if (!key) return { na: 'NO KEY EMBEDDED' };
@@ -3610,7 +3673,7 @@ function openSystemStatus() {
       const label = off ? 'SHUT DOWN' : !r ? 'CHECKING...' : r.na ? r.na : healthWord(r.score) + (r.ms != null ? ' // ' + r.ms + ' ms' : '') + (r.note && r.score ? ' // ' + r.note : r.note ? ' // ' + r.note : '');
       const bar = h('div', { class: 'hbar', role: 'img', 'aria-label': md.name + ': ' + label }, h('i', { style: 'width:' + (hasData && !(r && r.na && !off) ? sc : 0) + '%;background:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) + ';color:' + (off || !r || r.na ? '#3a4668' : healthColor(sc)) }));
       const btn = md.statusOnly ? h('span', { class: 'chip' }, h('i'), 'STATUS ONLY') : md.locked ? (off ? h('span', { class: 'chip bad' }, h('i'), 'STOPPED BY EMERGENCY') : h('span', { class: 'chip ok' }, h('i'), 'ALWAYS ON')) : off ? h('button', { class: 'btn lime sm', 'data-mod': md.id, onclick: () => { setMods([md.id], false); draw(); probeAll([md]); } }, '▲ STARTUP MODULE')
-        : h('button', { class: 'btn amb sm', 'data-mod': md.id, onclick: () => { setMods([md.id], true); draw(); } }, '▼ SHUTDOWN MODULE');
+        : h('button', { class: 'btn amb sm', 'data-mod': md.id, onclick: async () => { if (md.protect) { const v = await popup({ title: 'Switch off a safety feature?', big: 'Are you sure?', msg: 'This turns off ' + md.protect + ' for everyone on the site, including kids. Only do it if you really mean to.', buttons: [{ label: 'Switch it off', value: 'y', cls: 'red' }, { label: 'Keep it on', value: 'n', cls: 'mg' }], escValue: 'n', cls: 'warn' }); if (v !== 'y') return; } setMods([md.id], true); draw(); } }, '▼ SHUTDOWN MODULE');
       return h('div', { class: 'hrow', 'data-id': md.id }, h('div', { class: 'hname' }, h('b', {}, md.name), h('small', {}, md.kind === 'chat' ? (md.i ? 'ntfy.sh // backup topic' : 'ntfy.sh // main topic') : md.sub)), h('div', { class: 'hmid' }, bar, h('span', { class: 'hlab' }, label)), btn);
     });
     m.setBody([h('div', { class: 'hhead' }, full ? h('button', { class: 'btn sm', id: 'blkBtn', onclick: () => openBlockedLog() }, '\u{1F4DC} Blocked files') : null, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
@@ -3624,6 +3687,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.2', 'Top bar and + menu: the + menu always opens to the left, and the top bar no longer shrinks while a dropdown is open. Holding buttons, cards or the game pad no longer opens the browser menu (back, forward, reload) on Android. Staff can now switch Chat Moderation, VirusTotal and AgeVerif off in System (with a safety confirmation). Beta Lab adds Arena (real-time multiplayer) and Cloud Save (encrypted progress you can load on another device).'],
   ['14.1', 'Beta Lab grows: an AI game editor entry and Glitch Script in the browser (write and run programs with nothing to install). Staff now get a security notification whenever the site\u2019s AI, GIF or scan service is used from anywhere except glitchgamex.com. The AI and GIF keys moved out of the page into the server, so nobody can read them from the code.'],
   ['14.0', 'Faster, free chat with no Firebase or Cloudflare: the site chat and the Sky chat now run on free public Nostr relays (port 443, so they also work on school networks). Messages are encrypted, so the relays only store unreadable text, and they keep the recent history. Staff can still switch the main and backup rooms off in System.'],
   ['14.0', 'Files in chat now travel through the relays too (encrypted pieces that are put back together and checked), so ntfy.sh is no longer needed for files. Files can be up to 2 MB.'],
@@ -4260,7 +4324,8 @@ function init() {
     }).catch(() => {});
   } } catch (e) {}
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-  seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); betaWatch(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
+  seedLocal(); saveLocal(); wireChrome(); wireSocial(); wireHome(); wireStatus(); applySettings(); renderFilters(); UI.refresh(); UI.syncChip(); boot(); tagline(); Sync.start(); Chat.start(); Presence.start(); Auth.restore(); document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('input,textarea,[contenteditable],.msg,.selectable')) return; e.preventDefault(); });      /* long-press / right-click never opens the browser menu (back, forward, reload) on the site's own screens */
+  betaWatch(); setTimeout(stripRecovery, 6000); setTimeout(stripRecovery, 25000);
   setInterval(() => { if (!document.hidden) UI.syncChip(); }, 30000); addEventListener('online', () => { UI.syncChip(); rateUnrated(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) UI.syncChip(); }); setInterval(() => { if (!document.hidden) rateUnrated(); }, 120000); addEventListener('offline', () => UI.syncChip());
   if (onCreatePath()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (me() || n > 25)) { clearInterval(t); if (AGE != null || true) Studio.resume(); } }, 200); }
   if (pathSlug()) { let n = 0; const t = setInterval(() => { n++; if (!$('#boot') && (Object.keys(DB.games || {}).length || n > 40)) { clearInterval(t); openFromPath(); } else if (n > 60) clearInterval(t); }, 250); }   /* /play/<game name> opens that game */
