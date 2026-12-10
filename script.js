@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxgxlc8y";
+const BUILD_ID="mxgxvrqu";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -3016,7 +3016,7 @@ const Rec = {
   }
 };
 
-/* ---- silent age signals: the same AI key as the recommendations reads what you play, like and search for and may make the age filters STRICTER (never looser). Nothing is shown, and the words never leave this device except to that AI call. ---- */
+/* ---- silent age signals: a plain check on this device of what you play, like and search for; it may make the age filters STRICTER (never looser). No AI is used and nothing leaves the device. ---- */
 function noteQuery(q) { q = String(q || '').trim().slice(0, 40); if (q.length < 3) return; const l = Store.get('gg.sq', []).filter(x => x !== q); l.unshift(q); Store.set('gg.sq', l.slice(0, 15)); AgeSig.soon(); }
 const AgeSig = {
   busy: false, tm: 0,
@@ -3029,20 +3029,13 @@ const AgeSig = {
       const long = Object.keys(play).filter(g => DB.games[g] && play[g] >= 60).map(g => DB.games[g]);
       const q = Store.get('gg.sq', []); const n = liked.length + long.length + recent.length + q.length; if (n < 3) return;
       if (prev && (prev.age ? Date.now() - prev.t < 12 * 3600e3 : n - (prev.n || 0) < 3 && Date.now() - prev.t < 12 * 3600e3)) return;   /* undecided: look again as soon as 3 new signals arrive */
-      if (!(CFG.RECK || aiOn() || CFG.SEALED)) {   /* no AI key anywhere: a plain on-device check of the same signals */
+      {   /* a plain on-device check: no AI call, no API use */
         const KID = /\b(peppa|paw ?patrol|bluey|cocomelon|baby ?shark|abc|123|colou?ring|coloring|toddler|kids?|preschool|nursery|cartoon|cute|pony|unicorn|bunny|puppy|kitty|barbie|elmo|mickey|dora|minion|pokemon|mario|minecraft|roblox|fortnite|slime|tickle|fluffy)\b/i;
         const items = liked.concat(long, recent).map(g => g.ti), all = items.concat(q), hits = all.filter(t => KID.test(t)).length;
         const easy = liked.concat(long, recent).filter(g => g.ma != null && g.ma <= 7).length;
         const sc = (hits + easy) / all.length; const age = sc >= 0.6 && all.length >= 4 ? 10 : 0;
         Store.set('gg.agesig', { t: Date.now(), age, n }); const na = age || 99; if (na !== AGESIG) { AGESIG = na; renderGames(); renderRecs(true); } return;
       }
-      this.busy = true; const d = g => g.ti.slice(0, 40) + ' [' + LANGS[g.l] + (g.ma != null ? ', rated ' + g.ma + '+' : '') + ']';
-      const txt = await AI.call([{ role: 'system', content: 'You help a kids-friendly arcade decide how strict its age filters should be. From ONLY the activity below (games the player liked, played a long time or opened recently, and things they searched for), judge whether the player is probably a young child. Reply ONLY with JSON {"band":"under13"|"13-17"|"unknown","conf":<0 to 1>}. Say unknown unless the evidence is clear: cartoon or toddler games, very simple words, kid topics. Adults can like simple games too, so never guess adult.' },
-        { role: 'user', content: 'LIKED:\n' + (liked.map(d).slice(0, 12).join('\n') || '(none)') + '\nPLAYED LONG:\n' + (long.map(d).slice(0, 12).join('\n') || '(none)') + '\nRECENT:\n' + (recent.map(d).slice(0, 12).join('\n') || '(none)') + '\nSEARCHES:\n' + (q.join(', ') || '(none)') }], { json: true, max: 120, feature: 'rec' });
-      const j = JSON.parse((txt.match(/\{[\s\S]*\}/) || [txt])[0]); const c = +j.conf || 0;
-      const age = j.band === 'under13' && c >= 0.6 ? 10 : j.band === '13-17' && c >= 0.7 ? 15 : 0;
-      Store.set('gg.agesig', { t: Date.now(), age, n });
-      const na = age || 99; if (na !== AGESIG) { AGESIG = na; renderGames(); renderRecs(true); }
     } catch (e) { /* try again later */ } finally { this.busy = false; }
   }
 };
@@ -3872,6 +3865,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.24', 'The smart age signals no longer call any AI, so they use no API power (the plain on-device check stays). The shared-key check in System status now runs at most every 5 minutes.'],
   ['14.23', 'System status (staff) has a new switch, FIREBASE MIRROR: turn it off and big game pieces stop using Firebase (they go to the Cloudflare D1 databases) until you turn it back on. The Firebase admin keys were checked: all three are valid and match their projects.'],
   ['14.22', 'System status (staff) now shows everything that runs the site: the three Firebase databases, the three D1 fallback databases, the shared GLITCH-BOT Groq keys (the original set and each of the 8 new ones, checked with Groq), share cards, Turnstile, push alerts, the daily backup snapshot and Web Analytics. The built-in AI now has 16 shared keys instead of 8, so it can answer about twice as many requests before anyone has to wait.'],
   ['14.21', 'The built-in AI (gpt-oss on Groq) can finally finish what it starts: the server used to cut every answer at 6,000 tokens, and the model\'s hidden thinking used most of that, so games came out short and plain. The limit is now 16,000 and the AI thinks at high effort when it writes or fixes a game.'],
