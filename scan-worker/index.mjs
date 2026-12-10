@@ -72,28 +72,39 @@ async function ai(req, u, env, cors) {
   const fixN = Math.max(0, Math.min(+b.fix || 0, 9));      /* bug-fix calls: each new attempt starts on the other big model, and Groq is never used when NVIDIA is configured */
   if (NVM.includes(b.model) && nvKeys.length) { const st = fixN ? (fixN - 1) % 2 : NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, o.max_tokens >= 3000 ? 2 : 1)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
   if (!(fixN && chain.length)) chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
-  const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1));
-  let last = null, lastText = null;
-  for (const link of chain.slice(0, 3)) {
-   try {
+  /* Speed: the big NVIDIA models are asked at the same time and the first good answer wins; if they are slow, Groq joins the race after a short wait. The loser is cancelled. */
+  const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1)), big = o.max_tokens >= 3000, hedge = big ? 9000 : 5000;
+  let last = null, lastText = null; const master = new AbortController();
+  const run = async (link, delay) => {
+    if (delay) await new Promise((res, rej) => { const t = setTimeout(res, delay); master.signal.addEventListener('abort', () => { clearTimeout(t); rej(new Error('cancelled')); }); });
+    if (master.signal.aborted) throw new Error('cancelled');
     const body = { ...o, model: link.model };
     if (link.nv) { delete body.reasoning_effort; delete body.tools; delete body.tool_choice; delete body.response_format; }
     else if (NVM.includes(b.model) && !body.reasoning_effort) body.reasoning_effort = 'high';
     const tries = link.nv ? Math.min(link.keys.length, 2) : Math.min(link.keys.length, 4);
     for (let i = 0; i < tries; i++) {
-      let r; try { r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: link.nv ? AbortSignal.timeout(o.max_tokens >= 3000 ? 50000 : 18000) : undefined }); } catch (e) { if (link.nv) break; continue; }
-      if (r.ok) {
-        const text = await r.text(); let c = ''; try { c = (JSON.parse(text).choices[0].message.content) || ''; } catch (e) {}
-        if (loops(c) && !link.g) { if (!fixN) lastText = text; break; }      /* stuck repeating: try the next model */
-        return new Response(text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': link.model, 'x-ai-fallback': link.g && nvKeys.length && NVM.includes(b.model) ? '1' : '0', 'access-control-expose-headers': 'x-ai-model, x-ai-fallback' } });
-      }
-      if (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500) { if (link.nv) { last = r; break; } return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } }); }
-      last = r;
+      const lc = new AbortController(), tm = setTimeout(() => lc.abort(), link.nv ? (big ? 55000 : 18000) : 60000), onAbort = () => lc.abort(); master.signal.addEventListener('abort', onAbort);
+      try {
+        const r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: lc.signal });
+        if (r.ok) {
+          const text = await r.text(); let c = ''; try { c = (JSON.parse(text).choices[0].message.content) || ''; } catch (e) {}
+          if (loops(c) && !link.g) { if (!fixN) lastText = text; throw new Error('loop'); }      /* stuck repeating: this link loses */
+          return { text, link };
+        }
+        last = r; if (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500) { if (link.nv) throw new Error('refused'); return { raw: r, link }; }
+      } catch (e) { if (master.signal.aborted) throw e; if (e && (e.message === 'loop' || e.message === 'refused')) throw e; }
+      finally { clearTimeout(tm); master.signal.removeEventListener('abort', onAbort); }
     }
-   } catch (e) { /* anything unexpected in one link: go on to the next, Groq is always last */ }
-  }
+    throw new Error('failed');
+  };
+  try {
+    const w = await Promise.any(chain.slice(0, 3).map(link => run(link, link.g && chain.length > 1 ? hedge : 0)));
+    master.abort();
+    if (w.raw) return new Response(w.raw.body, { status: w.raw.status, headers: { ...cors, 'content-type': 'application/json' } });
+    return new Response(w.text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': w.link.model, 'x-ai-fallback': w.link.g && nvKeys.length && NVM.includes(b.model) ? '1' : '0', 'access-control-expose-headers': 'x-ai-model, x-ai-fallback' } });
+  } catch (e) { master.abort(); }
   if (lastText) return new Response(lastText, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
-  return last ? new Response(await last.text(), { status: last.status === 401 || last.status === 403 ? 503 : last.status, headers: { ...cors, 'content-type': 'application/json', 'Retry-After': last.headers.get('retry-after') || '5' } }) : json({ error: 'failed' }, 502, cors);
+  return last ? new Response(await last.text(), { status: last.status === 401 || last.status === 403 ? 503 : last.status, headers: { ...cors, 'content-type': 'application/json', 'Retry-After': last.headers.get('retry-after') || '5' } }) : json({ error: 'The AI is busy right now, try again in a moment' }, 503, cors);
 }
 /* Staff alerts: a request to this Worker from anywhere except glitchgamex.com is written down (no keys, no full IP) so staff see it in their Notifications. */
 async function alertOut(req, env, origin) {
