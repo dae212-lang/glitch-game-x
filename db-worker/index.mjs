@@ -23,11 +23,13 @@ const isNew = (doc, path) => { const s = path.split('/'); return s[0] === 'users
 function newIds(a, b) { const r = []; for (const k of ['users']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
 const fbBases = env => String(env.FB_URLS || '').split(/[\s,]+/).map(x => x.split('|')).filter(([u]) => /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u));
 /* off switch: staff can turn the Firebase mirror off in the System panel (sys.fbmir.off in the main doc); checked at most every 30 s */
-let FBOFF = false, FBOFFT = 0;
-const fbRefresh = async env => { if (Date.now() - FBOFFT < 30000) return; FBOFFT = Date.now(); try { const r = await env.MAIN.prepare("SELECT json_extract(body, '$.sys.fbmir.off') AS o FROM docs WHERE name = 'glitchgamez'").first(); FBOFF = !!(r && r.o); } catch (e) {} };
-const fbAll = (env, name) => { const b = fbBases(env); if (FBOFF || !b.length) return []; let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; const i = h % b.length; return [...b.slice(i), ...b.slice(0, i)].map(([u, a]) => u + '/pieces/' + name + '.json' + ((a || env.FB_AUTH) ? '?auth=' + encodeURIComponent(a || env.FB_AUTH) : '')); };
+let FBOFF = false, FBOFFT = 0, OFF = new Set();
+const fbRefresh = async env => { if (Date.now() - FBOFFT < 30000) return; FBOFFT = Date.now(); try { const r = await env.MAIN.prepare("SELECT json_extract(body, '$.sys') AS s FROM docs WHERE name = 'glitchgamez'").first(); const sy = r && r.s ? JSON.parse(r.s) : {}; OFF = new Set(Object.keys(sy).filter(k => sy[k] && sy[k].off === 1)); FBOFF = OFF.has('fbmir'); } catch (e) {} };
+const fbAll = (env, name) => { const b = fbBases(env).filter(([u]) => !FBPROJ.some(([id, p]) => OFF.has(id) && u.includes(p))); if (FBOFF || !b.length) return []; let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; const i = h % b.length; return [...b.slice(i), ...b.slice(0, i)].map(([u, a]) => u + '/pieces/' + name + '.json' + ((a || env.FB_AUTH) ? '?auth=' + encodeURIComponent(a || env.FB_AUTH) : '')); };
 const fbUrl = (env, name) => fbAll(env, name)[0] || null;
-const fbd = env => [env.FB1, env.FB2, env.FB3].filter(Boolean);      /* extra D1 databases: fallbacks for pieces when Firebase cannot take them */
+const FBPROJ = [['fb1', 'glitchgamez-5ca1d'], ['fb2', 'glitchgamez-backup-95a0e'], ['fb3', 'sky-database-9ed8d']];      /* staff can switch each Firebase and each D1 off in the System panel (sys.<id>.off) */
+const fbAllD = env => [['d1f1', env.FB1], ['d1f2', env.FB2], ['d1f3', env.FB3], ['d1f4', env.FB4], ['d1f5', env.FB5]].filter(x => x[1]);
+const fbd = env => fbAllD(env).filter(x => !OFF.has(x[0])).map(x => x[1]);      /* extra D1 databases: fallbacks for pieces when Firebase cannot take them */
 const hs = x => { let h = 0; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const isPiece = n => /^gc[A-Za-z0-9]+_[a-z0-9]{1,3}$/.test(n);
 export default {
@@ -35,11 +37,12 @@ export default {
     const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const u = new URL(req.url);
+    if (u.pathname === '/sys') { await fbRefresh(env); return out({ off: [...OFF] }, 200, cors); }      /* which modules staff switched off (names only), for the other Workers */
     if (u.pathname === '/ping') {
       const want = !!u.searchParams.get('fb') && ORIGINS.includes(origin);      /* the detailed health report is for the site only */
       const t1 = () => Date.now();
       const fb = want ? await Promise.all(fbBases(env).map(async ([base, a]) => { const k = a || env.FB_AUTH; let st = 0; const t0 = t1(); try { st = (await fetch(base + '/pieces/gcprobe0_a.json' + (k ? '?auth=' + encodeURIComponent(k) : ''))).status; } catch (e) {} return { db: base.replace(/^https:\/\//, '').split('.')[0], secret: !!k, status: st, ms: t1() - t0 }; })) : undefined;
-      const d1 = want ? Object.fromEntries(await Promise.all([['main', env.MAIN], ['backup', env.BACKUP], ['fb1', env.FB1], ['fb2', env.FB2], ['fb3', env.FB3]].map(async ([n, d]) => { let ok = false; const t0 = t1(); try { if (d) { await d.prepare('SELECT 1').first(); ok = true; } } catch (e) {} return [n, { ok, ms: t1() - t0 }]; }))) : undefined;
+      const d1 = want ? Object.fromEntries(await Promise.all([['main', env.MAIN], ['backup', env.BACKUP], ['fb1', env.FB1], ['fb2', env.FB2], ['fb3', env.FB3], ['fb4', env.FB4], ['fb5', env.FB5]].map(async ([n, d]) => { let ok = false; const t0 = t1(); try { if (d) { await d.prepare('SELECT 1').first(); ok = true; } } catch (e) {} return [n, { ok, ms: t1() - t0 }]; }))) : undefined;
       let snap; if (want) { try { const r = await env.BACKUP.prepare('SELECT MAX(day) AS d FROM snaps').first(); snap = (r && r.d) || null; } catch (e) { snap = null; } }
       return out({ ok: true, main: !!env.MAIN, backup: !!env.BACKUP, fb, d1, snap, push: want ? !!(env.VAPID_PRIVATE && env.VAPID_PUBLIC) : undefined, turnstile: want ? !!env.TURNSTILE_SECRET : undefined }, 200, cors);
     }
@@ -115,7 +118,7 @@ export default {
         return out(sub ? JSON.stringify(v) : r.body, 200, cors);
       }
       if (req.method === 'DELETE') { if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); if (m[1] === 'main' && isPiece(name)) await db.prepare("INSERT OR REPLACE INTO docs (name, body, v, t) VALUES (?, '1', 1, ?)").bind('~del:' + name, Date.now()).run().catch(() => {});      /* remembers the delete: the Firebase copy cannot be removed, so reads skip it */
-          if (m[1] === 'main' && isPiece(name)) await Promise.all(fbd(env).map(d => d.prepare('DELETE FROM docs WHERE name = ?').bind(name).run().catch(() => {})));      /* Firebase pieces are write-once and cannot be removed */
+          if (m[1] === 'main' && isPiece(name)) await Promise.all(fbAllD(env).map(x => x[1]).map(d => d.prepare('DELETE FROM docs WHERE name = ?').bind(name).run().catch(() => {})));      /* Firebase pieces are write-once and cannot be removed */
           return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null)); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
       if ((+req.headers.get('content-length') || 0) > MAX) return out({ error: 'too big' }, 413, cors);
       const txt = await req.text(); if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);

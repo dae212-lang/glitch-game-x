@@ -48,8 +48,21 @@ async function fbCheck(req, env, cors) {
   return json(res, 200, cors);
 }
 /* AI: the Groq keys are the secret GROQ_KEYS (comma separated). The page sends a chat request without any key; only fixed models and capped sizes are forwarded, and a busy or refused key moves on to the next. */
+/* modules staff switched off in the System panel (names only), read from glitch-db and cached for a minute */
+async function sysOff(env) {
+  try {
+    const c = typeof caches !== 'undefined' && caches.default, ck = new Request('https://sys.local/off/' + Math.floor(Date.now() / 60000)), hit = c && await c.match(ck);
+    if (hit) return new Set(await hit.json());
+    const r = await fetch('https://glitch-db.swstreem777.workers.dev/sys', { signal: AbortSignal.timeout(2500) }); if (!r.ok) return new Set();
+    const off = ((await r.json()).off || []).filter(x => typeof x === 'string').slice(0, 60);
+    if (c) await c.put(ck, new Response(JSON.stringify(off), { headers: { 'Cache-Control': 'max-age=60' } }));
+    return new Set(off);
+  } catch (e) { return new Set(); }
+}
+const split2 = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
 async function ai(req, u, env, cors) {
-  const keys = keysOf(env); if (!keys.length) return json({ error: 'not configured' }, 503, cors);
+  const off = await sysOff(env);      /* shared keys can be switched off one by one: gkA = the whole original list, gkB1..gkB8 = the new ones */
+  const keys = off.has('emerg') ? [] : (off.has('gkA') ? [] : split2(env.GROQ_KEYS)).concat(split2(env.GROQ_KEYS_2).filter((k, i) => !off.has('gkB' + (i + 1)))); if (!keys.length) return json({ error: 'The shared AI keys are switched off' }, 503, cors);
   const G = 'https://api.groq.com/openai/v1', start = Math.floor(Math.random() * keys.length);
   if (u.pathname === '/ai/keys') {      /* health of every shared key (status codes only, never the keys), cached for 5 min */
     const split = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean), A = split(env.GROQ_KEYS), B = split(env.GROQ_KEYS_2), c = typeof caches !== 'undefined' && caches.default, ck = new Request('https://keys.local/h/' + Math.floor(Date.now() / 300000));
@@ -68,7 +81,7 @@ async function ai(req, u, env, cors) {
   if (b.response_format && b.response_format.type === 'json_object') o.response_format = { type: 'json_object' };
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
   /* Chain: NVIDIA's big models first when the page asks for one and NVIDIA_KEYS exists, then Groq. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
-  const nvKeys = String([env.NVIDIA_KEYS, env.NVIDIA_KEY].filter(Boolean).join(',')).split(',').map(x => x.trim()).filter(Boolean), chain = [];
+  const nvKeys = off.has('nvai') || off.has('emerg') ? [] : String([env.NVIDIA_KEYS, env.NVIDIA_KEY].filter(Boolean).join(',')).split(',').map(x => x.trim()).filter(Boolean), chain = [];
   const fixN = Math.max(0, Math.min(+b.fix || 0, 9));      /* bug-fix calls: each new attempt starts on the other big model, and Groq is never used when NVIDIA is configured */
   if (NVM.includes(b.model) && nvKeys.length) { const st = fixN ? (fixN - 1) % 2 : NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, o.max_tokens >= 3000 ? 2 : 1)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
   if (!(fixN && chain.length)) chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });

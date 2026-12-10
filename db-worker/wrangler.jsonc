@@ -8,6 +8,8 @@
     { "binding": "BACKUP", "database_name": "gg-backup", "database_id": "a888513c-5459-4d70-876d-5fcec733d3f4" },
     { "binding": "FB1", "database_name": "gg-fb1", "database_id": "123bd351-5673-42ce-90c9-9f33535bb0a8" },
     { "binding": "FB2", "database_name": "gg-fb2", "database_id": "e8fc3ded-4463-43d8-ad57-3815e81edfe5" },
-    { "binding": "FB3", "database_name": "gg-fb3", "database_id": "92042def-69e0-41b7-9d58-08056e7b4582" }
+    { "binding": "FB3", "database_name": "gg-fb3", "database_id": "92042def-69e0-41b7-9d58-08056e7b4582" },
+    { "binding": "FB4", "database_name": "gg-fb4", "database_id": "7a1f37eb-8d94-4e87-a12e-9528b37eba6f" },
+    { "binding": "FB5", "database_name": "gg-fb5", "database_id": "6c515c3b-a7e5-4ed7-a934-974d09cafe4e" }
   ]
 }
