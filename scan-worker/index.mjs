@@ -3,7 +3,10 @@
 const ORIGINS = ['https://glitchgamex.com', 'https://www.glitchgamex.com'];
 const VT = 'https://www.virustotal.com/api/v3';
 const keysOf = env => String((env.GROQ_KEYS || '') + ',' + (env.GROQ_KEYS_2 || '')).split(',').map(x => x.trim()).filter(Boolean);      /* two secrets so more keys can be added without touching the first list */
-const MODELS = new Set(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'qwen/qwen3.8-27b']);
+const NVB = 'https://integrate.api.nvidia.com/v1', NVM = ['moonshotai/kimi-k3.1-pro', 'nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b', 'z-ai/glm-5.3-flash'];
+/* a reply that ends in the same short chunk repeated many times (kimimimimi...) is a stuck model, not an answer */
+const loops = t => { t = String(t || '').slice(-1500); const m = /(.{1,60}?)\1{11,}[\s\S]{0,40}$/.exec(t); return !!(m && /[A-Za-z0-9]/.test(m[1])); };
+const MODELS = new Set(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'qwen/qwen3.8-27b', ...NVM]);
 /* GIPHY: the key is the secret GIPHY_KEY; the page only sends a search word. Always rated G. */
 async function giphy(u, env, cors) {
   if (!env.GIPHY_KEY) return json({ error: 'not configured' }, 503, cors);
@@ -64,12 +67,29 @@ async function ai(req, u, env, cors) {
   if (b.reasoning_effort && /^(low|medium|high)$/.test(b.reasoning_effort)) o.reasoning_effort = b.reasoning_effort;
   if (b.response_format && b.response_format.type === 'json_object') o.response_format = { type: 'json_object' };
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
-  let last = null;
-  for (let i = 0; i < Math.min(keys.length, 4); i++) {
-    let r; try { r = await fetch(G + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + keys[(start + i) % keys.length], 'content-type': 'application/json' }, body: JSON.stringify(o) }); } catch (e) { continue; }
-    if (r.ok || (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500)) return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
-    last = r;
+  /* Chain: NVIDIA's big models first when the page asks for one and NVIDIA_KEYS exists, then Groq. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
+  const nvKeys = String(env.NVIDIA_KEYS || '').split(',').map(x => x.trim()).filter(Boolean), chain = [];
+  if (NVM.includes(b.model) && nvKeys.length) { const st = NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st))) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
+  chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
+  const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1));
+  let last = null, lastText = null;
+  for (const link of chain.slice(0, 4)) {
+    const body = { ...o, model: link.model };
+    if (link.nv) { delete body.reasoning_effort; delete body.tools; delete body.tool_choice; delete body.response_format; }
+    else if (NVM.includes(b.model) && !body.reasoning_effort) body.reasoning_effort = 'high';
+    const tries = link.nv ? Math.min(link.keys.length, 2) : Math.min(link.keys.length, 4);
+    for (let i = 0; i < tries; i++) {
+      let r; try { r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: link.nv ? AbortSignal.timeout(45000) : undefined }); } catch (e) { if (link.nv) break; continue; }
+      if (r.ok) {
+        const text = await r.text(); let c = ''; try { c = (JSON.parse(text).choices[0].message.content) || ''; } catch (e) {}
+        if (loops(c) && !link.g) { lastText = text; break; }      /* stuck repeating: try the next model */
+        return new Response(text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': link.model } });
+      }
+      if (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500) { if (link.nv) { last = r; break; } return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } }); }
+      last = r;
+    }
   }
+  if (lastText) return new Response(lastText, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
   return last ? new Response(await last.text(), { status: last.status === 401 || last.status === 403 ? 503 : last.status, headers: { ...cors, 'content-type': 'application/json', 'Retry-After': last.headers.get('retry-after') || '5' } }) : json({ error: 'failed' }, 502, cors);
 }
 /* Staff alerts: a request to this Worker from anywhere except glitchgamex.com is written down (no keys, no full IP) so staff see it in their Notifications. */
