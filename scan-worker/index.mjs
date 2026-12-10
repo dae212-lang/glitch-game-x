@@ -168,20 +168,26 @@ async function fbStart(env, email, cors) {
   await env.ALERTS.put('f:' + id, r.idToken, { expirationTtl: 3500 }); return json({ id }, 200, cors);
 }
 async function verifyLink(req, u, env, cors) {
-  const fb = !!(env.FB_WEB_KEY && env.VERIFY_KEY && env.ALERTS), ready = fb || !!(env.VERIFY_KEY && env.EMAILJS_PRIVATE && env.EMAILJS_LINK_TEMPLATE && env.ALERTS), p = u.pathname;
-  if (p === '/verify/ping') return json({ ready, via: fb ? 'firebase' : ready ? 'emailjs' : '' }, 200, cors);
+  const base = !!(env.VERIFY_KEY && env.ALERTS), cfm = base && !!env.EMAIL, ejs = base && !!(env.EMAILJS_PRIVATE && env.EMAILJS_LINK_TEMPLATE), fb = base && !!env.FB_WEB_KEY && !cfm && !ejs, ready = cfm || ejs || fb, p = u.pathname;
+  if (p === '/verify/ping') return json({ ready, via: cfm ? 'cloudflare' : ejs ? 'emailjs' : fb ? 'firebase' : '' }, 200, cors);
   if (!ready) return json({ error: 'not configured' }, 503, cors);
   if (p === '/verify/send' && req.method === 'POST') {
     let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
     const email = String(b.email || '').trim().toLowerCase().slice(0, 120), S = String(b.s || ''), T = String(env.EMAILJS_LINK_TEMPLATE || ''), K = String(b.k || '');
     if (fb && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fbStart(env, email, cors);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[\w-]{3,40}$/.test(S) || !/^[\w-]{3,40}$/.test(T) || !/^[\w-]{6,60}$/.test(K)) return json({ error: 'bad request' }, 400, cors);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (!cfm && (!/^[\w-]{3,40}$/.test(S) || !/^[\w-]{3,40}$/.test(T) || !/^[\w-]{6,60}$/.test(K)))) return json({ error: 'bad request' }, 400, cors);
     const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + eh.slice(0, 24);
     const n = +(await env.ALERTS.get(rk)) || 0; if (n >= 4) return json({ error: 'Too many emails for that address. Try again in an hour.' }, 429, cors);
     await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
     const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + await vsig(env, id + '.' + exp);
     await env.ALERTS.put('v:' + id, 'p', { expirationTtl: 1900 });
     const link = 'https://glitchgamex.com/verify?t=' + tok;
+    if (cfm) {          /* Cloudflare Email Service: sent from our own domain, no watermark, the link is on glitchgamex.com */
+      const nm = String(b.name || '').replace(/[<>&"]/g, '').slice(0, 40) || 'there';
+      const html = '<div style="font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#05060f;padding:28px 12px"><div style="max-width:480px;margin:auto;background:#0a0d22;border:2px solid #00f0ff;border-radius:14px;padding:26px;color:#e8fdff"><div style="font-size:20px;font-weight:800;letter-spacing:.08em;color:#00f0ff">GLITCH GAME X</div><p style="line-height:1.5">Hi ' + nm + ', tap the button to verify your email and finish signing up.</p><p style="text-align:center;margin:24px 0"><a href="' + link + '" style="background:#b6ff00;color:#05060f;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:8px;display:inline-block">Verify my email</a></p><p style="font-size:13px;color:#9cb7c4;line-height:1.5">This link works once and expires in 30 minutes. If the button does not work, paste this into your browser:<br><span style="word-break:break-all">' + link + '</span></p><p style="font-size:13px;color:#9cb7c4">If you did not sign up, ignore this email.</p></div></div>';
+      try { await env.EMAIL.send({ from: { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }, to: email, subject: 'Verify your email for Glitch Game X', html, text: 'Hi ' + nm + ', verify your email for Glitch Game X: ' + link + '\nThis link works once and expires in 30 minutes. If you did not sign up, ignore this email.' }); return json({ id }, 200, cors); }
+      catch (e) { if (!ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: String((e && (e.code || e.message)) || e).slice(0, 80) }, 503, cors); }
+    }
     const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ service_id: S, template_id: T, user_id: K, accessToken: env.EMAILJS_PRIVATE, template_params: { to_email: email, email, link, name: String(b.name || '').slice(0, 40), time: '30 minutes' } }) });
     if (!r.ok) { const tx = (await r.text().catch(() => '')).slice(0, 200); return json({ error: 'Could not send the email (' + r.status + ').', quota: r.status === 402 || r.status === 426 || /monthly|quota|exceed|limit/i.test(tx) }, 502, cors); }
     return json({ id }, 200, cors);
