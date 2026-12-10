@@ -48,9 +48,16 @@ jobs:
             jarsigner -keystore ~/.android/debug.keystore -storepass android "$AAB" androiddebugkey
             echo "No upload key secrets set: signed with a TEST key. Fine for testing, NOT accepted by Google Play."
           fi
+      - name: Make the installable file from the bundle (universal APK, what Play would install, in one file)
+        run: |
+          curl -sL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar bundletool.jar build-apks --bundle=app/android/app/build/outputs/bundle/release/app-release.aab --output=GlitchGameX.apks --mode=universal \
+            --ks="$HOME/.android/debug.keystore" --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android
+          unzip -o GlitchGameX.apks universal.apk && mv universal.apk GlitchGameX.apk
       - uses: actions/upload-artifact@v4
         with:
           name: glitch-game-x-android
           path: |
+            GlitchGameX.apk
+            GlitchGameX.apks
             app/android/app/build/outputs/bundle/release/app-release.aab
-            app/android/app/build/outputs/apk/debug/app-debug.apk
