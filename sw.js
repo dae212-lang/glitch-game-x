@@ -1,4 +1,4 @@
-const V='gg-mxi3elzs',CORE=['./','play','create','play/','create/','index.html','style.css','script.js','sky.html','sky','privacy','terms','privacy.html','terms.html','404.html','manifest.webmanifest','favicon.ico','howimg.js'];
+const V='gg-mxi3urkv',CORE=['./','play','create','play/','create/','index.html','style.css','script.js','sky.html','sky','privacy','terms','privacy.html','terms.html','404.html','manifest.webmanifest','favicon.ico','howimg.js'];
 self.addEventListener('push',e=>{e.waitUntil(self.registration.showNotification('Glitch Game X',{body:'You have new activity. Open the bell to see it.',tag:'gg-activity',icon:'/favicon.ico'}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c)return c.focus()}return clients.openWindow('/')}))});
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0)))).then(()=>self.skipWaiting()))});

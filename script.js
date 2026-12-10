@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxi3elzs";
+const BUILD_ID="mxi3urkv";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -556,6 +556,36 @@ async function sendMailCode(email, code, exp, o) {
   if (!r.ok) { const tx = await r.text().catch(() => ''); if (r.status === 402 || r.status === 426 || (/^(400|403|429)$/.test(String(r.status)) && /monthly|quota|exceed|upgrade|limit (has been )?reached/i.test(tx))) { Store.set('gg.mailout', { m: mailMonth(), t: now() }); throw mailQuotaErr(); } }
   if (!r.ok) throw new Error('Could not send the email (' + r.status + '). Check the address and try again.');
 }
+/* sign-up by LINK: the Worker emails a link (so the link never reaches this page) and we wait until it is opened, on any device. Falls back to the 6-digit code when the Worker is not set up for it yet. */
+let LINKOK = null;
+async function verifyEmailLink(email, say, o) {
+  o = o || {}; const E = CFG.EMAILJS; if (!E) return;
+  if (LINKOK === null) { try { const r = await fetchT(GGW + '/verify/ping', {}, 6000); LINKOK = r.ok && !!(await r.json()).ready; } catch (e) { LINKOK = false; } }
+  if (!LINKOK) return verifyEmailCode(email, say, o);
+  let id = '';
+  const send = async () => {
+    if (mailOut()) throw mailQuotaErr(); mailGate();
+    const r = await fetchT(GGW + '/verify/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, name: o.name || '', s: E.s, k: E.k }) }, 20000);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { if (j.quota) { Store.set('gg.mailout', { m: mailMonth(), t: now() }); throw mailQuotaErr(); } throw new Error(j.error || 'Could not send the email (' + r.status + '). Check the address and try again.'); }
+    id = j.id;
+  };
+  say && say('SENDING YOUR VERIFICATION LINK TO ' + email + '...');
+  await send();
+  say && say('');
+  return new Promise((res, rej) => {
+    let done = false, tm = 0; const t0 = now(), err = h('div', { class: 'err', role: 'alert' }), st = h('p', { class: 'hint' }, 'Waiting for you to open the link…');
+    const poll = async () => {
+      if (done) return;
+      try { const r = await fetchT(GGW + '/verify/poll?id=' + id, {}, 8000), j = await r.json(); if (j.ok) { done = true; m.close(); return res({ trust: false }); } if (j.gone || now() - t0 > 1800000) { st.textContent = 'That link expired. Press Resend for a new one.'; return; } } catch (e) {}
+      tm = setTimeout(poll, 3000);
+    };
+    const m = openModal({ title: o.title || 'Verify your email', body: [h('p', { class: 'hint' }, 'We emailed a link to ' + email + '. Open it (check spam too), then come back here: this screen finishes by itself. The link works for 30 minutes.'), st, err, h('div', { class: 'row' },
+      h('button', { class: 'btn', onclick: async () => { try { err.textContent = ''; await send(); clearTimeout(tm); tm = setTimeout(poll, 3000); st.textContent = 'Waiting for you to open the new link…'; err.textContent = '✔ New link sent.'; } catch (x) { err.textContent = '✗ ' + x.message; } } }, 'Resend'),
+      h('button', { class: 'btn red', onclick: () => m.close() }, o.cancel || 'Cancel signup'))], onClose: () => { clearTimeout(tm); if (!done) { done = true; rej(new Error(o.cancelMsg || 'Signup cancelled.')); } } });
+    tm = setTimeout(poll, 3000);
+  });
+}
 /* emails a 6-digit code and waits for it to be typed back. o = { tpl, title, cancel, cancelMsg, params } */
 async function verifyEmailCode(email, say, o) {
   if (!CFG.EMAILJS) return; o = o || {};
@@ -645,7 +675,7 @@ const Auth = {
     if (await emailTaken(email)) throw new Error('That email is already registered.');
     if (CFG.EMAILJS && mailOut()) throw new Error('Sign up with email is paused. ' + mailOutMsg());
     await Sync.ensure(true);
-    await verifyEmailCode(email, prog && prog.say);
+    await verifyEmailLink(email, prog && prog.say, { name });
     const salt = rnd(16), iter = CFG.ITER;
     const rec = { n: name, s: b64e(salt), i: iter, h: b64e(await pbkdf2(pw, salt, iter, prog)), e: await emailId(email), t: now(), v: CFG.EMAILJS ? 1 : 0 };
     DB.users[ukey(name)] = rec; commit();
@@ -3886,6 +3916,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.31', 'Sign-up now uses a verification LINK instead of a 6-digit code. The link is emailed from Glitch Game X and opens glitchgamex.com/verify; the sign-up screen finishes by itself once you open it (even from your phone). If the link service is not switched on yet, sign-up falls back to the code.'],
   ['14.30', 'GLITCH-BOT now carries 25 more built-in code recipes (memory cards, whack-a-mole, Frogger lanes, A* pathfinding, fighting hitboxes, boss bullet patterns, minesweeper, word games, Simon, catch games, timing bars, slingshots, twin-stick aiming, camera scrolling, parallax, dialogue, quizzes, bubble shooter, loot, music, platformer enemies, safe collisions, a raycaster and cards). It pulls up to 4 that match what you ask for.'],
   ['14.29', 'GLITCH-BOT has a much bigger recipe library: tested, working code for platformers, shooters, runners and flappy games, snake, breakout and pong, match-3 and 2048, Tetris, driving, tower defense, turn-based battles, rhythm games, mazes, clicker games, physics, space invaders, touch joysticks and a universal pause/game-over pattern. It picks the 1 to 3 recipes that fit your request, so the prompt stays small and fast.'],
   ['14.29', 'System status: every Firebase, every D1 fallback (now 5), every shared GLITCH-BOT key and the new NVIDIA row have a real ON/OFF switch. The workers check the switches about every minute and stop using anything you turn off.'],
