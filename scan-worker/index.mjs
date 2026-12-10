@@ -19,7 +19,7 @@ async function ai(req, u, env, cors) {
   if ((+req.headers.get('content-length') || 0) > 600000) return json({ error: 'too big' }, 413, cors);
   let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
   if (!b || !MODELS.has(b.model) || !Array.isArray(b.messages) || !b.messages.length || b.messages.length > 60) return json({ error: 'bad request' }, 400, cors);
-  const o = { model: b.model, messages: b.messages, max_tokens: Math.min(+b.max_tokens || 1200, 6000), temperature: Math.min(Math.max(+b.temperature || 0, 0), 1.5) };
+  const o = { model: b.model, messages: b.messages, max_tokens: Math.min(+b.max_tokens || 1200, 16000), temperature: Math.min(Math.max(+b.temperature || 0, 0), 1.5) };
   if (b.reasoning_effort && /^(low|medium|high)$/.test(b.reasoning_effort)) o.reasoning_effort = b.reasoning_effort;
   if (b.response_format && b.response_format.type === 'json_object') o.response_format = { type: 'json_object' };
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
