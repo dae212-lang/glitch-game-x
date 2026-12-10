@@ -1,0 +1,38 @@
+name: Build Glitch Game X Android app (APK)
+on:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Create the Android project (a full-screen app that opens glitchgamex.com)
+        run: |
+          mkdir app && cd app
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          mkdir www && echo '<!doctype html><meta charset=utf-8><body style="background:#05060f;color:#00f0ff;font:20px monospace;padding:40px">Glitch Game X needs an internet connection.</body>' > www/index.html
+          cat > capacitor.config.json <<'JSON'
+          { "appId": "com.glitchgamex.app", "appName": "Glitch Game X", "webDir": "www",
+            "server": { "url": "https://glitchgamex.com", "cleartext": false, "allowNavigation": ["glitchgamex.com", "*.glitchgamex.com"] },
+            "android": { "backgroundColor": "#05060f" } }
+          JSON
+          npx cap add android
+          sudo apt-get install -y imagemagick >/dev/null
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n=${d%%:*}; s=${d##*:}
+            mkdir -p android/app/src/main/res/mipmap-$n
+            for f in ic_launcher ic_launcher_round ic_launcher_foreground; do convert ../icon-512.png -resize ${s}x${s} android/app/src/main/res/mipmap-$n/$f.png; done
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable-v24 || true
+          npx cap sync android
+      - name: Build the APK
+        run: cd app/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glitch-game-x-android-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
