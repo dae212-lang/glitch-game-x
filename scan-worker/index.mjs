@@ -173,24 +173,25 @@ async function verifyLink(req, u, env, cors) {
   if (!ready) return json({ error: 'not configured' }, 503, cors);
   if (p === '/verify/send' && req.method === 'POST') {
     let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
-    const email = String(b.email || '').trim().toLowerCase().slice(0, 120), S = String(b.s || ''), T = String(env.EMAILJS_LINK_TEMPLATE || ''), K = String(b.k || '');
-    if (fb && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fbStart(env, email, cors);
+    const purpose = b.purpose === 'reset' ? 'reset' : 'signup', email = String(b.email || '').trim().toLowerCase().slice(0, 120), S = String(b.s || ''), T = String(env.EMAILJS_LINK_TEMPLATE || ''), K = String(b.k || '');
+    if (fb && purpose === 'signup' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fbStart(env, email, cors);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (!(cfm || rsm) && (!/^[\w-]{3,40}$/.test(S) || !/^[\w-]{3,40}$/.test(T) || !/^[\w-]{6,60}$/.test(K)))) return json({ error: 'bad request' }, 400, cors);
-    const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + eh.slice(0, 24);
+    const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + purpose.slice(0, 1) + eh.slice(0, 24);
     const n = +(await env.ALERTS.get(rk)) || 0; if (n >= 4) return json({ error: 'Too many emails for that address. Try again in an hour.' }, 429, cors);
     await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
-    const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + await vsig(env, id + '.' + exp);
+    const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + purpose.slice(0, 1) + '.' + await vsig(env, id + '.' + exp + '.' + purpose.slice(0, 1));
     await env.ALERTS.put('v:' + id, 'p', { expirationTtl: 1900 });
     const link = 'https://glitchgamex.com/verify?t=' + tok;
     const nm = String(b.name || '').replace(/[<>&"]/g, '').slice(0, 40) || 'there';
-    const html = '<div style="font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#05060f;padding:28px 12px"><div style="max-width:480px;margin:auto;background:#0a0d22;border:2px solid #00f0ff;border-radius:14px;padding:26px;color:#e8fdff"><div style="font-size:20px;font-weight:800;letter-spacing:.08em;color:#00f0ff">GLITCH GAME X</div><p style="line-height:1.5">Hi ' + nm + ', tap the button to verify your email and finish signing up.</p><p style="text-align:center;margin:24px 0"><a href="' + link + '" style="background:#b6ff00;color:#05060f;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:8px;display:inline-block">Verify my email</a></p><p style="font-size:13px;color:#9cb7c4;line-height:1.5">This link works once and expires in 30 minutes. If the button does not work, paste this into your browser:<br><span style="word-break:break-all">' + link + '</span></p><p style="font-size:13px;color:#9cb7c4">If you did not sign up, ignore this email.</p></div></div>';
-    const text = 'Hi ' + nm + ', verify your email for Glitch Game X: ' + link + '\nThis link works once and expires in 30 minutes. If you did not sign up, ignore this email.';
+    const html = '<div style="font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#05060f;padding:28px 12px"><div style="max-width:480px;margin:auto;background:#0a0d22;border:2px solid #00f0ff;border-radius:14px;padding:26px;color:#e8fdff"><div style="font-size:20px;font-weight:800;letter-spacing:.08em;color:#00f0ff">GLITCH GAME X</div><p style="line-height:1.5">Hi ' + nm + ', ' + (purpose === 'reset' ? 'tap the button to choose a new password for your Glitch Game X account.' : 'tap the button to verify your email and finish signing up.') + '</p><p style="text-align:center;margin:24px 0"><a href="' + link + '" style="background:#b6ff00;color:#05060f;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:8px;display:inline-block">' + (purpose === 'reset' ? 'Reset my password' : 'Verify my email') + '</a></p><p style="font-size:13px;color:#9cb7c4;line-height:1.5">This link works once and expires in 30 minutes. If the button does not work, paste this into your browser:<br><span style="word-break:break-all">' + link + '</span></p><p style="font-size:13px;color:#9cb7c4">' + (purpose === 'reset' ? 'If you did not ask to reset your password, ignore this email and your password stays the same.' : 'If you did not sign up, ignore this email.') + '</p></div></div>';
+    const subj = purpose === 'reset' ? 'Reset your Glitch Game X password' : 'Verify your email for Glitch Game X';
+    const text = 'Hi ' + nm + ', ' + (purpose === 'reset' ? 'reset your Glitch Game X password' : 'verify your email for Glitch Game X') + ': ' + link + '\nThis link works once and expires in 30 minutes. If this was not you, ignore this email.';
     if (rsm) {          /* Resend (HTTPS API, free tier): same email, sent from our own domain */
-      try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: 'Glitch Game X <noreply@glitchgamex.com>', to: [email], subject: 'Verify your email for Glitch Game X', html, text }) }); if (r.ok) return json({ id }, 200, cors); const tx = (await r.text().catch(() => '')).slice(0, 160); if (!cfm && !ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: 'resend ' + r.status + ' ' + tx.slice(0, 60), quota: r.status === 429 }, 503, cors); }
+      try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: 'Glitch Game X <noreply@glitchgamex.com>', to: [email], reply_to: 'glitchgamex@gmail.com', subject: subj, html, text }) }); if (r.ok) return json({ id }, 200, cors); const tx = (await r.text().catch(() => '')).slice(0, 160); if (!cfm && !ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: 'resend ' + r.status + ' ' + tx.slice(0, 60), quota: r.status === 429 }, 503, cors); }
       catch (e) { if (!cfm && !ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: 'resend net' }, 503, cors); }
     }
     if (cfm) {          /* Cloudflare Email Service (needs Workers Paid for any recipient) */
-      try { await env.EMAIL.send({ from: { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }, to: email, subject: 'Verify your email for Glitch Game X', html, text }); return json({ id }, 200, cors); }
+      try { await env.EMAIL.send({ from: { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }, to: email, replyTo: 'glitchgamex@gmail.com', subject: subj, html, text }); return json({ id }, 200, cors); }
       catch (e) { if (!ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: String((e && (e.code || e.message)) || e).slice(0, 80) }, 503, cors); }
     }
     const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ service_id: S, template_id: T, user_id: K, accessToken: env.EMAILJS_PRIVATE, template_params: { to_email: email, email, link, name: String(b.name || '').slice(0, 40), time: '30 minutes' } }) });
@@ -198,11 +199,11 @@ async function verifyLink(req, u, env, cors) {
     return json({ id }, 200, cors);
   }
   if (p === '/verify/check') {          /* the page the emailed link opens calls this; works once */
-    const t = String(u.searchParams.get('t') || '').split('.'); if (t.length !== 3 || !/^[a-f0-9]{24}$/.test(t[0]) || !/^\d{10,15}$/.test(t[1])) return json({ error: 'bad link' }, 400, cors);
+    const t = String(u.searchParams.get('t') || '').split('.'); if (t.length !== 4 || !/^[a-f0-9]{24}$/.test(t[0]) || !/^\d{10,15}$/.test(t[1]) || !/^[sr]$/.test(t[2])) return json({ error: 'bad link' }, 400, cors);
     if (Date.now() > +t[1]) return json({ error: 'expired' }, 410, cors);
-    if (t[2] !== await vsig(env, t[0] + '.' + t[1])) return json({ error: 'bad link' }, 400, cors);
+    if (t[3] !== await vsig(env, t[0] + '.' + t[1] + '.' + t[2])) return json({ error: 'bad link' }, 400, cors);
     const st = await env.ALERTS.get('v:' + t[0]); if (st !== 'p') return json({ error: st ? 'used' : 'expired' }, 410, cors);
-    await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 }); return json({ ok: true }, 200, cors);
+    await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 }); return json({ ok: true, p: t[2] === 'r' ? 'reset' : 'signup' }, 200, cors);
   }
   if (p === '/verify/fb' && fb) {      /* the page the Firebase email link opens hands over the one-time code */
     const o = String(u.searchParams.get('o') || ''); if (!/^[\w-]{10,400}$/.test(o)) return json({ error: 'bad link' }, 400, cors);
