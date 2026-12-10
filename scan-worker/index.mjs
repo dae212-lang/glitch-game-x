@@ -2,7 +2,7 @@
 /* Glitch Game X file scanner: a thin, locked-down proxy to VirusTotal. The API key is NOT in this file: it is the secret VT_KEY set in Cloudflare. */
 const ORIGINS = ['https://glitchgamex.com', 'https://www.glitchgamex.com'];
 const VT = 'https://www.virustotal.com/api/v3';
-const keysOf = env => String(env.GROQ_KEYS || '').split(',').map(x => x.trim()).filter(Boolean);
+const keysOf = env => String((env.GROQ_KEYS || '') + ',' + (env.GROQ_KEYS_2 || '')).split(',').map(x => x.trim()).filter(Boolean);      /* two secrets so more keys can be added without touching the first list */
 const MODELS = new Set(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'qwen/qwen3.8-27b']);
 /* GIPHY: the key is the secret GIPHY_KEY; the page only sends a search word. Always rated G. */
 async function giphy(u, env, cors) {
@@ -15,6 +15,14 @@ async function giphy(u, env, cors) {
 async function ai(req, u, env, cors) {
   const keys = keysOf(env); if (!keys.length) return json({ error: 'not configured' }, 503, cors);
   const G = 'https://api.groq.com/openai/v1', start = Math.floor(Math.random() * keys.length);
+  if (u.pathname === '/ai/keys') {      /* health of every shared key (status codes only, never the keys), cached for 30 s */
+    const split = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean), A = split(env.GROQ_KEYS), B = split(env.GROQ_KEYS_2), c = typeof caches !== 'undefined' && caches.default, ck = new Request('https://keys.local/h/' + Math.floor(Date.now() / 30000));
+    const hit = c && await c.match(ck); if (hit) return new Response(hit.body, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
+    const test = async k => { try { return (await fetch(G + '/models', { headers: { Authorization: 'Bearer ' + k } })).status; } catch (e) { return 0; } };
+    const body = JSON.stringify({ a: await Promise.all(A.map(test)), b: await Promise.all(B.map(test)) });
+    if (c) await c.put(ck, new Response(body, { headers: { 'Cache-Control': 'max-age=30' } }));
+    return new Response(body, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
+  }
   if (u.pathname === '/ai/models') { const r = await fetch(G + '/models', { headers: { Authorization: 'Bearer ' + keys[start] } }); return json({ ok: r.ok }, r.ok ? 200 : 502, cors); }
   if ((+req.headers.get('content-length') || 0) > 600000) return json({ error: 'too big' }, 413, cors);
   let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }

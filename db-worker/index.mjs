@@ -33,8 +33,12 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const u = new URL(req.url);
     if (u.pathname === '/ping') {
-      const fb = u.searchParams.get('fb') ? await Promise.all(fbBases(env).map(async ([base, a]) => { const k = a || env.FB_AUTH; let st = 0; try { st = (await fetch(base + '/pieces.json?shallow=true&limitToFirst=1' + (k ? '&auth=' + encodeURIComponent(k) : ''))).status; } catch (e) {} return { db: base.replace(/^https:\/\//, '').split('.')[0], secret: !!k, status: st }; })) : undefined;
-      return out({ ok: true, main: !!env.MAIN, backup: !!env.BACKUP, fb }, 200, cors);
+      const want = !!u.searchParams.get('fb') && ORIGINS.includes(origin);      /* the detailed health report is for the site only */
+      const t1 = () => Date.now();
+      const fb = want ? await Promise.all(fbBases(env).map(async ([base, a]) => { const k = a || env.FB_AUTH; let st = 0; const t0 = t1(); try { st = (await fetch(base + '/pieces/gcprobe0_a.json' + (k ? '?auth=' + encodeURIComponent(k) : ''))).status; } catch (e) {} return { db: base.replace(/^https:\/\//, '').split('.')[0], secret: !!k, status: st, ms: t1() - t0 }; })) : undefined;
+      const d1 = want ? Object.fromEntries(await Promise.all([['main', env.MAIN], ['backup', env.BACKUP], ['fb1', env.FB1], ['fb2', env.FB2], ['fb3', env.FB3]].map(async ([n, d]) => { let ok = false; const t0 = t1(); try { if (d) { await d.prepare('SELECT 1').first(); ok = true; } } catch (e) {} return [n, { ok, ms: t1() - t0 }]; }))) : undefined;
+      let snap; if (want) { try { const r = await env.BACKUP.prepare('SELECT MAX(day) AS d FROM snaps').first(); snap = (r && r.d) || null; } catch (e) { snap = null; } }
+      return out({ ok: true, main: !!env.MAIN, backup: !!env.BACKUP, fb, d1, snap, push: want ? !!(env.VAPID_PRIVATE && env.VAPID_PUBLIC) : undefined, turnstile: want ? !!env.TURNSTILE_SECRET : undefined }, 200, cors);
     }
     if (!ORIGINS.includes(origin)) return out({ error: 'forbidden' }, 403, cors);
     if (u.pathname === '/turnstile' && req.method === 'POST') {
