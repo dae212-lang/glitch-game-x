@@ -23,8 +23,8 @@ async function fbCheck(req, env, cors) {
     const o = { present: !!env[nm], expect: proj };
     try {
       if (!env[nm]) throw new Error('secret missing');
-      let raw = String(env[nm]).trim(), j; o.length = raw.length; o.startsWith = raw.slice(0, 1);
-      for (const t of [raw, (() => { try { return atob(raw); } catch (e) { return ''; } })(), raw.replace(/^['"]|['"]$/g, '')]) { try { j = JSON.parse(t); if (j && typeof j === 'object') break; } catch (e) { j = null; } }
+      let raw = String(env[nm]).trim(), j; o.length = raw.length; o.startsWith = raw.slice(0, 1); o.fingerprint = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)))].slice(0, 3).map(x => x.toString(16).padStart(2, '0')).join(''); o.head = raw.slice(0, 14).replace(/[A-Za-z0-9_-]{6,}/g, 'x');
+      for (const t of [raw, (() => { try { return atob(raw); } catch (e) { return ''; } })(), raw.replace(/^['"]|['"]$/g, ''), raw.replace(/\\"/g, '"').replace(/^\\/, '')]) { try { j = JSON.parse(t); if (j && typeof j === 'object') break; } catch (e) { j = null; } }
       if (!j) throw new Error('the secret is not valid JSON (length ' + raw.length + ', starts with "' + raw.slice(0, 1) + '"): paste the whole key file, from { to }');
       o.project = j.project_id; o.match = j.project_id === proj; o.isServiceAccount = j.type === 'service_account'; o.hasPrivateKey = /BEGIN PRIVATE KEY/.test(j.private_key || '');
       if (!o.isServiceAccount || !o.hasPrivateKey) throw new Error('not a service account key file');
