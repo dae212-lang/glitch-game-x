@@ -69,8 +69,9 @@ async function ai(req, u, env, cors) {
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
   /* Chain: NVIDIA's big models first when the page asks for one and NVIDIA_KEYS exists, then Groq. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
   const nvKeys = String([env.NVIDIA_KEYS, env.NVIDIA_KEY].filter(Boolean).join(',')).split(',').map(x => x.trim()).filter(Boolean), chain = [];
-  if (NVM.includes(b.model) && nvKeys.length) { const st = NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, o.max_tokens >= 3000 ? 2 : 1)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
-  chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
+  const fixN = Math.max(0, Math.min(+b.fix || 0, 9));      /* bug-fix calls: each new attempt starts on the other big model, and Groq is never used when NVIDIA is configured */
+  if (NVM.includes(b.model) && nvKeys.length) { const st = fixN ? (fixN - 1) % 2 : NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, o.max_tokens >= 3000 ? 2 : 1)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
+  if (!(fixN && chain.length)) chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
   const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1));
   let last = null, lastText = null;
   for (const link of chain.slice(0, 3)) {
@@ -83,7 +84,7 @@ async function ai(req, u, env, cors) {
       let r; try { r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: link.nv ? AbortSignal.timeout(o.max_tokens >= 3000 ? 50000 : 18000) : undefined }); } catch (e) { if (link.nv) break; continue; }
       if (r.ok) {
         const text = await r.text(); let c = ''; try { c = (JSON.parse(text).choices[0].message.content) || ''; } catch (e) {}
-        if (loops(c) && !link.g) { lastText = text; break; }      /* stuck repeating: try the next model */
+        if (loops(c) && !link.g) { if (!fixN) lastText = text; break; }      /* stuck repeating: try the next model */
         return new Response(text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': link.model } });
       }
       if (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500) { if (link.nv) { last = r; break; } return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } }); }
