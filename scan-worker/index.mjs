@@ -23,7 +23,9 @@ async function fbCheck(req, env, cors) {
     const o = { present: !!env[nm], expect: proj };
     try {
       if (!env[nm]) throw new Error('secret missing');
-      let j; try { j = JSON.parse(env[nm]); } catch (e) { throw new Error('the secret is not valid JSON (paste the whole key file)'); }
+      let raw = String(env[nm]).trim(), j; o.length = raw.length; o.startsWith = raw.slice(0, 1);
+      for (const t of [raw, (() => { try { return atob(raw); } catch (e) { return ''; } })(), raw.replace(/^['"]|['"]$/g, '')]) { try { j = JSON.parse(t); if (j && typeof j === 'object') break; } catch (e) { j = null; } }
+      if (!j) throw new Error('the secret is not valid JSON (length ' + raw.length + ', starts with "' + raw.slice(0, 1) + '"): paste the whole key file, from { to }');
       o.project = j.project_id; o.match = j.project_id === proj; o.isServiceAccount = j.type === 'service_account'; o.hasPrivateKey = /BEGIN PRIVATE KEY/.test(j.private_key || '');
       if (!o.isServiceAccount || !o.hasPrivateKey) throw new Error('not a service account key file');
       const pem = j.private_key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
