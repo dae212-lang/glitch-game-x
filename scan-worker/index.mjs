@@ -11,6 +11,37 @@ async function giphy(u, env, cors) {
   const url = 'https://api.giphy.com/v1/gifs/' + (q ? 'search?q=' + encodeURIComponent(q) + '&' : 'trending?') + 'api_key=' + encodeURIComponent(env.GIPHY_KEY) + '&limit=' + n + '&rating=g&lang=en&bundle=messaging_non_clips';
   try { const r = await fetch(url, { cf: { cacheTtl: 120, cacheEverything: true } }); return new Response(r.ok ? await r.text() : JSON.stringify({ error: 'upstream ' + r.status }), { status: r.ok ? 200 : 502, headers: { ...cors, 'content-type': 'application/json' } }); } catch (e) { return json({ error: 'failed' }, 502, cors); }
 }
+/* Firebase admin keys check: signs in with each FB_SA_ secret and reports (never returns the keys) whether it is a valid service account for the right project with admin access to its database */
+async function fbCheck(req, env, cors) {
+  const origin = req.headers.get('Origin') || '';
+  if (!ORIGINS.includes(origin)) return json({ error: 'forbidden' }, 403, cors);
+  const want = { FB_SA_1: 'glitchgamez-5ca1d', FB_SA_2: 'glitchgamez-backup-95a0e', FB_SA_3: 'sky-database-9ed8d' };
+  const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const enc = x => b64u(new TextEncoder().encode(x));
+  const res = {};
+  for (const [nm, proj] of Object.entries(want)) {
+    const o = { present: !!env[nm], expect: proj };
+    try {
+      if (!env[nm]) throw new Error('secret missing');
+      let j; try { j = JSON.parse(env[nm]); } catch (e) { throw new Error('the secret is not valid JSON (paste the whole key file)'); }
+      o.project = j.project_id; o.match = j.project_id === proj; o.isServiceAccount = j.type === 'service_account'; o.hasPrivateKey = /BEGIN PRIVATE KEY/.test(j.private_key || '');
+      if (!o.isServiceAccount || !o.hasPrivateKey) throw new Error('not a service account key file');
+      const pem = j.private_key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+      const key = await crypto.subtle.importKey('pkcs8', Uint8Array.from(atob(pem), c => c.charCodeAt(0)), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+      const now = Math.floor(Date.now() / 1000);
+      const head = enc(JSON.stringify({ alg: 'RS256', typ: 'JWT' })), claim = enc(JSON.stringify({ iss: j.client_email, scope: 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 600 }));
+      const sig = b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(head + '.' + claim)));
+      const tr = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=' + encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer') + '&assertion=' + head + '.' + claim + '.' + sig });
+      const tj = await tr.json().catch(() => ({}));
+      o.googleAccepts = tr.ok && !!tj.access_token;
+      if (!o.googleAccepts) throw new Error('Google refused the key: ' + (tj.error_description || tj.error || tr.status));
+      const dr = await fetch('https://' + j.project_id + '-default-rtdb.firebaseio.com/.json?shallow=true&access_token=' + tj.access_token);
+      o.databaseStatus = dr.status; o.adminAccess = dr.ok;
+    } catch (e) { o.error = String((e && e.message) || e).slice(0, 140); }
+    res[nm] = o;
+  }
+  return json(res, 200, cors);
+}
 /* AI: the Groq keys are the secret GROQ_KEYS (comma separated). The page sends a chat request without any key; only fixed models and capped sizes are forwarded, and a busy or refused key moves on to the next. */
 async function ai(req, u, env, cors) {
   const keys = keysOf(env); if (!keys.length) return json({ error: 'not configured' }, 503, cors);
@@ -72,7 +103,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
@@ -81,7 +112,8 @@ export default {
     const u = new URL(req.url);
     if (u.pathname === '/giphy') return giphy(u, env, cors);
     if (u.pathname === '/cloud') return cloud(req, u, env, cors);
-    if (u.pathname === '/ai/models' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors);
+    if (u.pathname === '/ai/models' || u.pathname === '/ai/keys' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors);
+    if (u.pathname === '/fb/check') return fbCheck(req, env, cors);
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
     const h = { 'x-apikey': env.VT_KEY };
     try {
