@@ -68,7 +68,7 @@ async function ai(req, u, env, cors) {
   if (b.response_format && b.response_format.type === 'json_object') o.response_format = { type: 'json_object' };
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
   /* Chain: NVIDIA's big models first when the page asks for one and NVIDIA_KEYS exists, then Groq. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
-  const nvKeys = String(env.NVIDIA_KEYS || '').split(',').map(x => x.trim()).filter(Boolean), chain = [];
+  const nvKeys = String([env.NVIDIA_KEYS, env.NVIDIA_KEY].filter(Boolean).join(',')).split(',').map(x => x.trim()).filter(Boolean), chain = [];
   if (NVM.includes(b.model) && nvKeys.length) { const st = NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st))) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
   chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
   const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1));
