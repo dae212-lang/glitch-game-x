@@ -73,7 +73,7 @@ async function ai(req, u, env, cors) {
   if (NVM.includes(b.model) && nvKeys.length) { const st = fixN ? (fixN - 1) % 2 : NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, o.max_tokens >= 3000 ? 2 : 1)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
   if (!(fixN && chain.length)) chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
   /* Speed: the big NVIDIA models are asked at the same time and the first good answer wins; if they are slow, Groq joins the race after a short wait. The loser is cancelled. */
-  const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1)), big = o.max_tokens >= 3000, hedge = big ? 45000 : 5000;
+  const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1)), big = o.max_tokens >= 3000, hedge = 0;
   let last = null, lastText = null; const master = new AbortController();
   const run = async (link, delay) => {
     if (delay) await new Promise((res, rej) => { const t = setTimeout(res, delay); master.signal.addEventListener('abort', () => { clearTimeout(t); rej(new Error('cancelled')); }); });
