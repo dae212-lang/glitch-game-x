@@ -85,7 +85,7 @@ async function ai(req, u, env, cors) {
       if (r.ok) {
         const text = await r.text(); let c = ''; try { c = (JSON.parse(text).choices[0].message.content) || ''; } catch (e) {}
         if (loops(c) && !link.g) { if (!fixN) lastText = text; break; }      /* stuck repeating: try the next model */
-        return new Response(text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': link.model } });
+        return new Response(text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': link.model, 'x-ai-fallback': link.g && nvKeys.length && NVM.includes(b.model) ? '1' : '0', 'access-control-expose-headers': 'x-ai-model, x-ai-fallback' } });
       }
       if (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500) { if (link.nv) { last = r; break; } return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } }); }
       last = r;
