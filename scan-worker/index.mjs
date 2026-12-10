@@ -3,7 +3,7 @@
 const ORIGINS = ['https://glitchgamex.com', 'https://www.glitchgamex.com'];
 const VT = 'https://www.virustotal.com/api/v3';
 const keysOf = env => String((env.GROQ_KEYS || '') + ',' + (env.GROQ_KEYS_2 || '')).split(',').map(x => x.trim()).filter(Boolean);      /* two secrets so more keys can be added without touching the first list */
-const NVB = 'https://integrate.api.nvidia.com/v1', NVM = ['moonshotai/kimi-k3.1-pro', 'nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b', 'z-ai/glm-5.3-flash'];
+const NVB = 'https://integrate.api.nvidia.com/v1', NVM = ['nvidia/nemotron-3-ultra-550b-a55b', 'moonshotai/kimi-k3.1-pro', 'mistralai/mistral-large-4-1t-a52b'];
 /* a reply that ends in the same short chunk repeated many times (kimimimimi...) is a stuck model, not an answer */
 const loops = t => { t = String(t || '').slice(-1500); const m = /(.{1,60}?)\1{11,}[\s\S]{0,40}$/.exec(t); return !!(m && /[A-Za-z0-9]/.test(m[1])); };
 const MODELS = new Set(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'qwen/qwen3.8-27b', ...NVM]);
@@ -69,17 +69,18 @@ async function ai(req, u, env, cors) {
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
   /* Chain: NVIDIA's big models first when the page asks for one and NVIDIA_KEYS exists, then Groq. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
   const nvKeys = String([env.NVIDIA_KEYS, env.NVIDIA_KEY].filter(Boolean).join(',')).split(',').map(x => x.trim()).filter(Boolean), chain = [];
-  if (NVM.includes(b.model) && nvKeys.length) { const st = NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st))) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
+  if (NVM.includes(b.model) && nvKeys.length) { const st = NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, 2)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
   chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
   const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1));
   let last = null, lastText = null;
-  for (const link of chain.slice(0, 4)) {
+  for (const link of chain.slice(0, 3)) {
+   try {
     const body = { ...o, model: link.model };
     if (link.nv) { delete body.reasoning_effort; delete body.tools; delete body.tool_choice; delete body.response_format; }
     else if (NVM.includes(b.model) && !body.reasoning_effort) body.reasoning_effort = 'high';
     const tries = link.nv ? Math.min(link.keys.length, 2) : Math.min(link.keys.length, 4);
     for (let i = 0; i < tries; i++) {
-      let r; try { r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: link.nv ? AbortSignal.timeout(45000) : undefined }); } catch (e) { if (link.nv) break; continue; }
+      let r; try { r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: link.nv ? AbortSignal.timeout(50000) : undefined }); } catch (e) { if (link.nv) break; continue; }
       if (r.ok) {
         const text = await r.text(); let c = ''; try { c = (JSON.parse(text).choices[0].message.content) || ''; } catch (e) {}
         if (loops(c) && !link.g) { lastText = text; break; }      /* stuck repeating: try the next model */
@@ -88,6 +89,7 @@ async function ai(req, u, env, cors) {
       if (r.status !== 401 && r.status !== 403 && r.status !== 429 && r.status < 500) { if (link.nv) { last = r; break; } return new Response(r.body, { status: r.status, headers: { ...cors, 'content-type': 'application/json' } }); }
       last = r;
     }
+   } catch (e) { /* anything unexpected in one link: go on to the next, Groq is always last */ }
   }
   if (lastText) return new Response(lastText, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
   return last ? new Response(await last.text(), { status: last.status === 401 || last.status === 403 ? 503 : last.status, headers: { ...cors, 'content-type': 'application/json', 'Retry-After': last.headers.get('retry-after') || '5' } }) : json({ error: 'failed' }, 502, cors);
@@ -134,7 +136,7 @@ export default {
     const u = new URL(req.url);
     if (u.pathname === '/giphy') return giphy(u, env, cors);
     if (u.pathname === '/cloud') return cloud(req, u, env, cors);
-    if (u.pathname === '/ai/models' || u.pathname === '/ai/keys' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors);
+    if (u.pathname === '/ai/models' || u.pathname === '/ai/keys' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname === '/fb/check') return fbCheck(req, env, cors);
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
     const h = { 'x-apikey': env.VT_KEY };
