@@ -83,7 +83,7 @@ async function ai(req, u, env, cors) {
     else if (NVM.includes(b.model) && !body.reasoning_effort) body.reasoning_effort = 'high';
     const tries = link.nv ? Math.min(link.keys.length, 2) : Math.min(link.keys.length, 4);
     for (let i = 0; i < tries; i++) {
-      const lc = new AbortController(), tm = setTimeout(() => lc.abort(), link.nv ? (big ? 600000 : 18000) : (big ? 600000 : 60000)), onAbort = () => lc.abort(); master.signal.addEventListener('abort', onAbort);
+      const lc = new AbortController(), tm = setTimeout(() => lc.abort(), link.nv ? (big ? 600000 : 18000) : (big ? 300000 : 60000)), onAbort = () => lc.abort(); master.signal.addEventListener('abort', onAbort);
       try {
         const r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: lc.signal });
         if (r.ok) {
