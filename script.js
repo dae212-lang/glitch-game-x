@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxgvp7pm";
+const BUILD_ID="mxgwdv3v";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -3723,6 +3723,26 @@ const MODS = [
   { id: 'ga2', name: 'AI ABILITIES BACKUP KEY', sub: 'GPT-OSS-120B on Groq // backup', kind: 'key' },
   { id: 'ggw', name: 'GLITCH-GAME-X (WORKER)', sub: 'Cloudflare Worker // keeps the AI, GIPHY and VirusTotal keys secret, runs Cloud Save and staff security alerts (KV: ALERTS)', kind: 'worker' },
   { id: 'arena', name: 'GLITCH-ARENA (Durable Objects + D1: arena-scores)', sub: 'Cloudflare Durable Objects run the live Arena rooms (Beta Lab); the D1 database arena-scores keeps the all-time top scores', kind: 'arena' },
+  { id: 'fb1', name: 'FIREBASE: glitchgamez-5ca1d', sub: 'Google Firebase Realtime Database // the main store for big game pieces (write-once rules: new pieces only)', kind: 'fbdb', match: 'glitchgamez-5ca1d', statusOnly: true },
+  { id: 'fb2', name: 'FIREBASE BACKUP: glitchgamez-backup-95a0e', sub: 'Google Firebase Realtime Database // second store for big game pieces', kind: 'fbdb', match: 'glitchgamez-backup-95a0e', statusOnly: true },
+  { id: 'fb3', name: 'FIREBASE SKY: sky-database-9ed8d', sub: 'Google Firebase Realtime Database // third store for big game pieces', kind: 'fbdb', match: 'sky-database-9ed8d', statusOnly: true },
+  { id: 'd1f1', name: 'GLITCH-DB FALLBACK 1 (D1: gg-fb1)', sub: 'Cloudflare D1 database // takes game pieces when Firebase cannot', kind: 'd1x', k: 'fb1', statusOnly: true },
+  { id: 'd1f2', name: 'GLITCH-DB FALLBACK 2 (D1: gg-fb2)', sub: 'Cloudflare D1 database // takes game pieces when Firebase cannot', kind: 'd1x', k: 'fb2', statusOnly: true },
+  { id: 'd1f3', name: 'GLITCH-DB FALLBACK 3 (D1: gg-fb3)', sub: 'Cloudflare D1 database // takes game pieces when Firebase cannot', kind: 'd1x', k: 'fb3', statusOnly: true },
+  { id: 'gkA', name: 'GLITCH-BOT SHARED KEYS (ORIGINAL)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS // every key is checked with Groq', kind: 'gkey', set: 'a', statusOnly: true },
+  { id: 'gkB1', name: 'GLITCH-BOT SHARED KEY 1 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 0, statusOnly: true },
+  { id: 'gkB2', name: 'GLITCH-BOT SHARED KEY 2 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 1, statusOnly: true },
+  { id: 'gkB3', name: 'GLITCH-BOT SHARED KEY 3 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 2, statusOnly: true },
+  { id: 'gkB4', name: 'GLITCH-BOT SHARED KEY 4 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 3, statusOnly: true },
+  { id: 'gkB5', name: 'GLITCH-BOT SHARED KEY 5 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 4, statusOnly: true },
+  { id: 'gkB6', name: 'GLITCH-BOT SHARED KEY 6 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 5, statusOnly: true },
+  { id: 'gkB7', name: 'GLITCH-BOT SHARED KEY 7 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 6, statusOnly: true },
+  { id: 'gkB8', name: 'GLITCH-BOT SHARED KEY 8 (NEW)', sub: 'GPT-OSS-120B on Groq // the Worker secret GROQ_KEYS_2', kind: 'gkey', set: 'b', i: 7, statusOnly: true },
+  { id: 'share', name: 'SHARE CARDS (glitch-share WORKER)', sub: 'Cloudflare Worker // link previews for Discord and Twitter // routes /play and /og', kind: 'ping', url: 'https://glitchgamex.com/og/status', statusOnly: true },
+  { id: 'turn', name: 'CLOUDFLARE TURNSTILE (SIGN-UP CHECK)', sub: 'the not-a-robot check for email sign-up // needs the TURNSTILE_SECRET on glitch-db', kind: 'turn', statusOnly: true },
+  { id: 'push', name: 'PUSH ALERTS (WEB PUSH)', sub: 'phone and desktop alerts for likes, comments and follows // needs the VAPID keys on glitch-db', kind: 'pushk', statusOnly: true },
+  { id: 'snap', name: 'DAILY BACKUP SNAPSHOT (D1: snaps)', sub: 'copies the site data into the backup D1 database every day and keeps 7 days', kind: 'snap', statusOnly: true },
+  { id: 'ana', name: 'CLOUDFLARE WEB ANALYTICS', sub: 'cookieless visit counts // the beacon script', kind: 'ping', url: 'https://static.cloudflareinsights.com/beacon.min.js', statusOnly: true },
   { id: 'chatmod', name: 'CHAT MODERATION (TEXT AND PICTURES)', sub: 'blocks sexual requests, meet-up lures and explicit pictures // switched off = chat text and chat pictures are NOT checked', kind: 'flag', protect: 'the chat safety checks' },
   { id: 'vt', name: 'VIRUSTOTAL (FILE SCAN)', sub: 'antivirus check for chat files // switched off = files are not sent to VirusTotal', kind: 'vt', protect: 'the antivirus check on chat files' },
   { id: 'ageverif', name: 'AGEVERIF (ADULT CHECK)', sub: 'age verification for adults // switched off = no adult check offered, everyone enters an age', kind: 'av', protect: 'the adult age check' }
@@ -3756,6 +3776,10 @@ async function pingOnly(url) {
   try { await fetchT(url, { mode: 'no-cors', cache: 'no-store' }, 9000); } catch (e) { return { score: 0, note: 'NO ANSWER' }; }
   const dt = Math.round(performance.now() - t0); return { score: latScore(dt), ms: dt };
 }
+/* one health report of glitch-db (Firebase, the D1 fallbacks, last snapshot, push, Turnstile) and one of the shared Groq keys, shared by every row of a refresh */
+let DBP = null, DBPT = 0, KP = null, KPT = 0;
+function dbPing() { if (DBP && Date.now() - DBPT < 20000) return DBP; DBPT = Date.now(); const root = (Sync.urls()[0] || '').replace(/\/(main|backup)\/[^\/]+$/, ''); DBP = root ? fetchT(root + '/ping?fb=1', { cache: 'no-store' }, 9000).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null); return DBP; }
+function keyPing() { if (KP && Date.now() - KPT < 20000) return KP; KPT = Date.now(); KP = fetchT(GGW + '/ai/keys', { cache: 'no-store' }, 15000).then(r => r.ok ? r.json() : null).catch(() => null); return KP; }
 async function probeMod(m) {
   if (m.kind === 'vt') {      /* asks our scan Worker if it is up and holds the key (does NOT use a VirusTotal lookup) */
     const t0 = performance.now(); let r; try { r = await fetchT(VT_WORKER + '/ping', { cache: 'no-store' }, 9000); } catch (e) { return { score: 0, note: 'NO ANSWER' }; }
@@ -3788,6 +3812,22 @@ async function probeMod(m) {
     const room = Chat.allRooms[m.i]; if (room && room.startsWith('nostr:')) { const t0 = performance.now(), up = await roomUp(room), dt = Math.round(performance.now() - t0); return up ? { score: latScore(dt), ms: dt } : { score: 0, note: 'NO ANSWER' }; }
     return timed(CFG.CHAT.URL + '/' + t + '/json?poll=1&since=1s', { cache: 'no-store' });
   }
+  if (['fbdb', 'd1x', 'turn', 'pushk', 'snap'].includes(m.kind)) {      /* all of these are read from the one health report of glitch-db */
+    const j = await dbPing(); if (!j) return { score: 0, note: 'NO ANSWER' };
+    if (m.kind === 'fbdb') { const e = (j.fb || []).find(x => String(x.db).startsWith(m.match)); if (!j.fb) return { na: 'NOT IN THE WORKER LIST' }; if (!e) return { na: 'NOT IN THE WORKER LIST' }; return e.status === 200 ? { score: latScore(e.ms), ms: e.ms } : (e.status === 401 || e.status === 403) ? { score: 40, ms: e.ms, note: 'RULES BLOCK READS' } : { score: 0, note: e.status ? 'ERROR ' + e.status : 'NO ANSWER' }; }
+    if (m.kind === 'd1x') { const e = j.d1 && j.d1[m.k]; if (!e) return { na: 'NOT CONNECTED' }; return e.ok ? { score: latScore(e.ms), ms: e.ms } : { score: 0, note: 'NO ANSWER' }; }
+    if (m.kind === 'turn') return j.turnstile ? pingOnly('https://challenges.cloudflare.com/turnstile/v0/api.js') : { score: 15, note: 'NO TURNSTILE SECRET SET' };
+    if (m.kind === 'pushk') return j.push ? { score: 100, note: 'READY (VAPID KEYS SET)' } : { score: 15, note: 'NO VAPID KEYS' };
+    if (!j.snap) return { score: 15, note: 'NO SNAPSHOT YET' };
+    const age = (Date.now() - Date.parse(j.snap + 'T00:00:00Z')) / 864e5; return { score: age <= 2 ? 100 : age <= 4 ? 50 : 15, note: 'LAST SNAPSHOT ' + j.snap };
+  }
+  if (m.kind === 'gkey') {
+    const k = await keyPing(); if (!k) return { score: 0, note: 'NO ANSWER' };
+    const arr = k[m.set]; if (!arr || !arr.length) return { na: 'NO KEYS' };
+    if (m.i != null) { const c = arr[m.i]; if (c === undefined) return { na: 'NO KEY' }; return c === 200 ? { score: 100, note: 'KEY WORKS' } : c === 429 ? { score: 30, note: 'RATE LIMITED' } : { score: 0, note: 'REJECTED (' + c + ')' }; }
+    const ok = arr.filter(c => c === 200).length; return { score: Math.round(100 * ok / arr.length), note: ok + ' OF ' + arr.length + ' KEYS WORK' };
+  }
+  if (m.kind === 'ping') return pingOnly(m.url);
   const gi = GK_LIST.findIndex(x => x[2] === m.id); let key = null;
   key = gi >= 0 && CFG.GQ && CFG.GQ.length ? 'gg-proxy' : null;
   if (!key) return { na: 'NO KEY EMBEDDED' };
@@ -3830,6 +3870,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.22', 'System status (staff) now shows everything that runs the site: the three Firebase databases, the three D1 fallback databases, the shared GLITCH-BOT Groq keys (the original set and each of the 8 new ones, checked with Groq), share cards, Turnstile, push alerts, the daily backup snapshot and Web Analytics. The built-in AI now has 16 shared keys instead of 8, so it can answer about twice as many requests before anyone has to wait.'],
   ['14.21', 'The built-in AI (gpt-oss on Groq) can finally finish what it starts: the server used to cut every answer at 6,000 tokens, and the model\'s hidden thinking used most of that, so games came out short and plain. The limit is now 16,000 and the AI thinks at high effort when it writes or fixes a game.'],
   ['14.20', 'ChatGPT keys now work like the Gemini ones: the strongest model is tried first (gpt-5, then gpt-5-mini and gpt-4.1), it thinks at high effort when it plans or writes a game, and it gets twice the output room so thinking never cuts the game short. Safety scans stay fast and cheap.'],
   ['14.19', 'GLITCH-BOT makes better games: it now has a library of tested code recipes (sound effects, particles, screen shake, touch input, collisions, combos), a quality checklist (a signature mechanic, risk and reward, enemy variety, difficulty in waves, a reason to play again), and a random twist and theme idea in its planning step so games stop coming out as the same clone.'],
