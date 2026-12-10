@@ -1,4 +1,4 @@
-name: Build Glitch Game X Android app (APK)
+name: Build Glitch Game X Android app (AAB for Play, APK for testing)
 on:
   workflow_dispatch:
 jobs:
@@ -32,7 +32,25 @@ jobs:
           npx cap sync android
       - name: Build the APK
         run: cd app/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Build the Play Store bundle (.aab) and sign it
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          cd app/android && ./gradlew bundleRelease --no-daemon
+          AAB=app/build/outputs/bundle/release/app-release.aab
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass "$KS_PASS" "$AAB" "$KS_ALIAS"
+            echo "Signed with YOUR upload key (ready for Google Play)."
+          else
+            jarsigner -keystore ~/.android/debug.keystore -storepass android "$AAB" androiddebugkey
+            echo "No upload key secrets set: signed with a TEST key. Fine for testing, NOT accepted by Google Play."
+          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: glitch-game-x-android-apk
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          name: glitch-game-x-android
+          path: |
+            app/android/app/build/outputs/bundle/release/app-release.aab
+            app/android/app/build/outputs/apk/debug/app-debug.apk
