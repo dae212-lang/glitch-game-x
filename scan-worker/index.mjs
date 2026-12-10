@@ -48,12 +48,12 @@ async function fbCheck(req, env, cors) {
 async function ai(req, u, env, cors) {
   const keys = keysOf(env); if (!keys.length) return json({ error: 'not configured' }, 503, cors);
   const G = 'https://api.groq.com/openai/v1', start = Math.floor(Math.random() * keys.length);
-  if (u.pathname === '/ai/keys') {      /* health of every shared key (status codes only, never the keys), cached for 30 s */
-    const split = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean), A = split(env.GROQ_KEYS), B = split(env.GROQ_KEYS_2), c = typeof caches !== 'undefined' && caches.default, ck = new Request('https://keys.local/h/' + Math.floor(Date.now() / 30000));
+  if (u.pathname === '/ai/keys') {      /* health of every shared key (status codes only, never the keys), cached for 5 min */
+    const split = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean), A = split(env.GROQ_KEYS), B = split(env.GROQ_KEYS_2), c = typeof caches !== 'undefined' && caches.default, ck = new Request('https://keys.local/h/' + Math.floor(Date.now() / 300000));
     const hit = c && await c.match(ck); if (hit) return new Response(hit.body, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
     const test = async k => { try { return (await fetch(G + '/models', { headers: { Authorization: 'Bearer ' + k } })).status; } catch (e) { return 0; } };
     const body = JSON.stringify({ a: await Promise.all(A.map(test)), b: await Promise.all(B.map(test)) });
-    if (c) await c.put(ck, new Response(body, { headers: { 'Cache-Control': 'max-age=30' } }));
+    if (c) await c.put(ck, new Response(body, { headers: { 'Cache-Control': 'max-age=300' } }));
     return new Response(body, { status: 200, headers: { ...cors, 'content-type': 'application/json' } });
   }
   if (u.pathname === '/ai/models') { const r = await fetch(G + '/models', { headers: { Authorization: 'Bearer ' + keys[start] } }); return json({ ok: r.ok }, r.ok ? 200 : 502, cors); }
