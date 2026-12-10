@@ -145,13 +145,36 @@ async function cloud(req, u, env, cors) {
 /* Email verification LINK (sign-up). The Worker itself sends the email (EmailJS private key), so the person signing up never sees the link and cannot verify an address they do not own. Needs the secrets VERIFY_KEY, EMAILJS_PRIVATE and EMAILJS_LINK_TEMPLATE (the template id); until both are set /verify/ping says not ready and the site keeps using the 6-digit code. */
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const vsig = async (env, m) => { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(env.VERIFY_KEY)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(m))).slice(0, 40); };
+/* Firebase Auth as the email sender (no EmailJS, no watermark): the Worker makes a throw-away Firebase user for the address, Firebase emails its verification link (custom action URL https://glitchgamex.com/verify), and the user is deleted once the address is confirmed. The Web API key (secret FB_WEB_KEY) never reaches the page. */
+const fbi = async (env, m, body) => { const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:' + m + '?key=' + encodeURIComponent(env.FB_WEB_KEY), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); return { ok: r.ok, status: r.status, j, msg: (j.error && j.error.message) || '' }; };
+async function fbSend(env, email) {
+  const pw = 'Gx' + (await vsig(env, 'pw:' + email)) + '!9';
+  let a = await fbi(env, 'signUp', { email, password: pw, returnSecureToken: true });
+  if (!a.ok && /EMAIL_EXISTS/.test(a.msg)) {                       /* left over from an earlier try: sign in with the server-made password; an already-verified one is wiped so it cannot count again */
+    a = await fbi(env, 'signInWithPassword', { email, password: pw, returnSecureToken: true });
+    if (a.ok) { const l = await fbi(env, 'lookup', { idToken: a.j.idToken }); if (l.ok && l.j.users && l.j.users[0] && l.j.users[0].emailVerified) { await fbi(env, 'delete', { idToken: a.j.idToken }); a = await fbi(env, 'signUp', { email, password: pw, returnSecureToken: true }); } }
+  }
+  if (!a.ok) return { err: /TOO_MANY|QUOTA/.test(a.msg) ? 'quota' : a.msg || 'signup ' + a.status };
+  const o = await fbi(env, 'sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: a.j.idToken });
+  if (!o.ok) return { err: /TOO_MANY|QUOTA/.test(o.msg) ? 'quota' : o.msg || 'send ' + o.status };
+  return { idToken: a.j.idToken };
+}
+async function fbStart(env, email, cors) {
+  const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + eh.slice(0, 24);
+  const n = +(await env.ALERTS.get(rk)) || 0; if (n >= 4) return json({ error: 'Too many emails for that address. Try again in an hour.' }, 429, cors);
+  await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
+  const r = await fbSend(env, email); if (r.err) return json({ error: r.err === 'quota' ? 'The email limit was reached. Try again later.' : 'Could not send the email. Check the address and try again.', quota: r.err === 'quota' }, 502, cors);
+  const id = hex(crypto.getRandomValues(new Uint8Array(12)));
+  await env.ALERTS.put('f:' + id, r.idToken, { expirationTtl: 3500 }); return json({ id }, 200, cors);
+}
 async function verifyLink(req, u, env, cors) {
-  const ready = !!(env.VERIFY_KEY && env.EMAILJS_PRIVATE && env.EMAILJS_LINK_TEMPLATE && env.ALERTS), p = u.pathname;
-  if (p === '/verify/ping') return json({ ready }, 200, cors);
+  const fb = !!(env.FB_WEB_KEY && env.VERIFY_KEY && env.ALERTS), ready = fb || !!(env.VERIFY_KEY && env.EMAILJS_PRIVATE && env.EMAILJS_LINK_TEMPLATE && env.ALERTS), p = u.pathname;
+  if (p === '/verify/ping') return json({ ready, via: fb ? 'firebase' : ready ? 'emailjs' : '' }, 200, cors);
   if (!ready) return json({ error: 'not configured' }, 503, cors);
   if (p === '/verify/send' && req.method === 'POST') {
     let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
     const email = String(b.email || '').trim().toLowerCase().slice(0, 120), S = String(b.s || ''), T = String(env.EMAILJS_LINK_TEMPLATE || ''), K = String(b.k || '');
+    if (fb && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fbStart(env, email, cors);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[\w-]{3,40}$/.test(S) || !/^[\w-]{3,40}$/.test(T) || !/^[\w-]{6,60}$/.test(K)) return json({ error: 'bad request' }, 400, cors);
     const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + eh.slice(0, 24);
     const n = +(await env.ALERTS.get(rk)) || 0; if (n >= 4) return json({ error: 'Too many emails for that address. Try again in an hour.' }, 429, cors);
@@ -170,8 +193,16 @@ async function verifyLink(req, u, env, cors) {
     const st = await env.ALERTS.get('v:' + t[0]); if (st !== 'p') return json({ error: st ? 'used' : 'expired' }, 410, cors);
     await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 }); return json({ ok: true }, 200, cors);
   }
+  if (p === '/verify/fb' && fb) {      /* the page the Firebase email link opens hands over the one-time code */
+    const o = String(u.searchParams.get('o') || ''); if (!/^[\w-]{10,400}$/.test(o)) return json({ error: 'bad link' }, 400, cors);
+    const r = await fbi(env, 'update', { oobCode: o }); if (r.ok) return json({ ok: true }, 200, cors);
+    return json({ error: /EXPIRED/.test(r.msg) ? 'expired' : 'bad link' }, /EXPIRED/.test(r.msg) ? 410 : 400, cors);
+  }
   if (p === '/verify/poll') {           /* the sign-up screen asks until the link has been opened (on any device) */
     const id = String(u.searchParams.get('id') || ''); if (!/^[a-f0-9]{24}$/.test(id)) return json({ error: 'bad id' }, 400, cors);
+    const ft = fb && await env.ALERTS.get('f:' + id);
+    if (ft) { const l = await fbi(env, 'lookup', { idToken: ft }); if (l.ok && l.j.users && l.j.users[0] && l.j.users[0].emailVerified) { await env.ALERTS.delete('f:' + id); await fbi(env, 'delete', { idToken: ft }); return json({ ok: true }, 200, cors); } return json({ ok: false, gone: false }, 200, cors); }
+    if (fb && !(await env.ALERTS.get('v:' + id))) return json({ ok: false, gone: true }, 200, cors);
     const st = await env.ALERTS.get('v:' + id); if (st === 'ok') { await env.ALERTS.put('v:' + id, 'done', { expirationTtl: 300 }); return json({ ok: true }, 200, cors); }
     return json({ ok: false, gone: !st }, 200, cors);
   }
@@ -187,7 +218,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
