@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxi7mj71";
+const BUILD_ID="mxi7wfav";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -798,7 +798,11 @@ const ratingOf = g => g.ma != null ? g.ma : (RATE[g.id] != null ? RATE[g.id] : n
 const isAdult = () => (typeof isStaff === 'function' && isStaff()) || (AGE != null && AGE >= 22 && Store.get('gg.vf', 0) === 1);   /* staff accounts: age limits never apply */   /* 22+ only counts after passing the adult verification */
 let AGESIG = (() => { const o = Store.get('gg.agesig', null); return o && o.age && Date.now() - o.t < 14 * 864e5 ? o.age : 99; })();   /* quiet signals can only make the filters stricter */
 const effAge = () => Math.min(AGE != null ? AGE : 13, AGESIG);   /* no age given yet: the filters of a 13 year old apply until you pick your age (no popup) */
-const blockedFor = g => (!isStaff() && !isAdult() && ratingOf(g) != null && ratingOf(g) > effAge()) || (!isStaff() && typeof SET !== 'undefined' && !!SET.safe && ratingOf(g) != null && ratingOf(g) >= 13);
+/* a game with open reports from 3 different people is hidden from everyone but its maker and staff until staff look at it (dismissing the reports brings it back) */
+const AUTOHIDE_N = 3;
+const reportedBy = id => { const w = new Set(); for (const k in DB.reports) { const r = DB.reports[k]; if (r && r.k === 'game' && r.ref === id && !r.d) w.add(r.by); } return w.size; };
+const autoHidden = g => { if (!g || typeof DB === 'undefined' || !DB.reports) return false; if (typeof isStaff === 'function' && isStaff()) return false; const m = typeof me === 'function' ? me() : null; if (m && g.a && m.key === g.a) return false; return reportedBy(g.id) >= AUTOHIDE_N; };
+const blockedFor = g => autoHidden(g) || (!isStaff() && !isAdult() && ratingOf(g) != null && ratingOf(g) > effAge()) || (!isStaff() && typeof SET !== 'undefined' && !!SET.safe && ratingOf(g) != null && ratingOf(g) >= 13);
 /* the System panel (module switches, emergency shutdown) belongs to one staff account only: SW */
 /* SW-level staff are recognised by scrambled id, so their names are not readable in the page */
 const isGH = () => { const m = me(); return !!(m && m.staff && (CFG.GH || []).includes(staffId(m.name))); }; /* GIPHY admin: may only use the GIPHY row of the System panel */
@@ -1250,7 +1254,7 @@ function gameCard(g, i) {
 function renderGames() {
   const grid = $('#grid'); let list = Object.values(DB.games);
   const total = list.length;
-  list = list.filter(g => !isBlocked(g.an));
+  list = list.filter(g => !isBlocked(g.an) && !autoHidden(g));
   if (view.lang !== 'all') list = list.filter(g => g.l === view.lang);
   if (view.tag) list = list.filter(g => (g.tg || []).includes(view.tag));
   if (view.fav) list = list.filter(g => isFav(g.id));
@@ -3400,7 +3404,7 @@ function openReportsPanel() {
     const row = ([id, r]) => {
       const kind = { game: 'GAME', cmt: 'COMMENT', chat: 'CHAT', prof: 'PROFILE' }[r.k], g = r.k !== 'chat' && r.k !== 'prof' && DB.games[r.ref];
       const dismiss = () => { DB.reports[id] = Object.assign({}, DB.reports[id], { d: now(), dn: me().name.slice(0, 24) }); commit(); draw(); };
-      return h('div', { class: 'tog rep', 'data-id': id, style: 'flex-direction:column;align-items:stretch;gap:8px' }, h('span', {}, h('b', { style: 'color:var(--red)' }, kind), ' // @' + r.who + ' // ' + timeAgo(r.t) + ' // by ' + r.by), h('span', { class: 'hint', style: 'margin:0' }, '"' + r.tx + '" // ' + r.r),
+      return h('div', { class: 'tog rep', 'data-id': id, style: 'flex-direction:column;align-items:stretch;gap:8px' }, h('span', {}, h('b', { style: 'color:var(--red)' }, kind), r.k === 'game' && reportedBy(r.ref) >= AUTOHIDE_N ? h('b', { class: 'autohid', style: 'color:var(--amb);margin-left:6px' }, '[AUTO-HIDDEN: ' + reportedBy(r.ref) + ' people reported it]') : null, ' // @' + r.who + ' // ' + timeAgo(r.t) + ' // by ' + r.by), h('span', { class: 'hint', style: 'margin:0' }, '"' + r.tx + '" // ' + r.r),
         h('span', { class: 'row', style: 'flex-wrap:wrap' },
           g ? h('button', { class: 'btn sm', type: 'button', onclick: () => { m.close(); r.k === 'game' ? openPlay(g) : openOptions(r.ref); } }, r.k === 'game' ? '▶ Open' : '\u{1F4AC} Open game') : null,
           r.k === 'game' && g ? h('button', { class: 'btn sm red', type: 'button', onclick: async () => { const ok = await popup({ title: 'Remove game', big: 'Remove it?', msg: '"' + g.ti + '" will be deleted from every device.', buttons: [{ label: 'Remove', value: true, cls: 'red' }, { label: 'Cancel', value: false }], escValue: false, cls: 'warn' }); if (ok && removeGame(r.ref)) { dismiss(); toast('GAME REMOVED', 'ok'); } } }, '\u{1F5D1} Remove game') : null,
@@ -3917,6 +3921,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.33', 'Safety and fun: a game that 3 different people report is hidden from everyone except its maker and staff until staff review it (staff see an AUTO-HIDDEN tag in Reports, and dismissing the reports brings the game back). A weekly challenge now runs by itself in Hub > Jam with a new theme every Monday, and shows last week\u2019s winner.'],
   ['14.32', 'Forgot password now uses an emailed LINK too, the same way as sign-up: tap it, then the reset screen continues by itself so you can choose a new password. Same fallback to the 6-digit code if the link service is not available.'],
   ['14.31', 'Sign-up now uses a verification LINK instead of a 6-digit code. The link is emailed from Glitch Game X and opens glitchgamex.com/verify; the sign-up screen finishes by itself once you open it (even from your phone). If the link service is not switched on yet, sign-up falls back to the code.'],
   ['14.30', 'GLITCH-BOT now carries 25 more built-in code recipes (memory cards, whack-a-mole, Frogger lanes, A* pathfinding, fighting hitboxes, boss bullet patterns, minesweeper, word games, Simon, catch games, timing bars, slingshots, twin-stick aiming, camera scrolling, parallax, dialogue, quizzes, bubble shooter, loot, music, platformer enemies, safe collisions, a raycaster and cards). It pulls up to 4 that match what you ask for.'],
@@ -4199,6 +4204,7 @@ function openExport(src) {
 }
 
 /* ============ HUB: friends (same network), messages, collections, reviews, remix, versions, jams, awards, feed, appeals, audit, settings ============ */
+const JAM_THEMES = ['one button', 'no text allowed', 'only circles', 'gravity flips', 'one life', 'tiny screen', 'time runs backwards', 'you are the enemy', 'endless runner', 'sound is the game', 'two players, one keyboard', 'everything grows', 'minimalist puzzle', 'escape the room', 'upside down'];
 const HB_BASE = String(CFG.CLOUD || '').replace(/[^/]*\.json(\?.*)?$/, '') + 'sky/social';
 const HB = (() => {
   const base = HB_BASE + '/';
@@ -4339,7 +4345,7 @@ function hubSettingsNodes() {
         return [
         row('Light theme', chk('light')), row('Reduce motion (no glitch, no rain, no animation)', chk('reduce')), row('Colorblind-safe colors', chk('cb')), row('Text size', sel('ts', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Extra large']], 1)),
         row('Language', sel('lang', [['en', 'English'], ['es', 'Español']], 'en')), row('Sound volume', h('input', { type: 'range', min: 0, max: 1, step: .05, value: SET.vol != null ? SET.vol : 1, oninput: e => { SET.vol = +e.target.value; SET.sound = SET.vol > 0; applySettings(); beep(880, .06); } })),
-        row('Safe mode (hide games rated 13+)', chk('safe', () => { try { UI.refresh(); } catch (e) {} })),
+        row('Safe mode (hide games rated 13+ and the chat)', chk('safe', () => { try { UI.refresh(); } catch (e) {} })),
         h('h4', {}, 'Profile card'), HubCardEditor(), h('h4', {}, 'Devices'), HubDevices()];
 }
 /* ---- the Hub window ---- */
@@ -4394,12 +4400,15 @@ function openHub(start) {
         h('p', { class: 'hint' }, 'XP: 50 per game you publish, 2 per play, 3 per like received, 3 per comment you write.'), h('div', { class: 'row', style: 'flex-wrap:wrap;gap:6px' }, s.badges.map(([n, ok]) => h('span', { class: 'chip', style: ok ? '' : 'opacity:.35' }, (ok ? '✓ ' : '\u{1F512} ') + n))));
     },
     async jam() {
-      if (need()) return; const cur = await HB.get('jam/cur').catch(() => null), t = now();
+      if (need()) return; let cur = await HB.get('jam/cur').catch(() => null); const t = now();
+      /* no staff jam running: a weekly challenge runs by itself (theme picked by the week number, Monday to Sunday UTC) */
+      const WK = 604800000, wkN = Math.floor((t - 345600000) / WK), wkTheme = n => JAM_THEMES[((n % JAM_THEMES.length) + JAM_THEMES.length) % JAM_THEMES.length], wkEnd = (wkN + 1) * WK + 345600000;
+      let last = null; if (!cur || cur.end <= t) { cur = { id: 'w' + wkN, th: wkTheme(wkN), end: wkEnd, by: 'weekly', auto: 1 }; const pe = await HB.get('jam/e/w' + (wkN - 1)).catch(() => null) || {}, pv = await HB.get('jam/v/w' + (wkN - 1)).catch(() => null) || {}; const top = Object.keys(pe).sort((a, b) => Object.keys(pv[b] || {}).length - Object.keys(pv[a] || {}).length)[0]; if (top) last = { th: wkTheme(wkN - 1), ti: pe[top].ti, an: pe[top].an, v: Object.keys(pv[top] || {}).length }; }
       const entries = cur ? await HB.get('jam/e/' + hsafe(cur.id)).catch(() => null) || {} : {}, votes = cur ? await HB.get('jam/v/' + hsafe(cur.id)).catch(() => null) || {} : {};
       const cnt = id => Object.keys(votes[id] || {}).length, mineK = hsafe(m0.key), parts = [];
       if (m0.staff) parts.push(h('div', { class: 'tog' }, h('button', { class: 'btn amb', onclick: async () => { const th = (prompt('Jam theme (example: "one button")') || '').trim().slice(0, 40); if (!th) return; const d = +(prompt('Days to run', '7') || 7) || 7; const id = now().toString(36); await HB.put('jam/cur', { id, th, end: now() + d * 864e5, by: m0.name }); hubAudit('started jam: ' + th); go('jam'); } }, '\u{1F6E0} Start a new jam')));
-      if (!cur) parts.push(h('p', { class: 'hint' }, 'No jam is running. Staff start one with a theme.'));
-      else {
+      if (cur.auto) parts.push(h('p', { class: 'hint', id: 'weeklyTag' }, '\u{1F4C5} WEEKLY CHALLENGE: a new theme every Monday. Enter a game you made, vote for others.'), last ? h('p', { class: 'hint', id: 'lastWin' }, '\u{1F3C6} Last week (' + last.th + '): ' + last.ti + ' by @' + last.an + ' with ' + last.v + ' votes') : null);
+      {
         const open = cur.end > t; parts.push(h('p', { style: 'font:700 18px var(--disp);color:var(--amb)' }, 'THEME: ' + cur.th), h('p', { class: 'hint' }, open ? 'Ends ' + new Date(cur.end).toLocaleString() : 'This jam has ended. Final results:'));
         if (open) { const mineG = Object.values(DB.games).filter(g => g.a === m0.key); parts.push(h('div', { class: 'row', style: 'flex-wrap:wrap' }, mineG.map(g => h('button', { class: 'btn sm', onclick: async () => { await HB.put('jam/e/' + hsafe(cur.id) + '/' + hsafe(g.id), { ti: g.ti, an: g.an, a: g.a, t: now() }); toast('ENTERED', 'ok'); go('jam'); } }, 'Enter: ' + g.ti)))); }
         const list = Object.entries(entries).sort((a, b) => cnt(b[0]) - cnt(a[0]));
@@ -4477,6 +4486,7 @@ function hubLang(root) {
 }
 function hubApply() {
   const b = document.body; b.classList.toggle('light', !!SET.light); b.classList.toggle('reduce', !!SET.reduce); b.classList.toggle('cb', !!SET.cb);
+  b.classList.toggle('safemode', !!SET.safe); if (!document.getElementById('safeCss')) { const st = document.createElement('style'); st.id = 'safeCss'; st.textContent = 'body.safemode #chatBtn{display:none!important}'; document.head.appendChild(st); }
   b.style.zoom = SET.ts && SET.ts !== 1 ? String(SET.ts) : ''; document.documentElement.lang = SET.lang === 'es' ? 'es' : 'en'; if (SET.reduce && (SET.glitch || SET.rain)) { SET.glitch = false; SET.rain = false; applySettings(); }
   hubLang();
 }
