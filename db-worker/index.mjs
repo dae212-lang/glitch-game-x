@@ -22,7 +22,10 @@ async function goodPass(env, p) { if (!env.PASS_KEY) return true; const [t, h] =
 const isNew = (doc, path) => { const s = path.split('/'); return s[0] === 'users' && s.length >= 2 && !(doc[s[0]] && doc[s[0]][s[1]]); };
 function newIds(a, b) { const r = []; for (const k of ['users']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
 const fbBases = env => String(env.FB_URLS || '').split(/[\s,]+/).map(x => x.split('|')).filter(([u]) => /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u));
-const fbAll = (env, name) => { const b = fbBases(env); if (!b.length) return []; let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; const i = h % b.length; return [...b.slice(i), ...b.slice(0, i)].map(([u, a]) => u + '/pieces/' + name + '.json' + ((a || env.FB_AUTH) ? '?auth=' + encodeURIComponent(a || env.FB_AUTH) : '')); };
+/* off switch: staff can turn the Firebase mirror off in the System panel (sys.fbmir.off in the main doc); checked at most every 30 s */
+let FBOFF = false, FBOFFT = 0;
+const fbRefresh = async env => { if (Date.now() - FBOFFT < 30000) return; FBOFFT = Date.now(); try { const r = await env.MAIN.prepare("SELECT json_extract(body, '$.sys.fbmir.off') AS o FROM docs WHERE name = 'glitchgamez'").first(); FBOFF = !!(r && r.o); } catch (e) {} };
+const fbAll = (env, name) => { const b = fbBases(env); if (FBOFF || !b.length) return []; let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; const i = h % b.length; return [...b.slice(i), ...b.slice(0, i)].map(([u, a]) => u + '/pieces/' + name + '.json' + ((a || env.FB_AUTH) ? '?auth=' + encodeURIComponent(a || env.FB_AUTH) : '')); };
 const fbUrl = (env, name) => fbAll(env, name)[0] || null;
 const fbd = env => [env.FB1, env.FB2, env.FB3].filter(Boolean);      /* extra D1 databases: fallbacks for pieces when Firebase cannot take them */
 const hs = x => { let h = 0; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -85,6 +88,7 @@ export default {
       return out({ error: 'not found' }, 404, cors);
     }
     const m = /^\/(main|backup)\/([A-Za-z0-9_-]{1,40})((?:\/[^\/]{1,200}){0,12})\.json$/.exec(u.pathname); if (!m) return out({ error: 'not found' }, 404, cors);
+    await fbRefresh(env);
     const db = m[1] === 'main' ? env.MAIN : env.BACKUP, name = m[2], sub = m[3].replace(/^\//, ''); if (!db) return out({ error: 'not configured' }, 503, cors);
     if (sub && sub.split('/').some(x => !SEG.test(decodeURIComponent(x)))) return out({ error: 'bad path' }, 400, cors);
     const write = req.method !== 'GET'; if (await limited(req, write ? 'w' : 'r', write ? 240 : 480)) return out({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '30' });
