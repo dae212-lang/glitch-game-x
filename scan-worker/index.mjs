@@ -142,6 +142,41 @@ async function cloud(req, u, env, cors) {
   }
   const v = await env.ALERTS.get('c:' + id); return v ? json({ d: v }, 200, cors) : json({ error: 'none' }, 404, cors);
 }
+/* Email verification LINK (sign-up). The Worker itself sends the email (EmailJS private key), so the person signing up never sees the link and cannot verify an address they do not own. Needs the secrets VERIFY_KEY, EMAILJS_PRIVATE and EMAILJS_LINK_TEMPLATE (the template id); until both are set /verify/ping says not ready and the site keeps using the 6-digit code. */
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const vsig = async (env, m) => { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(env.VERIFY_KEY)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(m))).slice(0, 40); };
+async function verifyLink(req, u, env, cors) {
+  const ready = !!(env.VERIFY_KEY && env.EMAILJS_PRIVATE && env.EMAILJS_LINK_TEMPLATE && env.ALERTS), p = u.pathname;
+  if (p === '/verify/ping') return json({ ready }, 200, cors);
+  if (!ready) return json({ error: 'not configured' }, 503, cors);
+  if (p === '/verify/send' && req.method === 'POST') {
+    let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
+    const email = String(b.email || '').trim().toLowerCase().slice(0, 120), S = String(b.s || ''), T = String(env.EMAILJS_LINK_TEMPLATE || ''), K = String(b.k || '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[\w-]{3,40}$/.test(S) || !/^[\w-]{3,40}$/.test(T) || !/^[\w-]{6,60}$/.test(K)) return json({ error: 'bad request' }, 400, cors);
+    const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + eh.slice(0, 24);
+    const n = +(await env.ALERTS.get(rk)) || 0; if (n >= 4) return json({ error: 'Too many emails for that address. Try again in an hour.' }, 429, cors);
+    await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
+    const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + await vsig(env, id + '.' + exp);
+    await env.ALERTS.put('v:' + id, 'p', { expirationTtl: 1900 });
+    const link = 'https://glitchgamex.com/verify?t=' + tok;
+    const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ service_id: S, template_id: T, user_id: K, accessToken: env.EMAILJS_PRIVATE, template_params: { to_email: email, email, link, name: String(b.name || '').slice(0, 40), time: '30 minutes' } }) });
+    if (!r.ok) { const tx = (await r.text().catch(() => '')).slice(0, 200); return json({ error: 'Could not send the email (' + r.status + ').', quota: r.status === 402 || r.status === 426 || /monthly|quota|exceed|limit/i.test(tx) }, 502, cors); }
+    return json({ id }, 200, cors);
+  }
+  if (p === '/verify/check') {          /* the page the emailed link opens calls this; works once */
+    const t = String(u.searchParams.get('t') || '').split('.'); if (t.length !== 3 || !/^[a-f0-9]{24}$/.test(t[0]) || !/^\d{10,15}$/.test(t[1])) return json({ error: 'bad link' }, 400, cors);
+    if (Date.now() > +t[1]) return json({ error: 'expired' }, 410, cors);
+    if (t[2] !== await vsig(env, t[0] + '.' + t[1])) return json({ error: 'bad link' }, 400, cors);
+    const st = await env.ALERTS.get('v:' + t[0]); if (st !== 'p') return json({ error: st ? 'used' : 'expired' }, 410, cors);
+    await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 }); return json({ ok: true }, 200, cors);
+  }
+  if (p === '/verify/poll') {           /* the sign-up screen asks until the link has been opened (on any device) */
+    const id = String(u.searchParams.get('id') || ''); if (!/^[a-f0-9]{24}$/.test(id)) return json({ error: 'bad id' }, 400, cors);
+    const st = await env.ALERTS.get('v:' + id); if (st === 'ok') { await env.ALERTS.put('v:' + id, 'done', { expirationTtl: 300 }); return json({ ok: true }, 200, cors); }
+    return json({ ok: false, gone: !st }, 200, cors);
+  }
+  return json({ error: 'not found' }, 404, cors);
+}
 const json = (body, status, cors) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: status || 200, headers: { ...cors, 'content-type': 'application/json' } });
 
 export default {
@@ -152,7 +187,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
@@ -163,6 +198,7 @@ export default {
     if (u.pathname === '/cloud') return cloud(req, u, env, cors);
     if (u.pathname === '/ai/models' || u.pathname === '/ai/keys' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname === '/fb/check') return fbCheck(req, env, cors);
+    if (u.pathname.startsWith('/verify/')) return verifyLink(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
     const h = { 'x-apikey': env.VT_KEY };
     try {
