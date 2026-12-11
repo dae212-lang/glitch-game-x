@@ -227,6 +227,53 @@ async function verifyLink(req, u, env, cors) {
 }
 const json = (body, status, cors) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: status || 200, headers: { ...cors, 'content-type': 'application/json' } });
 
+/* ===== staff sign-in lives here, not in the website code: the password check, the staff list and the Google staff emails are Worker secrets (STAFF_VAULT, STAFF_GMAP, STAFF_PEPPER) ===== */
+const b64 = u8 => btoa(String.fromCharCode(...u8)), unb64 = t => Uint8Array.from(atob(String(t)), c => c.charCodeAt(0)), te = new TextEncoder();
+const hm = async (key, msg) => new Uint8Array(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), msg));
+const cteq = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; };
+const cat2 = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+const staffToks = async (env, n, id) => { const p = b64(te.encode(JSON.stringify({ n, id, e: Date.now() + 30 * 86400e3 }))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return p + '.' + await vsig(env, 'staff|' + p); };
+const staffTokOk = async (env, t) => { const a = String(t || '').split('.'); if (a.length !== 2 || !/^[\w-]{10,300}$/.test(a[0]) || a[1] !== await vsig(env, 'staff|' + a[0])) return null; try { const j = JSON.parse(new TextDecoder().decode(unb64(a[0].replace(/-/g, '+').replace(/_/g, '/')))); return j && j.e > Date.now() && typeof j.n === 'string' ? j : null; } catch (e) { return null; } };
+async function staffApi(req, u, env, cors) {
+  if (!env.STAFF_VAULT || !env.VERIFY_KEY || !env.ALERTS) return json({ error: 'not configured' }, 503, cors);
+  let vault; try { vault = JSON.parse(env.STAFF_VAULT); } catch (e) { return json({ error: 'not configured' }, 503, cors); }
+  const p = u.pathname;
+  if (p === '/staff/params') {           /* the salt for a name; unknown names get a believable fake one, so nobody can list the staff */
+    const id = String(u.searchParams.get('id') || ''); if (!/^[a-f0-9]{64}$/.test(id)) return json({ error: 'bad request' }, 400, cors);
+    const r = vault.find(x => x.id === id); if (r) return json({ s: r.s, i: r.i }, 200, cors);
+    return json({ s: b64((await hm(te.encode(String(env.VERIFY_KEY)), te.encode('decoy|' + id))).slice(0, 18)), i: vault[0].i }, 200, cors);
+  }
+  if (req.method !== 'POST') return json({ error: 'bad request' }, 405, cors);
+  let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
+  if (p === '/staff/me') { const j = await staffTokOk(env, b.tok); return j ? json({ ok: true, n: j.n }, 200, cors) : json({ ok: false }, 401, cors); }
+  const ip = req.headers.get('CF-Connecting-IP') || 'x', lk = 'sl:' + hex(await crypto.subtle.digest('SHA-256', te.encode(ip))).slice(0, 20), fails = +(await env.ALERTS.get(lk)) || 0;
+  if (fails >= 8) return json({ error: 'Too many attempts. Try again in 15 minutes.' }, 429, cors);
+  const bad = async () => { await env.ALERTS.put(lk, String(fails + 1), { expirationTtl: 900 }); return json({ error: 'wrong' }, 401, cors); };
+  if (p === '/staff/login') {
+    const id = String(b.id || ''), r = vault.find(x => x.id === id); let key; try { key = unb64(b.k); } catch (e) { key = null; }
+    if (!r || !key || key.length !== 32) return bad();
+    try {
+      const ke = await hm(key, te.encode('enc')), km = await hm(key, te.encode('mac')), iv = unb64(r.iv), ct = unb64(r.ct);
+      if (!cteq(await hm(km, cat2(iv, ct)), unb64(r.mac))) return bad();
+      const out = new Uint8Array(ct.length); for (let off = 0, c = 0; off < ct.length; off += 32, c++) { const ks = await hm(ke, cat2(iv, new Uint8Array([c >>> 24 & 255, c >>> 16 & 255, c >>> 8 & 255, c & 255]))); for (let k = 0; k < 32 && off + k < ct.length; k++) out[off + k] = ct[off + k] ^ ks[k]; }
+      const q = JSON.parse(new TextDecoder().decode(out)); if (!q || q.r !== 'staff' || typeof q.u !== 'string') return bad();
+      await env.ALERTS.delete(lk); return json({ ok: true, n: q.u, tok: await staffToks(env, q.u, id) }, 200, cors);
+    } catch (e) { return bad(); }
+  }
+  if (p === '/staff/google') {           /* a Google access token proves an email; the staff email list is a secret */
+    const tk = String(b.token || ''); if (!tk || tk.length > 4096 || !env.STAFF_GMAP || !env.STAFF_PEPPER) return json({ ok: false }, 200, cors);
+    let j = null; try { j = await (await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(tk))).json(); } catch (e) { return json({ error: 'busy' }, 502, cors); }
+    if (!j || (j.aud !== GCLIENT && j.azp !== GCLIENT) || String(j.email_verified) !== 'true' || !j.email) return json({ ok: false }, 200, cors);
+    const km = await crypto.subtle.importKey('raw', te.encode(String(j.email).toLowerCase()), 'PBKDF2', false, ['deriveBits']), eid = hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('gg-email|' + env.STAFF_PEPPER), iterations: 20000 }, km, 256));
+    let gm; try { gm = JSON.parse(env.STAFF_GMAP); } catch (e) { gm = {}; }
+    const n = gm[eid]; if (!n) return json({ ok: false }, 200, cors);
+    const sid = hex(await hm(te.encode(env.STAFF_PEPPER), te.encode('staff|' + String(n).trim().toLowerCase())));
+    return json({ ok: true, n, id: sid, tok: await staffToks(env, n, sid) }, 200, cors);
+  }
+  return json({ error: 'not found' }, 404, cors);
+}
+const GCLIENT = '628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com';
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
@@ -235,7 +282,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20, '/staff/params': 30, '/staff/login': 10, '/staff/google': 10, '/staff/me': 30 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
@@ -246,6 +293,7 @@ export default {
     if (u.pathname === '/cloud') return cloud(req, u, env, cors);
     if (u.pathname === '/ai/models' || u.pathname === '/ai/keys' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname === '/fb/check') return fbCheck(req, env, cors);
+    if (u.pathname.startsWith('/staff/')) return staffApi(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname.startsWith('/verify/')) return verifyLink(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
     const h = { 'x-apikey': env.VT_KEY };
