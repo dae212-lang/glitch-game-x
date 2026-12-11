@@ -56,7 +56,7 @@ p{margin:0 0 20px;color:#a9c0cc;line-height:1.6;font-size:.98rem}
  var q=new URLSearchParams(location.search),t=q.get('t')||'',oc=q.get('oobCode')||'';
  var W='https://glitch-game-x.swstreem777.workers.dev/verify/';
  fetch(W+(oc?'fb?o='+encodeURIComponent(oc):'check?t='+encodeURIComponent(t))).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return[r.ok,j]})}).then(function(a){var ok=a[0],j=a[1];
-  if(ok&&j.ok){var reset=j.p==='reset';show('ok',reset?'Link confirmed':'Email verified',reset?'You can go back to the password reset screen now. It continues by itself so you can choose a new password.':'Your email is confirmed. Go back to the sign-up screen: it finishes by itself.',home,'You can close this tab.');
+  if(ok&&j.ok){var reset=j.p==='reset';if(j.rec&&!reset){try{localStorage.setItem('gg.pendfin',JSON.stringify(j.rec))}catch(e){}}show('ok',reset?'Link confirmed':'Email verified',reset?'You can go back to the password reset screen now. It continues by itself so you can choose a new password.':'Your email is confirmed and your account is ready. Continue to the site and you will be signed in.',home,'You can close this tab.');
     var n=10,hm=$('home'),tk=function(){hm.textContent='Continue to Glitch Game X ('+n+')';if(n--<=0)location.replace('/');else setTimeout(tk,1000)};setTimeout(tk,0);return}
   if(j.error==='used')return show('info','Link already used','This link was already opened, so it cannot be used again. If you finished signing up, you are all set.',home);
   if(j.error==='expired')return show('warn','This link has expired','Verification links work for 30 minutes. Go back to the screen you started from and press Resend email to get a new one.',home);

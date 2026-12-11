@@ -181,6 +181,8 @@ async function verifyLink(req, u, env, cors) {
     await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
     const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + purpose.slice(0, 1) + '.' + await vsig(env, id + '.' + exp + '.' + purpose.slice(0, 1));
     await env.ALERTS.put('v:' + id, 'p', { expirationTtl: 1900 });
+    const rc = purpose === 'signup' && b.rec && typeof b.rec === 'object' ? b.rec : null;      /* the new account, held until the link is opened (works with the sign-up tab closed) */
+    if (rc) { const B = /^[A-Za-z0-9+\/=_-]{8,100}$/; if (!/^[A-Za-z0-9_]{3,20}$/.test(String(rc.n)) || !B.test(String(rc.s)) || !B.test(String(rc.h)) || !B.test(String(rc.e)) || !(rc.i >= 1000 && rc.i <= 5000000) || !(rc.t > 0)) return json({ error: 'bad request' }, 400, cors); await env.ALERTS.put('r:' + id, JSON.stringify({ n: rc.n, s: rc.s, i: rc.i | 0, h: rc.h, e: rc.e, t: +rc.t, v: rc.v ? 1 : 0 }), { expirationTtl: 1900 }); }
     const link = 'https://glitchgamex.com/verify?t=' + tok;
     const nm = String(b.name || '').replace(/[<>&"]/g, '').slice(0, 40) || 'there';
     const rs = purpose === 'reset', head = rs ? 'Reset your password' : 'Verify your email address', lead = rs ? 'We got a request to reset the password on your Glitch Game X account. Tap the button to choose a new one.' : 'Welcome to Glitch Game X! Tap the button below to confirm this email address and finish creating your account.', btn = rs ? 'Reset password' : 'Verify email', note = rs ? 'If you did not ask for this, you can safely ignore this email. Your password will not change.' : 'If you did not create an account, you can safely ignore this email.';
@@ -204,7 +206,9 @@ async function verifyLink(req, u, env, cors) {
     if (Date.now() > +t[1]) return json({ error: 'expired' }, 410, cors);
     if (t[3] !== await vsig(env, t[0] + '.' + t[1] + '.' + t[2])) return json({ error: 'bad link' }, 400, cors);
     const st = await env.ALERTS.get('v:' + t[0]); if (st !== 'p') return json({ error: st ? 'used' : 'expired' }, 410, cors);
-    await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 }); return json({ ok: true, p: t[2] === 'r' ? 'reset' : 'signup' }, 200, cors);
+    await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 });
+    let rec = null; if (t[2] === 's') { try { rec = JSON.parse(await env.ALERTS.get('r:' + t[0]) || 'null'); } catch (e) { } }
+    return json({ ok: true, p: t[2] === 'r' ? 'reset' : 'signup', rec }, 200, cors);
   }
   if (p === '/verify/fb' && fb) {      /* the page the Firebase email link opens hands over the one-time code */
     const o = String(u.searchParams.get('o') || ''); if (!/^[\w-]{10,400}$/.test(o)) return json({ error: 'bad link' }, 400, cors);
