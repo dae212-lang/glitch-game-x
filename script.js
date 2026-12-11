@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxj04o47";
+const BUILD_ID="mxj0kai4";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a"},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e"},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -237,7 +237,7 @@ const okProf = p => isObj(p) && isStr(p.u, 24) && (p.st == null || p.st === 1) &
 const okFollow = f => isObj(f) && Number.isFinite(f.t) && (f.on === 0 || f.on === 1);
 /* module switches set by staff: sys[id] = { off: 0|1, t }. 'emerg' = the emergency-shutdown state */
 const MOD_IDS = ['srv1', 'srv2', 'giphy', 'chat1', 'chat2', 'gb1', 'gb2', 'gr1', 'gr2', 'gm1', 'gm2', 'ga1', 'ga2', 'skydb', 'skydb2', 'skylive', 'ggw', 'arena', 'skychat1', 'skychat2', 'mail', 'chatmod', 'vt', 'ageverif', 'fbmir', 'nvai', 'fb1', 'fb2', 'fb3', 'd1f1', 'd1f2', 'd1f3', 'd1f4', 'd1f5', 'gkA', 'gkB1', 'gkB2', 'gkB3', 'gkB4', 'gkB5', 'gkB6', 'gkB7', 'gkB8'];
-const okSys = (k, x) => (MOD_IDS.includes(k) || k === 'emerg') && isObj(x) && (x.off === 0 || x.off === 1) && Number.isFinite(x.t);
+const okSys = (k, x) => (MOD_IDS.includes(k) || k === 'emerg' || k === 'modq') && isObj(x) && (x.off === 0 || x.off === 1) && Number.isFinite(x.t);
 function mergeSys(a, b) { const o = {}; for (const s of [a, b]) for (const k in s) if (okSys(k, s[k]) && (!o[k] || s[k].t > o[k].t)) o[k] = s[k]; return o; }
 const okGame = g => isObj(g) && isStr(g.id, 40) && isStr(g.ti, 80) && LANGS[g.l] && isStr(g.c, CFG.MAXCODE + 10) && isStr(g.a, 24) && isStr(g.an, 24) && Number.isFinite(g.t) && (g.ma == null || Number.isFinite(g.ma)) && (g.cz == null || (isObj(g.cz) && isStr(g.cz.k, 24) && Number.isInteger(g.cz.n) && g.cz.n >= 1 && g.cz.n <= 90 && Number.isInteger(g.cz.l) && g.cz.l > 0)) && (g.pt == null || isStr(g.pt, CFG.MAXCODE * 2)) && (g.tg == null || (Array.isArray(g.tg) && g.tg.length <= 5 && g.tg.every(x => isStr(x, 16)))) && (g.th == null || (isStr(g.th, 24000) && /^data:image\/jpeg;base64,/.test(g.th))) && (g.sh == null || (Array.isArray(g.sh) && g.sh.length <= 4 && g.sh.every(x => isStr(x, 36000) && /^data:image\/jpeg;base64,/.test(x)))) && (g.ph == null || (Array.isArray(g.ph) && g.ph.length <= 80 && g.ph.every(x => isObj(x) && (x.role === 'user' || x.role === 'assistant') && isStr(x.content, 700)))) && (g.mdl == null || isStr(g.mdl, 40)) && (g.e == null || Number.isFinite(g.e));
 const okRep = r => isObj(r) && ['game', 'cmt', 'chat', 'prof'].includes(r.k) && isStr(r.ref, 60) && isStr(r.who, 24) && isStr(r.by, 24) && isStr(r.tx, 200) && isStr(r.r, 100) && Number.isFinite(r.t) && (r.d == null || Number.isFinite(r.d)) && (r.dn == null || isStr(r.dn, 24));
@@ -820,7 +820,7 @@ const effAge = () => Math.min(AGE != null ? AGE : 13, AGESIG);   /* no age given
 /* a game with open reports from 3 different people is hidden from everyone but its maker and staff until staff look at it (dismissing the reports brings it back) */
 const AUTOHIDE_N = 3;
 const reportedBy = id => { const w = new Set(); for (const k in DB.reports) { const r = DB.reports[k]; if (r && r.k === 'game' && r.ref === id && !r.d) w.add(r.by); } return w.size; };
-const autoHidden = g => { if (!g || typeof DB === 'undefined' || !DB.reports) return false; if (typeof isStaff === 'function' && isStaff()) return false; const m = typeof me === 'function' ? me() : null; if (m && g.a && m.key === g.a) return false; return reportedBy(g.id) >= AUTOHIDE_N; };
+const autoHidden = g => { if (!g || typeof DB === 'undefined' || !DB.reports) return false; if (typeof isStaff === 'function' && isStaff()) return false; const m = typeof me === 'function' ? me() : null; if (m && g.a && m.key === g.a) return false; if (g.pq === 1) return true; /* waiting for a staff look */ return reportedBy(g.id) >= AUTOHIDE_N; };
 const blockedFor = g => autoHidden(g) || (!isStaff() && !isAdult() && ratingOf(g) != null && ratingOf(g) > effAge()) || (!isStaff() && typeof SET !== 'undefined' && !!SET.safe && ratingOf(g) != null && ratingOf(g) >= 13);
 /* the System panel (module switches, emergency shutdown) belongs to one staff account only: SW */
 /* SW-level staff are recognised by scrambled id, so their names are not readable in the page */
@@ -828,6 +828,11 @@ const isGH = () => { const m = me(); return !!(m && m.staff && (CFG.GH || []).in
 const isSW = () => { const m = me(); return !!(m && m.staff && (CFG.SW || []).includes(staffId(m.name))); };
 /* the safety-scan keys (gm1, gm2) have no switch of their own: no single shutdown and no saved setting can turn them off. Only the EMERGENCY SHUTDOWN stops them (with everything else), and then nothing gets through unscanned: messages, files and games are held back until staff start it up again. */
 const LOCKED_MODS = ['gm1', 'gm2'];
+/* review queue: while staff switch it on, a NEW game stays hidden from everyone but its maker and staff until staff approve it */
+const modqOn = () => !!(DB.sys.modq && DB.sys.modq.off);
+function setModq(on) { if (!isStaff()) throw new Error('Staff only.'); DB.sys.modq = { off: on ? 1 : 0, t: now() }; commit(); }
+const pendingGames = () => Object.values(DB.games).filter(g => g.pq === 1).sort((a, b) => a.t - b.t);
+function approveGame(gid) { if (!isStaff()) throw new Error('Staff only.'); const g = DB.games[gid]; if (!g || g.pq !== 1) return false; const n = Object.assign({}, g); delete n.pq; n.e = Math.max(now(), (g.e || g.t) + 1); DB.games[gid] = n; try { hubAudit('approved game ' + g.ti + ' by ' + g.an); } catch (e) {} commit(); return true; }
 const emergOn = () => !!(DB.sys.emerg && DB.sys.emerg.off);
 const modOff = id => LOCKED_MODS.includes(id) ? emergOn() : !!(DB.sys[id] && DB.sys[id].off);
 /* staff: switch modules off / on (shared through the database; also pushed to every server even when those servers are switched off) */
@@ -2532,6 +2537,7 @@ const Studio = {
     if (S.eff() === 'cpp' || S.eff() === 'py') g.pt = S.port;
     if (S.age != null) g.ma = S.age;
     if (S.ng) g.ng = 1;
+    if (!isStaff() && ((!S.editId && modqOn()) || (S.editId && DB.games[S.editId] && DB.games[S.editId].pq === 1))) g.pq = 1;      /* review queue: hidden until staff approve */
     if (tg.length) g.tg = tg; else delete g.tg;
     if (S.th) g.th = S.th; else delete g.th;
     if (S.sh && S.sh.length) g.sh = S.sh.slice(0, 4); else delete g.sh;
@@ -2543,7 +2549,7 @@ const Studio = {
       this.busy(false);
     }
     if (S.editId) { const od = DB.games[S.editId]; if (od && od.cz && (!g.cz || g.cz.k !== od.cz.k)) dropPieces(od.cz); }
-    if (!S.editId) Store.del('gg.draft'); else edDrop(S.editId); addGame(g); Studio.mdl = ''; FRESH = new Set([g.id]); setTimeout(() => { FRESH = new Set(); }, 6000);
+    if (!S.editId) Store.del('gg.draft'); else edDrop(S.editId); addGame(g); if (g.pq === 1) toast('SENT FOR STAFF REVIEW. Only you can see it until it is approved.', 'ok'); Studio.mdl = ''; FRESH = new Set([g.id]); setTimeout(() => { FRESH = new Set(); }, 6000);
     const wasEdit = !!S.editId; this.close(); renderGames(); toast(wasEdit ? (Sync.url() ? 'GAME UPDATED // SYNCING TO ALL DEVICES' : 'GAME UPDATED ON THIS DEVICE') : (Sync.url() ? 'PUBLISHED // SYNCING TO ALL DEVICES' : 'PUBLISHED ON THIS DEVICE'), 'ok');
     setTimeout(() => { const c = $('.card[data-id="' + g.id + '"]'); c && c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
   },
@@ -3196,7 +3202,7 @@ function openProfile(key) {
   const draw = () => {
     const p = profOf(key), liked = likedBy(key), fl = followers(key), fg = followingN(key);
     const follow = !own && m0 && !m0.staff ? h('button', { class: 'btn ' + (isFollowing(key) ? '' : 'lime'), onclick: () => { toggleFollow(key); draw(); } }, isFollowing(key) ? '✓ Following' : '+ Follow') : (!own && !m0 ? h('button', { class: 'btn', onclick: () => { m.close(); toast('LOG IN TO FOLLOW', 'bad'); openLogin(); } }, '+ Follow') : null);
-    const head = h('div', { class: 'pr-head' }, avatar(key, 96), h('div', { style: 'flex:1;min-width:160px' }, h('b', {}, '@' + dispName(key)), isSt ? h('span', { class: 'chip warn', style: 'margin-left:8px' }, 'STAFF') : null, isCreatorName(key) ? h('span', { class: 'chip ok creator', style: 'margin-left:6px', title: 'Made Glitch Game X' }, '\u2605 CREATOR') : null, h('div', { class: 'hint' }, fl + ' follower' + (fl === 1 ? '' : 's') + ' // ' + fg + ' following'), h('p', { style: 'margin:6px 0 0;color:var(--tx)' }, maskText((p && p.b) || (own ? 'No bio yet. Press Edit profile!' : '')))),
+    const head = h('div', { class: 'pr-head' }, avatar(key, 96), h('div', { style: 'flex:1;min-width:160px' }, h('b', {}, '@' + dispName(key)), isSt ? h('span', { class: 'chip warn', style: 'margin-left:8px' }, 'STAFF') : null, isCreatorName(key) ? h('span', { class: 'chip ok creator', style: 'margin-left:6px', title: 'Made Glitch Game X' }, '\u2605 CREATOR') : null, (!isSt && DB.users[key] && (DB.users[key].v || DB.users[key].g)) ? h('span', { class: 'chip ok', style: 'margin-left:6px', title: 'This account\u2019s email address was verified' }, '\u2713 VERIFIED') : null, h('div', { class: 'hint' }, fl + ' follower' + (fl === 1 ? '' : 's') + ' // ' + fg + ' following'), h('p', { style: 'margin:6px 0 0;color:var(--tx)' }, maskText((p && p.b) || (own ? 'No bio yet. Press Edit profile!' : '')))),
       follow, own ? h('button', { class: 'btn', onclick: edit }, '✎ Edit profile') : null, !own && m0 && !m0.staff && !isSt ? h('button', { class: 'btn amb sm', id: 'repProfBtn', onclick: () => { m.close(); openReportDialog('prof', key, dispName(key), (p && p.b) || ''); } }, '\u{1F6A9} Report') : null);
     const tabs = h('div', { class: 'pr-tabs' }, h('button', { class: 'btn sm' + (tab === 'liked' ? ' sel' : ''), onclick: () => { tab = 'liked'; draw(); } }, '👍 Liked games (' + liked.length + ')'), own && !m0.staff ? h('button', { class: 'btn sm' + (tab === 'rec' ? ' sel' : ''), onclick: () => { tab = 'rec'; draw(); } }, '✨ Recommended') : null);
     const out = [head, hubProfileExtra(key), tabs];
@@ -3952,6 +3958,25 @@ async function probeMod(m) {
   return timed(GGW + '/ai/models', { cache: 'no-store' }, 1);
 }
 
+/* staff: numbers at a glance */
+function openDashboard() {
+  if (!isStaff()) return; const T = now(), D7 = T - 7 * 864e5, D30 = T - 30 * 864e5, us = Object.values(DB.users), gs = Object.values(DB.games);
+  const active7 = us.filter(u => Math.max(DB.act[ukey(u.n)] || 0, u.t, u.m || 0) >= D7).length;
+  const plays = gs.reduce((a, g) => a + playsOf(g.id), 0), reps = Object.values(DB.reports).filter(r => r && !r.d).length;
+  const top = gs.map(g => [g, playsOf(g.id), tally(g.id).net]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const tile = (n, l) => h('div', { class: 'tog', style: 'flex:1 1 140px;flex-direction:column;align-items:flex-start' }, h('b', { style: 'font-size:26px;color:var(--cy)' }, String(n)), h('small', {}, l));
+  openModal({ title: 'DASHBOARD', wide: true, body: [h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, tile(us.length, 'accounts'), tile(us.filter(u => u.t >= D7).length, 'new this week'), tile(us.filter(u => u.t >= D30).length, 'new this month'), tile(active7, 'active this week'), tile(gs.length, 'games'), tile(gs.filter(g => g.t >= D7).length, 'new games this week'), tile(plays, 'total plays'), tile(reps, 'open reports'), tile(pendingGames().length, 'waiting for review'), tile(Object.keys(DB.gone).length, 'erased or removed')), h('h4', {}, 'TOP GAMES'), h('div', {}, ...(top.length ? top.map(([g, p, n]) => h('div', { class: 'srow' }, h('b', {}, g.ti), h('small', { style: 'margin-left:8px' }, 'by @' + g.an + ' // ' + p + ' plays // net votes ' + n))) : [h('p', { class: 'hint' }, 'No games yet.')])), h('p', { class: 'hint' }, 'Numbers come from the shared site data. Active = signed in, played, voted, commented or published in the last 7 days.')] });
+}
+/* staff: new games wait here while the review queue is on */
+function openReviewQueue() {
+  if (!isStaff()) return; let m;
+  const draw = () => {
+    const L = pendingGames(), on = modqOn();
+    m.setBody([h('div', { class: 'tog' }, h('span', {}, 'Review queue is ' + (on ? 'ON: new games are hidden until you approve them.' : 'OFF: new games show right away.')), h('button', { class: 'btn sm ' + (on ? 'red' : 'lime'), id: 'qToggle', onclick: () => { setModq(!on); draw(); } }, on ? 'Turn off' : 'Turn on')),
+      ...(L.length ? L.map(g => h('div', { class: 'srow', 'data-id': g.id, style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' }, h('div', { style: 'flex:1;min-width:160px' }, h('b', {}, g.ti), h('small', { style: 'display:block' }, 'by @' + g.an + ' // ' + g.l + ' // ' + new Date(g.t).toLocaleDateString())), h('button', { class: 'btn sm', onclick: () => openPlay(g) }, '\u25B6 Try'), h('button', { class: 'btn sm lime', 'data-act': 'ok', onclick: () => { approveGame(g.id); toast('APPROVED', 'ok'); draw(); } }, '\u2713 Approve'), h('button', { class: 'btn sm red', 'data-act': 'no', onclick: () => { removeGame(g.id); toast('REMOVED', 'ok'); draw(); } }, '\u2715 Reject'))) : [h('p', { class: 'hint' }, 'Nothing is waiting for review.')])]);
+  };
+  m = openModal({ title: 'REVIEW QUEUE', wide: true, body: [] }); draw();
+}
 let SYSDRAW = null;
 function openSystemStatus() {
   if (!isSW() && !isGH()) return openDenied('glitchgamex --system-status', 'SW only');
@@ -3968,6 +3993,8 @@ function openSystemStatus() {
         if (ok) { setMods(MOD_IDS, true, true); draw(); toast('EMERGENCY SHUTDOWN ACTIVE', 'bad'); }
       } }, '⚠ EMERGENCY SHUTDOWN');
   };
+  const dashBtn = () => !full ? h('span', {}) : h('button', { class: 'btn sm', id: 'dashBtn', onclick: () => openDashboard() }, '\u{1F4CA} Dashboard');
+  const qBtn = () => !full ? h('span', {}) : h('button', { class: 'btn sm', id: 'qBtn', onclick: () => openReviewQueue() }, '\u{1F4DD} Review queue' + (pendingGames().length ? ' (' + pendingGames().length + ')' : ''));
   const cleanBtn = () => {
     if (!full) return h('span', {});
     const L = staleList(), n = L.users.length + L.games.length;
@@ -3986,7 +4013,7 @@ function openSystemStatus() {
         : h('button', { class: 'btn amb sm', 'data-mod': md.id, onclick: async () => { if (md.protect) { const v = await popup({ title: 'Switch off a safety feature?', big: 'Are you sure?', msg: 'This turns off ' + md.protect + ' for everyone on the site, including kids. Only do it if you really mean to.', buttons: [{ label: 'Switch it off', value: 'y', cls: 'red' }, { label: 'Keep it on', value: 'n', cls: 'mg' }], escValue: 'n', cls: 'warn' }); if (v !== 'y') return; } setMods([md.id], true); draw(); } }, '▼ SHUTDOWN MODULE');
       return h('div', { class: 'hrow', 'data-id': md.id }, h('div', { class: 'hname' }, h('b', {}, md.name), h('small', {}, md.kind === 'chat' ? (md.i ? 'ntfy.sh // backup topic' : 'ntfy.sh // main topic') : md.sub)), h('div', { class: 'hmid' }, bar, h('span', { class: 'hlab' }, label)), btn);
     });
-    m.setBody([h('div', { class: 'hhead' }, full ? h('button', { class: 'btn sm', id: 'blkBtn', onclick: () => openBlockedLog() }, '\u{1F4DC} Blocked files') : null, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), cleanBtn(), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
+    m.setBody([h('div', { class: 'hhead' }, full ? h('button', { class: 'btn sm', id: 'blkBtn', onclick: () => openBlockedLog() }, '\u{1F4DC} Blocked files') : null, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), dashBtn(), qBtn(), cleanBtn(), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
   };
   const probeAll = async (list, auto) => {
     const g = ++gen; list = list || MS.filter(x => !modOff(x.id) && !(auto && x.kind === 'giphy' && res[x.id]));
@@ -3997,6 +4024,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.36', 'Staff tools: a Dashboard (accounts, new and active people, games, plays, reports) and a Review queue (staff can switch it on so new games stay hidden until approved). Profiles of accounts with a verified email now show a VERIFIED badge.'],
   ['14.35', 'Staff sign-in moved to the server: staff passwords and staff Google emails are no longer in the website code. System has a CLEAN SERVER button that erases accounts and games nobody used for 9 months (greyed out when there are none). The site now remembers when an account or game was last used.'],
   ['14.34', 'Email links finish sign-up by themselves: tap the link in the verification email and your account is created and you are signed in, even if the sign-up tab was closed or you open the email on another device.'],
   ['14.33', 'Safety and fun: a game that 3 different people report is hidden from everyone except its maker and staff until staff review it (staff see an AUTO-HIDDEN tag in Reports, and dismissing the reports brings the game back). A weekly challenge now runs by itself in Hub > Jam with a new theme every Monday, and shows last week\u2019s winner.'],
