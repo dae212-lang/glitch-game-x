@@ -39,7 +39,7 @@ p{margin:.4rem 0;color:#9cb7c4;line-height:1.5;font-size:1rem}
  var $=function(i){return document.getElementById(i)},big=$('big'),title=$('title'),orig=title.textContent;
  var L=[],log=$('log'),i=0,c=0,run=0;
  function typeLog(lines){L=lines;i=0;c=0;var r=++run;(function type(){if(r!==run||i>=L.length)return;log.textContent=L.slice(0,i).join('\n')+(i?'\n':'')+L[i].slice(0,c);c++;if(c>L[i].length){i++;c=0;setTimeout(type,260)}else setTimeout(type,24)})()}
- function show(k,big_,t,m,lines,ok){$('kick').textContent=k;big.textContent=big_;big.setAttribute('data-t',big_);big.className='big'+(ok?' ok':'');title.textContent=t;orig=t;$('msg').textContent=m;$('home').hidden=false;typeLog(lines)}
+ function show(k,big_,t,m,lines,ok){if(ok){var n=8,hm=document.getElementById('home');var tk=function(){hm.textContent='\u25B6 Continue to Glitch Game X ('+n+')';if(n--<=0){location.replace('/')}else setTimeout(tk,1000)};setTimeout(tk,0)}$('kick').textContent=k;big.textContent=big_;big.setAttribute('data-t',big_);big.className='big'+(ok?' ok':'');title.textContent=t;orig=t;$('msg').textContent=m;$('home').hidden=false;typeLog(lines)}
  typeLog(['> reading link ......... OK','> asking the server ..... ...']);
  var q=new URLSearchParams(location.search),t=q.get('t')||'',oc=q.get('oobCode')||'';
  var bad=function(){show('// ERROR // INVALID LINK','???','THIS LINK IS NOT VALID','This verification link is broken or was changed. Open the newest email we sent you, or go back to sign-up and press Resend.',['> reading link ......... OK','> checking signature ... FAILED','> rerouting you home ... READY'])};
