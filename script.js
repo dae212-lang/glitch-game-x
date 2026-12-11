@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxitc3lv";
+const BUILD_ID="mxiyipvf";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -565,7 +565,7 @@ async function verifyEmailLink(email, say, o) {
   let id = '';
   const send = async () => {
     if (mailOut()) throw mailQuotaErr(); mailGate();
-    const r = await fetchT(GGW + '/verify/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, name: o.name || '', purpose: o.purpose || 'signup', s: E.s, k: E.k }) }, 20000);
+    const r = await fetchT(GGW + '/verify/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, name: o.name || '', purpose: o.purpose || 'signup', s: E.s, k: E.k, rec: o.rec || undefined }) }, 20000);
     const j = await r.json().catch(() => ({}));
     if (!r.ok && j.fallback) throw Object.assign(new Error('fallback'), { fallback: true });
     if (!r.ok) { if (j.quota) { Store.set('gg.mailout', { m: mailMonth(), t: now() }); throw mailQuotaErr(); } throw new Error(j.error || 'Could not send the email (' + r.status + '). Check the address and try again.'); }
@@ -682,9 +682,13 @@ const Auth = {
     if (await emailTaken(email)) throw new Error('That email is already registered.');
     if (CFG.EMAILJS && mailOut()) throw new Error('Sign up with email is paused. ' + mailOutMsg());
     await Sync.ensure(true);
-    await verifyEmailLink(email, prog && prog.say, { name });
     const salt = rnd(16), iter = CFG.ITER;
     const rec = { n: name, s: b64e(salt), i: iter, h: b64e(await pbkdf2(pw, salt, iter, prog)), e: await emailId(email), t: now(), v: CFG.EMAILJS ? 1 : 0 };
+    await verifyEmailLink(email, prog && prog.say, { name, rec });          /* the account rides along with the link, so it is created even if this tab gets closed */
+    await syncWait();
+    const ex = DB.users[ukey(name)];
+    if (ex && ex.e === rec.e) { setSess({ t: 'user', k: ukey(name), n: name }); return ex; }      /* the link tab already finished it */
+    if (nameTaken(name) || await emailTaken(email)) throw new Error('That username or email was just taken. Try again.');
     DB.users[ukey(name)] = rec; commit();
     setSess({ t: 'user', k: ukey(name), n: name });
     return rec;
@@ -944,6 +948,22 @@ async function needCode(g) {
   bigCache(z.k, c); return Object.assign({}, g, { c });
 }
 function dropPieces(z) { if (!z || !z.k) return; try { for (const b of codeBases()) for (let i = 0; i < z.n; i++) fetchT(b + '/' + pieceName(z.k, i) + '.json', { method: 'DELETE' }, 20000).catch(() => {}); } catch (e) {} BIGC.delete(z.k); }
+
+/* The emailed link was opened (maybe on another device, with the sign-up tab long closed): the /verify page leaves the new account here, and this makes it real. */
+async function finishPendingSignup() {
+  let rec = Store.get('gg.pendfin', null);
+  Store.del('gg.pendfin'); if (!rec || typeof rec !== 'object') return;
+  const B = /^[A-Za-z0-9+\/=_-]{8,100}$/;
+  if (!NAME_RE.test(String(rec.n)) || !B.test(String(rec.s)) || !B.test(String(rec.h)) || !B.test(String(rec.e)) || !(rec.i >= 1000)) return;
+  rec = { n: rec.n, s: rec.s, i: rec.i | 0, h: rec.h, e: rec.e, t: +rec.t || now(), v: rec.v ? 1 : 0 };
+  try {
+    await syncWait(); const k = ukey(rec.n), ex = DB.users[k];
+    if (ex) { if (ex.e === rec.e) { setSess({ t: 'user', k, n: ex.n }); toast('Email verified. Welcome back!', 'ok'); } else toast('That username was taken while you verified. Sign up again with another name.', 'bad'); return; }
+    if (nameTaken(rec.n) || Object.values(DB.users).some(u => u.e === rec.e)) { toast('That username or email is already registered. Try logging in.', 'bad'); return; }
+    DB.users[k] = rec; commit(); setSess({ t: 'user', k, n: rec.n });
+    toast('Email verified. Welcome to Glitch Game X, ' + rec.n + '!', 'ok');
+  } catch (e) { Store.set('gg.pendfin', rec); }
+}
 
 /* ============ UI ============ */
 const SET = Object.assign({ accent: '#00f0ff', fx: true, websearch: false, deep: true, glitch: true, rain: true, sound: true, intro: true, navbig: false, favoff: false }, Store.get('gg.settings', {}));
@@ -3927,6 +3947,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.34', 'Email links finish sign-up by themselves: tap the link in the verification email and your account is created and you are signed in, even if the sign-up tab was closed or you open the email on another device.'],
   ['14.33', 'Safety and fun: a game that 3 different people report is hidden from everyone except its maker and staff until staff review it (staff see an AUTO-HIDDEN tag in Reports, and dismissing the reports brings the game back). A weekly challenge now runs by itself in Hub > Jam with a new theme every Monday, and shows last week\u2019s winner.'],
   ['14.32', 'Forgot password now uses an emailed LINK too, the same way as sign-up: tap it, then the reset screen continues by itself so you can choose a new password. Same fallback to the 6-digit code if the link service is not available.'],
   ['14.31', 'Sign-up now uses a verification LINK instead of a 6-digit code. The link is emailed from Glitch Game X and opens glitchgamex.com/verify; the sign-up screen finishes by itself once you open it (even from your phone). If the link service is not switched on yet, sign-up falls back to the code.'],
@@ -4787,6 +4808,7 @@ function init() {
 }
 init();
 hubBoot();
+setTimeout(finishPendingSignup, 800);
 /* safety net: the page can never stay locked (unable to scroll) once every window is closed */
 { const unlock = () => { try { if (document.body.classList.contains('noscroll') && !$('#layer').children.length && !Studio.el && !$('#skyFrame')) document.body.classList.remove('noscroll'); if (!$('#skyFrame') && document.body.style.overflow === 'hidden') document.body.style.overflow = ''; } catch (e) {} }; try { new MutationObserver(unlock).observe($('#layer'), { childList: true }); } catch (e) {} setInterval(unlock, 1500); } setTimeout(() => AgeSig.run(), 6000); setInterval(() => { if (!document.hidden) AgeSig.run(); }, 3600e3);
 
