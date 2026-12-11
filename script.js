@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxiz7fzg";
+const BUILD_ID="mxj04ekn";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a","s":"8fjDaG76nB40SICHGnKd5w==","i":600000,"iv":"17rHp+5xPNVZzWFMWFuX0g==","ct":"+gMKBK/CUVanc0s2cTNxuZCrmwUfmVnOe2xGUs8/KvI=","mac":"HLz6VJtXpkvo5E/JY4ujhFogdfQoP+RspAzrrzy8FGg="},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","s":"w5AnoYj+rl/0kvcwy41miw==","i":600000,"iv":"P4Q5FEa3zPG80mIhX3G75g==","ct":"gqppGynmZRs8QJg7GMN6mZrMYJFAAc/qv6GPSQ==","mac":"RQvaJFT4n+Us5suHnJhChOMqnM9VMSKk03o96HBAOeA="},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8","s":"5oL5mZB/f/KfhoKhTZUSCQ==","i":600000,"iv":"lOABOFmt79vhNpk7RDoBDw==","ct":"olLkfQ0KmzPAskezQ0TsWzJvtSU3bsurTh50XSVi3QIezA==","mac":"EBT8MhPnVqgJsvy7LdJVrudQpSMHsvI8OlRpW2iOIFA="},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138","s":"PsRunfnxCSxx9txX5acaWw==","i":600000,"iv":"97+vL/9jRhBQtzGh8/9D6A==","ct":"omNbQoGI7pe/jSbCvkI/V8+BsHZrYxsCUk/jDFCaX/SSc20=","mac":"+xq9fQSq+MhStmOzOFUm/OpJWUtRSZv5I3oUOhw+yiA="}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GS":{"595c65617ecd207197850b548cdfd0d09281b08986515bcfc98b00fac7454a06":{"iv":"eAQVoU1iY279w70wczGUPA==","ct":"ZIv7+07L/Gg=","mac":"fDswo93bXR4fKFjKCrOfO6ZYlRz891qgueir94Apc74="},"3325c3c50a6bb45d2730f36ebff426f23e32033d42d2b68c06947cf4fc653252":{"iv":"omhnCbIFre5j5YIjMH4BvQ==","ct":"xto1jiN95rdyasAr1/s=","mac":"nAx1SwsCLYfdmqYurLXEEF5xIsr0qbjg1gUvCpT+GeM="},"a03694087e02aa44025bfb5da582f90714c914249d41ba72d25bbea3f98c13f3":{"iv":"/Tew4RftrM1SHBPngP74JA==","ct":"0w1cZKd1N+c=","mac":"XCLZVoFSglN47FLca6fdCiFDWR3UOP5vRHVWOY7hsN4="},"533d0da29276cf7067c58b1dc5d413539375bb83c90bb2643b6bb45a09e812ad":{"iv":"36H0zcbAD+lC1dFgeRxkaw==","ct":"KCBTCJ49MlQ2AEuVLwQ=","mac":"GX0SRv6e6DtMyY+LDzici+6V/N1mmrJ/R1bOVw6L/5s="},"feec35887dc9b6f44c5d446ddd65a85067d01bdc2cbc43ad59e9788cf29fa4c4":{"iv":"koo24QLE2Z+2gmOewhE8cQ==","ct":"H3CQ1ic1xM4p983L","mac":"qEif+3IdVG5WXpLEHhHLz5FLm3pp9bvxU7dz9hEZfEM="},"fc505a8793ccd80ad72cf2b736e095f74bcc7d585b4bc22a793a151b378cb771":{"iv":"l1eIBxrLBm2PQwZBP0i/ww==","ct":"pJ8bSrHcnYM=","mac":"kCa0rk6MEgOyxdUZECZ1CL6n2b10a8nGE/FxvXZ3jgI="}},"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -228,7 +228,7 @@ const NS = (() => {
 
 /* ============ DATA: shared DB, merge, cloud sync, accounts ============ */
 const LANGS = { js: 'JAVASCRIPT', py: 'PYTHON', cpp: 'C++', html: 'HTML', ai: 'AI' };
-const emptyDB = () => ({ v: 1, users: {}, games: {}, votes: {}, gone: {}, bans: {}, profiles: {}, follows: {}, sys: {}, plays: {}, comments: {}, reports: {}, favs: {}, stf: {}, beta: {}, ai: null });
+const emptyDB = () => ({ v: 1, users: {}, games: {}, votes: {}, gone: {}, bans: {}, profiles: {}, follows: {}, sys: {}, plays: {}, comments: {}, reports: {}, favs: {}, stf: {}, beta: {}, act: {}, ai: null });
 const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
 const isStr = (s, n) => typeof s === 'string' && s.length <= n;
 const okUser = u => isObj(u) && isStr(u.n, 24) && ((isStr(u.s, 64) && isStr(u.h, 64) && Number.isFinite(u.i)) || (isStr(u.g, 80) && u.s == null && u.h == null)) && isStr(u.e, 128) && Number.isFinite(u.t) && (u.m == null || Number.isFinite(u.m)) && (u.rc == null || (isObj(u.rc) && isStr(u.rc.s, 64) && isStr(u.rc.h, 64) && Number.isFinite(u.rc.i)));
@@ -246,7 +246,7 @@ const okCmt = c => isObj(c) && isStr(c.u, 24) && isStr(c.m, 200) && c.m.length >
 function norm(d) {
   const o = emptyDB();
   if (isObj(d)) {
-    for (const k of ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta']) if (isObj(d[k])) o[k] = d[k];
+    for (const k of ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta', 'act']) if (isObj(d[k])) o[k] = d[k];
     if (isObj(d.ai) && d.ai.ct && Number.isFinite(d.ai.t)) o.ai = d.ai;
   }
   for (const b of BUILTIN_GAMES) if (!o.games[b.id] && !o.gone[b.id]) o.games[b.id] = Object.assign({}, b);   /* built-in games are always there unless staff removed them */
@@ -273,6 +273,7 @@ function merge(a, b) {
     for (const k in s.profiles) { const p = s.profiles[k]; if (okProf(p) && (!p.st || (staffFind(p.u) && k === ukey(p.u))) && (!o.profiles[k] || p.t > o.profiles[k].t)) o.profiles[k] = p; }
     for (const k in s.follows) { const f = s.follows[k]; if (/^[a-z0-9_]{3,20}\|[a-z0-9_]{3,20}$/.test(k) && okFollow(f) && (!o.follows[k] || f.t > o.follows[k].t)) o.follows[k] = f; }
     for (const id in s.reports) { const r = s.reports[id]; if (!/^[A-Za-z0-9_-]{6,30}$/.test(id) || !okRep(r) || r.t < now() - 90 * 864e5) continue; const c = o.reports[id]; if (!c || (r.d && !c.d)) o.reports[id] = r; }   /* handled wins; reports expire after 90 days */
+    for (const k in s.act) { const v = s.act[k]; if (/^(g:[A-Za-z0-9_-]{3,40}|[a-z0-9_]{3,20})$/.test(k) && Number.isFinite(v) && v > 0 && v < now() + 864e5 && v > (o.act[k] || 0)) o.act[k] = v; }      /* last time an account was used / a game was played: the newest time wins */
     for (const k in s.beta) { const b = s.beta[k]; if (!/^[a-z0-9_]{3,20}$/.test(k) || !okBeta(b)) continue; const c = o.beta[k]; if (!c || b.t > c.t || (b.t === c.t && (b.m || 0) > (c.m || 0))) o.beta[k] = b; }   /* a newer request replaces an older answer; for the same request the staff answer wins */
     if (s.ai && (!o.ai || s.ai.t > o.ai.t)) o.ai = s.ai;
   }
@@ -299,6 +300,7 @@ function digest(d) {
   for (const g in d.favs) for (const u in d.favs[g]) p.push('F' + g + '|' + u + d.favs[g][u][1] + d.favs[g][u][0]);
   for (const k in d.stf) p.push('T' + k + d.stf[k].t);
   for (const k in d.reports) p.push('r' + k + (d.reports[k].d || 0));
+  for (const k in d.act) p.push('a' + k + d.act[k]);
   for (const k in d.beta) p.push('B' + k + d.beta[k].t + ':' + d.beta[k].s);
   if (d.ai) p.push('a' + d.ai.t);
   return p.sort().join(',');
@@ -370,7 +372,7 @@ const Sync = {
     });
   },
   async putDelta(url, d, rem) {
-    const secs = ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta'];
+    const secs = ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta', 'act'];
     if (!/\.json(\?|$)/.test(url) || this.noPatch[url] || !isObj(rem) || !Object.keys(rem).some(k => secs.includes(k) && isObj(rem[k]) && Object.keys(rem[k]).length)) return this.put(url, d);
     const ch = {}; let n = 0;
     /* a multi-location update: only the records that really differ are sent (games/<id>, votes/<id>, ...), so one new vote is a few bytes and two devices writing at once cannot overwrite each other */
@@ -521,7 +523,7 @@ function adoptGuestFavs(key) {
     Store.del('gg.favg');
   } catch (e) {}
 }
-function setSess(s) { if (s && s.t === 'user' && s.k) adoptGuestFavs(s.k); SESS = s; if (s && s.t === 'user') Store.set('gg.sess', s); else Store.del('gg.sess'); if (!s || s.t !== 'staff') Store.del('gg.staff'); CHANGE(); }
+function setSess(s) { if (s && s.t === 'user' && s.k) { adoptGuestFavs(s.k); setTimeout(() => touchAct(s.k), 3000); } SESS = s; if (s && s.t === 'user') Store.set('gg.sess', s); else Store.del('gg.sess'); if (!s || s.t !== 'staff') Store.del('gg.staff'); CHANGE(); }
 
 /* asks public DNS whether the email's domain really accepts mail (MX record). Fails open if DNS cannot be reached. */
 async function mailDomainOk(email) {
@@ -654,9 +656,9 @@ const Auth = {
   async google() {
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
     const g = await googleAuth();
-    { const sealed = (CFG.GS || {})[await emailId(g.email)], sname = sealed && await unseal(sealed);   /* these Google emails sign in as a staff account */
-      if (sname) { await syncWait(); if (CFG.EMAILJS && (DB.stf[staffId(sname)] || {}).tf === 1) { try { await tfaCode(g.email); } catch (e) { if (/^Could not send/.test(e.message || '')) e.message += ' Sign in with your staff username and password instead, then switch the EMAILJS module OFF in System to skip 2-step codes.'; throw e; } }      /* 2-step for staff only if they switched it on in Settings */
-        Store.set('gg.staff', { id: staffId(sname), g: 1, exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: sname }); return { created: false, name: sname, staff: true }; } }
+    { let gs = null; try { const r = await fetchT(GGW + '/staff/google', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: g.tok }) }, 15000); if (r.ok) gs = await r.json(); } catch (e) {}      /* the Worker knows which Google emails are staff */
+      if (gs && gs.ok && gs.n) { const sname = gs.n; await syncWait(); if (CFG.EMAILJS && (DB.stf[staffId(sname)] || {}).tf === 1) { try { await tfaCode(g.email); } catch (e) { if (/^Could not send/.test(e.message || '')) e.message += ' Sign in with your staff username and password instead, then switch the EMAILJS module OFF in System to skip 2-step codes.'; throw e; } }      /* 2-step for staff only if they switched it on in Settings */
+        Store.set('gg.staff', { id: staffId(sname), g: 1, tok: gs.tok, n: sname, exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: sname }); return { created: false, name: sname, staff: true }; } }
     await syncWait();
     const gid = await gId(g.sub), found = Object.values(DB.users).find(u => u.g === gid);
     if (found) { if (found.tf && CFG.EMAILJS && !tfaTrusted(ukey(found.n))) await tfaCode(g.email, ukey(found.n), true); setSess({ t: 'user', k: ukey(found.n), n: found.n }); return { created: false, name: found.n }; }
@@ -716,7 +718,7 @@ const Auth = {
   },
   async login(name, pw, prog) {
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
-    if (staffFind(name)) { try { return await this.staff(name, pw, prog); } catch (e) { throw /Too many/.test(e.message) ? e : new Error('Invalid username or password.'); } }   /* staff use the same login window */
+    if (staffFind(name)) { try { return await this.staff(name, pw, prog); } catch (e) { throw /Too many|Could not reach/.test(e.message) ? e : new Error('Invalid username or password.'); } }   /* staff use the same login window */
     await syncWait();
     const u = DB.users[ukey(name)];
     let good = false;
@@ -730,18 +732,25 @@ const Auth = {
     }
     Lock.n = 0; setSess({ t: 'user', k: ukey(u.n), n: u.n });
   },
+  /* staff passwords are checked by the Worker (the staff list is a server secret, not part of this page): the browser does the slow hashing, the Worker opens the staff record and hands back a signed session */
   async staff(name, pw, prog) {
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
-    const s = staffFind(name); let key = null, r = null;
-    if (s) { key = await pbkdf2(pw, b64d(s.s), s.i, prog); r = await openStaffRec(s, key); }
-    else await pbkdf2(pw, enc.encode('decoy'), CFG.STAFF[0].i, prog);
-    if (!r) { fail(); throw new Error('INCORRECT PASSWORD'); }
-    Lock.n = 0; Store.set('gg.staff', { id: s.id, k: b64e(key), exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: r.u });
+    const id = staffId(name); let out = null, r, pr;
+    try { pr = await (await fetchT(GGW + '/staff/params?id=' + id, { cache: 'no-store' }, 12000)).json(); if (!pr || !pr.s) throw 0; } catch (e) { throw new Error('Could not reach the staff server. Check your connection and try again.'); }
+    const key = await pbkdf2(pw, b64d(pr.s), pr.i, prog);
+    try { r = await fetchT(GGW + '/staff/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, k: b64e(key) }) }, 15000); } catch (e) { throw new Error('Could not reach the staff server. Check your connection and try again.'); }
+    if (r.status === 429) { let m = ''; try { m = (await r.json()).error; } catch (e) {} throw new Error(m || 'Too many attempts.'); }
+    if (r.ok) { try { out = await r.json(); } catch (e) {} }
+    if (!out || !out.ok) { fail(); throw new Error('INCORRECT PASSWORD'); }
+    Lock.n = 0; Store.set('gg.staff', { id, tok: out.tok, n: out.n, exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: out.n });
   },
   async restore() {
     const s = Store.get('gg.staff', null); if (!s) return;
-    if (s.g) { try { if (s.exp > now()) for (const sealed of Object.values(CFG.GS || {})) { const nm = await unseal(sealed); if (nm && staffId(nm) === s.id) { SESS = { t: 'staff', n: nm }; CHANGE(); return; } } } catch (e) {} Store.del('gg.staff'); return; }
-    try { const rec = CFG.STAFF.find(x => x.id === s.id); const r = rec && s.exp > now() && await openStaffRec(rec, b64d(s.k)); if (r) { SESS = { t: 'staff', n: r.u }; CHANGE(); return; } } catch (e) {}
+    if (s.tok && s.n && s.exp > now()) {
+      SESS = { t: 'staff', n: s.n }; CHANGE();
+      fetchT(GGW + '/staff/me', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tok: s.tok }) }, 12000).then(r => { if (r.status === 401) { Store.del('gg.staff'); if (SESS && SESS.t === 'staff') { SESS = null; CHANGE(); } } }).catch(() => {});      /* the Worker re-checks the signed session in the background */
+      return;
+    }
     Store.del('gg.staff');
   },
   /* ---- account tools (normal accounts) ---- */
@@ -756,7 +765,7 @@ const Auth = {
   async setStaffTfa(on) {
     if (!isStaff()) throw new Error('Staff only.'); const s = Store.get('gg.staff', null); if (!s || !s.g) throw new Error('Sign in with Google to change this.');
     if (!CFG.EMAILJS) throw new Error('Email codes are not set up on this site yet.');
-    const g = await googleAuth(), sealed = (CFG.GS || {})[await emailId(g.email)], nm = sealed && await unseal(sealed);
+    const g = await googleAuth(); let nm = null; try { const r = await fetchT(GGW + '/staff/google', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: g.tok }) }, 15000); const j = r.ok && await r.json(); nm = j && j.ok ? j.n : null; } catch (e) {}
     if (!nm || staffId(nm) !== s.id) throw new Error('That Google account is not this staff account.');
     if (on && mailOut()) throw new Error('2-step cannot be turned on right now. ' + mailOutMsg());
     if (on) await verifyEmailCode(g.email, null, { title: 'Turn on 2-step verification', cancel: 'Cancel', cancelMsg: 'Cancelled.' });
@@ -873,8 +882,37 @@ function toggleFollow(k) {
 const likedBy = k => Object.keys(DB.votes).filter(gid => DB.games[gid] && DB.votes[gid][k] && DB.votes[gid][k][0] === 1).map(gid => DB.games[gid]);
 /* ---- play counts (one counter per device, so merging never loses a play) and comments ---- */
 const playsOf = gid => Object.values(DB.plays[gid] || {}).reduce((a, b) => a + b, 0);
+/* usage times (for the staff 'clean server' button): an account counts as used when someone signs in to it, a game when it is played; written at most once every 3 days each */
+function touchAct(key) { try { if (!/^(g:[A-Za-z0-9_-]{3,40}|[a-z0-9_]{3,20})$/.test(key || '')) return; if (now() - (DB.act[key] || 0) < 3 * 864e5) return; DB.act[key] = now(); commit(); } catch (e) {} }
+const touchSelf = () => { const m = SESS && SESS.t === 'user' ? SESS.k : null; if (m) touchAct(m); };
+const STALE_MS = 274 * 864e5;      /* 9 months */
+/* everything nobody has used for more than 9 months: { users: [[key,name,ts]], games: [[id,title,ts]] } */
+function staleList() {
+  const cut = now() - STALE_MS, last = {}, up = (k, t) => { if (Number.isFinite(t) && t > (last[k] || 0)) last[k] = t; };
+  for (const k in DB.users) { const u = DB.users[k]; up('u' + k, u.t); up('u' + k, u.m); up('u' + k, DB.act[k]); if (DB.profiles[k]) up('u' + k, DB.profiles[k].t); }
+  for (const gid in DB.games) { const g = DB.games[gid]; up('g' + gid, g.t); up('g' + gid, DB.act['g:' + gid]); if (g.a && DB.users[g.a]) up('u' + g.a, g.t); for (const u in DB.votes[gid] || {}) { const v = DB.votes[gid][u]; up('g' + gid, v && v[1]); up('u' + u, v && v[1]); } for (const c of Object.values(DB.comments[gid] || {})) { up('g' + gid, c.t); up('u' + ukey(c.u), c.t); } }
+  for (const gid in DB.favs) for (const u in DB.favs[gid]) up('u' + u, (DB.favs[gid][u] || [])[1]);
+  for (const f in DB.follows) { const [a] = f.split('|'); up('u' + a, DB.follows[f] && DB.follows[f].t); }
+  const out = { users: [], games: [] };
+  for (const k in DB.users) if ((last['u' + k] || 0) < cut) out.users.push([k, DB.users[k].n, last['u' + k] || 0]);
+  for (const gid in DB.games) { if (BUILTIN_GAMES.some(b => b.id === gid)) continue; if ((last['g' + gid] || 0) < cut) out.games.push([gid, DB.games[gid].ti, last['g' + gid] || 0]); }
+  return out;
+}
+/* staff only: erase those accounts and games for good (the same removal an account owner or staff would do by hand) */
+function cleanServer() {
+  if (!isStaff()) throw new Error('Staff only.');
+  const L = staleList();
+  for (const [gid] of L.games) { const g = DB.games[gid]; DB.gone[gid] = ['stale', now()]; try { dropPieces(g.cz); } catch (e) {} delete DB.games[gid]; delete DB.votes[gid]; delete DB.act['g:' + gid]; }
+  for (const [k] of L.users) {
+    for (const gid in DB.favs) if (DB.favs[gid][k]) DB.favs[gid][k] = [0, now()];
+    DB.gone['usr-' + k] = ['stale', now()]; delete DB.users[k]; delete DB.profiles[k]; delete DB.act[k]; for (const f in DB.follows) if (f.split('|').includes(k)) delete DB.follows[f];
+    try { const sk = String(k).toLowerCase().replace(/[^a-z0-9_]/g, '_'); for (const b of ['main', 'backup']) for (const p of ['skysave', 'board', 'bans', 'kicks', 'gifts']) fetch('https://glitch-sky.swstreem777.workers.dev/' + b + '/' + p + '/' + encodeURIComponent(sk) + '.json', { method: 'DELETE' }).catch(() => {}); } catch (e) {}
+  }
+  try { hubAudit('clean server: erased ' + L.users.length + ' accounts and ' + L.games.length + ' games unused for 9+ months'); } catch (e) {}
+  commit(); return L;
+}
 function bumpPlay(gid) {
-  if (!DB.games[gid]) return; const dev = Store.get('gg.dev', null); if (!/^[0-9a-f]{12}$/.test(dev || '')) return;
+  if (!DB.games[gid]) return; touchAct('g:' + gid); const dev = Store.get('gg.dev', null); if (!/^[0-9a-f]{12}$/.test(dev || '')) return;
   const seen = Store.get('gg.playseen', {}); if (now() - (seen[gid] || 0) < 600000) return; seen[gid] = now(); Store.set('gg.playseen', seen);
   (DB.plays[gid] || (DB.plays[gid] = {}))[dev] = ((DB.plays[gid][dev]) || 0) + 1; commit();
 }
@@ -3930,6 +3968,15 @@ function openSystemStatus() {
         if (ok) { setMods(MOD_IDS, true, true); draw(); toast('EMERGENCY SHUTDOWN ACTIVE', 'bad'); }
       } }, '⚠ EMERGENCY SHUTDOWN');
   };
+  const cleanBtn = () => {
+    if (!full) return h('span', {});
+    const L = staleList(), n = L.users.length + L.games.length;
+    return h('button', { class: 'btn amb big', id: 'cleanBtn', disabled: n ? undefined : true, title: n ? n + ' unused item(s) to erase' : 'Nothing has been unused for more than 9 months', onclick: async () => {
+      const L2 = staleList(), sample = [...L2.users.slice(0, 5).map(x => '@' + x[1]), ...L2.games.slice(0, 5).map(x => '"' + x[1] + '"')].join(', ');
+      const ok = await popup({ title: 'Clean the server', big: 'ERASE ' + L2.users.length + ' ACCOUNTS AND ' + L2.games.length + ' GAMES?', msg: 'These were not used for more than 9 months (an account counts as used when someone signs in, plays, votes, comments or publishes; a game when it is played, voted on or commented on). They are erased for good and cannot be brought back. Includes: ' + sample + (L2.users.length + L2.games.length > 10 ? ', ...' : '') + '.', buttons: [{ label: 'ERASE THEM', value: true, cls: 'red' }, { label: 'CANCEL', value: false }], escValue: false });
+      if (ok) { const r = cleanServer(); toast('CLEANED: ' + r.users.length + ' accounts and ' + r.games.length + ' games erased', 'ok'); draw(); }
+    } }, '\u{1F9F9} CLEAN SERVER' + (n ? ' (' + n + ')' : ''));
+  };
   const draw = () => {
     const rows = MS.filter(md => !(res[md.id] && res[md.id].na && !modOff(md.id))).map(md => {   /* a module with nothing linked to it (no key, no database) is not shown */
       const off = modOff(md.id), r = res[md.id], sc = off ? 0 : r && !r.na ? r.score : 0, hasData = off || r;
@@ -3939,7 +3986,7 @@ function openSystemStatus() {
         : h('button', { class: 'btn amb sm', 'data-mod': md.id, onclick: async () => { if (md.protect) { const v = await popup({ title: 'Switch off a safety feature?', big: 'Are you sure?', msg: 'This turns off ' + md.protect + ' for everyone on the site, including kids. Only do it if you really mean to.', buttons: [{ label: 'Switch it off', value: 'y', cls: 'red' }, { label: 'Keep it on', value: 'n', cls: 'mg' }], escValue: 'n', cls: 'warn' }); if (v !== 'y') return; } setMods([md.id], true); draw(); } }, '▼ SHUTDOWN MODULE');
       return h('div', { class: 'hrow', 'data-id': md.id }, h('div', { class: 'hname' }, h('b', {}, md.name), h('small', {}, md.kind === 'chat' ? (md.i ? 'ntfy.sh // backup topic' : 'ntfy.sh // main topic') : md.sub)), h('div', { class: 'hmid' }, bar, h('span', { class: 'hlab' }, label)), btn);
     });
-    m.setBody([h('div', { class: 'hhead' }, full ? h('button', { class: 'btn sm', id: 'blkBtn', onclick: () => openBlockedLog() }, '\u{1F4DC} Blocked files') : null, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
+    m.setBody([h('div', { class: 'hhead' }, full ? h('button', { class: 'btn sm', id: 'blkBtn', onclick: () => openBlockedLog() }, '\u{1F4DC} Blocked files') : null, h('p', { class: 'hint', style: 'margin:0;flex:1' }, (full ? '' : 'You can start and shut down GIPHY (GIFs). ') + 'FULL BAR = GREEN = NO SLOWDOWNS // HALF = YELLOW = SOME SLOWDOWNS // ALMOST EMPTY = RED = NEARLY DEAD // EMPTY = DEAD. A shut-down backup is still used by the others as usual.'), cleanBtn(), bigBtn()), h('div', { class: 'hlist' }, rows), h('p', { class: 'hint' }, 'Checks refresh every 30 seconds. GIPHY is only checked when this window opens or you start it (GIPHY allows 100 requests an hour).')]);
   };
   const probeAll = async (list, auto) => {
     const g = ++gen; list = list || MS.filter(x => !modOff(x.id) && !(auto && x.kind === 'giphy' && res[x.id]));
@@ -3950,6 +3997,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.35', 'Staff sign-in moved to the server: staff passwords and staff Google emails are no longer in the website code. System has a CLEAN SERVER button that erases accounts and games nobody used for 9 months (greyed out when there are none). The site now remembers when an account or game was last used.'],
   ['14.34', 'Email links finish sign-up by themselves: tap the link in the verification email and your account is created and you are signed in, even if the sign-up tab was closed or you open the email on another device.'],
   ['14.33', 'Safety and fun: a game that 3 different people report is hidden from everyone except its maker and staff until staff review it (staff see an AUTO-HIDDEN tag in Reports, and dismissing the reports brings the game back). A weekly challenge now runs by itself in Hub > Jam with a new theme every Monday, and shows last week\u2019s winner.'],
   ['14.32', 'Forgot password now uses an emailed LINK too, the same way as sign-up: tap it, then the reset screen continues by itself so you can choose a new password. Same fallback to the 6-digit code if the link service is not available.'],
@@ -4812,6 +4860,7 @@ function init() {
 init();
 hubBoot();
 setTimeout(finishPendingSignup, 800);
+setTimeout(touchSelf, 8000);
 /* safety net: the page can never stay locked (unable to scroll) once every window is closed */
 { const unlock = () => { try { if (document.body.classList.contains('noscroll') && !$('#layer').children.length && !Studio.el && !$('#skyFrame')) document.body.classList.remove('noscroll'); if (!$('#skyFrame') && document.body.style.overflow === 'hidden') document.body.style.overflow = ''; } catch (e) {} }; try { new MutationObserver(unlock).observe($('#layer'), { childList: true }); } catch (e) {} setInterval(unlock, 1500); } setTimeout(() => AgeSig.run(), 6000); setInterval(() => { if (!document.hidden) AgeSig.run(); }, 3600e3);
 
