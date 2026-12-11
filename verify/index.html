@@ -3,52 +3,66 @@
 <script>(function(){var q=new URLSearchParams(location.search);if(!q.get("t")&&!q.get("oobCode"))location.replace("/")})()</script>
 <title>Verify your email - Glitch Game X</title>
 <style>
-:root{--ac:#00f0ff;--mg:#ff2bd6;--lime:#b6ff00;--bg:#05060f}
-*{box-sizing:border-box}html{font-size:clamp(16px,.55vw + 9px,48px);min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:#d6f6ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:hidden}
-body{display:flex;background:radial-gradient(900px 600px at 70% -10%,#12123a 0,transparent 60%),radial-gradient(700px 500px at 0 110%,#2a0b36 0,transparent 55%),var(--bg)}
-#rain{position:fixed;inset:0;opacity:.35;z-index:0}
-main{position:relative;z-index:1;text-align:center;padding:1.5rem;max-width:47rem;margin:auto}
-.kick{color:var(--mg);letter-spacing:.3em;font-size:.8rem;margin-bottom:.6rem;}
-.big{position:relative;font:900 clamp(6rem,26vw,14.4rem)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#e8fdff;text-shadow:0 0 24px rgba(0,240,255,.55);display:inline-block}
-.big::before,.big::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
-.big::before{color:var(--mg);left:5px;mix-blend-mode:screen;display:none}
-.big::after{color:var(--ac);left:-5px;mix-blend-mode:screen;display:none}
-@keyframes sl1{0%{clip-path:inset(0 0 88% 0)}10%{clip-path:inset(30% 0 52% 0)}20%{clip-path:inset(72% 0 8% 0)}30%{clip-path:inset(12% 0 70% 0)}40%{clip-path:inset(55% 0 30% 0)}50%{clip-path:inset(84% 0 2% 0)}60%{clip-path:inset(20% 0 64% 0)}70%{clip-path:inset(46% 0 40% 0)}80%{clip-path:inset(4% 0 86% 0)}100%{clip-path:inset(62% 0 22% 0)}}
-@keyframes sl2{0%{clip-path:inset(66% 0 20% 0)}12%{clip-path:inset(8% 0 80% 0)}24%{clip-path:inset(50% 0 36% 0)}36%{clip-path:inset(86% 0 4% 0)}48%{clip-path:inset(24% 0 60% 0)}60%{clip-path:inset(2% 0 92% 0)}72%{clip-path:inset(40% 0 44% 0)}84%{clip-path:inset(76% 0 10% 0)}100%{clip-path:inset(14% 0 72% 0)}}
-@keyframes jit{0%,92%,100%{transform:none}93%{transform:translate(-6px,2px) skewX(6deg)}95%{transform:translate(8px,-3px) skewX(-8deg)}97%{transform:translate(-3px,0)}}
-@keyframes flick{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.35}52%{opacity:1}}
-h1{margin:.4rem 0 .25rem;font:700 clamp(1.25rem,4.6vw,1.9rem) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--ac)}
-p{margin:.4rem 0;color:#9cb7c4;line-height:1.5;font-size:1rem}
-#path{color:var(--lime);word-break:break-all}
-#log{margin:1.1rem auto 1.4rem;text-align:left;max-width:32rem;font-size:.82rem;color:#7fa;min-height:5.4rem;border:1px solid rgba(0,240,255,.25);background:rgba(0,0,0,.35);padding:.65rem .9rem;white-space:pre-wrap}
-.btn{display:inline-block;margin:.4rem;padding:.8rem 1.5rem;font-size:1rem;color:var(--ac);border:1px solid var(--ac);text-decoration:none;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,240,255,.06);clip-path:polygon(.6rem 0,100% 0,100% calc(100% - .6rem),calc(100% - .6rem) 100%,0 100%,0 .6rem);transition:.15s}
-.btn:hover{background:var(--ac);color:#000;box-shadow:0 0 24px rgba(0,240,255,.6)}.big.ok{color:#eaffd0;text-shadow:0 0 24px rgba(182,255,0,.6)}.btn.m{color:var(--mg);border-color:var(--mg);background:rgba(255,43,214,.06)}.btn.m:hover{background:var(--mg);color:#000;box-shadow:0 0 24px rgba(255,43,214,.6)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--ac:#00f0ff;--mg:#ff2bd6;--lime:#b6ff00;--amb:#ffd400;--red:#ff4d6d;--bg:#05060f}
+*{box-sizing:border-box}html{min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 70% -10%,#12123a 0,transparent 60%),radial-gradient(700px 500px at 0 110%,#2a0b36 0,transparent 55%),var(--bg);color:#d6f6ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#rain{position:fixed;inset:0;opacity:.18;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;width:100%;max-width:440px;padding:20px}
+.card{background:rgba(10,13,34,.92);border:1px solid #1d3a55;border-radius:18px;padding:34px 28px 28px;text-align:center;box-shadow:0 0 0 1px rgba(0,240,255,.08),0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(0,240,255,.07);backdrop-filter:blur(6px);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--ac),var(--mg))}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;font-weight:800;letter-spacing:.2em;font-size:.85rem;color:var(--ac)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.ico{width:92px;height:92px;margin:4px auto 16px;position:relative}
+.ico svg{width:100%;height:100%;display:block}
+.ring{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .7s .05s ease-out forwards}
+.mark{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .55s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite;transform-origin:50% 50%}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.ico.pop{animation:pop .45s ease-out both}
+h1{margin:0 0 10px;font-size:1.45rem;line-height:1.25;color:#fff;letter-spacing:.01em}
+p{margin:0 0 20px;color:#a9c0cc;line-height:1.6;font-size:.98rem}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:800;font-size:1rem;text-decoration:none;background:var(--lime);color:#05060f;border:0;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(182,255,0,.35)}
+.btn.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.sub{margin-top:14px;font-size:.82rem;color:#6f8a99}
+.foot{margin-top:18px;text-align:center;font-size:.78rem;color:#587081}.foot a{color:#7ea0b3}
+.g{animation:jit 5s infinite}@keyframes jit{0%,92%,100%{transform:none}93%{transform:translate(-3px,1px) skewX(4deg)}95%{transform:translate(4px,-1px) skewX(-5deg)}97%{transform:translate(-2px,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.ring,.mark{stroke-dashoffset:0}}
 </style></head><body>
 <canvas id="rain" aria-hidden="true"></canvas>
-<main>
- <div class="kick" id="kick">// VERIFYING EMAIL</div>
- <div class="big" id="big" data-t="..." role="img" aria-label="status">...</div>
- <h1 id="title">CHECKING YOUR LINK</h1>
- <p id="msg">Hold on, we are checking your verification link.</p>
- <div id="log" aria-hidden="true"></div>
- <a class="btn" href="/" id="home" hidden>&#8617; Back to the arcade</a>
-</main>
+<main><div class="card" role="status" aria-live="polite">
+ <div class="brand"><img src="/icon-180.png" alt="" width="34" height="34">GLITCH GAME X</div>
+ <div class="ico" id="ico"></div>
+ <h1 id="title" class="g">Verifying your link</h1>
+ <p id="msg">One moment while we check your link&hellip;</p>
+ <div id="act"></div>
+ <div class="sub" id="sub"></div>
+</div>
+<div class="foot">&copy; Glitch Game X &middot; <a href="/">glitchgamex.com</a> &middot; <a href="/privacy">Privacy</a> &middot; Help: <a href="mailto:glitchgamex@gmail.com">glitchgamex@gmail.com</a></div></main>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i)},big=$('big'),title=$('title'),orig=title.textContent;
- var L=[],log=$('log'),i=0,c=0,run=0;
- function typeLog(lines){L=lines;i=0;c=0;var r=++run;(function type(){if(r!==run||i>=L.length)return;log.textContent=L.slice(0,i).join('\n')+(i?'\n':'')+L[i].slice(0,c);c++;if(c>L[i].length){i++;c=0;setTimeout(type,260)}else setTimeout(type,24)})()}
- function show(k,big_,t,m,lines,ok){if(ok){var n=8,hm=document.getElementById('home');var tk=function(){hm.textContent='\u25B6 Continue to Glitch Game X ('+n+')';if(n--<=0){location.replace('/')}else setTimeout(tk,1000)};setTimeout(tk,0)}$('kick').textContent=k;big.textContent=big_;big.setAttribute('data-t',big_);big.className='big'+(ok?' ok':'');title.textContent=t;orig=t;$('msg').textContent=m;$('home').hidden=false;typeLog(lines)}
- typeLog(['> reading link ......... OK','> asking the server ..... ...']);
+ var $=function(i){return document.getElementById(i)};
+ var C={ok:'#b6ff00',warn:'#ffd400',bad:'#ff4d6d',info:'#00f0ff'};
+ function icon(kind){var c=C[kind],m={ok:'<path class="mark" d="M30 48l12 12 24-26" stroke="'+c+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  bad:'<path class="mark" d="M34 34l28 28M62 34L34 62" stroke="'+c+'" stroke-width="7" stroke-linecap="round" fill="none"/>',
+  warn:'<path class="mark" d="M48 28v22l14 8" stroke="'+c+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  info:'<path class="mark" d="M48 44v22M48 30v2" stroke="'+c+'" stroke-width="7" stroke-linecap="round" fill="none"/>'}[kind];
+  return '<svg viewBox="0 0 96 96" aria-hidden="true"><circle class="ring" cx="48" cy="48" r="38" stroke="'+c+'" stroke-width="5" fill="'+c+'1a"/>'+m+'</svg>'}
+ $('ico').innerHTML='<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" stroke="#1d3a55" stroke-width="5" fill="none"/><path class="spin" d="M48 10a38 38 0 0 1 38 38" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>';
+ var title=$('title'),orig=title.textContent;
+ function show(kind,t,m,btn,sub){$('ico').innerHTML=icon(kind);$('ico').className='ico pop';title.textContent=t;orig=t;$('msg').textContent=m;$('act').innerHTML=btn||'';$('sub').textContent=sub||'';if(kind==='ok')title.classList.remove('g')}
+ var home='<a class="btn" href="/" id="home">Continue to Glitch Game X</a>';
  var q=new URLSearchParams(location.search),t=q.get('t')||'',oc=q.get('oobCode')||'';
- var bad=function(){show('// ERROR // INVALID LINK','???','THIS LINK IS NOT VALID','This verification link is broken or was changed. Open the newest email we sent you, or go back to sign-up and press Resend.',['> reading link ......... OK','> checking signature ... FAILED','> rerouting you home ... READY'])};
- fetch('https://glitch-game-x.swstreem777.workers.dev/verify/'+(oc?'fb?o='+encodeURIComponent(oc):'check?t='+encodeURIComponent(t))).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return[r.ok,j]})}).then(function(a){var ok=a[0],j=a[1];
-  if(ok&&j.ok)return j.p==='reset'?show('// RESET LINK CONFIRMED','OK','LINK CONFIRMED','Go back to the password reset screen: it continues by itself so you can choose a new password. You can close this tab.',['> reading link ......... OK','> checking signature ... OK','> reset approved ....... DONE'],true):show('// EMAIL VERIFIED','OK','YOU ARE VERIFIED','Go back to the sign-up screen: it finishes by itself. You can close this tab.',['> reading link ......... OK','> checking signature ... OK','> email verified ....... DONE'],true);
-  if(j.error==='used')return show('// LINK ALREADY USED','USED','LINK ALREADY USED','This link was already opened. If you are signed up, you are good to go.',['> reading link ......... OK','> checking signature ... OK','> link status .......... USED']);
-  if(j.error==='expired')return show('// ERROR // LINK EXPIRED','EXP','THIS LINK EXPIRED','Verification links last 30 minutes. Go back to the screen you started from and press Resend for a new one.',['> reading link ......... OK','> checking time ........ EXPIRED','> rerouting you home ... READY']);
-  bad()}).catch(function(){show('// ERROR // NO SIGNAL','404','COULD NOT REACH THE SERVER','Check your connection and refresh this page.',['> reaching server ...... FAILED','> rerouting you home ... READY'])});
- setInterval(function(){if(Math.random()<.7)return;var ch='#@%&$!?/\\|<>01',a=orig.split('');for(var k=0;k<3;k++){var n=Math.floor(Math.random()*a.length);if(a[n]!==' ')a[n]=ch.charAt(Math.floor(Math.random()*ch.length))}title.textContent=a.join('');setTimeout(function(){title.textContent=orig},110)},900);
+ var W='https://glitch-game-x.swstreem777.workers.dev/verify/';
+ fetch(W+(oc?'fb?o='+encodeURIComponent(oc):'check?t='+encodeURIComponent(t))).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return[r.ok,j]})}).then(function(a){var ok=a[0],j=a[1];
+  if(ok&&j.ok){var reset=j.p==='reset';show('ok',reset?'Link confirmed':'Email verified',reset?'You can go back to the password reset screen now. It continues by itself so you can choose a new password.':'Your email is confirmed. Go back to the sign-up screen: it finishes by itself.',home,'You can close this tab.');
+    var n=10,hm=$('home'),tk=function(){hm.textContent='Continue to Glitch Game X ('+n+')';if(n--<=0)location.replace('/');else setTimeout(tk,1000)};setTimeout(tk,0);return}
+  if(j.error==='used')return show('info','Link already used','This link was already opened, so it cannot be used again. If you finished signing up, you are all set.',home);
+  if(j.error==='expired')return show('warn','This link has expired','Verification links work for 30 minutes. Go back to the screen you started from and press Resend email to get a new one.',home);
+  show('bad','This link is not valid','The link is broken or was changed. Open the newest email we sent you, or start again from the sign-up or reset screen.',home)
+ }).catch(function(){show('bad','Could not reach the server','Check your internet connection, then refresh this page.','<button class="btn alt" onclick="location.reload()">Try again</button>')});
+ var ch='#@%&$!?/\\|<>01';setInterval(function(){if(!title.classList.contains('g')||Math.random()<.7)return;var a=orig.split('');for(var k=0;k<2;k++){var n=Math.floor(Math.random()*a.length);if(a[n]!==' ')a[n]=ch.charAt(Math.floor(Math.random()*ch.length))}title.textContent=a.join('');setTimeout(function(){title.textContent=orig},100)},1100);
  // digital rain
  var cv=document.getElementById('rain'),x=cv.getContext('2d'),w,h,cols,drops,u=18;function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;u=Math.max(18,Math.round(Math.min(w,h)/38));cols=Math.ceil(w/u);drops=[];for(var k=0;k<cols;k++)drops.push(Math.random()*h/u)}size();addEventListener('resize',size);
  var g='01<>/\\{}[]#$%GAMEX';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){x.fillStyle='rgba(5,6,15,.14)';x.fillRect(0,0,w,h);x.font=Math.round(u*.9)+'px monospace';for(var k=0;k<cols;k++){x.fillStyle=Math.random()<.04?'#ff2bd6':'#00f0ff';x.fillText(g.charAt(Math.floor(Math.random()*g.length)),k*u,drops[k]*u);if(drops[k]*u>h&&Math.random()>.975)drops[k]=0;drops[k]+=1}},60);
