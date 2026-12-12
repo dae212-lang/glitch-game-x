@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxjnxfe5";
+const BUILD_ID="mxjst0oq";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a"},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e"},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -581,14 +581,14 @@ async function verifyEmailLink(email, say, o) {
     const mask = e => { const [a, d] = e.split('@'); return a.slice(0, 2) + '•'.repeat(Math.max(1, Math.min(6, a.length - 2))) + '@' + d; };
     let done = false, tm = 0, cd = 0, cdt = 0; const t0 = now(), err = h('div', { class: 'err', role: 'alert' }), wait = h('div', { class: 'wait' }, 'Waiting for you to open the link ', h('i'), h('i'), h('i'));
     const env = '<svg class="env" viewBox="0 0 64 64" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="5" fill="#0a1a33"/><path d="M8 18l24 18 24-18" stroke="#ff2bd6"/><circle cx="52" cy="14" r="7" fill="#b6ff00" stroke="none"/></svg>';
-    const top = h('div', { class: 'vl' }); top.innerHTML = env + '<h3></h3><div>We sent a ' + (o.purpose === 'reset' ? 'password reset' : 'verification') + ' link to</div><div class="to"></div><ol><li>Open the email from <b>Glitch Game X</b></li><li>Tap <b>' + (o.purpose === 'reset' ? 'Reset password' : 'Verify email') + '</b></li><li>Come back here. This screen continues by itself.</li></ol>';
+    const top = h('div', { class: 'vl' }); top.innerHTML = env + '<h3></h3><div>We sent a ' + (o.purpose === 'reset' ? 'password reset' : o.purpose === 'sec' ? 'security confirmation' : 'verification') + ' link to</div><div class="to"></div><ol><li>Open the email from <b>Glitch Game X</b></li><li>Tap <b>' + (o.purpose === 'reset' ? 'Reset password' : 'Verify email') + '</b></li><li>Come back here. This screen continues by itself.</li></ol>';
     top.querySelector('h3').textContent = 'Check your inbox'; top.querySelector('.to').textContent = mask(email);
     const tip = h('div', { class: 'vl' }, wait, h('div', { class: 'tip' }, 'Nothing there? Check your spam folder. The link works for 30 minutes.'));
     const rb = h('button', { class: 'btn', onclick: async () => { if (cd > 0) return; try { err.textContent = ''; await send(); clearTimeout(tm); tm = setTimeout(poll, 3000); err.textContent = '✔ New link sent.'; arm(); } catch (x) { err.textContent = '✗ ' + x.message; } } }, 'Resend email');
     const arm = () => { cd = 30; clearInterval(cdt); const tick = () => { rb.disabled = cd > 0; rb.textContent = cd > 0 ? 'Resend in ' + cd + 's' : 'Resend email'; if (cd-- <= 0) clearInterval(cdt); }; tick(); cdt = setInterval(tick, 1000); };
     const poll = async () => {
       if (done) return;
-      try { const r = await fetchT(GGW + '/verify/poll?id=' + id, {}, 8000), j = await r.json(); if (j.ok) { done = true; clearInterval(cdt); top.innerHTML = '<div class="ok">✔</div><h3>' + (o.purpose === 'reset' ? 'Link confirmed' : 'Email verified') + '</h3><div>One moment…</div>'; tip.remove(); setTimeout(() => { m.close(); res({ trust: false }); }, 900); return; } if (j.gone || now() - t0 > 1800000) { wait.textContent = 'That link expired. Press Resend email for a new one.'; return; } } catch (e) {}
+      try { const r = await fetchT(GGW + '/verify/poll?id=' + id, {}, 8000), j = await r.json(); if (j.ok) { done = true; clearInterval(cdt); top.innerHTML = '<div class="ok">✔</div><h3>' + (o.purpose === 'reset' ? 'Link confirmed' : 'Email verified') + '</h3><div>One moment…</div>'; tip.remove(); setTimeout(() => { m.close(); res({ trust: false, id }); }, 900); return; } if (j.gone || now() - t0 > 1800000) { wait.textContent = 'That link expired. Press Resend email for a new one.'; return; } } catch (e) {}
       tm = setTimeout(poll, 3000);
     };
     const m = openModal({ title: o.title || 'Verify your email', body: [top, tip, err, h('div', { class: 'row', style: 'justify-content:center' }, rb, h('button', { class: 'btn red', onclick: () => m.close() }, o.cancel || 'Use a different email'))], onClose: () => { clearTimeout(tm); clearInterval(cdt); if (!done) { done = true; rej(new Error(o.cancelMsg || 'Signup cancelled.')); } } });
@@ -651,6 +651,16 @@ const tfaTv = k => (DB.users[k] && DB.users[k].tv) || 0;
 const tfaTrusted = k => { const t = Store.get('gg.tfa', {}) || {}, e = t[k]; return !!(e && typeof e === 'object' && e.e > now() && (e.v || 0) === tfaTv(k)); };
 const tfaTrust = k => { const t = Store.get('gg.tfa', {}) || {}; for (const x in t) if (!(t[x] && t[x].e > now())) delete t[x]; t[k] = { e: now() + 30 * 86400e3, v: tfaTv(k) }; Store.set('gg.tfa', t); };
 const tfaCode = async (email, k, trust) => { if (mailOut()) return; let r; try { r = await verifyEmailCode(email, null, { title: '2-step verification', cancel: 'Cancel sign in', cancelMsg: 'Sign in cancelled.', trust: !!trust }); } catch (e) { if (e.quota) return; throw e; } if (r && r.trust && k) tfaTrust(k); };      /* limit used up: the 2-step code is skipped until it resets */
+/* ---- account security (any account that turns it on): authenticator-app code at sign-in, sign-in alert emails. The secret and the email are kept by the Worker; this device only holds a key to manage them ---- */
+const secPost = async (path, body, ms) => { let r; try { r = await fetchT(GGW + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }, ms || 15000); } catch (e) { throw new Error('Could not reach the security server. Check your connection.'); } let j = {}; try { j = await r.json(); } catch (e) {} if (r.status === 429) throw new Error(j.error || 'Too many tries. Wait a few minutes.'); if (r.status === 403) throw new Error(j.error || 'This device is not confirmed for account security. Confirm by email again.'); if (!r.ok) throw new Error(j.error || 'The security server is busy. Try again.'); return j; };
+const secKey = k => Store.get('gg.sec.' + k, null);
+async function linkReady() { if (LINKOK === null) { try { const r = await fetchT(GGW + '/verify/ping', {}, 6000); LINKOK = r.ok && !!(await r.json()).ready; } catch (e) { LINKOK = false; } } return !!LINKOK; }
+/* at sign-in: ask for the authenticator code if the account has one, send the alert email if it asked for that */
+async function secLogin(u) {
+  const k = ukey(u.n);
+  if (u.ta) { const code = await askCode('Authenticator code', 'Open your authenticator app and type the 6-digit code for Glitch Game X.'); const j = await secPost('/sec/totp/check', { k, code }); if (!j.ok) { fail(); throw new Error('That authenticator code is wrong or already used.'); } }
+  if (u.al) secPost('/sec/alert', { k }, 8000).catch(() => {});
+}
 const Auth = {
   /* one flow for both buttons: known Google account = log in, new one = pick a username and create the account */
   async google() {
@@ -661,7 +671,7 @@ const Auth = {
         Store.set('gg.staff', { id: staffId(sname), g: 1, tok: gs.tok, n: sname, exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: sname }); return { created: false, name: sname, staff: true }; } }
     await syncWait();
     const gid = await gId(g.sub), found = Object.values(DB.users).find(u => u.g === gid);
-    if (found) { if (found.tf && CFG.EMAILJS && !tfaTrusted(ukey(found.n))) await tfaCode(g.email, ukey(found.n), true); setSess({ t: 'user', k: ukey(found.n), n: found.n }); return { created: false, name: found.n }; }
+    if (found) { if (found.tf && CFG.EMAILJS && !tfaTrusted(ukey(found.n))) await tfaCode(g.email, ukey(found.n), true); await secLogin(found); setSess({ t: 'user', k: ukey(found.n), n: found.n }); return { created: false, name: found.n }; }
     if (await emailTaken(g.email)) throw new Error('That email already has an account with a password. Log in with your username and password.');
     const name = await askUsername(g.email);
     await syncWait();
@@ -730,6 +740,7 @@ const Auth = {
       const em = await askAccountEmail(); if ((await emailId(em)) !== u.e) { fail(); throw new Error('That is not the email on this account.'); }
       await tfaCode(em, ukey(u.n), true);
     }
+    await secLogin(u);
     Lock.n = 0; setSess({ t: 'user', k: ukey(u.n), n: u.n });
   },
   /* staff passwords are checked by the Worker (the staff list is a server secret, not part of this page): the browser does the slow hashing, the Worker opens the staff record and hands back a signed session */
@@ -798,6 +809,19 @@ const Auth = {
     const id = await emailId(email); if (id === u.e) throw new Error('That is already your email.'); if (await emailTaken(email)) throw new Error('That email is already registered.'); await verifyEmailCode(email, prog && prog.say);
     DB.users[ukey(u.n)] = Object.assign({}, u, { e: id, m: now(), v: CFG.EMAILJS ? 1 : 0 }); commit();
   },
+  /* confirm by email that you own this account's mailbox; this device then manages the account's security settings */
+  async secEnroll(email, say) {
+    const m = me(), u = m && !m.staff && DB.users[m.key]; if (!u) throw new Error('Sign in to a regular account first.');
+    if (!(await linkReady())) throw new Error('Account security needs the email link service, which is not available right now.');
+    email = String(email || '').trim(); if ((await emailId(email)) !== u.e) throw new Error('That is not the email on this account.');
+    const r = await verifyEmailLink(email, say, { purpose: 'sec', name: u.n, k: ukey(u.n), title: 'Confirm it is you', cancel: 'Cancel' });
+    const j = await secPost('/sec/claim', { id: r && r.id }); Store.set('gg.sec.' + ukey(u.n), { mt: j.mt }); return true;
+  },
+  secSet(patch) { const m = me(), cur = m && DB.users[m.key]; if (!cur) throw new Error('That account no longer exists.'); DB.users[m.key] = Object.assign({}, cur, patch, { m: now() }); commit(); },
+  async secTotpNew() { const m = me(), s = secKey(m.key); if (!s) throw new Error('Confirm by email first.'); return secPost('/sec/totp/new', { k: m.key, mt: s.mt }); },
+  async secTotpOn(code) { const m = me(), s = secKey(m.key); const j = await secPost('/sec/totp/on', { k: m.key, mt: s.mt, code: String(code || '').replace(/\s/g, '') }); if (!j.ok) throw new Error('That code is not right. Try the newest code.'); this.secSet({ ta: 1 }); },
+  async secTotpOff() { const m = me(), s = secKey(m.key); await secPost('/sec/totp/off', { k: m.key, mt: s.mt }); this.secSet({ ta: 0 }); },
+  async secAlerts(on) { const m = me(), s = secKey(m.key); await secPost('/sec/alerts', { k: m.key, mt: s.mt, on: on ? 1 : 0 }); this.secSet({ al: on ? 1 : 0 }); },
   async deleteSelf(pw, withGames, prog) {
     const u = await this.verifyPw(pw, prog), k = ukey(u.n);
     if (withGames) for (const g of Object.values(DB.games)) if (g.a === k) { DB.gone[g.id] = ['creator', now()]; try { dropPieces(g.cz); } catch (e) {} delete DB.games[g.id]; delete DB.votes[g.id]; }
@@ -1118,6 +1142,16 @@ function askUsername(email) {
   });
 }
 /* 2-step sign-in for a password account: the email is stored scrambled, so it is typed again and then the code is mailed to it */
+/* a small box that asks for a code (authenticator app) */
+function askCode(title, msg) {
+  return new Promise((res, rej) => {
+    const f = field('6-digit code', { name: 'otp', ac: 'one-time-code', max: 8 }), err = h('div', { class: 'err', role: 'alert' }); let done = false;
+    f.input.setAttribute('inputmode', 'numeric');
+    const ok = () => { const v = f.input.value.replace(/\s/g, ''); if (!/^\d{6}$/.test(v)) { err.textContent = '\u2717 Type the 6 digits.'; return; } done = true; m2.close(); res(v); };
+    const m2 = openModal({ title, body: [h('p', { class: 'hint' }, msg), f.wrap, err, h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'otpOk', onclick: ok }, 'Continue'), h('button', { class: 'btn red', onclick: () => m2.close() }, 'Cancel'))], onClose: () => { if (!done) rej(new Error('Sign in cancelled.')); } });
+    f.input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }); setTimeout(() => f.input.focus(), 50);
+  });
+}
 function askAccountEmail() {
   return new Promise((res, rej) => {
     const em = field('The email address on your account', { name: 'tfaemail', ac: 'email', max: 120 }), err = h('div', { class: 'err', role: 'alert' }); let done = false;
@@ -1223,7 +1257,7 @@ function openSettings(host) {      /* host: the Hub shows the same settings insi
     ];
     out.push(h('div', { class: 'sec-t' }, '// AGE'), h('div', { class: 'tog' }, h('span', {}, 'Age: ' + (isAdult() ? 'VERIFIED 22+ // no age filters' : AGE == null ? 'not set // 13+ filters active' : AGE + ' // filters active') + (AGESIG < 99 ? ' // tightened to ' + AGESIG + ' by smart signals' : '') + ' (stored only on this device)'), h('span', { class: 'row', style: 'flex:none;flex-wrap:nowrap' }, isAdult() ? null : CFG.AV ? h('button', { class: 'btn sm lime', onclick: () => { m.close(); avVerify(); } }, 'Verify with AgeVerif') : null, h('button', { class: 'btn sm', onclick: () => { m.close(); askAge(true); } }, 'Change'))));
     if (acct() && acct().staff && (Store.get('gg.staff', null) || {}).g && CFG.EMAILJS) out.push(h('div', { class: 'sec-t' }, '// STAFF 2-STEP'), h('div', { class: 'tog' }, h('span', {}, 'Emailed code when you sign in with Google: ' + (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'ON' : 'OFF')), h('button', { class: 'btn sm', id: 'stfTfaBtn', onclick: async e => { e.target.disabled = true; try { const on = !(((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1); await Auth.setStaffTfa(on); toast(on ? '2-STEP TURNED ON' : '2-STEP TURNED OFF', 'ok'); draw(); } catch (x) { toast(x.message, 'bad'); e.target.disabled = false; } } }, (((DB.stf || {})[Store.get('gg.staff').id] || {}).tf === 1 ? 'Turn off' : 'Turn on'))));
-    if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
+    if (acct() && !acct().staff) out.push(h('div', { class: 'sec-t' }, '// ACCOUNT TOOLS'), h('div', { class: 'row' }, h('button', { class: 'btn sm', id: 'chPwBtn', onclick: () => { m.close(); openAccountTool('pw'); } }, '\u{1F511} Change password'), h('button', { class: 'btn sm', id: 'chEmBtn', onclick: () => { m.close(); openAccountTool('email'); } }, '\u2709 Change email'), (CFG.EMAILJS ? h('button', { class: 'btn sm', id: 'tfaBtn', onclick: () => { m.close(); openAccountTool('tfa'); } }, '\u{1F510} 2-step: ' + (((DB.users[acct().key] || {}).tf) ? 'ON' : 'OFF')) : null), h('button', { class: 'btn sm', id: 'secBtn', onclick: () => { m.close(); openSecurity(); } }, '\u{1F6E1} Account security'), h('button', { class: 'btn sm red', id: 'delMeBtn', onclick: () => { m.close(); openAccountTool('delete'); } }, '\u{1F5D1} Delete my account')), h('p', { class: 'hint' }, 'Forgot your password? Use Forgot password on the login window: we email a code to the email you signed up with.'));
     if (acct() && !acct().staff) { const bb = betaOf(acct().name), st = bb ? bb.s : -1; out.push(h('div', { class: 'sec-t' }, '// BETA TESTING'), h('div', { class: 'tog' }, h('span', {}, st === 1 ? 'You have beta testing access. New features that need testing show up for you first.' : st === 0 ? 'Request sent. Staff will see it the next time they are on the site.' : st === 2 ? 'Staff said no for now. You can ask again tomorrow.' : 'Want to try new features before everyone else?'), st === 1 || st === 0 ? null : h('button', { class: 'btn lime sm', id: 'betaReqBtn', type: 'button', onclick: () => { try { requestBeta(); toast('Request sent to staff', 'good'); } catch (e) { toast(e.message, 'bad'); } draw(); } }, 'Request beta testing access'))); }
     { const bl = Object.entries(BLK.get()); out.push(h('div', { class: 'sec-t' }, '// MUTED & BLOCKED (THIS DEVICE ONLY)'), bl.length ? h('div', {}, bl.map(([u, md]) => h('div', { class: 'tog' }, h('span', {}, '@' + u + ' // ' + (md === 'b' ? 'BLOCKED (chat, comments, games)' : 'MUTED (chat)')), h('button', { class: 'btn sm', onclick: () => { unblockUser(u); draw(); } }, 'Unblock')))) : h('p', { class: 'hint' }, 'Nobody. In chat, press 🔇 on a message to mute or block someone.')); }
     out.push(h('div', { class: 'sec-t' }, '// LOOK, ACCESSIBILITY & MORE'), ...hubSettingsNodes());
@@ -3818,6 +3852,32 @@ function openCloudSave() {
   return m;
 }
 
+/* ---- account security: authenticator app + sign-in alerts (any account, off until you turn it on) ---- */
+async function openSecurity() {
+  const m0 = me(); if (!m0 || m0.staff) return; let m; const k = m0.key;
+  const draw = async (note) => {
+    const u = DB.users[k] || {}, has = !!secKey(k), ready = await linkReady(), err = h('div', { class: 'err', role: 'alert' }), body = [];
+    const run = (fn, okMsg) => async ev => { const b = ev.currentTarget; err.textContent = ''; b.disabled = true; try { await fn(); if (okMsg) toast(okMsg, 'ok'); draw(); } catch (e) { err.textContent = '\u2717 ' + String(e.message || e); b.disabled = false; } };
+    body.push(h('p', { class: 'hint' }, 'Extra protection you can switch on for this account. Both are off until you turn them on. We confirm it is you through the email on your account first.'));
+    if (!ready) body.push(h('p', { class: 'hint' }, 'The email service is not available right now, so these cannot be changed at the moment.'));
+    else if (!has) body.push(h('div', { class: 'tog' }, h('span', {}, 'Confirm this device by email to manage account security.'), h('button', { class: 'btn lime sm', id: 'secConfirm', onclick: async ev => { const b = ev.currentTarget; err.textContent = ''; b.disabled = true; try { const em = await askAccountEmail(); await Auth.secEnroll(em); draw(); } catch (e) { err.textContent = '\u2717 ' + String(e.message || e); b.disabled = false; } } }, 'Confirm by email')));
+    else {
+      body.push(h('div', { class: 'tog' }, h('span', {}, 'Authenticator app (6-digit code at sign-in): ' + (u.ta ? 'ON' : 'OFF')), u.ta ? h('button', { class: 'btn sm red', id: 'taOff', onclick: run(() => Auth.secTotpOff(), 'AUTHENTICATOR OFF') }, 'Turn off') : h('button', { class: 'btn sm lime', id: 'taOn', onclick: async ev => { const b = ev.currentTarget; err.textContent = ''; b.disabled = true; try { const j = await Auth.secTotpNew(); showSetup(j); } catch (e) { err.textContent = '\u2717 ' + String(e.message || e); b.disabled = false; } } }, 'Set up')));
+      body.push(h('div', { class: 'tog' }, h('span', {}, 'Email me when someone signs in: ' + (u.al ? 'ON' : 'OFF')), h('button', { class: 'btn sm ' + (u.al ? 'red' : 'lime'), id: 'alToggle', onclick: run(() => Auth.secAlerts(!u.al), u.al ? 'ALERTS OFF' : 'ALERTS ON') }, u.al ? 'Turn off' : 'Turn on')));
+      body.push(h('p', { class: 'hint' }, 'Lost your phone? Confirm by email again from a new device to set the authenticator up again.'));
+    }
+    body.push(err); if (note) body.push(h('p', { class: 'hint' }, note));
+    m.setBody(body);
+  };
+  const showSetup = j => {
+    const code = field('Code from the app', { name: 'otp', ac: 'one-time-code', max: 8 }), err = h('div', { class: 'err', role: 'alert' });
+    code.input.setAttribute('inputmode', 'numeric');
+    m.setBody([h('p', { class: 'hint' }, '1. In an authenticator app (Google Authenticator, Microsoft Authenticator, Authy...) choose "enter a setup key" and type this key:'), h('div', { class: 'tog', style: 'user-select:all;font-family:monospace;letter-spacing:2px;word-break:break-all' }, j.secret), h('p', { class: 'hint' }, 'On a phone you can also ', h('a', { href: j.uri, style: 'color:var(--cy)' }, 'tap here to add it'), '. 2. Type the 6-digit code the app shows:'), code.wrap, err,
+      h('div', { class: 'row' }, h('button', { class: 'btn lime', id: 'taConfirm', onclick: async ev => { const b = ev.currentTarget; err.textContent = ''; b.disabled = true; try { await Auth.secTotpOn(code.input.value); toast('AUTHENTICATOR ON', 'ok'); draw(); } catch (e) { err.textContent = '\u2717 ' + String(e.message || e); b.disabled = false; } } }, 'Turn on'), h('button', { class: 'btn', onclick: () => draw() }, 'Back'))]);
+  };
+  m = openModal({ title: 'ACCOUNT SECURITY', body: [] }); draw();
+}
+
 /* ============ STAFF SYSTEM STATUS: health bars, per-module shutdown / startup, EMERGENCY SHUTDOWN ============ */
 const SKYW = 'https://glitch-sky.swstreem777.workers.dev', ARENA_URL = 'https://glitch-arena.swstreem777.workers.dev', SKY_CHAT = ['https://ntfy.sh/gx-sky-chat-7c41f09a2e5b', 'https://ntfy.sh/gx-sky-chat-b-3d9a60e8c1f7'];
 const MODS = [
@@ -4024,6 +4084,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.37', 'Account security for every account (off until you switch it on): confirm by email, then add an authenticator app (6-digit code at sign-in) and/or get an email whenever someone signs in. Settings, Account security. The secret and your email are kept on the server, not in the shared site data.'],
   ['14.36', 'Staff tools: a Dashboard (accounts, new and active people, games, plays, reports) and a Review queue (staff can switch it on so new games stay hidden until approved). Staff and accounts with over 1,000 followers get a VERIFIED badge on their profile (email status is never shown publicly).'],
   ['14.35', 'Staff sign-in moved to the server: staff passwords and staff Google emails are no longer in the website code. System has a CLEAN SERVER button that erases accounts and games nobody used for 9 months (greyed out when there are none). The site now remembers when an account or game was last used.'],
   ['14.34', 'Email links finish sign-up by themselves: tap the link in the verification email and your account is created and you are signed in, even if the sign-up tab was closed or you open the email on another device.'],
