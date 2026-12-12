@@ -173,21 +173,22 @@ async function verifyLink(req, u, env, cors) {
   if (!ready) return json({ error: 'not configured' }, 503, cors);
   if (p === '/verify/send' && req.method === 'POST') {
     let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
-    const purpose = b.purpose === 'reset' ? 'reset' : 'signup', email = String(b.email || '').trim().toLowerCase().slice(0, 120), S = String(b.s || ''), T = String(env.EMAILJS_LINK_TEMPLATE || ''), K = String(b.k || '');
+    const purpose = b.purpose === 'reset' ? 'reset' : b.purpose === 'sec' ? 'sec' : 'signup', email = String(b.email || '').trim().toLowerCase().slice(0, 120), S = String(b.s || ''), T = String(env.EMAILJS_LINK_TEMPLATE || ''), K = String(b.k || '');
     if (fb && purpose === 'signup' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fbStart(env, email, cors);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (!(cfm || rsm) && (!/^[\w-]{3,40}$/.test(S) || !/^[\w-]{3,40}$/.test(T) || !/^[\w-]{6,60}$/.test(K)))) return json({ error: 'bad request' }, 400, cors);
-    const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + purpose.slice(0, 1) + eh.slice(0, 24);
+    const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's') + eh.slice(0, 24);
     const n = +(await env.ALERTS.get(rk)) || 0; if (n >= 4) return json({ error: 'Too many emails for that address. Try again in an hour.' }, 429, cors);
     await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
-    const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + purpose.slice(0, 1) + '.' + await vsig(env, id + '.' + exp + '.' + purpose.slice(0, 1));
+    const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's') + '.' + await vsig(env, id + '.' + exp + '.' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's'));
     await env.ALERTS.put('v:' + id, 'p', { expirationTtl: 1900 });
     const rc = purpose === 'signup' && b.rec && typeof b.rec === 'object' ? b.rec : null;      /* the new account, held until the link is opened (works with the sign-up tab closed) */
     if (rc) { const B = /^[A-Za-z0-9+\/=_-]{8,100}$/; if (!/^[A-Za-z0-9_]{3,20}$/.test(String(rc.n)) || !B.test(String(rc.s)) || !B.test(String(rc.h)) || !B.test(String(rc.e)) || !(rc.i >= 1000 && rc.i <= 5000000) || !(rc.t > 0)) return json({ error: 'bad request' }, 400, cors); await env.ALERTS.put('r:' + id, JSON.stringify({ n: rc.n, s: rc.s, i: rc.i | 0, h: rc.h, e: rc.e, t: +rc.t, v: rc.v ? 1 : 0 }), { expirationTtl: 1900 }); }
+    if (purpose === 'sec') { const kk = String(b.k || ''); if (!/^[a-z0-9_]{3,20}$/.test(kk)) return json({ error: 'bad request' }, 400, cors); await env.ALERTS.put('sk:' + id, JSON.stringify({ k: kk, email }), { expirationTtl: 1900 }); }
     const link = 'https://glitchgamex.com/verify?t=' + tok;
     const nm = String(b.name || '').replace(/[<>&"]/g, '').slice(0, 40) || 'there';
-    const rs = purpose === 'reset', head = rs ? 'Reset your password' : 'Verify your email address', lead = rs ? 'We got a request to reset the password on your Glitch Game X account. Tap the button to choose a new one.' : 'Welcome to Glitch Game X! Tap the button below to confirm this email address and finish creating your account.', btn = rs ? 'Reset password' : 'Verify email', note = rs ? 'If you did not ask for this, you can safely ignore this email. Your password will not change.' : 'If you did not create an account, you can safely ignore this email.';
+    const rs = purpose === 'reset', sc = purpose === 'sec', head = rs ? 'Reset your password' : sc ? 'Confirm your account security' : 'Verify your email address', lead = rs ? 'We got a request to reset the password on your Glitch Game X account. Tap the button to choose a new one.' : sc ? 'Someone asked to turn on extra security (authenticator app or sign-in alerts) for your Glitch Game X account. Tap the button to confirm it was you.' : 'Welcome to Glitch Game X! Tap the button below to confirm this email address and finish creating your account.', btn = rs ? 'Reset password' : sc ? 'Confirm' : 'Verify email', note = rs ? 'If you did not ask for this, you can safely ignore this email. Your password will not change.' : 'If you did not create an account, you can safely ignore this email.';
     const html = '<!doctype html><html><body style="margin:0;padding:0;background:#05060f"><div style="display:none;max-height:0;overflow:hidden;opacity:0">' + head + ' - the link works for 30 minutes.</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#05060f"><tr><td align="center" style="padding:32px 14px"><table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;background:#0a0d22;border:1px solid #1d3a55;border-radius:16px"><tr><td style="height:5px;background:#00f0ff;border-radius:16px 16px 0 0;font-size:0;line-height:0">&nbsp;</td></tr><tr><td align="center" style="padding:30px 28px 6px"><img src="https://glitchgamex.com/icon-180.png" width="64" height="64" alt="Glitch Game X" style="display:block;border-radius:14px"><div style="font:800 15px/1 Arial,Helvetica,sans-serif;letter-spacing:3px;color:#00f0ff;margin-top:14px">GLITCH GAME X</div></td></tr><tr><td style="padding:14px 32px 0;font-family:Arial,Helvetica,sans-serif;color:#e8fdff"><h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;text-align:center;color:#ffffff">' + head + '</h1><p style="margin:0 0 6px;font-size:15px;line-height:1.6;color:#c4d8e2">Hi ' + nm + ',</p><p style="margin:0;font-size:15px;line-height:1.6;color:#c4d8e2">' + lead + '</p></td></tr><tr><td align="center" style="padding:26px 32px 8px"><a href="' + link + '" style="display:inline-block;background:#b6ff00;color:#05060f;font:800 15px Arial,Helvetica,sans-serif;text-decoration:none;padding:14px 34px;border-radius:10px;letter-spacing:.5px">' + btn + '</a></td></tr><tr><td style="padding:10px 32px 0;font:13px/1.6 Arial,Helvetica,sans-serif;color:#8fa6b3;text-align:center">This link can be used once and expires in 30 minutes.</td></tr><tr><td style="padding:22px 32px 0;font:12px/1.6 Arial,Helvetica,sans-serif;color:#8fa6b3"><div style="border-top:1px solid #1d3a55;padding-top:16px">If the button does not work, copy and paste this link into your browser:<br><a href="' + link + '" style="color:#00d8e8;word-break:break-all">' + link + '</a></div></td></tr><tr><td style="padding:16px 32px 28px;font:12px/1.6 Arial,Helvetica,sans-serif;color:#8fa6b3">' + note + '</td></tr></table><table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%"><tr><td align="center" style="padding:18px 10px;font:11px/1.6 Arial,Helvetica,sans-serif;color:#5d7686">Sent by Glitch Game X &middot; <a href="https://glitchgamex.com" style="color:#5d7686">glitchgamex.com</a><br>This is an automatic security email. Replies go to glitchgamex@gmail.com.</td></tr></table></td></tr></table></body></html>';
-    const subj = purpose === 'reset' ? 'Reset your Glitch Game X password' : 'Verify your email for Glitch Game X';
+    const subj = purpose === 'reset' ? 'Reset your Glitch Game X password' : purpose === 'sec' ? 'Confirm your Glitch Game X account security' : 'Verify your email for Glitch Game X';
     const text = 'Hi ' + nm + ', ' + (purpose === 'reset' ? 'reset your Glitch Game X password' : 'verify your email for Glitch Game X') + ': ' + link + '\nThis link works once and expires in 30 minutes. If this was not you, ignore this email.';
     if (rsm) {          /* Resend (HTTPS API, free tier): same email, sent from our own domain */
       try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: 'Glitch Game X <noreply@glitchgamex.com>', to: [email], reply_to: 'glitchgamex@gmail.com', subject: subj, html, text }) }); if (r.ok) return json({ id }, 200, cors); const tx = (await r.text().catch(() => '')).slice(0, 160); if (!cfm && !ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: 'resend ' + r.status + ' ' + tx.slice(0, 60), quota: r.status === 429 }, 503, cors); }
@@ -202,13 +203,13 @@ async function verifyLink(req, u, env, cors) {
     return json({ id }, 200, cors);
   }
   if (p === '/verify/check') {          /* the page the emailed link opens calls this; works once */
-    const t = String(u.searchParams.get('t') || '').split('.'); if (t.length !== 4 || !/^[a-f0-9]{24}$/.test(t[0]) || !/^\d{10,15}$/.test(t[1]) || !/^[sr]$/.test(t[2])) return json({ error: 'bad link' }, 400, cors);
+    const t = String(u.searchParams.get('t') || '').split('.'); if (t.length !== 4 || !/^[a-f0-9]{24}$/.test(t[0]) || !/^\d{10,15}$/.test(t[1]) || !/^[src]$/.test(t[2])) return json({ error: 'bad link' }, 400, cors);
     if (Date.now() > +t[1]) return json({ error: 'expired' }, 410, cors);
     if (t[3] !== await vsig(env, t[0] + '.' + t[1] + '.' + t[2])) return json({ error: 'bad link' }, 400, cors);
     const st = await env.ALERTS.get('v:' + t[0]); if (st !== 'p') return json({ error: st ? 'used' : 'expired' }, 410, cors);
     await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 });
     let rec = null; if (t[2] === 's') { try { rec = JSON.parse(await env.ALERTS.get('r:' + t[0]) || 'null'); } catch (e) { } }
-    return json({ ok: true, p: t[2] === 'r' ? 'reset' : 'signup', rec }, 200, cors);
+    return json({ ok: true, p: t[2] === 'r' ? 'reset' : t[2] === 'c' ? 'sec' : 'signup', rec }, 200, cors);
   }
   if (p === '/verify/fb' && fb) {      /* the page the Firebase email link opens hands over the one-time code */
     const o = String(u.searchParams.get('o') || ''); if (!/^[\w-]{10,400}$/.test(o)) return json({ error: 'bad link' }, 400, cors);
@@ -274,6 +275,56 @@ async function staffApi(req, u, env, cors) {
 }
 const GCLIENT = '628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com';
 
+/* ===== account security for ANY account that turns it on: authenticator-app codes and sign-in alert emails. The secret and the email live here (KV), never in the shared site data ===== */
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const b32 = u8 => { let bits = '', o = ''; for (const x of u8) bits += x.toString(2).padStart(8, '0'); for (let i = 0; i < bits.length; i += 5) o += B32[parseInt(bits.slice(i, i + 5).padEnd(5, '0'), 2)]; return o; };
+const unb32 = t => { let bits = ''; for (const c of t) bits += B32.indexOf(c).toString(2).padStart(5, '0'); const o = new Uint8Array(Math.floor(bits.length / 8)); for (let i = 0; i < o.length; i++) o[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2); return o; };
+async function totpAt(secret, step) { const c = new Uint8Array(8); new DataView(c.buffer).setUint32(4, step); const k = await crypto.subtle.importKey('raw', unb32(secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']); const h = new Uint8Array(await crypto.subtle.sign('HMAC', k, c)), o = h[19] & 15, n = ((h[o] & 127) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3]) % 1000000; return String(n).padStart(6, '0'); }
+async function totpOk(secret, code, last) { const st = Math.floor(Date.now() / 30000); for (const d of [0, -1, 1]) { if (st + d <= (last || 0)) continue; if (cteq(te.encode(await totpAt(secret, st + d)), te.encode(String(code)))) return st + d; } return 0; }
+async function sendSecMail(env, to, subject, text, html) {
+  if (env.RESEND_KEY) { try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: 'Glitch Game X <noreply@glitchgamex.com>', to: [to], reply_to: 'glitchgamex@gmail.com', subject, html, text }) }); if (r.ok) return true; } catch (e) {} }
+  if (env.EMAIL) { try { await env.EMAIL.send({ from: { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }, to, replyTo: 'glitchgamex@gmail.com', subject, html, text }); return true; } catch (e) {} }
+  return false;
+}
+async function secApi(req, u, env, cors) {
+  if (!env.VERIFY_KEY || !env.ALERTS) return json({ error: 'not configured' }, 503, cors);
+  if (req.method !== 'POST') return json({ error: 'bad request' }, 405, cors);
+  let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
+  const p = u.pathname, k = String(b.k || ''), getFor = async kk => { try { return JSON.parse(await env.ALERTS.get('sec:' + kk) || 'null'); } catch (e) { return null; } }, put = r => env.ALERTS.put('sec:' + k, JSON.stringify(r));
+  const hash = async t => hex(await crypto.subtle.digest('SHA-256', te.encode('mt|' + t)));
+  if (p === '/sec/claim') {           /* the confirmation link was opened: this device now manages the account's security settings */
+    const id = String(b.id || ''); if (!/^[a-f0-9]{24}$/.test(id)) return json({ error: 'bad request' }, 400, cors);
+    const st = await env.ALERTS.get('v:' + id), sk = await env.ALERTS.get('sk:' + id); if (!sk || (st !== 'done' && st !== 'ok')) return json({ error: 'not confirmed' }, 403, cors);
+    const x = JSON.parse(sk); await env.ALERTS.delete('sk:' + id); const mt = hex(crypto.getRandomValues(new Uint8Array(24))), old = await getFor(x.k);
+    if (old && old.email && old.email !== x.email) return json({ error: 'That is not the email this account was set up with.' }, 403, cors);
+    await env.ALERTS.put('sec:' + x.k, JSON.stringify({ email: x.email, mt: await hash(mt), totp: '', pend: '', al: old ? old.al : 0, last: 0 }));      /* confirming again (new phone, new device) resets the authenticator */
+    return json({ ok: true, k: x.k, mt }, 200, cors);
+  }
+  if (!/^[a-z0-9_]{3,20}$/.test(k)) return json({ error: 'bad request' }, 400, cors);
+  const r = await getFor(k);
+  const lim = async (name, max, ttl) => { const lk = name + ':' + k, n = +(await env.ALERTS.get(lk)) || 0; if (n >= max) return false; await env.ALERTS.put(lk, String(n + 1), { expirationTtl: ttl }); return true; };
+  if (p === '/sec/totp/check') {           /* sign-in time: the account asked for an authenticator code */
+    if (!r || !r.totp) return json({ ok: true, none: true }, 200, cors);
+    if (!(await lim('stf', 8, 600))) return json({ error: 'Too many wrong codes. Wait 10 minutes.' }, 429, cors);
+    const step = await totpOk(r.totp, String(b.code || '').replace(/\s/g, ''), r.last); if (!step) return json({ ok: false }, 200, cors);
+    r.last = step; await put(r); return json({ ok: true }, 200, cors);
+  }
+  if (p === '/sec/alert') {           /* sign-in alert: only for accounts that switched it on */
+    if (!r || !r.al || !r.email) return json({ ok: true, sent: false }, 200, cors);
+    if (!(await lim('sal', 3, 3600))) return json({ ok: true, sent: false }, 200, cors);
+    const when = new Date().toUTCString(), subj = 'New sign-in to your Glitch Game X account', text = 'Someone just signed in to your Glitch Game X account (' + k + ') on ' + when + '.\nIf this was you, nothing to do. If not, change your password right away and turn on the authenticator app in Settings.\n\nTurn these alerts off any time in Settings, Account security.';
+    const html = '<!doctype html><body style="margin:0;background:#05060f;font-family:Arial,sans-serif"><table width="100%" style="background:#05060f"><tr><td align="center" style="padding:28px 14px"><table width="460" style="max-width:460px;width:100%;background:#0a0d22;border:1px solid #1d3a55;border-radius:14px"><tr><td style="padding:26px;color:#cfe;font-size:15px;line-height:1.5"><div style="color:#00f0ff;font-weight:bold;font-size:18px;margin-bottom:10px">New sign-in</div>Someone just signed in to your Glitch Game X account <b>' + k + '</b><br><span style="color:#8aa">' + when + '</span><p>If this was you, nothing to do. If not, change your password right away and turn on the authenticator app in Settings.</p><div style="color:#678;font-size:12px">Turn these alerts off any time in Settings, Account security.</div></td></tr></table></td></tr></table></body>';
+    return json({ ok: true, sent: await sendSecMail(env, r.email, subj, text, html) }, 200, cors);
+  }
+  /* everything below needs the device key handed out when the confirmation link was opened */
+  if (!r || !cteq(te.encode(await hash(String(b.mt || ''))), te.encode(r.mt))) return json({ error: 'not allowed' }, 403, cors);
+  if (p === '/sec/totp/new') { const sec = b32(crypto.getRandomValues(new Uint8Array(20))); r.pend = sec; await put(r); return json({ ok: true, secret: sec, uri: 'otpauth://totp/Glitch%20Game%20X:' + encodeURIComponent(k) + '?secret=' + sec + '&issuer=Glitch%20Game%20X&digits=6&period=30' }, 200, cors); }
+  if (p === '/sec/totp/on') { if (!r.pend) return json({ error: 'start again' }, 400, cors); if (!(await lim('stf', 8, 600))) return json({ error: 'Too many wrong codes. Wait 10 minutes.' }, 429, cors); const step = await totpOk(r.pend, String(b.code || '').replace(/\s/g, ''), 0); if (!step) return json({ ok: false }, 200, cors); r.totp = r.pend; r.pend = ''; r.last = step; await put(r); return json({ ok: true }, 200, cors); }
+  if (p === '/sec/totp/off') { r.totp = ''; r.pend = ''; await put(r); return json({ ok: true }, 200, cors); }
+  if (p === '/sec/alerts') { r.al = b.on ? 1 : 0; await put(r); return json({ ok: true, al: r.al }, 200, cors); }
+  return json({ error: 'not found' }, 404, cors);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
@@ -282,7 +333,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20, '/staff/params': 30, '/staff/login': 10, '/staff/google': 10, '/staff/me': 30 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20, '/staff/params': 30, '/staff/login': 10, '/staff/google': 10, '/staff/me': 30, '/sec/claim': 10, '/sec/totp/check': 20, '/sec/alert': 20, '/sec/totp/new': 10, '/sec/totp/on': 10, '/sec/totp/off': 10, '/sec/alerts': 20 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
@@ -293,6 +344,7 @@ export default {
     if (u.pathname === '/cloud') return cloud(req, u, env, cors);
     if (u.pathname === '/ai/models' || u.pathname === '/ai/keys' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname === '/fb/check') return fbCheck(req, env, cors);
+    if (u.pathname.startsWith('/sec/')) return secApi(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname.startsWith('/staff/')) return staffApi(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname.startsWith('/verify/')) return verifyLink(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);
