@@ -19,6 +19,14 @@ function setPath(root, path, val) {
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function sign(env, t) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.PASS_KEY || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('p' + t))); }
 async function goodPass(env, p) { if (!env.PASS_KEY) return true; const [t, h] = String(p || '').split('.'); if (!/^\d{10,14}$/.test(t || '') || !h || Date.now() - +t > 600000 || +t > Date.now() + 60000) return false; return (await sign(env, t)) === h; }
+/* staff-only parts of the shared doc (ban list and the System switches): a write that carries a valid staff session (signed by the sign-in Worker, header X-Staff) may change them; anyone else's changes to them are ignored. Off until the STAFF_SIGN secret is set. */
+async function staffOk(env, tok) {
+  if (!env.STAFF_SIGN) return true; const a = String(tok || '').split('.'); if (a.length !== 2 || !/^[\w-]{10,300}$/.test(a[0])) return false;
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.STAFF_SIGN), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  if (hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('staff|' + a[0]))) !== a[1]) return false;
+  try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(a[0].replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(a[0].length / 4) * 4, '=')), c => c.charCodeAt(0)))); return !!(j && j.e > Date.now()); } catch (e) { return false; }
+}
+const STAFFPART = p => /^(bans|sys)(\/|$)/.test(p);
 const isNew = (doc, path) => { const s = path.split('/'); return s[0] === 'users' && s.length >= 2 && !(doc[s[0]] && doc[s[0]][s[1]]); };
 function newIds(a, b) { const r = []; for (const k of ['users']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
 const fbBases = env => String(env.FB_URLS || '').split(/[\s,]+/).map(x => x.split('|')).filter(([u]) => /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u));
@@ -34,7 +42,7 @@ const hs = x => { let h = 0; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >
 const isPiece = n => /^gc[A-Za-z0-9]+_[a-z0-9]{1,3}$/.test(n);
 export default {
   async fetch(req, env, ctx) {
-    const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
+    const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass,x-staff', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const u = new URL(req.url);
     if (u.pathname === '/sys') { await fbRefresh(env); return out({ off: [...OFF] }, 200, cors); }      /* which modules staff switched off (names only), for the other Workers */
@@ -107,6 +115,7 @@ export default {
       return 409;
     };
     const gate = name === 'glitchgamez' && write && req.method !== 'DELETE', pass = gate ? await goodPass(env, req.headers.get('X-Pass')) : true, NEED = () => { const e = new Error('verify'); e.verify = true; throw e; };
+    const lockStaff = gate && !(await staffOk(env, req.headers.get('X-Staff')));      /* true = this writer is not staff: bans and sys stay as stored */
     if (name.startsWith('scores_') && write && (req.method !== 'PUT' || !sub || sub.includes('/'))) return out({ error: 'not allowed' }, 405, cors);
     try {
       if (req.method === 'GET') {
@@ -121,7 +130,7 @@ export default {
           if (m[1] === 'main' && isPiece(name)) await Promise.all(fbAllD(env).map(x => x[1]).map(d => d.prepare('DELETE FROM docs WHERE name = ?').bind(name).run().catch(() => {})));      /* Firebase pieces are write-once and cannot be removed */
           return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null)); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
       if ((+req.headers.get('content-length') || 0) > MAX) return out({ error: 'too big' }, 413, cors);
-      const txt = await req.text(); if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);
+      let txt = await req.text(), txt2 = null; if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);
       let body; try { body = JSON.parse(txt); } catch (e) { return out({ error: 'bad json' }, 400, cors); }
       if (name.startsWith('scores_') && !(body && typeof body === 'object' && typeof body.n === 'string' && body.n.length <= 24 && Number.isFinite(body.s) && body.s >= 0 && body.s <= 1e12 && Object.keys(body).length <= 3)) return out({ error: 'invalid' }, 400, cors);
       if (req.method === 'PUT') {
@@ -130,6 +139,7 @@ export default {
           if (name.endsWith('-rev') && typeof body !== 'number') return out({ error: 'invalid' }, 400, cors);
           if (body === null) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
           if (gate && !pass) { const r0 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (newIds(r0 ? JSON.parse(r0.body) : {}, body).length) NEED(); }
+          if (lockStaff && body && typeof body === 'object') { const r1 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); let st = {}; try { st = r1 ? JSON.parse(r1.body) : {}; } catch (e) {} for (const k of ['bans', 'sys']) { if (st && st[k] !== undefined) body[k] = st[k]; else delete body[k]; } txt2 = JSON.stringify(body); }
           if (m[1] === 'main' && isPiece(name)) await db.prepare('DELETE FROM docs WHERE name = ?').bind('~del:' + name).run().catch(() => {});
           if (m[1] === 'main' && isPiece(name) && fbUrl(env, name)) {      /* Firebase is the main store for pieces (write-once rules); D1 only takes a piece when Firebase cannot */
             let saved = false, clash = false;
@@ -144,13 +154,14 @@ export default {
             const fd = fbd(env);
             if (!clash && fd.length) { try { await fd[hs(name) % fd.length].prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, JSON.stringify(body), Date.now()).run(); await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run().catch(() => {}); return out(txt, 200, cors); } catch (e) {} }
           }
-          await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, JSON.stringify(body), Date.now()).run(); return out(txt, 200, cors);
+          await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, txt2 || JSON.stringify(body), Date.now()).run(); return out(txt, 200, cors);
         }
+        if (lockStaff && STAFFPART(sub)) return out(txt, 200, cors);
         const c = await mutate(d => { if (gate && !pass && body !== null && isNew(d, sub)) NEED(); setPath(d, sub, body); }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
       if (req.method === 'PATCH') {      /* multi-location update: { "games/abc": {...}, "votes/x": null } changes only those records, so two devices writing at once do not overwrite each other */
         if (!body || typeof body !== 'object' || Array.isArray(body)) return out({ error: 'invalid' }, 400, cors);
-        const c = await mutate(d => { for (const k of Object.keys(body)) { if (gate && !pass && body[k] !== null && isNew(d, (sub ? sub + '/' : '') + k)) NEED(); setPath(d, (sub ? sub + '/' : '') + k, body[k]); } }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
+        const c = await mutate(d => { for (const k of Object.keys(body)) { if (lockStaff && STAFFPART((sub ? sub + '/' : '') + k)) continue; if (gate && !pass && body[k] !== null && isNew(d, (sub ? sub + '/' : '') + k)) NEED(); setPath(d, (sub ? sub + '/' : '') + k, body[k]); } }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
     } catch (e) { if (e && e.verify) return out({ error: 'verify' }, 403, cors); return out({ error: 'failed' }, 500, cors); }
     return out({ error: 'not allowed' }, 405, cors);

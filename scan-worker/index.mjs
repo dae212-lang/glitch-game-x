@@ -233,8 +233,9 @@ const b64 = u8 => btoa(String.fromCharCode(...u8)), unb64 = t => Uint8Array.from
 const hm = async (key, msg) => new Uint8Array(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), msg));
 const cteq = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; };
 const cat2 = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
-const staffToks = async (env, n, id) => { const p = b64(te.encode(JSON.stringify({ n, id, e: Date.now() + 30 * 86400e3 }))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return p + '.' + await vsig(env, 'staff|' + p); };
-const staffTokOk = async (env, t) => { const a = String(t || '').split('.'); if (a.length !== 2 || !/^[\w-]{10,300}$/.test(a[0]) || a[1] !== await vsig(env, 'staff|' + a[0])) return null; try { const j = JSON.parse(new TextDecoder().decode(unb64(a[0].replace(/-/g, '+').replace(/_/g, '/')))); return j && j.e > Date.now() && typeof j.n === 'string' ? j : null; } catch (e) { return null; } };
+const ssig = (env, m) => vsig({ VERIFY_KEY: env.STAFF_SIGN || env.VERIFY_KEY }, m);
+const staffToks = async (env, n, id) => { const p = b64(te.encode(JSON.stringify({ n, id, e: Date.now() + 30 * 86400e3 }))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return p + '.' + await ssig(env, 'staff|' + p); };
+const staffTokOk = async (env, t) => { const a = String(t || '').split('.'); if (a.length !== 2 || !/^[\w-]{10,300}$/.test(a[0]) || a[1] !== await ssig(env, 'staff|' + a[0])) return null; try { const j = JSON.parse(new TextDecoder().decode(unb64(a[0].replace(/-/g, '+').replace(/_/g, '/')))); return j && j.e > Date.now() && typeof j.n === 'string' ? j : null; } catch (e) { return null; } };
 async function staffApi(req, u, env, cors) {
   if (!env.STAFF_VAULT || !env.VERIFY_KEY || !env.ALERTS) return json({ error: 'not configured' }, 503, cors);
   let vault; try { vault = JSON.parse(env.STAFF_VAULT); } catch (e) { return json({ error: 'not configured' }, 503, cors); }
