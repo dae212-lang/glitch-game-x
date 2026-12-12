@@ -286,6 +286,15 @@ async function sendSecMail(env, to, subject, text, html) {
   if (env.EMAIL) { try { await env.EMAIL.send({ from: { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }, to, replyTo: 'glitchgamex@gmail.com', subject, html, text }); return true; } catch (e) {} }
   return false;
 }
+/* ---- passkeys (WebAuthn, ES256): the public key lives here, the private key never leaves the person's device ---- */
+const bu = u8 => b64(u8).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), ub = t => unb64(String(t).replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(String(t).length / 4) * 4, '='));
+const sha = async d => new Uint8Array(await crypto.subtle.digest('SHA-256', d));
+function derToRaw(sig) { let i = 2; if (sig[1] & 0x80) i = 2 + (sig[1] & 0x7f); const o = new Uint8Array(64); for (let part = 0; part < 2; part++) { if (sig[i] !== 2) return null; let len = sig[i + 1], v = sig.slice(i + 2, i + 2 + len); i += 2 + len; while (v.length > 32 && v[0] === 0) v = v.slice(1); if (v.length > 32) return null; o.set(v, part * 32 + 32 - v.length); } return o; }
+async function pkClient(env, b, type, chKey) {       /* checks the clientDataJSON a browser produced: right type, our challenge, an origin of our own */
+  let cd; try { const raw = ub(b.clientData); cd = JSON.parse(new TextDecoder().decode(raw)); b._cdHash = await sha(raw); } catch (e) { return null; }
+  const ch = await env.ALERTS.get(chKey); if (!ch || cd.type !== type || cd.challenge !== ch || !ORIGINS.includes(cd.origin)) return null;
+  await env.ALERTS.delete(chKey); return new URL(cd.origin).hostname;
+}
 async function secApi(req, u, env, cors) {
   if (!env.VERIFY_KEY || !env.ALERTS) return json({ error: 'not configured' }, 503, cors);
   if (req.method !== 'POST') return json({ error: 'bad request' }, 405, cors);
@@ -297,7 +306,7 @@ async function secApi(req, u, env, cors) {
     const st = await env.ALERTS.get('v:' + id), sk = await env.ALERTS.get('sk:' + id); if (!sk || (st !== 'done' && st !== 'ok')) return json({ error: 'not confirmed' }, 403, cors);
     const x = JSON.parse(sk); await env.ALERTS.delete('sk:' + id); const mt = hex(crypto.getRandomValues(new Uint8Array(24))), old = await getFor(x.k);
     if (old && old.email && old.email !== x.email) return json({ error: 'That is not the email this account was set up with.' }, 403, cors);
-    await env.ALERTS.put('sec:' + x.k, JSON.stringify({ email: x.email, mt: await hash(mt), totp: '', pend: '', al: old ? old.al : 0, last: 0 }));      /* confirming again (new phone, new device) resets the authenticator */
+    await env.ALERTS.put('sec:' + x.k, JSON.stringify({ email: x.email, mt: await hash(mt), totp: '', pend: '', al: old ? old.al : 0, pks: [], last: 0 }));      /* confirming again (new phone, new device) resets the authenticator */
     return json({ ok: true, k: x.k, mt }, 200, cors);
   }
   if (!/^[a-z0-9_]{3,20}$/.test(k)) return json({ error: 'bad request' }, 400, cors);
@@ -308,6 +317,21 @@ async function secApi(req, u, env, cors) {
     if (!(await lim('stf', 8, 600))) return json({ error: 'Too many wrong codes. Wait 10 minutes.' }, 429, cors);
     const step = await totpOk(r.totp, String(b.code || '').replace(/\s/g, ''), r.last); if (!step) return json({ ok: false }, 200, cors);
     r.last = step; await put(r); return json({ ok: true }, 200, cors);
+  }
+  if (p === '/sec/pk/challenge') {
+    if (!r || !(r.pks || []).length) return json({ ok: true, none: true }, 200, cors);
+    const ch = bu(crypto.getRandomValues(new Uint8Array(32))); await env.ALERTS.put('pkc:' + k, ch, { expirationTtl: 300 }); return json({ ok: true, challenge: ch, ids: r.pks.map(x => x.id) }, 200, cors);
+  }
+  if (p === '/sec/pk/verify') {
+    if (!r || !(r.pks || []).length) return json({ ok: false }, 200, cors);
+    if (!(await lim('stf', 8, 600))) return json({ error: 'Too many wrong tries. Wait 10 minutes.' }, 429, cors);
+    try {
+      const host = await pkClient(env, b, 'webauthn.get', 'pkc:' + k), pk = r.pks.find(x => x.id === b.id); if (!host || !pk) return json({ ok: false }, 200, cors);
+      const ad = ub(b.authData); if (ad.length < 37 || !cteq(ad.slice(0, 32), await sha(te.encode(host))) || !(ad[32] & 1)) return json({ ok: false }, 200, cors);
+      const raw = derToRaw(ub(b.sig)); if (!raw) return json({ ok: false }, 200, cors);
+      const key = await crypto.subtle.importKey('spki', ub(pk.pub), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      return json({ ok: await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, raw, cat2(ad, b._cdHash)) }, 200, cors);
+    } catch (e) { return json({ ok: false }, 200, cors); }
   }
   if (p === '/sec/alert') {           /* sign-in alert: only for accounts that switched it on */
     if (!r || !r.al || !r.email) return json({ ok: true, sent: false }, 200, cors);
@@ -320,6 +344,13 @@ async function secApi(req, u, env, cors) {
   if (!r || !cteq(te.encode(await hash(String(b.mt || ''))), te.encode(r.mt))) return json({ error: 'not allowed' }, 403, cors);
   if (p === '/sec/totp/new') { const sec = b32(crypto.getRandomValues(new Uint8Array(20))); r.pend = sec; await put(r); return json({ ok: true, secret: sec, uri: 'otpauth://totp/Glitch%20Game%20X:' + encodeURIComponent(k) + '?secret=' + sec + '&issuer=Glitch%20Game%20X&digits=6&period=30' }, 200, cors); }
   if (p === '/sec/totp/on') { if (!r.pend) return json({ error: 'start again' }, 400, cors); if (!(await lim('stf', 8, 600))) return json({ error: 'Too many wrong codes. Wait 10 minutes.' }, 429, cors); const step = await totpOk(r.pend, String(b.code || '').replace(/\s/g, ''), 0); if (!step) return json({ ok: false }, 200, cors); r.totp = r.pend; r.pend = ''; r.last = step; await put(r); return json({ ok: true }, 200, cors); }
+  if (p === '/sec/pk/new') { const ch = bu(crypto.getRandomValues(new Uint8Array(32))); await env.ALERTS.put('pkc:' + k, ch, { expirationTtl: 300 }); return json({ ok: true, challenge: ch, ids: (r.pks || []).map(x => x.id) }, 200, cors); }
+  if (p === '/sec/pk/add') {
+    try { const host = await pkClient(env, b, 'webauthn.create', 'pkc:' + k); if (!host) return json({ ok: false }, 200, cors); const id = String(b.id || ''); if (!/^[\w-]{16,512}$/.test(id) || !/^[\w+\/=-]{60,300}$/.test(String(b.pub || ''))) return json({ ok: false }, 200, cors);
+      await crypto.subtle.importKey('spki', ub(b.pub), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      r.pks = [...(r.pks || []).filter(x => x.id !== id), { id, pub: b.pub }].slice(-5); await put(r); return json({ ok: true, n: r.pks.length }, 200, cors); } catch (e) { return json({ ok: false }, 200, cors); }
+  }
+  if (p === '/sec/pk/off') { r.pks = []; await put(r); return json({ ok: true }, 200, cors); }
   if (p === '/sec/totp/off') { r.totp = ''; r.pend = ''; await put(r); return json({ ok: true }, 200, cors); }
   if (p === '/sec/alerts') { r.al = b.on ? 1 : 0; await put(r); return json({ ok: true, al: r.al }, 200, cors); }
   return json({ error: 'not found' }, 404, cors);
@@ -333,7 +364,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20, '/staff/params': 30, '/staff/login': 10, '/staff/google': 10, '/staff/me': 30, '/sec/claim': 10, '/sec/totp/check': 20, '/sec/alert': 20, '/sec/totp/new': 10, '/sec/totp/on': 10, '/sec/totp/off': 10, '/sec/alerts': 20 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20, '/staff/params': 30, '/staff/login': 10, '/staff/google': 10, '/staff/me': 30, '/sec/claim': 10, '/sec/totp/check': 20, '/sec/alert': 20, '/sec/totp/new': 10, '/sec/totp/on': 10, '/sec/totp/off': 10, '/sec/alerts': 20, '/sec/pk/challenge': 20, '/sec/pk/verify': 20, '/sec/pk/new': 10, '/sec/pk/add': 10, '/sec/pk/off': 10 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
