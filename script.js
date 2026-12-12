@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxkimm94";
+const BUILD_ID="mxkkynxc";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a"},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e"},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -350,7 +350,7 @@ const Sync = {
   noPatch: {},
   /* Cloudflare Turnstile: a short-lived pass (10 min) is needed only to create a NEW account or game record; the worker checks it */
   pass: '', passAt: 0, pend: null,
-  hdr(h) { if (this.pass && now() - this.passAt < 540000) h['X-Pass'] = this.pass; try { const st = Store.get('gg.staff', null); if (st && st.tok && st.exp > now()) h['X-Staff'] = st.tok; } catch (e) {} return h; },      /* staff writes carry the signed staff session; the database only lets that change bans and System switches */
+  hdr(h) { if (this.pass && now() - this.passAt < 540000) h['X-Pass'] = this.pass; try { const st = Store.get('gg.staff', null); if (st && st.tok && st.exp > now()) h['X-Staff'] = st.tok; } catch (e) {} try { const ut = Store.get('gg.utok', null); if (ut && ut.tok && ut.exp > now()) h['X-User'] = ut.tok; } catch (e) {} return h; },      /* staff writes carry the signed staff session; the database only lets that change bans and System switches */
   /* force = always show the check (email sign-up); gtok = a Google access token proves a human instead, so Google sign-up skips the check */
   async ensure(force, gtok) {
     if (!force && !gtok && this.pass && now() - this.passAt < 540000) return; if (!/\/(main|backup)\/[^\/]+\.json/.test(this.url() || '')) return;
@@ -523,7 +523,7 @@ function adoptGuestFavs(key) {
     Store.del('gg.favg');
   } catch (e) {}
 }
-function setSess(s) { if (s && s.t === 'user' && s.k) { adoptGuestFavs(s.k); setTimeout(() => touchAct(s.k), 3000); } SESS = s; if (s && s.t === 'user') Store.set('gg.sess', s); else Store.del('gg.sess'); if (!s || s.t !== 'staff') Store.del('gg.staff'); CHANGE(); }
+function setSess(s) { if (s && s.t === 'user' && s.k) { adoptGuestFavs(s.k); setTimeout(() => touchAct(s.k), 3000); } SESS = s; if (s && s.t === 'user') Store.set('gg.sess', s); else Store.del('gg.sess'); if (!s || s.t !== 'staff') Store.del('gg.staff'); if (!s || s.t !== 'user') Store.del('gg.utok'); CHANGE(); }
 
 /* asks public DNS whether the email's domain really accepts mail (MX record). Fails open if DNS cannot be reached. */
 async function mailDomainOk(email) {
@@ -654,22 +654,34 @@ const tfaCode = async (email, k, trust) => { if (mailOut()) return; let r; try {
 /* ---- account security (any account that turns it on): authenticator-app code at sign-in, sign-in alert emails. The secret and the email are kept by the Worker; this device only holds a key to manage them ---- */
 const secPost = async (path, body, ms) => { let r; try { r = await fetchT(GGW + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }, ms || 15000); } catch (e) { throw new Error('Could not reach the security server. Check your connection.'); } let j = {}; try { j = await r.json(); } catch (e) {} if (r.status === 429) throw new Error(j.error || 'Too many tries. Wait a few minutes.'); if (r.status === 403) throw new Error(j.error || 'This device is not confirmed for account security. Confirm by email again.'); if (!r.ok) throw new Error(j.error || 'The security server is busy. Try again.'); return j; };
 const secKey = k => Store.get('gg.sec.' + k, null);
+/* the signed session the account server hands out after it checked the password: every change to the account's data carries it (header X-User) and the database refuses changes without it */
+const UT = { get() { const t = Store.get('gg.utok', null); return t && t.tok && t.exp > now() ? t : null; }, set(j) { Store.set('gg.utok', { k: j.k, tok: j.tok, exp: now() + 29 * 864e5 }); }, del() { Store.del('gg.utok'); } };
+const keyOf = async (pw, rec, prog) => b64e(await pbkdf2(pw, b64d(rec.s), rec.i, prog));
+const newCred = async (pw, prog) => { const salt = rnd(16); return { s2: b64e(salt), i2: CFG.ITER, key2: b64e(await pbkdf2(pw, salt, CFG.ITER, prog)) }; };
+const authPost = async (path, body, ms) => { let r; try { r = await fetchT(GGW + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }, ms || 20000); } catch (e) { throw new Error('Could not reach the account server. Check your connection and try again.'); } let j = {}; try { j = await r.json(); } catch (e) {} return [r.status, j]; };
+function checkSess() { if (SESS && SESS.t === 'user') { const u = DB.users[SESS.k], ut = UT.get(); if (u && u.sv && !(ut && ut.k === SESS.k)) { setSess(null); try { toast('Your sign-in expired. Please log in again.', 'bad'); } catch (e) {} } } }
 async function linkReady() { if (LINKOK === null) { try { const r = await fetchT(GGW + '/verify/ping', {}, 6000); LINKOK = r.ok && !!(await r.json()).ready; } catch (e) { LINKOK = false; } } return !!LINKOK; }
 const bu64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), ub64 = t => Uint8Array.from(atob(String(t).replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(String(t).length / 4) * 4, '=')), c => c.charCodeAt(0));
 const pkOk = () => !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
 /* passkey at sign-in: the device (fingerprint, face or screen lock) signs a one-time challenge; the Worker checks the signature */
-async function pkLogin(k) {
-  const c = await secPost('/sec/pk/challenge', { k }); if (c.none) return true;
+async function pkLogin(k, tok) {
+  const c = await secPost('/sec/pk/challenge', { k }); if (c.none) return '';
   const a = await navigator.credentials.get({ publicKey: { challenge: ub64(c.challenge), rpId: location.hostname, allowCredentials: c.ids.map(id => ({ type: 'public-key', id: ub64(id) })), userVerification: 'preferred', timeout: 60000 } });
-  const r = a.response, v = await secPost('/sec/pk/verify', { k, id: bu64(a.rawId), authData: bu64(r.authenticatorData), clientData: bu64(r.clientDataJSON), sig: bu64(r.signature) });
-  return !!v.ok;
+  const r = a.response, v = await secPost('/sec/pk/verify', { k, tok, id: bu64(a.rawId), authData: bu64(r.authenticatorData), clientData: bu64(r.clientDataJSON), sig: bu64(r.signature) });
+  return v.ok && v.tok ? v.tok : '';
 }
 /* at sign-in: ask for the authenticator code if the account has one, send the alert email if it asked for that */
-async function secLogin(u) {
-  const k = ukey(u.n);
-  if (u.pk && pkOk()) { let ok = false; try { ok = await pkLogin(k); } catch (e) { if (/Too many|Could not reach/.test(e.message)) throw e; } if (ok) { if (u.al) secPost('/sec/alert', { k }, 8000).catch(() => {}); return; } if (!u.ta) { fail(); throw new Error('The passkey check did not work. Try again, or turn the passkey off from a device where you are signed in.'); } }
-  if (u.ta) { const code = await askCode('Authenticator code', 'Open your authenticator app and type the 6-digit code for Glitch Game X.'); const j = await secPost('/sec/totp/check', { k, code }); if (!j.ok) { fail(); throw new Error('That authenticator code is wrong or already used.'); } }
-  if (u.al) secPost('/sec/alert', { k }, 8000).catch(() => {});
+/* the account server said the password was right; if the account has a passkey or an authenticator, the session stays "half signed in" (the database refuses its writes) until the second check passes on the server */
+async function secLogin(u, st) {
+  const k = ukey(u.n); let tok = st.tok;
+  if (st.p) {
+    let up = '';
+    if (st.pk && pkOk()) { try { up = await pkLogin(k, tok); } catch (e) { if (/Too many|Could not reach/.test(e.message)) throw e; } }
+    if (!up && st.ta) { const code = await askCode('Authenticator code', 'Open your authenticator app and type the 6-digit code for Glitch Game X.'); const j = await secPost('/sec/totp/check', { k, code, tok }); if (!j.ok || !j.tok) { fail(); throw new Error('That authenticator code is wrong or already used.'); } up = j.tok; }
+    if (!up) { fail(); throw new Error(st.pk && !st.ta && !pkOk() ? 'This account needs a passkey, which this device cannot use. Sign in on a device that has it.' : 'The passkey check did not work. Try again, or turn the passkey off from a device where you are signed in.'); }
+    tok = up;
+  }
+  UT.set({ k, tok }); if (u.al) secPost('/sec/alert', { k }, 8000).catch(() => {});
 }
 const Auth = {
   /* one flow for both buttons: known Google account = log in, new one = pick a username and create the account */
@@ -681,16 +693,19 @@ const Auth = {
         Store.set('gg.staff', { id: staffId(sname), g: 1, tok: gs.tok, n: sname, exp: now() + 30 * 86400e3 }); setSess({ t: 'staff', n: sname }); return { created: false, name: sname, staff: true }; } }
     await syncWait();
     const gid = await gId(g.sub), found = Object.values(DB.users).find(u => u.g === gid);
-    if (found) { if (found.tf && CFG.EMAILJS && !tfaTrusted(ukey(found.n))) await tfaCode(g.email, ukey(found.n), true); await secLogin(found); setSess({ t: 'user', k: ukey(found.n), n: found.n }); return { created: false, name: found.n }; }
-    if (await emailTaken(g.email)) throw new Error('That email already has an account with a password. Log in with your username and password.');
-    const name = await askUsername(g.email);
-    await syncWait();
-    if (nameTaken(name)) throw new Error('That username is already taken.');
-    if (await emailTaken(g.email) || Object.values(DB.users).some(u => u.g === gid)) throw new Error('That Google account was just registered. Try logging in.');
-    await Sync.ensure(false, g.tok);
-    DB.users[ukey(name)] = { n: name, g: gid, e: await emailId(g.email), t: now(), v: 1 }; commit();
-    setSess({ t: 'user', k: ukey(name), n: name });
-    return { created: true, name };
+    if (found && found.tf && CFG.EMAILJS && !tfaTrusted(ukey(found.n))) await tfaCode(g.email, ukey(found.n), true);
+    let [st, j] = await authPost('/auth/google', { token: g.tok });
+    if (st === 409 && j.error === 'email') throw new Error('That email already has an account with a password. Log in with your username and password.');
+    if (j && j.new) {
+      const name = await askUsername(g.email); await syncWait();
+      if (nameTaken(name)) throw new Error('That username is already taken.');
+      [st, j] = await authPost('/auth/google', { token: g.tok, name });
+      if (st === 409) throw new Error(j.error === 'email' ? 'That Google account was just registered. Try logging in.' : 'That username is already taken.');
+    }
+    if (!j || !j.ok) throw new Error('Google sign-in did not work. Try again in a moment.');
+    await secLogin({ n: j.n, al: found && found.al }, j); await syncWait();
+    setSess({ t: 'user', k: j.k, n: j.n });
+    return { created: !!j.created, name: j.n };
   },
   async signUp(email, name, pw, confirm, prog) {
     email = email.trim(); name = name.trim();
@@ -706,10 +721,15 @@ const Auth = {
     await Sync.ensure(true);
     const salt = rnd(16), iter = CFG.ITER;
     const rec = { n: name, s: b64e(salt), i: iter, h: b64e(await pbkdf2(pw, salt, iter, prog)), e: await emailId(email), t: now(), v: CFG.EMAILJS ? 1 : 0 };
-    await verifyEmailLink(email, prog && prog.say, { name, rec });          /* the account rides along with the link, so it is created even if this tab gets closed */
+    const lr = await verifyEmailLink(email, prog && prog.say, { name, rec });          /* the account rides along with the link, so it is created even if this tab gets closed */
+    if (lr && lr.id) {      /* the server made the account the moment the link was opened; this tab picks up its session */
+      const [st, j] = await authPost('/auth/claim', { id: lr.id });
+      if (!j || !j.ok) throw new Error('That username or email was just taken. Try again.');
+      UT.set(j); await syncWait(); setSess({ t: 'user', k: j.k, n: j.n }); return DB.users[j.k] || rec;
+    }
     await syncWait();
     const ex = DB.users[ukey(name)];
-    if (ex && ex.e === rec.e) { setSess({ t: 'user', k: ukey(name), n: name }); return ex; }      /* the link tab already finished it */
+    if (ex && ex.e === rec.e) { setSess({ t: 'user', k: ukey(name), n: name }); return ex; }
     if (nameTaken(name) || await emailTaken(email)) throw new Error('That username or email was just taken. Try again.');
     DB.users[ukey(name)] = rec; commit();
     setSess({ t: 'user', k: ukey(name), n: name });
@@ -726,14 +746,15 @@ const Auth = {
     const k = ukey(name), u = DB.users[k], id = await emailId(email);
     if (u && u.g && !u.h) throw new Error('This account signs in with Google, so it has no password. Use the Google button.');
     if (!u || u.e !== id) { fail(); throw new Error('That username and email do not belong to the same account.'); }
-    await verifyEmailLink(email, say, { purpose: 'reset', name: u.n, tpl: CFG.EMAILJS.r, title: 'Reset your password', cancel: 'Cancel reset', cancelMsg: 'Password reset cancelled.', params: { username: u.n, user_name: u.n } });
+    const lr = await verifyEmailLink(email, say, { purpose: 'reset', name: u.n, tpl: CFG.EMAILJS.r, title: 'Reset your password', cancel: 'Cancel reset', cancelMsg: 'Password reset cancelled.', params: { username: u.n, user_name: u.n } });
+    if (!lr || !lr.id) throw new Error('Password reset needs the email link service, which is not available right now. Try again later.');
     return async (np, cf, prog2) => {
       if (np.length < 8) throw new Error('Password must be at least 8 characters.');
       if (np !== cf) throw new Error('Passwords do not match.');
-      const cur = DB.users[k]; if (!cur) throw new Error('That account no longer exists.');
-      const salt = rnd(16);
-      DB.users[k] = Object.assign({}, cur, { s: b64e(salt), i: CFG.ITER, h: b64e(await pbkdf2(np, salt, CFG.ITER, prog2)), m: now(), tv: now() }); commit();
-      Lock.n = 0; setSess({ t: 'user', k, n: cur.n });
+      const [st, j] = await authPost('/auth/reset', { id: lr.id, ...(await newCred(np, prog2)) });
+      if (!j || !j.ok) throw new Error(j && j.error ? j.error : 'The reset link was not opened, or it expired. Start again.');
+      await secLogin({ n: j.n }, j); await syncWait();
+      Lock.n = 0; setSess({ t: 'user', k: j.k, n: j.n });
     };
   },
   async login(name, pw, prog) {
@@ -741,16 +762,19 @@ const Auth = {
     if (staffFind(name)) { try { return await this.staff(name, pw, prog); } catch (e) { throw /Too many|Could not reach/.test(e.message) ? e : new Error('Invalid username or password.'); } }   /* staff use the same login window */
     await syncWait();
     const u = DB.users[ukey(name)];
-    let good = false;
     if (u && u.g && !u.h) { await pbkdf2(pw, enc.encode('decoy'), CFG.ITER, prog); throw new Error('This account signs in with Google. Press "Log in with Google".'); }
-    if (u) good = ctEq(await pbkdf2(pw, b64d(u.s), u.i, prog), b64d(u.h));
-    else await pbkdf2(pw, enc.encode('decoy'), CFG.ITER, prog);
-    if (!good) { fail(); throw new Error('Invalid username or password.'); }
+    if (!u) { await pbkdf2(pw, enc.encode('decoy'), CFG.ITER, prog); fail(); throw new Error('Invalid username or password.'); }
+    const key = await keyOf(pw, u, prog); let st = 0, j = null, offline = false;
+    try { [st, j] = await authPost('/auth/login', { u: u.n, key, ...(u.sv ? {} : await newCred(pw, prog)) }); if (st === 503 || st === 502) offline = true; } catch (e) { if (u.sv) throw e; offline = true; }
+    if (offline) { if (u.sv || !u.h || !ctEq(b64d(key), b64d(u.h))) { fail(); throw new Error(u.sv ? 'The account server is busy. Try again in a moment.' : 'Invalid username or password.'); } j = { ok: true, n: u.n, k: ukey(u.n), tok: '', p: 0 }; }      /* old accounts keep working if the account server is down; they move to the server check the next time it is up */
+    else if (st === 429) throw new Error(j.error || 'Too many attempts. Try again later.');
+    else if (!j || !j.ok) { fail(); throw new Error('Invalid username or password.'); }
     if (u.tf && CFG.EMAILJS && !mailOut() && !tfaTrusted(ukey(u.n))) {          /* 2-step: type the account email, then the code that is mailed to it */
       const em = await askAccountEmail(); if ((await emailId(em)) !== u.e) { fail(); throw new Error('That is not the email on this account.'); }
       await tfaCode(em, ukey(u.n), true);
     }
-    await secLogin(u);
+    if (j.tok) await secLogin(u, j); else Store.del('gg.utok');
+    if (j.mig) await syncWait();
     Lock.n = 0; setSess({ t: 'user', k: ukey(u.n), n: u.n });
   },
   /* staff passwords are checked by the Worker (the staff list is a server secret, not part of this page): the browser does the slow hashing, the Worker opens the staff record and hands back a signed session */
@@ -779,7 +803,18 @@ const Auth = {
     const m = me(); const u = m && !m.staff && DB.users[m.key]; if (!u) throw new Error('Sign in to a regular account first.');
     if (u.g && !u.h) { const g = await googleAuth(); if ((await gId(g.sub)) !== u.g) throw new Error('That is a different Google account.'); return u; }
     if (lockLeft()) throw new Error('Too many attempts. Wait ' + lockLeft() + 's.');
-    if (!ctEq(await pbkdf2(pw, b64d(u.s), u.i, prog), b64d(u.h))) { fail(); throw new Error('Current password is wrong.'); }
+    const key = await keyOf(pw, u, prog);
+    if (u.sv) {      /* checked by the account server */
+      const ut = UT.get(); if (!ut || ut.k !== m.key) throw new Error('Your sign-in expired. Log in again.');
+      const [st, j] = await authPost('/auth/check', { tok: ut.tok, key });
+      if (st === 429) throw new Error(j.error || 'Too many attempts. Try again later.'); if (st === 401 && j.error === 'sign in again') throw new Error('Your sign-in expired. Log in again.');
+      if (!j.ok) { fail(); throw new Error('Current password is wrong.'); }
+      Lock.n = 0; return u;
+    }
+    let st = 0, j = null; try { [st, j] = await authPost('/auth/login', { u: u.n, key, ...(await newCred(pw, prog)) }); } catch (e) { j = null; }      /* an old account: the first good check moves it to the server */
+    if (j && j.ok && j.tok) { await secLogin(u, j); await syncWait(); Lock.n = 0; return DB.users[m.key] || u; }
+    if (st === 401) { fail(); throw new Error('Current password is wrong.'); }
+    if (!u.h || !ctEq(b64d(key), b64d(u.h))) { fail(); throw new Error('Current password is wrong.'); }
     Lock.n = 0; return u;
   },
   /* staff signed in with Google: switch 2-step on or off (Google confirms it is you; turning it on also needs an emailed code) */
@@ -806,9 +841,14 @@ const Auth = {
   },
   async changePassword(cur, np, cf, prog) {
     { const m = me(), x = m && DB.users[m.key]; if (x && x.g && !x.h) throw new Error('This account signs in with Google, so it has no password.'); }
-    const u = await this.verifyPw(cur, prog);
     if (np.length < 8) throw new Error('New password must be at least 8 characters.'); if (np !== cf) throw new Error('New passwords do not match.'); if (np === cur) throw new Error('Pick a different password from the old one.');
-    const salt = rnd(16), k = ukey(u.n);
+    const u = await this.verifyPw(cur, prog), k = ukey(u.n);
+    if (u.sv) {
+      const ut = UT.get(), cred = await newCred(np, prog), [st, j] = await authPost('/auth/passwd', { tok: ut && ut.tok, key: await keyOf(cur, u, prog), key2: cred.key2, s2: cred.s2, i2: cred.i2 });
+      if (!j.ok || !j.tok) throw new Error(st === 429 ? j.error || 'Too many attempts.' : 'The password was not changed. Check the current password and try again.');
+      UT.set({ k, tok: j.tok }); await syncWait(); return;
+    }
+    const salt = rnd(16);
     DB.users[k] = Object.assign({}, u, { s: b64e(salt), i: CFG.ITER, h: b64e(await pbkdf2(np, salt, CFG.ITER, prog)), m: now(), tv: now() }); commit();
   },
   async changeEmail(cur, email, prog) {
@@ -846,11 +886,13 @@ const Auth = {
     if (withGames) for (const g of Object.values(DB.games)) if (g.a === k) { DB.gone[g.id] = ['creator', now()]; try { dropPieces(g.cz); } catch (e) {} delete DB.games[g.id]; delete DB.votes[g.id]; }
     for (const gid in DB.favs) if (DB.favs[gid][k]) DB.favs[gid][k] = [0, now()];
     DB.gone['usr-' + k] = ['self', now()]; delete DB.users[k]; delete DB.profiles[k]; for (const f in DB.follows) if (f.split('|').includes(k)) delete DB.follows[f];
-    commit(); setSess(null);
+    commit(); await syncWait(); await syncWait();      /* the deletion needs the signed session, so it is sent before signing out */
+    { const ut = UT.get(); if (ut) authPost('/auth/forget', { tok: ut.tok }, 8000).catch(() => {}); }
+    setSess(null);
     /* also erase the Sky progress and leaderboard entry (Cloudflare D1: sky-main and sky-backup) */
     try { const sk = String(k).toLowerCase().replace(/[^a-z0-9_]/g, '_'); for (const b of ['main', 'backup']) for (const p of ['skysave', 'board', 'bans', 'kicks', 'gifts']) fetch('https://glitch-sky.swstreem777.workers.dev/' + b + '/' + p + '/' + encodeURIComponent(sk) + '.json', { method: 'DELETE', keepalive: true }).catch(() => {}); } catch (e) {}
   },
-  logout() { setSess(null); }
+  async logout() { if (SESS && SESS.t === 'user') { try { await Promise.race([Sync.run(), sleep(2500)]); } catch (e) {} } setSess(null); }      /* unsent changes go out first: they need the signed session */
 };
 
 /* ---- age gate ---- */
@@ -1037,20 +1079,14 @@ function dropPieces(z) { if (!z || !z.k) return; try { for (const b of codeBases
 
 /* The emailed link was opened (maybe on another device, with the sign-up tab long closed): the /verify page leaves the new account here, and this makes it real. */
 async function finishPendingSignup() {
-  let rec = Store.get('gg.pendfin', null);
-  Store.del('gg.pendfin'); if (!rec || typeof rec !== 'object') return;
-  const B = /^[A-Za-z0-9+\/=_-]{8,100}$/;
-  if (!NAME_RE.test(String(rec.n)) || !B.test(String(rec.s)) || !B.test(String(rec.h)) || !B.test(String(rec.e)) || !(rec.i >= 1000)) return;
-  rec = { n: rec.n, s: rec.s, i: rec.i | 0, h: rec.h, e: rec.e, t: +rec.t || now(), v: rec.v ? 1 : 0 };
+  const rec = Store.get('gg.pendfin', null);
+  Store.del('gg.pendfin'); if (!rec || typeof rec !== 'object' || !rec.tok || !NAME_RE.test(String(rec.n))) return;
+  const k = ukey(rec.n);
   try {
-    await syncWait(); const k = ukey(rec.n), ex = DB.users[k];
-    if (ex) { if (ex.e === rec.e) { setSess({ t: 'user', k, n: ex.n }); toast('Email verified. Welcome back!', 'ok'); } else toast('That username was taken while you verified. Sign up again with another name.', 'bad'); return; }
-    if (nameTaken(rec.n) || Object.values(DB.users).some(u => u.e === rec.e)) { toast('That username or email is already registered. Try logging in.', 'bad'); return; }
-    toast('Email verified. One quick security check to finish...', 'ok');
-    let okc = false; for (let i = 0; i < 3 && !okc; i++) { try { await Sync.ensure(true); okc = true; } catch (e) { await sleep(1500); } }      /* the cloud only accepts a new account with a pass, so the check finishes BEFORE the account is written */
-    if (!okc) { Store.set('gg.pendfin', rec); toast('The security check did not finish. Reload the page to try again; your verified link is kept.', 'bad'); return; }
-    DB.users[k] = rec; commit(); setSess({ t: 'user', k, n: rec.n });
-    toast('Email verified. Welcome to Glitch Game X, ' + rec.n + '!', 'ok');
+    UT.set({ k, tok: String(rec.tok) });      /* the server made the account when the link was opened and sent this session with it */
+    let ex = null; for (let i = 0; i < 4 && !ex; i++) { await syncWait(); ex = DB.users[k]; if (!ex) await sleep(1500); }
+    if (!ex) { Store.del('gg.utok'); Store.set('gg.pendfin', rec); return; }
+    setSess({ t: 'user', k, n: ex.n }); toast('Email verified. Welcome to Glitch Game X, ' + ex.n + '!', 'ok');
   } catch (e) { Store.set('gg.pendfin', rec); }
 }
 
@@ -4104,6 +4140,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.40', 'Accounts are now checked on the server, not in the browser. Your password is checked by the sign-in server, which hands back a signed session; the database only accepts changes to your account, games, votes, comments, follows and profile when they carry that session, so editing the page in a browser cannot skip the password, the authenticator code or the passkey, and cannot change someone else\'s data. The public data no longer holds any password check value for secured accounts. Older accounts move over automatically the first time they log in. Password reset and sign-up links are finished by the server too.'],
   ['14.39', 'Bans and System switches can now only be changed by a signed-in staff session: the database server checks it, so editing the page in a browser no longer works for that.'],
   ['14.38', 'Passkeys: in Settings, Account security you can add a passkey (fingerprint, face or your device screen lock) and use it at sign-in. Works for any account; you can still use the authenticator app too.'],
   ['14.37', 'Account security for every account (off until you switch it on): confirm by email, then add an authenticator app (6-digit code at sign-in) and/or get an email whenever someone signs in. Settings, Account security. The secret and your email are kept on the server, not in the shared site data.'],
@@ -4970,7 +5007,7 @@ function init() {
 }
 init();
 hubBoot();
-setTimeout(finishPendingSignup, 800);
+setTimeout(finishPendingSignup, 800); setTimeout(checkSess, 5000); setInterval(checkSess, 60000);
 setTimeout(touchSelf, 8000);
 /* safety net: the page can never stay locked (unable to scroll) once every window is closed */
 { const unlock = () => { try { if (document.body.classList.contains('noscroll') && !$('#layer').children.length && !Studio.el && !$('#skyFrame')) document.body.classList.remove('noscroll'); if (!$('#skyFrame') && document.body.style.overflow === 'hidden') document.body.style.overflow = ''; } catch (e) {} }; try { new MutationObserver(unlock).observe($('#layer'), { childList: true }); } catch (e) {} setInterval(unlock, 1500); } setTimeout(() => AgeSig.run(), 6000); setInterval(() => { if (!document.hidden) AgeSig.run(); }, 3600e3);
