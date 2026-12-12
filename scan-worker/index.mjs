@@ -181,7 +181,7 @@ async function verifyLink(req, u, env, cors) {
     await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
     let rsk = ''; if (purpose === 'reset') {      /* a reset is only for the account whose email this is (checked here, on the server) */
       rsk = ukey(b.name); if (!/^[a-z0-9_]{3,20}$/.test(rsk) || !env.PEPPER) return json({ error: 'bad request' }, 400, cors);
-      let ur = null; try { ur = await dbGet('users/' + rsk); } catch (e) { return json({ error: 'busy, try again' }, 502, cors); }
+      let ur = null; try { ur = await dbGet(env, 'users/' + rsk); } catch (e) { return json({ error: 'busy, try again' }, 502, cors); }
       if (!ur || ur.e !== await emailIdOf(env, email)) return json({ error: 'That username and email do not belong to the same account.' }, 403, cors);
     }
     const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's') + '.' + await vsig(env, id + '.' + exp + '.' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's'));
@@ -377,8 +377,9 @@ const ukey = n => String(n || '').trim().toLowerCase(), B64K = /^[A-Za-z0-9+\/]{
 const userTok = async (env, k, n, pending) => { const pl = bu(te.encode(JSON.stringify({ k, n, i: Date.now(), e: Date.now() + 30 * 86400e3, ...(pending ? { p: 1 } : {}) }))); return pl + '.' + hex(await hm(te.encode(String(env.USER_SIGN)), te.encode('user|' + pl))); };
 const userTokOk = async (env, t) => { const a = String(t || '').split('.'); if (!env.USER_SIGN || a.length !== 2 || !/^[\w-]{10,400}$/.test(a[0]) || a[1] !== hex(await hm(te.encode(String(env.USER_SIGN)), te.encode('user|' + a[0])))) return null; try { const j = JSON.parse(new TextDecoder().decode(ub(a[0]))); return j && j.e > Date.now() && /^[a-z0-9_]{3,20}$/.test(j.k) ? j : null; } catch (e) { return null; } };
 const verifier = async (env, k, key) => hex(await hm(te.encode(String(env.VERIFY_KEY)), te.encode('au|' + k + '|' + key)));
-const dbGet = async path => { const r = await fetch(DBU + '/main/glitchgamez/' + path + '.json', { headers: OR }); if (!r.ok) throw new Error('db'); const t = (await r.text()).trim(); return t && t !== 'null' ? JSON.parse(t) : null; };
-const dbWrite = async (env, obj) => { const r = await fetch(DBU + '/main/glitchgamez.json', { method: 'PATCH', headers: { ...OR, 'content-type': 'application/json', 'X-Svc': String(env.SVC_KEY) }, body: JSON.stringify(obj) }); if (!r.ok) throw new Error('db write'); await fetch(DBU + '/main/glitchgamez-rev.json', { method: 'PUT', headers: { ...OR, 'content-type': 'application/json', 'X-Svc': String(env.SVC_KEY) }, body: String(Date.now()) }).catch(() => {}); };      /* the rev number tells every open browser to read the change */
+const dbf = (env, url, init) => env.GGDB ? env.GGDB.fetch(url, init) : fetch(url, init);      /* the database Worker is reached through a service binding (a Worker cannot call another Worker's public address on the same account) */
+const dbGet = async (env, path) => { const r = await dbf(env, DBU + '/main/glitchgamez/' + path + '.json', { headers: OR }); if (!r.ok) throw new Error('db'); const t = (await r.text()).trim(); return t && t !== 'null' ? JSON.parse(t) : null; };
+const dbWrite = async (env, obj) => { const r = await dbf(env, DBU + '/main/glitchgamez.json', { method: 'PATCH', headers: { ...OR, 'content-type': 'application/json', 'X-Svc': String(env.SVC_KEY) }, body: JSON.stringify(obj) }); if (!r.ok) throw new Error('db write'); await dbf(env, DBU + '/main/glitchgamez-rev.json', { method: 'PUT', headers: { ...OR, 'content-type': 'application/json', 'X-Svc': String(env.SVC_KEY) }, body: String(Date.now()) }).catch(() => {}); };      /* the rev number tells every open browser to read the change */
 const pbk = async (txt, salt) => hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode(salt), iterations: 20000 }, await crypto.subtle.importKey('raw', te.encode(txt), 'PBKDF2', false, ['deriveBits']), 256));
 const emailIdOf = (env, email) => pbk(String(email).trim().toLowerCase(), 'gg-email|' + env.PEPPER), googleIdOf = (env, sub) => pbk(String(sub), 'gg-google|' + env.PEPPER);
 async function reservedName(env, k) {
@@ -393,7 +394,7 @@ const keyOk = k => typeof k === 'string' && B64K.test(k);
 /* a new account made by a confirmed sign-up link: the password check value stays here, the shared database gets a record with no password data in it */
 async function createAccount(env, rc, id) {
   const k = ukey(rc.n); if (!NAME_RE.test(rc.n) || !keyOk(rc.h) || await reservedName(env, k)) return { err: 'taken' };
-  const users = (await dbGet('users')) || {}, ex = users[k];
+  const users = (await dbGet(env, 'users')) || {}, ex = users[k];
   if (ex) { if (ex.e === rc.e && ex.sv) return { rec: ex, k }; return { err: 'taken' }; }
   if (Object.values(users).some(u => u && u.e === rc.e)) return { err: 'email' };
   const now = Date.now(), rec = { n: rc.n, s: rc.s, i: rc.i, h: '', e: rc.e, t: Math.min(Math.max(+rc.t || now, now - 864e5), now), v: rc.v ? 1 : 0, sv: 1, tv: now };
@@ -413,7 +414,7 @@ async function authApi(req, u, env, cors) {
   if (p === '/auth/login') {
     const k = ukey(b.u); if (!/^[a-z0-9_]{3,20}$/.test(k) || !keyOk(b.key)) return json({ error: 'bad request' }, 400, cors);
     if (await locked(k)) return tooMany;
-    let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'The account server is busy. Try again.' }, 502, cors); }
+    let rec; try { rec = await dbGet(env, 'users/' + k); } catch (e) { return json({ error: 'The account server is busy. Try again.' }, 502, cors); }
     if (!rec || await reservedName(env, k)) { await verifier(env, k, b.key); return bad(k); }
     if (rec.g && !rec.h) return json({ ok: false, error: 'google' }, 400, cors);
     let good = false, mig = false;
@@ -427,7 +428,7 @@ async function authApi(req, u, env, cors) {
     const tk = String(b.token || ''); if (!tk || tk.length > 4096) return json({ error: 'bad request' }, 400, cors);
     let j = null; try { j = await (await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(tk))).json(); } catch (e) { return json({ error: 'busy' }, 502, cors); }
     if (!j || (j.aud !== GCLIENT && j.azp !== GCLIENT) || String(j.email_verified) !== 'true' || !j.sub || !j.email) return json({ ok: false, error: 'google' }, 401, cors);
-    const gid = await googleIdOf(env, j.sub), eid = await emailIdOf(env, j.email); let users; try { users = (await dbGet('users')) || {}; } catch (e) { return json({ error: 'busy' }, 502, cors); }
+    const gid = await googleIdOf(env, j.sub), eid = await emailIdOf(env, j.email); let users; try { users = (await dbGet(env, 'users')) || {}; } catch (e) { return json({ error: 'busy' }, 502, cors); }
     const found = Object.entries(users).find(([, x]) => x && x.g === gid);
     if (found) { let rec = found[1]; const k = found[0]; if (!rec.sv) { rec = { ...rec, sv: 1, tv: Date.now() }; await dbWrite(env, { ['users/' + k]: rec }); } return json(await signedIn(env, rec, k, {}), 200, cors); }
     if (Object.values(users).some(x => x && x.e === eid)) return json({ ok: false, error: 'email' }, 409, cors);
@@ -439,18 +440,18 @@ async function authApi(req, u, env, cors) {
     const id = String(b.id || ''); if (!/^[a-f0-9]{24}$/.test(id)) return json({ error: 'bad request' }, 400, cors);
     const st = await env.ALERTS.get('v:' + id), k = await env.ALERTS.get('rs:' + id); if (!k || (st !== 'ok' && st !== 'done')) return json({ error: 'The reset link was not opened, or it expired.' }, 403, cors);
     const nc = await newCred(); if (!nc) return json({ error: 'bad request' }, 400, cors);
-    let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); } if (!rec || rec.g && !rec.h) return json({ error: 'That account no longer exists.' }, 404, cors);
+    let rec; try { rec = await dbGet(env, 'users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); } if (!rec || rec.g && !rec.h) return json({ error: 'That account no longer exists.' }, 404, cors);
     await env.ALERTS.delete('rs:' + id); rec = await setCred(k, rec, nc); await env.ALERTS.delete('af:' + k); return json(await signedIn(env, rec, k, {}), 200, cors);
   }
   if (p === '/auth/claim') {           /* the sign-up tab that sent the link picks up its session once the link was opened */
     const id = String(b.id || ''); if (!/^[a-f0-9]{24}$/.test(id)) return json({ error: 'bad request' }, 400, cors);
     const k = await env.ALERTS.get('rk:' + id), st = await env.ALERTS.get('v:' + id); if (!k || (st !== 'ok' && st !== 'done')) return json({ ok: false }, 200, cors);
-    let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); } if (!rec) return json({ ok: false }, 200, cors);
+    let rec; try { rec = await dbGet(env, 'users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); } if (!rec) return json({ ok: false }, 200, cors);
     return json(await signedIn(env, rec, k, {}), 200, cors);
   }
   /* everything below needs a real (fully signed-in) session */
   const tp = await userTokOk(env, b.tok); if (!tp || tp.p) return json({ error: 'sign in again' }, 401, cors);
-  const k = tp.k; let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); }
+  const k = tp.k; let rec; try { rec = await dbGet(env, 'users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); }
   if (!rec || !rec.sv) return json({ error: 'sign in again' }, 401, cors);
   if (p === '/auth/forget') { await env.ALERTS.delete('au:' + k); await env.ALERTS.delete('sec:' + k); return json({ ok: true }, 200, cors); }
   if (p === '/auth/check' || p === '/auth/passwd') {
