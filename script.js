@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxki7lcv";
+const BUILD_ID="mxkimm94";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a"},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e"},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -350,7 +350,7 @@ const Sync = {
   noPatch: {},
   /* Cloudflare Turnstile: a short-lived pass (10 min) is needed only to create a NEW account or game record; the worker checks it */
   pass: '', passAt: 0, pend: null,
-  hdr(h) { if (this.pass && now() - this.passAt < 540000) h['X-Pass'] = this.pass; return h; },
+  hdr(h) { if (this.pass && now() - this.passAt < 540000) h['X-Pass'] = this.pass; try { const st = Store.get('gg.staff', null); if (st && st.tok && st.exp > now()) h['X-Staff'] = st.tok; } catch (e) {} return h; },      /* staff writes carry the signed staff session; the database only lets that change bans and System switches */
   /* force = always show the check (email sign-up); gtok = a Google access token proves a human instead, so Google sign-up skips the check */
   async ensure(force, gtok) {
     if (!force && !gtok && this.pass && now() - this.passAt < 540000) return; if (!/\/(main|backup)\/[^\/]+\.json/.test(this.url() || '')) return;
@@ -4104,6 +4104,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.39', 'Bans and System switches can now only be changed by a signed-in staff session: the database server checks it, so editing the page in a browser no longer works for that.'],
   ['14.38', 'Passkeys: in Settings, Account security you can add a passkey (fingerprint, face or your device screen lock) and use it at sign-in. Works for any account; you can still use the authenticator app too.'],
   ['14.37', 'Account security for every account (off until you switch it on): confirm by email, then add an authenticator app (6-digit code at sign-in) and/or get an email whenever someone signs in. Settings, Account security. The secret and your email are kept on the server, not in the shared site data.'],
   ['14.36', 'Staff tools: a Dashboard (accounts, new and active people, games, plays, reports) and a Review queue (staff can switch it on so new games stay hidden until approved). Staff and accounts with over 1,000 followers get a VERIFIED badge on their profile (email status is never shown publicly).'],
