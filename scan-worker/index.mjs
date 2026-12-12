@@ -179,8 +179,13 @@ async function verifyLink(req, u, env, cors) {
     const eh = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email))), rk = 'vr:' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's') + eh.slice(0, 24);
     const n = +(await env.ALERTS.get(rk)) || 0; if (n >= 4) return json({ error: 'Too many emails for that address. Try again in an hour.' }, 429, cors);
     await env.ALERTS.put(rk, String(n + 1), { expirationTtl: 3600 });
+    let rsk = ''; if (purpose === 'reset') {      /* a reset is only for the account whose email this is (checked here, on the server) */
+      rsk = ukey(b.name); if (!/^[a-z0-9_]{3,20}$/.test(rsk) || !env.PEPPER) return json({ error: 'bad request' }, 400, cors);
+      let ur = null; try { ur = await dbGet('users/' + rsk); } catch (e) { return json({ error: 'busy, try again' }, 502, cors); }
+      if (!ur || ur.e !== await emailIdOf(env, email)) return json({ error: 'That username and email do not belong to the same account.' }, 403, cors);
+    }
     const id = hex(crypto.getRandomValues(new Uint8Array(12))), exp = Date.now() + 1800000, tok = id + '.' + exp + '.' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's') + '.' + await vsig(env, id + '.' + exp + '.' + (purpose === 'reset' ? 'r' : purpose === 'sec' ? 'c' : 's'));
-    await env.ALERTS.put('v:' + id, 'p', { expirationTtl: 1900 });
+    await env.ALERTS.put('v:' + id, 'p', { expirationTtl: 1900 }); if (rsk) await env.ALERTS.put('rs:' + id, rsk, { expirationTtl: 1900 });
     const rc = purpose === 'signup' && b.rec && typeof b.rec === 'object' ? b.rec : null;      /* the new account, held until the link is opened (works with the sign-up tab closed) */
     if (rc) { const B = /^[A-Za-z0-9+\/=_-]{8,100}$/; if (!/^[A-Za-z0-9_]{3,20}$/.test(String(rc.n)) || !B.test(String(rc.s)) || !B.test(String(rc.h)) || !B.test(String(rc.e)) || !(rc.i >= 1000 && rc.i <= 5000000) || !(rc.t > 0)) return json({ error: 'bad request' }, 400, cors); await env.ALERTS.put('r:' + id, JSON.stringify({ n: rc.n, s: rc.s, i: rc.i | 0, h: rc.h, e: rc.e, t: +rc.t, v: rc.v ? 1 : 0 }), { expirationTtl: 1900 }); }
     if (purpose === 'sec') { const kk = String(b.k || ''); if (!/^[a-z0-9_]{3,20}$/.test(kk)) return json({ error: 'bad request' }, 400, cors); await env.ALERTS.put('sk:' + id, JSON.stringify({ k: kk, email }), { expirationTtl: 1900 }); }
@@ -191,11 +196,11 @@ async function verifyLink(req, u, env, cors) {
     const subj = purpose === 'reset' ? 'Reset your Glitch Game X password' : purpose === 'sec' ? 'Confirm your Glitch Game X account security' : 'Verify your email for Glitch Game X';
     const text = 'Hi ' + nm + ', ' + (purpose === 'reset' ? 'reset your Glitch Game X password' : 'verify your email for Glitch Game X') + ': ' + link + '\nThis link works once and expires in 30 minutes. If this was not you, ignore this email.';
     if (rsm) {          /* Resend (HTTPS API, free tier): same email, sent from our own domain */
-      try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: 'Glitch Game X <noreply@glitchgamex.com>', to: [email], reply_to: 'glitchgamex@gmail.com', subject: subj, html, text }) }); if (r.ok) return json({ id }, 200, cors); const tx = (await r.text().catch(() => '')).slice(0, 160); if (!cfm && !ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: 'resend ' + r.status + ' ' + tx.slice(0, 60), quota: r.status === 429 }, 503, cors); }
+      try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: env.MAIL_FROM || 'Glitch Game X <noreply@glitchgamex.com>', to: [email], reply_to: 'glitchgamex@gmail.com', subject: subj, html, text }) }); if (r.ok) return json({ id }, 200, cors); const tx = (await r.text().catch(() => '')).slice(0, 160); if (!cfm && !ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: 'resend ' + r.status + ' ' + tx.slice(0, 60), quota: r.status === 429 }, 503, cors); }
       catch (e) { if (!cfm && !ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: 'resend net' }, 503, cors); }
     }
     if (cfm) {          /* Cloudflare Email Service (needs Workers Paid for any recipient) */
-      try { await env.EMAIL.send({ from: { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }, to: email, replyTo: 'glitchgamex@gmail.com', subject: subj, html, text }); return json({ id }, 200, cors); }
+      try { await env.EMAIL.send({ from: mailFrom(env), to: email, replyTo: 'glitchgamex@gmail.com', subject: subj, html, text }); return json({ id }, 200, cors); }
       catch (e) { if (!ejs) return json({ error: 'The email service is not ready yet.', fallback: true, why: String((e && (e.code || e.message)) || e).slice(0, 80) }, 503, cors); }
     }
     const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ service_id: S, template_id: T, user_id: K, accessToken: env.EMAILJS_PRIVATE, template_params: { to_email: email, email, link, name: String(b.name || '').slice(0, 40), time: '30 minutes' } }) });
@@ -209,6 +214,12 @@ async function verifyLink(req, u, env, cors) {
     const st = await env.ALERTS.get('v:' + t[0]); if (st !== 'p') return json({ error: st ? 'used' : 'expired' }, 410, cors);
     await env.ALERTS.put('v:' + t[0], 'ok', { expirationTtl: 1900 });
     let rec = null; if (t[2] === 's') { try { rec = JSON.parse(await env.ALERTS.get('r:' + t[0]) || 'null'); } catch (e) { } }
+    if (rec && env.USER_SIGN && env.SVC_KEY && env.PEPPER) {      /* the account is made here, by the server, the moment the link is opened */
+      let c; try { c = await createAccount(env, rec, t[0]); } catch (e) { c = { err: 'busy' }; }
+      if (c.err) { if (c.err === 'busy') await env.ALERTS.put('v:' + t[0], 'p', { expirationTtl: 1500 }); return json({ error: c.err === 'busy' ? 'busy, try again' : c.err === 'email' ? 'That email is already registered.' : 'That username is already taken.', code: c.err }, c.err === 'busy' ? 502 : 409, cors); }
+      await env.ALERTS.put('rk:' + t[0], c.k, { expirationTtl: 1900 }); await env.ALERTS.delete('r:' + t[0]);
+      return json({ ok: true, p: 'signup', n: c.rec.n, k: c.k, tok: await userTok(env, c.k, c.rec.n, false), made: 1 }, 200, cors);
+    }
     return json({ ok: true, p: t[2] === 'r' ? 'reset' : t[2] === 'c' ? 'sec' : 'signup', rec }, 200, cors);
   }
   if (p === '/verify/fb' && fb) {      /* the page the Firebase email link opens hands over the one-time code */
@@ -233,7 +244,7 @@ const b64 = u8 => btoa(String.fromCharCode(...u8)), unb64 = t => Uint8Array.from
 const hm = async (key, msg) => new Uint8Array(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), msg));
 const cteq = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; };
 const cat2 = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
-const ssig = (env, m) => vsig({ VERIFY_KEY: env.STAFF_SIGN || env.VERIFY_KEY }, m);
+const ssig = async (env, m) => hex(await hm(te.encode(String(env.STAFF_SIGN || env.VERIFY_KEY)), te.encode(m)));      /* full-length signature: the database Worker checks the same one */
 const staffToks = async (env, n, id) => { const p = b64(te.encode(JSON.stringify({ n, id, e: Date.now() + 30 * 86400e3 }))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return p + '.' + await ssig(env, 'staff|' + p); };
 const staffTokOk = async (env, t) => { const a = String(t || '').split('.'); if (a.length !== 2 || !/^[\w-]{10,300}$/.test(a[0]) || a[1] !== await ssig(env, 'staff|' + a[0])) return null; try { const j = JSON.parse(new TextDecoder().decode(unb64(a[0].replace(/-/g, '+').replace(/_/g, '/')))); return j && j.e > Date.now() && typeof j.n === 'string' ? j : null; } catch (e) { return null; } };
 async function staffApi(req, u, env, cors) {
@@ -282,9 +293,10 @@ const b32 = u8 => { let bits = '', o = ''; for (const x of u8) bits += x.toStrin
 const unb32 = t => { let bits = ''; for (const c of t) bits += B32.indexOf(c).toString(2).padStart(5, '0'); const o = new Uint8Array(Math.floor(bits.length / 8)); for (let i = 0; i < o.length; i++) o[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2); return o; };
 async function totpAt(secret, step) { const c = new Uint8Array(8); new DataView(c.buffer).setUint32(4, step); const k = await crypto.subtle.importKey('raw', unb32(secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']); const h = new Uint8Array(await crypto.subtle.sign('HMAC', k, c)), o = h[19] & 15, n = ((h[o] & 127) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3]) % 1000000; return String(n).padStart(6, '0'); }
 async function totpOk(secret, code, last) { const st = Math.floor(Date.now() / 30000); for (const d of [0, -1, 1]) { if (st + d <= (last || 0)) continue; if (cteq(te.encode(await totpAt(secret, st + d)), te.encode(String(code)))) return st + d; } return 0; }
+const mailFrom = env => { const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(env.MAIL_FROM || ''); return m ? { email: m[2], name: m[1] || 'Glitch Game X' } : { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }; };
 async function sendSecMail(env, to, subject, text, html) {
-  if (env.RESEND_KEY) { try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: 'Glitch Game X <noreply@glitchgamex.com>', to: [to], reply_to: 'glitchgamex@gmail.com', subject, html, text }) }); if (r.ok) return true; } catch (e) {} }
-  if (env.EMAIL) { try { await env.EMAIL.send({ from: { email: 'noreply@glitchgamex.com', name: 'Glitch Game X' }, to, replyTo: 'glitchgamex@gmail.com', subject, html, text }); return true; } catch (e) {} }
+  if (env.RESEND_KEY) { try { const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + env.RESEND_KEY }, body: JSON.stringify({ from: env.MAIL_FROM || 'Glitch Game X <noreply@glitchgamex.com>', to: [to], reply_to: 'glitchgamex@gmail.com', subject, html, text }) }); if (r.ok) return true; } catch (e) {} }
+  if (env.EMAIL) { try { await env.EMAIL.send({ from: mailFrom(env), to, replyTo: 'glitchgamex@gmail.com', subject, html, text }); return true; } catch (e) {} }
   return false;
 }
 /* ---- passkeys (WebAuthn, ES256): the public key lives here, the private key never leaves the person's device ---- */
@@ -296,6 +308,8 @@ async function pkClient(env, b, type, chKey) {       /* checks the clientDataJSO
   const ch = await env.ALERTS.get(chKey); if (!ch || cd.type !== type || cd.challenge !== ch || !ORIGINS.includes(cd.origin)) return null;
   await env.ALERTS.delete(chKey); return new URL(cd.origin).hostname;
 }
+/* a sign-in that still waits for the 2-step check is upgraded to a full session once the authenticator code or the passkey is right */
+const upgrade = async (env, b, k) => { if (!b.tok) return undefined; const tp = await userTokOk(env, b.tok); return tp && tp.p && tp.k === k ? userTok(env, k, tp.n, false) : undefined; };
 async function secApi(req, u, env, cors) {
   if (!env.VERIFY_KEY || !env.ALERTS) return json({ error: 'not configured' }, 503, cors);
   if (req.method !== 'POST') return json({ error: 'bad request' }, 405, cors);
@@ -317,7 +331,7 @@ async function secApi(req, u, env, cors) {
     if (!r || !r.totp) return json({ ok: true, none: true }, 200, cors);
     if (!(await lim('stf', 8, 600))) return json({ error: 'Too many wrong codes. Wait 10 minutes.' }, 429, cors);
     const step = await totpOk(r.totp, String(b.code || '').replace(/\s/g, ''), r.last); if (!step) return json({ ok: false }, 200, cors);
-    r.last = step; await put(r); return json({ ok: true }, 200, cors);
+    r.last = step; await put(r); return json({ ok: true, tok: await upgrade(env, b, k) }, 200, cors);
   }
   if (p === '/sec/pk/challenge') {
     if (!r || !(r.pks || []).length) return json({ ok: true, none: true }, 200, cors);
@@ -331,7 +345,7 @@ async function secApi(req, u, env, cors) {
       const ad = ub(b.authData); if (ad.length < 37 || !cteq(ad.slice(0, 32), await sha(te.encode(host))) || !(ad[32] & 1)) return json({ ok: false }, 200, cors);
       const raw = derToRaw(ub(b.sig)); if (!raw) return json({ ok: false }, 200, cors);
       const key = await crypto.subtle.importKey('spki', ub(pk.pub), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-      return json({ ok: await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, raw, cat2(ad, b._cdHash)) }, 200, cors);
+      const good = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, raw, cat2(ad, b._cdHash)); return json({ ok: good, tok: good ? await upgrade(env, b, k) : undefined }, 200, cors);
     } catch (e) { return json({ ok: false }, 200, cors); }
   }
   if (p === '/sec/alert') {           /* sign-in alert: only for accounts that switched it on */
@@ -357,6 +371,100 @@ async function secApi(req, u, env, cors) {
   return json({ error: 'not found' }, 404, cors);
 }
 
+/* ===== accounts are checked HERE, not in the browser: the password is checked on the server, a signed session comes back, and the database only accepts an account's changes with that session ===== */
+const DBU = 'https://glitch-db.swstreem777.workers.dev', OR = { Origin: 'https://glitchgamex.com' }, NAME_RE = /^[A-Za-z0-9_]{3,20}$/, RESERVED = ['guest', 'admin', 'administrator', 'staff', 'glitch_gamez', 'glitchgamez', 'glitch_game_x', 'glitchgamex', 'glitch_gamex', 'system', 'moderator', 'mod', 'root'];
+const ukey = n => String(n || '').trim().toLowerCase(), B64K = /^[A-Za-z0-9+\/]{43}=$/;
+const userTok = async (env, k, n, pending) => { const pl = bu(te.encode(JSON.stringify({ k, n, i: Date.now(), e: Date.now() + 30 * 86400e3, ...(pending ? { p: 1 } : {}) }))); return pl + '.' + hex(await hm(te.encode(String(env.USER_SIGN)), te.encode('user|' + pl))); };
+const userTokOk = async (env, t) => { const a = String(t || '').split('.'); if (!env.USER_SIGN || a.length !== 2 || !/^[\w-]{10,400}$/.test(a[0]) || a[1] !== hex(await hm(te.encode(String(env.USER_SIGN)), te.encode('user|' + a[0])))) return null; try { const j = JSON.parse(new TextDecoder().decode(ub(a[0]))); return j && j.e > Date.now() && /^[a-z0-9_]{3,20}$/.test(j.k) ? j : null; } catch (e) { return null; } };
+const verifier = async (env, k, key) => hex(await hm(te.encode(String(env.VERIFY_KEY)), te.encode('au|' + k + '|' + key)));
+const dbGet = async path => { const r = await fetch(DBU + '/main/glitchgamez/' + path + '.json', { headers: OR }); if (!r.ok) throw new Error('db'); const t = (await r.text()).trim(); return t && t !== 'null' ? JSON.parse(t) : null; };
+const dbWrite = async (env, obj) => { const r = await fetch(DBU + '/main/glitchgamez.json', { method: 'PATCH', headers: { ...OR, 'content-type': 'application/json', 'X-Svc': String(env.SVC_KEY) }, body: JSON.stringify(obj) }); if (!r.ok) throw new Error('db write'); await fetch(DBU + '/main/glitchgamez-rev.json', { method: 'PUT', headers: { ...OR, 'content-type': 'application/json', 'X-Svc': String(env.SVC_KEY) }, body: String(Date.now()) }).catch(() => {}); };      /* the rev number tells every open browser to read the change */
+const pbk = async (txt, salt) => hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode(salt), iterations: 20000 }, await crypto.subtle.importKey('raw', te.encode(txt), 'PBKDF2', false, ['deriveBits']), 256));
+const emailIdOf = (env, email) => pbk(String(email).trim().toLowerCase(), 'gg-email|' + env.PEPPER), googleIdOf = (env, sub) => pbk(String(sub), 'gg-google|' + env.PEPPER);
+async function reservedName(env, k) {
+  if (RESERVED.includes(k) || /^guest(_[0-9a-f]{6})?$/i.test(k)) return true;
+  try { const v = JSON.parse(env.STAFF_VAULT || '[]'), id = hex(await hm(te.encode(String(env.STAFF_PEPPER)), te.encode('staff|' + k))); if (v.some(x => x.id === id)) return true; } catch (e) {}
+  try { if (Object.values(JSON.parse(env.STAFF_GMAP || '{}')).some(n => ukey(n) === k)) return true; } catch (e) {}
+  return false;
+}
+const secState = async (env, k) => { let r = null; try { r = JSON.parse(await env.ALERTS.get('sec:' + k) || 'null'); } catch (e) {} return { ta: !!(r && r.totp), pk: !!(r && (r.pks || []).length) }; };
+const signedIn = async (env, rec, k, extra) => { const st = await secState(env, k), p = st.ta || st.pk; return { ok: true, n: rec.n, k, tok: await userTok(env, k, rec.n, p), p: p ? 1 : 0, ta: st.ta, pk: st.pk, ...extra }; };
+const keyOk = k => typeof k === 'string' && B64K.test(k);
+/* a new account made by a confirmed sign-up link: the password check value stays here, the shared database gets a record with no password data in it */
+async function createAccount(env, rc, id) {
+  const k = ukey(rc.n); if (!NAME_RE.test(rc.n) || !keyOk(rc.h) || await reservedName(env, k)) return { err: 'taken' };
+  const users = (await dbGet('users')) || {}, ex = users[k];
+  if (ex) { if (ex.e === rc.e && ex.sv) return { rec: ex, k }; return { err: 'taken' }; }
+  if (Object.values(users).some(u => u && u.e === rc.e)) return { err: 'email' };
+  const now = Date.now(), rec = { n: rc.n, s: rc.s, i: rc.i, h: '', e: rc.e, t: Math.min(Math.max(+rc.t || now, now - 864e5), now), v: rc.v ? 1 : 0, sv: 1, tv: now };
+  await env.ALERTS.put('au:' + k, JSON.stringify({ V: await verifier(env, k, rc.h), t: now }));
+  await dbWrite(env, { ['users/' + k]: rec }); return { rec, k };
+}
+async function authApi(req, u, env, cors) {
+  if (!env.VERIFY_KEY || !env.ALERTS || !env.USER_SIGN || !env.SVC_KEY || !env.PEPPER) return json({ error: 'not configured', fallback: true }, 503, cors);
+  if (req.method !== 'POST') return json({ error: 'bad request' }, 405, cors);
+  let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400, cors); }
+  const p = u.pathname, now = Date.now(), ip = req.headers.get('CF-Connecting-IP') || 'x', iph = 'ai:' + hex(await crypto.subtle.digest('SHA-256', te.encode(ip))).slice(0, 20);
+  const locked = async k => (+(await env.ALERTS.get('af:' + k)) || 0) >= 10 || (+(await env.ALERTS.get(iph)) || 0) >= 30;
+  const bad = async k => { await env.ALERTS.put('af:' + k, String((+(await env.ALERTS.get('af:' + k)) || 0) + 1), { expirationTtl: 900 }); await env.ALERTS.put(iph, String((+(await env.ALERTS.get(iph)) || 0) + 1), { expirationTtl: 900 }); return json({ ok: false, error: 'wrong' }, 401, cors); };
+  const tooMany = json({ error: 'Too many attempts. Try again in 15 minutes.' }, 429, cors);
+  const newCred = async () => (keyOk(b.key2) && /^[A-Za-z0-9+\/=_-]{8,100}$/.test(String(b.s2 || '')) && b.i2 >= 100000 && b.i2 <= 2000000) ? { s: String(b.s2), i: b.i2 | 0, key: b.key2 } : null;
+  const setCred = async (k, rec, nc, extra) => { const t = Date.now(), nr = { ...rec, s: nc.s, i: nc.i, h: '', sv: 1, m: t, tv: t, ...extra }; await env.ALERTS.put('au:' + k, JSON.stringify({ V: await verifier(env, k, nc.key), t })); await dbWrite(env, { ['users/' + k]: nr }); return nr; };
+  if (p === '/auth/login') {
+    const k = ukey(b.u); if (!/^[a-z0-9_]{3,20}$/.test(k) || !keyOk(b.key)) return json({ error: 'bad request' }, 400, cors);
+    if (await locked(k)) return tooMany;
+    let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'The account server is busy. Try again.' }, 502, cors); }
+    if (!rec || await reservedName(env, k)) { await verifier(env, k, b.key); return bad(k); }
+    if (rec.g && !rec.h) return json({ ok: false, error: 'google' }, 400, cors);
+    let good = false, mig = false;
+    if (rec.sv) { let row = null; try { row = JSON.parse(await env.ALERTS.get('au:' + k) || 'null'); } catch (e) {} good = !!row && cteq(te.encode(row.V), te.encode(await verifier(env, k, b.key))); }
+    else if (rec.h) { try { good = cteq(unb64(b.key), unb64(rec.h)); } catch (e) { good = false; } mig = good; }      /* an account from before this change: the first good sign-in moves it to the server check */
+    if (!good) return bad(k);
+    if (mig) { const nc = await newCred(); if (!nc) return json({ ok: false, error: 'update', mig: true }, 400, cors); rec = await setCred(k, rec, nc); }
+    await env.ALERTS.delete('af:' + k); return json(await signedIn(env, rec, k, { mig }), 200, cors);
+  }
+  if (p === '/auth/google') {
+    const tk = String(b.token || ''); if (!tk || tk.length > 4096) return json({ error: 'bad request' }, 400, cors);
+    let j = null; try { j = await (await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(tk))).json(); } catch (e) { return json({ error: 'busy' }, 502, cors); }
+    if (!j || (j.aud !== GCLIENT && j.azp !== GCLIENT) || String(j.email_verified) !== 'true' || !j.sub || !j.email) return json({ ok: false, error: 'google' }, 401, cors);
+    const gid = await googleIdOf(env, j.sub), eid = await emailIdOf(env, j.email); let users; try { users = (await dbGet('users')) || {}; } catch (e) { return json({ error: 'busy' }, 502, cors); }
+    const found = Object.entries(users).find(([, x]) => x && x.g === gid);
+    if (found) { let rec = found[1]; const k = found[0]; if (!rec.sv) { rec = { ...rec, sv: 1, tv: Date.now() }; await dbWrite(env, { ['users/' + k]: rec }); } return json(await signedIn(env, rec, k, {}), 200, cors); }
+    if (Object.values(users).some(x => x && x.e === eid)) return json({ ok: false, error: 'email' }, 409, cors);
+    if (!b.name) return json({ ok: false, new: true }, 200, cors);
+    const name = String(b.name).trim(), k = ukey(name); if (!NAME_RE.test(name) || users[k] || await reservedName(env, k)) return json({ ok: false, error: 'taken' }, 409, cors);
+    const t = Date.now(), rec = { n: name, g: gid, e: eid, t, v: 1, sv: 1, tv: t }; await dbWrite(env, { ['users/' + k]: rec }); return json(await signedIn(env, rec, k, { created: true }), 200, cors);
+  }
+  if (p === '/auth/reset') {           /* the reset link was opened: the new password is stored here */
+    const id = String(b.id || ''); if (!/^[a-f0-9]{24}$/.test(id)) return json({ error: 'bad request' }, 400, cors);
+    const st = await env.ALERTS.get('v:' + id), k = await env.ALERTS.get('rs:' + id); if (!k || (st !== 'ok' && st !== 'done')) return json({ error: 'The reset link was not opened, or it expired.' }, 403, cors);
+    const nc = await newCred(); if (!nc) return json({ error: 'bad request' }, 400, cors);
+    let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); } if (!rec || rec.g && !rec.h) return json({ error: 'That account no longer exists.' }, 404, cors);
+    await env.ALERTS.delete('rs:' + id); rec = await setCred(k, rec, nc); await env.ALERTS.delete('af:' + k); return json(await signedIn(env, rec, k, {}), 200, cors);
+  }
+  if (p === '/auth/claim') {           /* the sign-up tab that sent the link picks up its session once the link was opened */
+    const id = String(b.id || ''); if (!/^[a-f0-9]{24}$/.test(id)) return json({ error: 'bad request' }, 400, cors);
+    const k = await env.ALERTS.get('rk:' + id), st = await env.ALERTS.get('v:' + id); if (!k || (st !== 'ok' && st !== 'done')) return json({ ok: false }, 200, cors);
+    let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); } if (!rec) return json({ ok: false }, 200, cors);
+    return json(await signedIn(env, rec, k, {}), 200, cors);
+  }
+  /* everything below needs a real (fully signed-in) session */
+  const tp = await userTokOk(env, b.tok); if (!tp || tp.p) return json({ error: 'sign in again' }, 401, cors);
+  const k = tp.k; let rec; try { rec = await dbGet('users/' + k); } catch (e) { return json({ error: 'busy' }, 502, cors); }
+  if (!rec || !rec.sv) return json({ error: 'sign in again' }, 401, cors);
+  if (p === '/auth/forget') { await env.ALERTS.delete('au:' + k); await env.ALERTS.delete('sec:' + k); return json({ ok: true }, 200, cors); }
+  if (p === '/auth/check' || p === '/auth/passwd') {
+    if (!keyOk(b.key)) return json({ error: 'bad request' }, 400, cors); if (await locked(k)) return tooMany;
+    let row = null; try { row = JSON.parse(await env.ALERTS.get('au:' + k) || 'null'); } catch (e) {}
+    if (!row || !cteq(te.encode(row.V), te.encode(await verifier(env, k, b.key)))) return bad(k);
+    await env.ALERTS.delete('af:' + k);
+    if (p === '/auth/check') return json({ ok: true }, 200, cors);
+    const nc = await newCred(); if (!nc) return json({ error: 'bad request' }, 400, cors);
+    const nr = await setCred(k, rec, nc); return json({ ok: true, tok: await userTok(env, k, nr.n, false) }, 200, cors);
+  }
+  return json({ error: 'not found' }, 404, cors);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
@@ -365,7 +473,7 @@ export default {
     if (!ORIGINS.includes(origin)) { if (req.method !== 'GET' || new URL(req.url).pathname !== '/') await alertOut(req, env, origin); return json({ error: 'forbidden' }, 403, cors); }
     if (new URL(req.url).pathname === '/alerts') { const l = env.ALERTS ? JSON.parse((await env.ALERTS.get('a')) || '[]') : []; return json({ alerts: l }, 200, cors); }
     /* per-visitor limits so nobody can burn the free VirusTotal quota (counted per minute in Cloudflare's cache) */
-    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20, '/staff/params': 30, '/staff/login': 10, '/staff/google': 10, '/staff/me': 30, '/sec/claim': 10, '/sec/totp/check': 20, '/sec/alert': 20, '/sec/totp/new': 10, '/sec/totp/on': 10, '/sec/totp/off': 10, '/sec/alerts': 20, '/sec/pk/challenge': 20, '/sec/pk/verify': 20, '/sec/pk/new': 10, '/sec/pk/add': 10, '/sec/pk/off': 10 }[path0];
+    const path0 = new URL(req.url).pathname, ip = req.headers.get('CF-Connecting-IP') || 'x', lim = { '/file': 30, '/analysis': 40, '/upload': 4, '/ping': 30, '/giphy': 30, '/cloud': 20, '/ai/chat/completions': 60, '/ai/models': 10 , '/ai/keys': 10, '/fb/check': 6, '/verify/send': 6, '/verify/check': 20, '/verify/poll': 40, '/verify/ping': 20, '/verify/fb': 20, '/staff/params': 30, '/staff/login': 10, '/staff/google': 10, '/staff/me': 30, '/auth/login': 14, '/auth/check': 14, '/auth/passwd': 6, '/auth/google': 14, '/auth/reset': 6, '/auth/claim': 20, '/auth/forget': 6, '/sec/claim': 10, '/sec/totp/check': 20, '/sec/alert': 20, '/sec/totp/new': 10, '/sec/totp/on': 10, '/sec/totp/off': 10, '/sec/alerts': 20, '/sec/pk/challenge': 20, '/sec/pk/verify': 20, '/sec/pk/new': 10, '/sec/pk/add': 10, '/sec/pk/off': 10 }[path0];
     if (lim) {
       const key = new Request('https://rl.local/' + path0 + '/' + ip + '/' + Math.floor(Date.now() / 60000)), c = typeof caches !== 'undefined' && caches.default;
       if (c) { const hit = await c.match(key); const n = hit ? +(await hit.text()) || 0 : 0; if (n >= lim) return json({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '60' }); await c.put(key, new Response(String(n + 1), { headers: { 'Cache-Control': 'max-age=70' } })); }
@@ -377,6 +485,7 @@ export default {
     if (u.pathname === '/ai/models' || u.pathname === '/ai/keys' || (u.pathname === '/ai/chat/completions' && req.method === 'POST')) return ai(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname === '/fb/check') return fbCheck(req, env, cors);
     if (u.pathname.startsWith('/sec/')) return secApi(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
+    if (u.pathname.startsWith('/auth/')) return authApi(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname.startsWith('/staff/')) return staffApi(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (u.pathname.startsWith('/verify/')) return verifyLink(req, u, env, cors).catch(() => json({ error: 'busy, try again' }, 502, cors));
     if (!env.VT_KEY) return json({ error: 'not configured' }, 503, cors);

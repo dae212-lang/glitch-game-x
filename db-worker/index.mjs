@@ -19,14 +19,65 @@ function setPath(root, path, val) {
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function sign(env, t) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.PASS_KEY || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('p' + t))); }
 async function goodPass(env, p) { if (!env.PASS_KEY) return true; const [t, h] = String(p || '').split('.'); if (!/^\d{10,14}$/.test(t || '') || !h || Date.now() - +t > 600000 || +t > Date.now() + 60000) return false; return (await sign(env, t)) === h; }
-/* staff-only parts of the shared doc (ban list and the System switches): a write that carries a valid staff session (signed by the sign-in Worker, header X-Staff) may change them; anyone else's changes to them are ignored. Off until the STAFF_SIGN secret is set. */
-async function staffOk(env, tok) {
-  if (!env.STAFF_SIGN) return true; const a = String(tok || '').split('.'); if (a.length !== 2 || !/^[\w-]{10,300}$/.test(a[0])) return false;
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.STAFF_SIGN), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  if (hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('staff|' + a[0]))) !== a[1]) return false;
-  try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(a[0].replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(a[0].length / 4) * 4, '=')), c => c.charCodeAt(0)))); return !!(j && j.e > Date.now()); } catch (e) { return false; }
+/* ---- who is writing? Two signed sessions can come with a write: X-Staff (staff) and X-User (a signed-in account, made by the sign-in Worker after it checked the password on the server). ---- */
+const hmacHex = async (secret, msg) => hex(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), new TextEncoder().encode(msg)));
+async function signed(secret, prefix, tok) {
+  const a = String(tok || '').split('.'); if (!secret || a.length !== 2 || !/^[\w-]{10,400}$/.test(a[0]) || (await hmacHex(secret, prefix + a[0])) !== a[1]) return null;
+  try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(a[0].replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(a[0].length / 4) * 4, '=')), c => c.charCodeAt(0)))); return j && j.e > Date.now() ? j : null; } catch (e) { return null; }
 }
-const STAFFPART = p => /^(bans|sys)(\/|$)/.test(p);
+async function staffOk(env, tok) { if (!env.STAFF_SIGN) return true; return !!(await signed(env.STAFF_SIGN, 'staff|', tok)); }
+const same = (a, b) => { a = String(a || ''); b = String(b || ''); if (!a || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+async function actorOf(env, req) {
+  return { staff: await staffOk(env, req.headers.get('X-Staff')), svc: same(env.SVC_KEY, req.headers.get('X-Svc')), tp: env.USER_SIGN && req.headers.get('X-User') ? await signed(env.USER_SIGN, 'user|', req.headers.get('X-User')) : null };
+}
+/* The rules for the shared doc. A change the writer may not make is put back as it was stored (the write still answers OK, so a tampered browser just sees nothing change). */
+const SECS = ['users', 'games', 'votes', 'gone', 'bans', 'profiles', 'follows', 'sys', 'plays', 'comments', 'reports', 'favs', 'stf', 'beta', 'act'], DEEP = ['votes', 'favs', 'plays', 'comments'], STAFFONLY = ['bans', 'sys', 'stf'];
+const ukey = n => String(n || '').trim().toLowerCase(), J = JSON.stringify, isO = x => !!x && typeof x === 'object' && !Array.isArray(x), keysOf = o => isO(o) ? Object.keys(o) : [];
+function guard(env, old, nw, act, touch) {
+  if (act.staff || act.svc) return 0;
+  const U = (old && old.users) || {}, G = (old && old.games) || {}, STRICT = !!env.AUTH_STRICT;
+  let SN; try { SN = new Set(JSON.parse(env.STAFF_NAMES || '[]')); } catch (e) { SN = new Set(); }
+  const enforced = k => SN.has(k) || !!(U[k] && (U[k].sv || STRICT));
+  const tk = act.tp && !act.tp.p && U[act.tp.k] && act.tp.i >= (U[act.tp.k].tv || 0) ? act.tp.k : null;      /* the signed-in account, if the session is real and not older than the last password change */
+  const okFor = k => !SN.has(k) && (tk === k || !enforced(k));      /* may this writer act for account k? staff names always need a staff session */
+  const gameOk = gid => { const a = G[gid] && G[gid].a; return a ? okFor(a) : true; };
+  const modq = !!(old && old.sys && old.sys.modq && old.sys.modq.off), CRED = ['n', 's', 'i', 'h', 'e', 'g', 't'];
+  const decide = (sec, ids, ov, nv) => {
+    const id = ids[0];
+    if (STAFFONLY.includes(sec)) return false;
+    if (sec === 'users') { if (nv && !!nv.sv !== !!(ov && ov.sv)) return false; if (!nv) return tk === id; if (ov && CRED.some(f => J(ov[f]) !== J(nv[f]))) return tk === id; return okFor(id); }
+    if (sec === 'profiles' || (sec === 'act' && !id.startsWith('g:'))) return okFor(id);
+    if (sec === 'act') return nv === undefined || Number.isFinite(nv);
+    if (sec === 'beta') return okFor(id) && (nv === undefined || (isO(nv) && nv.s === 0));
+    if (sec === 'games') { if (ov && nv && ov.a !== nv.a) return false; if (ov && ov.pq && !(nv && nv.pq)) return false; if (!ov && nv && modq && !nv.pq) nv.pq = 1; return okFor((ov || nv).a); }
+    if (sec === 'follows') { const [a, b] = id.split('|'); return okFor(a) || (nv === undefined && okFor(b)); }
+    if (sec === 'reports') return ov === undefined && isO(nv) && okFor(ukey(nv.by));
+    if (sec === 'gone') { if (nv === undefined) return false; return id.startsWith('usr-') ? okFor(id.slice(4)) : gameOk(id); }
+    if (sec === 'plays') return nv === undefined ? gameOk(id) : Number.isFinite(nv) && nv >= (ov || 0);
+    if (sec === 'votes' || sec === 'favs') return okFor(ids[1]) || (nv === undefined && gameOk(id));
+    if (sec === 'comments') { const c = ov || nv; if (!isO(c)) return false; if (ov && nv && ov.u !== nv.u) return false; return okFor(ukey(c.u)) || (isO(nv) && nv.x === 1 && gameOk(id)); }
+    return false;
+  };
+  const get = (o, sec, ids) => { let v = o && o[sec]; for (const i of ids) v = isO(v) ? v[i] : undefined; return v; };
+  const put = (sec, ids, v) => { const p = [sec, ...ids]; let o = nw; for (let i = 0; i < p.length - 1; i++) { if (!isO(o[p[i]])) { if (v === undefined) return; o[p[i]] = {}; } o = o[p[i]]; } const l = p[p.length - 1]; if (v === undefined) delete o[l]; else o[l] = v; if (v === undefined && p.length === 3 && !keysOf(nw[sec][ids[0]]).length) delete nw[sec][ids[0]]; };
+  let rev = 0;
+  const check = (sec, ids) => { const ov = get(old, sec, ids), nv = get(nw, sec, ids); if (ov === nv || J(ov) === J(nv)) return; if (!decide(sec, ids, ov, nv)) { put(sec, ids, ov); rev++; } };
+  for (const sec of SECS) {
+    const want = touch ? touch[sec] : '*'; if (!want) continue;
+    if (nw[sec] !== undefined && !isO(nw[sec])) { if (old && old[sec] !== undefined) nw[sec] = old[sec]; else delete nw[sec]; rev++; continue; }
+    const O = old && old[sec], N = nw[sec], ids = want === '*' ? new Set([...keysOf(O), ...keysOf(N)]) : want;
+    for (const id of ids) {
+      if (!DEEP.includes(sec)) { check(sec, [id]); continue; }
+      const oo = O && O[id], nn = N && N[id];
+      if (nn !== undefined && !isO(nn)) { put(sec, [id], oo); rev++; continue; }
+      for (const l of new Set([...keysOf(oo), ...keysOf(nn)])) check(sec, [id, l]);
+    }
+  }
+  for (const k of keysOf(nw)) if (k !== 'v' && !SECS.includes(k)) { const ov = old && old[k]; if (J(nw[k]) !== J(ov)) { if (ov === undefined) delete nw[k]; else nw[k] = ov; rev++; } }      /* the shared AI key and anything unknown: staff only */
+  return rev;
+}
+/* which sections and ids a PATCH touches, so the check looks only there */
+function touchOf(sub, keys) { const t = {}; for (const k of keys) { const p = ((sub ? sub + '/' : '') + k).split('/'); if (!SECS.includes(p[0])) continue; if (p.length === 1) t[p[0]] = '*'; else if (t[p[0]] !== '*') (t[p[0]] = t[p[0]] || new Set()).add(p[1]); } return t; }
 const isNew = (doc, path) => { const s = path.split('/'); return s[0] === 'users' && s.length >= 2 && !(doc[s[0]] && doc[s[0]][s[1]]); };
 function newIds(a, b) { const r = []; for (const k of ['users']) { const x = (a && a[k]) || {}, y = (b && b[k]) || {}; if (y && typeof y === 'object') for (const id of Object.keys(y)) if (!x[id]) r.push(k + '/' + id); } return r; }
 const fbBases = env => String(env.FB_URLS || '').split(/[\s,]+/).map(x => x.split('|')).filter(([u]) => /^https:\/\/[a-z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u));
@@ -42,7 +93,7 @@ const hs = x => { let h = 0; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >
 const isPiece = n => /^gc[A-Za-z0-9]+_[a-z0-9]{1,3}$/.test(n);
 export default {
   async fetch(req, env, ctx) {
-    const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass,x-staff', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
+    const origin = req.headers.get('Origin') || '', cors = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'Access-Control-Allow-Headers': 'content-type,accept,x-pass,x-staff,x-user', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE,OPTIONS', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const u = new URL(req.url);
     if (u.pathname === '/sys') { await fbRefresh(env); return out({ off: [...OFF] }, 200, cors); }      /* which modules staff switched off (names only), for the other Workers */
@@ -104,18 +155,18 @@ export default {
     if (sub && sub.split('/').some(x => !SEG.test(decodeURIComponent(x)))) return out({ error: 'bad path' }, 400, cors);
     const write = req.method !== 'GET'; if (await limited(req, write ? 'w' : 'r', write ? 240 : 480)) return out({ error: 'slow down' }, 429, { ...cors, 'Retry-After': '30' });
     /* read, change, write back only if nobody else wrote in between (a version number), and try again if someone did */
-    const mutate = async fn => {
+    const mutate = async (fn, gd) => {
       for (let at = 0; at < 10; at++) {
         if (at) await new Promise(r => setTimeout(r, 15 + Math.random() * 60 * at));
         const r = await db.prepare('SELECT body, v FROM docs WHERE name = ?').bind(name).first(); let doc = r ? JSON.parse(r.body) : {}; if (!doc || typeof doc !== 'object' || Array.isArray(doc)) doc = {};
-        fn(doc); const s = JSON.stringify(doc); if (s.length > MAX * 2) return 413;
+        const before = gd ? JSON.parse(r ? r.body : '{}') : null; fn(doc); if (gd) guard(env, before && typeof before === 'object' ? before : {}, doc, gd.act, gd.touch); const s = JSON.stringify(doc); if (s.length > MAX * 2) return 413;
         const res = r ? await db.prepare('UPDATE docs SET body = ?, v = v + 1, t = ? WHERE name = ? AND v = ?').bind(s, Date.now(), name, r.v).run() : await db.prepare('INSERT OR IGNORE INTO docs (name, body, v, t) VALUES (?, ?, 1, ?)').bind(name, s, Date.now()).run();
         if (res.meta && res.meta.changes) return 200;
       }
       return 409;
     };
     const gate = name === 'glitchgamez' && write && req.method !== 'DELETE', pass = gate ? await goodPass(env, req.headers.get('X-Pass')) : true, NEED = () => { const e = new Error('verify'); e.verify = true; throw e; };
-    const lockStaff = gate && !(await staffOk(env, req.headers.get('X-Staff')));      /* true = this writer is not staff: bans and sys stay as stored */
+    const guarded = name === 'glitchgamez' && write, act = guarded ? await actorOf(env, req) : null, pass2 = gate && act.svc ? true : pass;      /* the shared doc: every write is checked against the signed sessions (staff, signed-in account, or the sign-in Worker itself) */
     if (name.startsWith('scores_') && write && (req.method !== 'PUT' || !sub || sub.includes('/'))) return out({ error: 'not allowed' }, 405, cors);
     try {
       if (req.method === 'GET') {
@@ -126,9 +177,9 @@ export default {
         if (u.searchParams.get('shallow') === 'true') return out(v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).map(k => [k, true])) : v, 200, cors);
         return out(sub ? JSON.stringify(v) : r.body, 200, cors);
       }
-      if (req.method === 'DELETE') { if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); if (m[1] === 'main' && isPiece(name)) await db.prepare("INSERT OR REPLACE INTO docs (name, body, v, t) VALUES (?, '1', 1, ?)").bind('~del:' + name, Date.now()).run().catch(() => {});      /* remembers the delete: the Firebase copy cannot be removed, so reads skip it */
+      if (req.method === 'DELETE') { if (guarded && !sub && !act.staff && !act.svc) return out({ error: 'not allowed' }, 403, cors); if (!sub) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); if (m[1] === 'main' && isPiece(name)) await db.prepare("INSERT OR REPLACE INTO docs (name, body, v, t) VALUES (?, '1', 1, ?)").bind('~del:' + name, Date.now()).run().catch(() => {});      /* remembers the delete: the Firebase copy cannot be removed, so reads skip it */
           if (m[1] === 'main' && isPiece(name)) await Promise.all(fbAllD(env).map(x => x[1]).map(d => d.prepare('DELETE FROM docs WHERE name = ?').bind(name).run().catch(() => {})));      /* Firebase pieces are write-once and cannot be removed */
-          return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null)); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
+          return out('null', 200, cors); } const c = await mutate(d => setPath(d, sub, null), guarded && { act, touch: touchOf('', [sub]) }); return out(c === 200 ? 'null' : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors); }
       if ((+req.headers.get('content-length') || 0) > MAX) return out({ error: 'too big' }, 413, cors);
       let txt = await req.text(), txt2 = null; if (txt.length > MAX) return out({ error: 'too big' }, 413, cors);
       let body; try { body = JSON.parse(txt); } catch (e) { return out({ error: 'bad json' }, 400, cors); }
@@ -138,8 +189,8 @@ export default {
           if (name === 'glitchgamez' && !(body && typeof body === 'object' && 'v' in body)) return out({ error: 'invalid' }, 400, cors);
           if (name.endsWith('-rev') && typeof body !== 'number') return out({ error: 'invalid' }, 400, cors);
           if (body === null) { await db.prepare('DELETE FROM docs WHERE name = ?').bind(name).run(); return out('null', 200, cors); }
-          if (gate && !pass) { const r0 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (newIds(r0 ? JSON.parse(r0.body) : {}, body).length) NEED(); }
-          if (lockStaff && body && typeof body === 'object') { const r1 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); let st = {}; try { st = r1 ? JSON.parse(r1.body) : {}; } catch (e) {} for (const k of ['bans', 'sys']) { if (st && st[k] !== undefined) body[k] = st[k]; else delete body[k]; } txt2 = JSON.stringify(body); }
+          if (gate && !pass2) { const r0 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); if (newIds(r0 ? JSON.parse(r0.body) : {}, body).length) NEED(); }
+          if (guarded && body && typeof body === 'object') { const r1 = await db.prepare('SELECT body FROM docs WHERE name = ?').bind(name).first(); let st = {}; try { st = r1 ? JSON.parse(r1.body) : {}; } catch (e) {} if (guard(env, st, body, act, null)) txt2 = J(body); }
           if (m[1] === 'main' && isPiece(name)) await db.prepare('DELETE FROM docs WHERE name = ?').bind('~del:' + name).run().catch(() => {});
           if (m[1] === 'main' && isPiece(name) && fbUrl(env, name)) {      /* Firebase is the main store for pieces (write-once rules); D1 only takes a piece when Firebase cannot */
             let saved = false, clash = false;
@@ -156,12 +207,11 @@ export default {
           }
           await db.prepare('INSERT INTO docs (name, body, v, t) VALUES (?1, ?2, 1, ?3) ON CONFLICT(name) DO UPDATE SET body = ?2, v = v + 1, t = ?3').bind(name, txt2 || JSON.stringify(body), Date.now()).run(); return out(txt, 200, cors);
         }
-        if (lockStaff && STAFFPART(sub)) return out(txt, 200, cors);
-        const c = await mutate(d => { if (gate && !pass && body !== null && isNew(d, sub)) NEED(); setPath(d, sub, body); }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
+        const c = await mutate(d => { if (gate && !pass2 && body !== null && isNew(d, sub)) NEED(); setPath(d, sub, body); }, guarded && { act, touch: touchOf('', [sub]) }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
       if (req.method === 'PATCH') {      /* multi-location update: { "games/abc": {...}, "votes/x": null } changes only those records, so two devices writing at once do not overwrite each other */
         if (!body || typeof body !== 'object' || Array.isArray(body)) return out({ error: 'invalid' }, 400, cors);
-        const c = await mutate(d => { for (const k of Object.keys(body)) { if (lockStaff && STAFFPART((sub ? sub + '/' : '') + k)) continue; if (gate && !pass && body[k] !== null && isNew(d, (sub ? sub + '/' : '') + k)) NEED(); setPath(d, (sub ? sub + '/' : '') + k, body[k]); } }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
+        const c = await mutate(d => { for (const k of Object.keys(body)) { if (gate && !pass2 && body[k] !== null && isNew(d, (sub ? sub + '/' : '') + k)) NEED(); setPath(d, (sub ? sub + '/' : '') + k, body[k]); } }, guarded && { act, touch: touchOf(sub, Object.keys(body)) }); return out(c === 200 ? txt : { error: c === 413 ? 'too big' : 'busy, try again' }, c, cors);
       }
     } catch (e) { if (e && e.verify) return out({ error: 'verify' }, 403, cors); return out({ error: 'failed' }, 500, cors); }
     return out({ error: 'not allowed' }, 405, cors);
