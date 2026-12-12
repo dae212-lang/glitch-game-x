@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxjst0oq";
+const BUILD_ID="mxki7lcv";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a"},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e"},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -655,9 +655,19 @@ const tfaCode = async (email, k, trust) => { if (mailOut()) return; let r; try {
 const secPost = async (path, body, ms) => { let r; try { r = await fetchT(GGW + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }, ms || 15000); } catch (e) { throw new Error('Could not reach the security server. Check your connection.'); } let j = {}; try { j = await r.json(); } catch (e) {} if (r.status === 429) throw new Error(j.error || 'Too many tries. Wait a few minutes.'); if (r.status === 403) throw new Error(j.error || 'This device is not confirmed for account security. Confirm by email again.'); if (!r.ok) throw new Error(j.error || 'The security server is busy. Try again.'); return j; };
 const secKey = k => Store.get('gg.sec.' + k, null);
 async function linkReady() { if (LINKOK === null) { try { const r = await fetchT(GGW + '/verify/ping', {}, 6000); LINKOK = r.ok && !!(await r.json()).ready; } catch (e) { LINKOK = false; } } return !!LINKOK; }
+const bu64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), ub64 = t => Uint8Array.from(atob(String(t).replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(String(t).length / 4) * 4, '=')), c => c.charCodeAt(0));
+const pkOk = () => !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
+/* passkey at sign-in: the device (fingerprint, face or screen lock) signs a one-time challenge; the Worker checks the signature */
+async function pkLogin(k) {
+  const c = await secPost('/sec/pk/challenge', { k }); if (c.none) return true;
+  const a = await navigator.credentials.get({ publicKey: { challenge: ub64(c.challenge), rpId: location.hostname, allowCredentials: c.ids.map(id => ({ type: 'public-key', id: ub64(id) })), userVerification: 'preferred', timeout: 60000 } });
+  const r = a.response, v = await secPost('/sec/pk/verify', { k, id: bu64(a.rawId), authData: bu64(r.authenticatorData), clientData: bu64(r.clientDataJSON), sig: bu64(r.signature) });
+  return !!v.ok;
+}
 /* at sign-in: ask for the authenticator code if the account has one, send the alert email if it asked for that */
 async function secLogin(u) {
   const k = ukey(u.n);
+  if (u.pk && pkOk()) { let ok = false; try { ok = await pkLogin(k); } catch (e) { if (/Too many|Could not reach/.test(e.message)) throw e; } if (ok) { if (u.al) secPost('/sec/alert', { k }, 8000).catch(() => {}); return; } if (!u.ta) { fail(); throw new Error('The passkey check did not work. Try again, or turn the passkey off from a device where you are signed in.'); } }
   if (u.ta) { const code = await askCode('Authenticator code', 'Open your authenticator app and type the 6-digit code for Glitch Game X.'); const j = await secPost('/sec/totp/check', { k, code }); if (!j.ok) { fail(); throw new Error('That authenticator code is wrong or already used.'); } }
   if (u.al) secPost('/sec/alert', { k }, 8000).catch(() => {});
 }
@@ -820,6 +830,15 @@ const Auth = {
   secSet(patch) { const m = me(), cur = m && DB.users[m.key]; if (!cur) throw new Error('That account no longer exists.'); DB.users[m.key] = Object.assign({}, cur, patch, { m: now() }); commit(); },
   async secTotpNew() { const m = me(), s = secKey(m.key); if (!s) throw new Error('Confirm by email first.'); return secPost('/sec/totp/new', { k: m.key, mt: s.mt }); },
   async secTotpOn(code) { const m = me(), s = secKey(m.key); const j = await secPost('/sec/totp/on', { k: m.key, mt: s.mt, code: String(code || '').replace(/\s/g, '') }); if (!j.ok) throw new Error('That code is not right. Try the newest code.'); this.secSet({ ta: 1 }); },
+  async secPkAdd() {
+    const m = me(), s = secKey(m.key); if (!s) throw new Error('Confirm by email first.'); if (!pkOk()) throw new Error('This browser or device does not support passkeys.');
+    const j = await secPost('/sec/pk/new', { k: m.key, mt: s.mt });
+    let cred; try { cred = await navigator.credentials.create({ publicKey: { challenge: ub64(j.challenge), rp: { name: 'Glitch Game X', id: location.hostname }, user: { id: enc.encode(m.key), name: m.key, displayName: m.name || m.key }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }], excludeCredentials: (j.ids || []).map(id => ({ type: 'public-key', id: ub64(id) })), authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' }, attestation: 'none', timeout: 60000 } }); } catch (e) { throw new Error('The passkey was not created (' + (e && e.name === 'NotAllowedError' ? 'cancelled' : 'not supported here') + ').'); }
+    const r = cred.response, pub = r.getPublicKey && r.getPublicKey(); if (!pub) throw new Error('This device cannot make a passkey this site can use.');
+    const o = await secPost('/sec/pk/add', { k: m.key, mt: s.mt, id: bu64(cred.rawId), pub: btoa(String.fromCharCode(...new Uint8Array(pub))), clientData: bu64(r.clientDataJSON) }); if (!o.ok) throw new Error('The server did not accept that passkey. Try again.');
+    this.secSet({ pk: 1 });
+  },
+  async secPkOff() { const m = me(), s = secKey(m.key); await secPost('/sec/pk/off', { k: m.key, mt: s.mt }); this.secSet({ pk: 0 }); },
   async secTotpOff() { const m = me(), s = secKey(m.key); await secPost('/sec/totp/off', { k: m.key, mt: s.mt }); this.secSet({ ta: 0 }); },
   async secAlerts(on) { const m = me(), s = secKey(m.key); await secPost('/sec/alerts', { k: m.key, mt: s.mt, on: on ? 1 : 0 }); this.secSet({ al: on ? 1 : 0 }); },
   async deleteSelf(pw, withGames, prog) {
@@ -3863,6 +3882,7 @@ async function openSecurity() {
     else if (!has) body.push(h('div', { class: 'tog' }, h('span', {}, 'Confirm this device by email to manage account security.'), h('button', { class: 'btn lime sm', id: 'secConfirm', onclick: async ev => { const b = ev.currentTarget; err.textContent = ''; b.disabled = true; try { const em = await askAccountEmail(); await Auth.secEnroll(em); draw(); } catch (e) { err.textContent = '\u2717 ' + String(e.message || e); b.disabled = false; } } }, 'Confirm by email')));
     else {
       body.push(h('div', { class: 'tog' }, h('span', {}, 'Authenticator app (6-digit code at sign-in): ' + (u.ta ? 'ON' : 'OFF')), u.ta ? h('button', { class: 'btn sm red', id: 'taOff', onclick: run(() => Auth.secTotpOff(), 'AUTHENTICATOR OFF') }, 'Turn off') : h('button', { class: 'btn sm lime', id: 'taOn', onclick: async ev => { const b = ev.currentTarget; err.textContent = ''; b.disabled = true; try { const j = await Auth.secTotpNew(); showSetup(j); } catch (e) { err.textContent = '\u2717 ' + String(e.message || e); b.disabled = false; } } }, 'Set up')));
+      body.push(h('div', { class: 'tog' }, h('span', {}, 'Passkey (fingerprint, face or device lock): ' + (u.pk ? 'ON' : 'OFF')), u.pk ? h('button', { class: 'btn sm red', id: 'pkOff', onclick: run(() => Auth.secPkOff(), 'PASSKEY OFF') }, 'Turn off') : h('button', { class: 'btn sm lime', id: 'pkOn', onclick: run(() => Auth.secPkAdd(), 'PASSKEY ADDED') }, 'Add passkey')));
       body.push(h('div', { class: 'tog' }, h('span', {}, 'Email me when someone signs in: ' + (u.al ? 'ON' : 'OFF')), h('button', { class: 'btn sm ' + (u.al ? 'red' : 'lime'), id: 'alToggle', onclick: run(() => Auth.secAlerts(!u.al), u.al ? 'ALERTS OFF' : 'ALERTS ON') }, u.al ? 'Turn off' : 'Turn on')));
       body.push(h('p', { class: 'hint' }, 'Lost your phone? Confirm by email again from a new device to set the authenticator up again.'));
     }
@@ -4084,6 +4104,7 @@ function openSystemStatus() {
 }
 /* ---- changelog: +0.1 for every request, +1.0 for every long request ---- */
 const CHANGELOG = [
+  ['14.38', 'Passkeys: in Settings, Account security you can add a passkey (fingerprint, face or your device screen lock) and use it at sign-in. Works for any account; you can still use the authenticator app too.'],
   ['14.37', 'Account security for every account (off until you switch it on): confirm by email, then add an authenticator app (6-digit code at sign-in) and/or get an email whenever someone signs in. Settings, Account security. The secret and your email are kept on the server, not in the shared site data.'],
   ['14.36', 'Staff tools: a Dashboard (accounts, new and active people, games, plays, reports) and a Review queue (staff can switch it on so new games stay hidden until approved). Staff and accounts with over 1,000 followers get a VERIFIED badge on their profile (email status is never shown publicly).'],
   ['14.35', 'Staff sign-in moved to the server: staff passwords and staff Google emails are no longer in the website code. System has a CLEAN SERVER button that erases accounts and games nobody used for 9 months (greyed out when there are none). The site now remembers when an account or game was last used.'],
