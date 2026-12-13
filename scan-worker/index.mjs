@@ -82,9 +82,9 @@ async function ai(req, u, env, cors) {
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
   /* Chain: NVIDIA's big models first when the page asks for one and NVIDIA_KEYS exists, then Groq. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
   const nvKeys = off.has('nvai') || off.has('emerg') ? [] : String([env.NVIDIA_KEYS, env.NVIDIA_KEY].filter(Boolean).join(',')).split(',').map(x => x.trim()).filter(Boolean), chain = [];
-  const fixN = Math.max(0, Math.min(+b.fix || 0, 9));      /* bug-fix calls: each new attempt starts on the other big model, and Groq is never used when NVIDIA is configured */
+  const fixN = Math.max(0, Math.min(+b.fix || 0, 9));      /* bug-fix calls: each new attempt starts on the other big model */
   if (NVM.includes(b.model) && nvKeys.length) { const st = fixN ? (fixN - 1) % 2 : NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, o.max_tokens >= 3000 ? 2 : 1)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
-  if (!(fixN && chain.length)) chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });
+  chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });      /* Groq always stays in the chain as a fallback, even for fix calls, so a slow/down NVIDIA key never leaves the user with nothing */
   /* Speed: the big NVIDIA models are asked at the same time and the first good answer wins; if they are slow, Groq joins the race after a short wait. The loser is cancelled. */
   const nvStart = Math.floor(Math.random() * Math.max(nvKeys.length, 1)), big = o.max_tokens >= 3000, hedge = 0;
   let last = null, lastText = null; const master = new AbortController();
@@ -96,7 +96,7 @@ async function ai(req, u, env, cors) {
     else if (NVM.includes(b.model) && !body.reasoning_effort) body.reasoning_effort = 'high';
     const tries = link.nv ? Math.min(link.keys.length, 2) : Math.min(link.keys.length, 4);
     for (let i = 0; i < tries; i++) {
-      const lc = new AbortController(), tm = setTimeout(() => lc.abort(), link.nv ? (big ? 600000 : 18000) : (big ? 300000 : 60000)), onAbort = () => lc.abort(); master.signal.addEventListener('abort', onAbort);
+      const lc = new AbortController(), tm = setTimeout(() => lc.abort(), link.nv ? (big ? 90000 : 18000) : (big ? 300000 : 60000)), onAbort = () => lc.abort(); master.signal.addEventListener('abort', onAbort);
       try {
         const r = await fetch(link.base + '/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + link.keys[((link.nv ? nvStart : start) + i) % link.keys.length], 'content-type': 'application/json' }, body: JSON.stringify(body), signal: lc.signal });
         if (r.ok) {
