@@ -1,0 +1,8 @@
+boot {
+    banner("HELLO FROM GLITCH SCRIPT");
+    let name = "player";
+    say "welcome,", name;
+    loop 3 times {
+        say pink("beep boop");
+    }
+}

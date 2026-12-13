@@ -1,0 +1,11 @@
+PackageIdentifier: DaeGlitch.GlitchScript
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: Glitch Game X
+PackageName: Glitch Script
+ShortDescription: Run Glitch Script programs from the command line.
+License: Source-Available (All Rights Reserved)
+LicenseUrl: https://github.com/dae212-lang/glitch-game-x/blob/main/LICENSE
+Moniker: glitch
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

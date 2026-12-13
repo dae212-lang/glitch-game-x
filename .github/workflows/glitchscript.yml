@@ -1,0 +1,35 @@
+name: Glitch Script release
+on:
+  push:
+    tags: ['glitchscript-v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Build glitch.exe (Node single executable)
+        shell: bash
+        working-directory: glitchscript
+        run: |
+          npm install --no-save esbuild@0.25.0 postject@1.0.0-alpha.6
+          npx esbuild cli.mjs --bundle --platform=node --format=cjs --outfile=glitch.cjs
+          echo '{"main":"glitch.cjs","output":"sea.blob","disableExperimentalSEAWarning":true}' > sea.json
+          node --experimental-sea-config sea.json
+          cp "$(node -p process.execPath)" glitch.exe
+          npx postject glitch.exe NODE_SEA_BLOB sea.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+          ./glitch.exe --version
+          ./glitch.exe examples/hello.glt
+      - name: Zip
+        shell: pwsh
+        working-directory: glitchscript
+        run: Compress-Archive -Path glitch.exe -DestinationPath glitchscript-windows-x64.zip
+      - name: Publish release
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release create "$GITHUB_REF_NAME" glitchscript/glitchscript-windows-x64.zip --title "Glitch Script ${GITHUB_REF_NAME#glitchscript-v}" --notes "Glitch Script command line for Windows."
+          certutil -hashfile glitchscript/glitchscript-windows-x64.zip SHA256

@@ -1,0 +1,13 @@
+PackageIdentifier: DaeGlitch.GlitchScript
+PackageVersion: 0.1.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: glitch.exe
+    PortableCommandAlias: glitch
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/dae212-lang/glitch-game-x/releases/download/glitchscript-v0.1.0/glitchscript-windows-x64.zip
+    InstallerSha256: REPLACE_WITH_SHA256_OF_THE_RELEASED_ZIP
+ManifestType: installer
+ManifestVersion: 1.6.0

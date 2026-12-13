@@ -1,0 +1,6 @@
+boot {
+    writefile("note.txt", "made by glitch script");
+    if (fileexists("note.txt")) {
+        say readfile("note.txt");
+    }
+}
