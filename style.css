@@ -316,3 +316,13 @@ footer .contact b{color:var(--ac)}
 
 .skip{position:fixed;left:8px;top:-60px;z-index:200;padding:8px 12px;background:var(--ac);color:#000;border-radius:6px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
 #mainc:focus{outline:none}
+/* ---------- CHAT-ONLY MODE (browser extension side panel) ---------- */
+body.embed{overflow:hidden}
+body.embed>*:not(#layer):not(#toasts):not(#embedBar):not(script){display:none!important}
+#embedBar{display:none}
+body.embed #embedBar{display:flex;position:fixed;top:0;left:0;right:0;height:42px;z-index:310;align-items:center;gap:8px;padding:0 8px;background:#070a16;border-bottom:1px solid var(--line)}
+body.embed #embedBar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 14px var(--ui);color:var(--ac)}
+body.embed #embedBar .btn{padding:6px 10px;font-size:12px;flex:none}
+body.embed .ov{top:42px;padding:0}
+body.embed .ov>.modal{width:100%;max-width:none;height:100%;max-height:none;margin:0;clip-path:none;display:flex;flex-direction:column}
+body.embed .ov>.modal .mb{flex:1;min-height:0;overflow:auto}

@@ -1,5 +1,5 @@
 /* Glitch Game X app */
-const BUILD_ID="mxkkynxc";
+const BUILD_ID="mxlz7h83";
 (()=>{'use strict';
 const CFG={"SEALED":null,"CLOUD":"https://glitch-db.swstreem777.workers.dev/main/glitchgamez.json","STAFF":[{"id":"c8816e641df0ab56adbda68062b6caf1ad09fd7fcf2fa5cd2f07ece29e4ed24a"},{"id":"88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e"},{"id":"e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"},{"id":"d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"}],"PEPPER":"f8af7d0dae18bf9df4b452ef8306d2337386bf554ac9047f","AI_FP":null,"ITER":200000,"EMAILJS":{"s":"Sign up code","t":"template_l5cb4na","k":"4E4_0JuPAelN_MmL4","r":"template_vup5s89"},"CHAT":{"FB":false,"URL":"https://ntfy.sh","TOPIC":"gg-975a0901d4b6f10c0632b538","TOPIC2":"gg-be292557b5ba38f38d65416d"},"SEALED2":null,"AI_FP2":null,"CLOUD2":"https://glitch-db.swstreem777.workers.dev/backup/glitchgamez.json","SYNC_MS":30000,"MAXCODE":2000000,"PRESENCE_MS":40000,"MAXTITLE":40,"SEEDS":[],"GIPHY":1,"SW":["88368481d4bbadcbc3d3a823d9ed9871f86cc992b2ff924200a509864069055e","d1b789623465296ddf88c8e2cdfaa01cc3a0bd46d2c91e6a1b5334ae2af2f138"],"OFFLINE":1,"GOOGLE":"628507540590-atgd4tnjgkk714mj68mqhusavo997hhc.apps.googleusercontent.com","MAILCD":45000,"GH":["e825779511452a75c0f0bd3b58fb050db55f92247478c2d6ee34fb229ee724f8"],"GK":null,"GQ":[0,0,0,0,0,0,0],"BK":[],"SCANK":null,"RECK":null};
 CFG.AV="bf3DdfyFIqlEHBoKGelkJcChrjWBMBozmYTG26J3";
@@ -5011,6 +5011,21 @@ setTimeout(finishPendingSignup, 800); setTimeout(checkSess, 5000); setInterval(c
 setTimeout(touchSelf, 8000);
 /* safety net: the page can never stay locked (unable to scroll) once every window is closed */
 { const unlock = () => { try { if (document.body.classList.contains('noscroll') && !$('#layer').children.length && !Studio.el && !$('#skyFrame')) document.body.classList.remove('noscroll'); if (!$('#skyFrame') && document.body.style.overflow === 'hidden') document.body.style.overflow = ''; } catch (e) {} }; try { new MutationObserver(unlock).observe($('#layer'), { childList: true }); } catch (e) {} setInterval(unlock, 1500); } setTimeout(() => AgeSig.run(), 6000); setInterval(() => { if (!document.hidden) AgeSig.run(); }, 3600e3);
+/* ---- CHAT-ONLY MODE: /#chat-embed shows nothing but the chat (used by the Glitch Game X browser extension's side panel).
+   The extension keeps its own copy of the site's storage, so the person logs in once there (or stays a Guest, which gets its own Guest number). ---- */
+if (/^#chat-embed/.test(location.hash)) setTimeout(() => {
+  document.body.classList.add('embed');
+  const bar = h('div', { id: 'embedBar' }), who = h('b', {}), act = h('button', { class: 'btn sm', type: 'button' }), openB = h('button', { class: 'btn lime sm', type: 'button', onclick: () => { if (!modals.length) Chat.open(); } }, 'Open chat'),
+    site = h('a', { class: 'btn sm', href: 'https://glitchgamex.com/', target: '_blank', rel: 'noopener' }, 'Site');
+  bar.append(who, act, openB, site); document.body.prepend(bar);
+  const label = () => { const a = acct(); return a ? (a.staff ? 'STAFF ' : '') + a.name : (Presence.glabel || 'Guest'); };
+  const first = acct() ? acct().key : '';
+  const refresh = () => { const a = acct(); who.textContent = (a ? '\u{1F464} ' : '\u{1F47E} ') + label(); act.textContent = a ? 'Log out' : 'Log in / sign up'; };
+  act.addEventListener('click', () => { if (acct()) { Auth.logout(); } else openLogin(); });
+  refresh(); setInterval(() => { refresh(); const k = acct() ? acct().key : ''; if (k !== first) setTimeout(() => location.reload(), 400); }, 1200);
+  /* open the chat as soon as it is reachable, and again if it gets closed */
+  let tries = 0; const t = setInterval(() => { tries++; if (Chat.online && !Chat.win && !modals.length) { Chat.open(); } if (tries > 600) clearInterval(t); }, 1000);
+}, 0);
 
 
 })();
