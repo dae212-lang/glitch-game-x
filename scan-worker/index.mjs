@@ -126,7 +126,7 @@ async function ai(req, u, env, cors) {
     try {
       const own = await run({ ai: true, model: coding ? '@cf/qwen/qwen2.5-coder-32b-instruct' : '@cf/meta/llama-3.3-70b-instruct-fp8-fast' }, 0);
       return new Response(own.text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': own.link.model, 'x-ai-fallback': '0', 'access-control-expose-headers': 'x-ai-model, x-ai-fallback' } });
-    } catch (e) { if (u.searchParams.get('_dbg')) return json({ error: 'own-ai-failed', detail: String((e && e.message) || e), stack: String((e && e.stack) || '').slice(0, 800) }, 500, cors); /* our own AI failed or timed out: fall through to the Groq/NVIDIA chain below */ }
+    } catch (e) { /* our own AI failed or timed out: fall through to the Groq/NVIDIA chain below */ }
   }
   try {
     const w = await Promise.any(chain.slice(0, 3).map(link => run(link, link.g && chain.length > 1 ? hedge : 0)));
