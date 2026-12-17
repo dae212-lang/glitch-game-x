@@ -80,11 +80,10 @@ async function ai(req, u, env, cors) {
   if (b.reasoning_effort && /^(low|medium|high)$/.test(b.reasoning_effort)) o.reasoning_effort = b.reasoning_effort;
   if (b.response_format && b.response_format.type === 'json_object') o.response_format = { type: 'json_object' };
   if (Array.isArray(b.tools) && b.tools.length === 1 && b.tools[0].type === 'browser_search') { o.tools = [{ type: 'browser_search' }]; o.tool_choice = 'required'; }
-  /* Chain: our own AI (Workers AI, on this Cloudflare account, no third-party key or rate limit) goes first, then NVIDIA's big models when the page asks for one and NVIDIA_KEYS exists, then Groq. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
+  /* Chain: Groq, then NVIDIA's big models when the page asks for one and NVIDIA_KEYS exists. Our own AI (Workers AI, on this Cloudflare account, no third-party key or rate limit) gets its own un-raced first attempt below, before any of this chain runs, so it's the one that actually answers whenever it's healthy \u2014 this chain is only the fallback. A reply that is stuck repeating itself, a timeout, an error or a missing model moves on to the next link, so players never get the junk. */
   const nvKeys = off.has('nvai') || off.has('emerg') ? [] : String([env.NVIDIA_KEYS, env.NVIDIA_KEY].filter(Boolean).join(',')).split(',').map(x => x.trim()).filter(Boolean), chain = [];
   const fixN = Math.max(0, Math.min(+b.fix || 0, 9));      /* bug-fix calls: each new attempt starts on the other big model */
   const coding = !!fixN || NVM.includes(b.model);
-  if (env.AI && !off.has('emerg') && !off.has('cfai')) chain.push({ ai: true, model: coding ? '@cf/qwen/qwen2.5-coder-32b-instruct' : '@cf/meta/llama-3.3-70b-instruct-fp8-fast' });
   chain.push({ base: G, keys, model: NVM.includes(b.model) ? 'openai/gpt-oss-120b' : b.model, nv: false, g: true });      /* Groq always stays in the chain as a fallback, even for fix calls, so a slow/down NVIDIA key never leaves the user with nothing */
   if (NVM.includes(b.model) && nvKeys.length) { const st = fixN ? (fixN - 1) % 2 : NVM.indexOf(b.model); for (const m of NVM.slice(st).concat(NVM.slice(0, st)).slice(0, o.max_tokens >= 3000 ? 2 : 1)) chain.push({ base: NVB, keys: nvKeys, model: m, nv: true }); }
   /* Speed: the big NVIDIA models are asked at the same time and the first good answer wins; if they are slow, Groq joins the race after a short wait. The loser is cancelled. */
@@ -123,6 +122,12 @@ async function ai(req, u, env, cors) {
     }
     throw new Error('failed');
   };
+  if (env.AI && !off.has('emerg') && !off.has('cfai')) {
+    try {
+      const own = await run({ ai: true, model: coding ? '@cf/qwen/qwen2.5-coder-32b-instruct' : '@cf/meta/llama-3.3-70b-instruct-fp8-fast' }, 0);
+      return new Response(own.text, { status: 200, headers: { ...cors, 'content-type': 'application/json', 'x-ai-model': own.link.model, 'x-ai-fallback': '0', 'access-control-expose-headers': 'x-ai-model, x-ai-fallback' } });
+    } catch (e) { /* our own AI failed or timed out: fall through to the Groq/NVIDIA chain below */ }
+  }
   try {
     const w = await Promise.any(chain.slice(0, 3).map(link => run(link, link.g && chain.length > 1 ? hedge : 0)));
     master.abort();
