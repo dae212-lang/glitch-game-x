@@ -1742,13 +1742,10 @@ const KS = {
 const aiErr = (kind, msg) => Object.assign(new Error(msg), { kind });
 const localKeyOn = () => { if (Store.raw('gg.localkey')) return true; const r = Store.raw('gg.mykeys'); return !!((r && r.length > 2) || +(Store.raw('gg.mykn') || 0) > 0); };      /* cheap: never parses the (possibly 1000-key) list */   /* a key pasted on THIS device: never uploaded */
 const GEM = 'https://generativelanguage.googleapis.com/v1beta', GEM_MODEL = 'gemini-4-hydrogen';
-/* which AI answered: a small pill on screen, and the label saved with a game made by AI */
+/* which AI answered: never shown on screen (players don't need or get to know which engine runs this), just kept quietly for the label saved with a game made by AI */
 const MDL_NAMES = [[/nemotron/i, 'Nemotron 3 Ultra'], [/kimi/i, 'Kimi K3.1 Pro'], [/mistral-large/i, 'Mistral Large 4'], [/gpt-oss-120b/i, 'GPT-OSS-120B'], [/gpt-oss-20b/i, 'GPT-OSS-20B'], [/llama/i, 'Llama 3.3 70B'], [/qwen/i, 'Qwen']];
 const mdlName = id => { const m = MDL_NAMES.find(x => x[0].test(id)); return m ? m[1] : String(id).split('/').pop().slice(0, 30); };
-function aiNote(id, fb) {
-  try { Studio.mdl = mdlName(id); Studio.mdlT = Date.now(); let el = document.getElementById('aiNote'); if (!el) { el = document.createElement('div'); el.id = 'aiNote'; el.setAttribute('role', 'status'); el.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:7px 14px;background:#0b1022;color:#00f0ff;font:13px "Share Tech Mono",monospace;letter-spacing:.06em;box-shadow:inset 0 0 0 1px #00f0ff,0 0 14px #00f0ff44;pointer-events:none;transition:opacity .4s'; document.body.appendChild(el); }
-    el.textContent = fb ? 'NVIDIA is busy: ' + Studio.mdl + ' answered instead (a bit weaker)' : 'AI: ' + Studio.mdl; el.style.color = fb ? '#ffd400' : '#00f0ff'; el.style.opacity = 1; clearTimeout(aiNote.t); aiNote.t = setTimeout(() => { el.style.opacity = 0; }, 6000); } catch (e) {}
-}
+function noteModel(id) { try { Studio.mdl = mdlName(id); Studio.mdlT = Date.now(); } catch (e) {} }
 const PROVIDERS = { groq: { name: 'Groq', base: 'https://api.groq.com/openai/v1', pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'] }, openai: { name: 'OpenAI / ChatGPT', base: 'https://api.openai.com/v1', pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4o-mini'] }, gemini: { name: 'Google Gemini' }, anthropic: { name: 'Claude' }, xai: { name: 'Grok (xAI)', base: 'https://api.x.ai/v1', pref: ['grok-4', 'grok-3-mini', 'grok-3'] }, mistral: { name: 'Mistral', base: 'https://api.mistral.ai/v1', pref: ['mistral-large-latest', 'mistral-medium-latest', 'mistral-small-latest'] }, deepseek: { name: 'DeepSeek', base: 'https://api.deepseek.com', pref: ['deepseek-chat', 'deepseek-reasoner'] }, openrouter: { name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', pref: ['openai/gpt-oss-120b:free', 'openai/gpt-4o-mini', 'meta-llama/llama-3.3-70b-instruct:free'] }, together: { name: 'Together AI', base: 'https://api.together.xyz/v1', pref: ['openai/gpt-oss-120b', 'meta-llama/Llama-3.3-70B-Instruct-Turbo'] }, cerebras: { name: 'Cerebras', base: 'https://api.cerebras.ai/v1', pref: ['gpt-oss-120b', 'llama-3.3-70b'] }, fireworks: { name: 'Fireworks AI', base: 'https://api.fireworks.ai/inference/v1', pref: ['accounts/fireworks/models/gpt-oss-120b', 'accounts/fireworks/models/llama-v3p3-70b-instruct'] } };
 const COMPAT = Object.keys(PROVIDERS).filter(p => PROVIDERS[p].base), PORDER = ['groq', 'openai', 'gemini', 'anthropic', 'xai', 'mistral', 'deepseek', 'openrouter', 'together', 'cerebras', 'fireworks'];
 const guessProv = k => /^gsk_/.test(k) ? 'groq' : /^AQ\.|^AIza/.test(k) ? 'gemini' : /^sk-ant-/.test(k) ? 'anthropic' : /^xai-/.test(k) ? 'xai' : /^sk-or-/.test(k) ? 'openrouter' : /^csk-/.test(k) ? 'cerebras' : /^fw_/.test(k) ? 'fireworks' : /^sk-/.test(k) ? 'openai' : '';
@@ -2139,7 +2136,8 @@ const AI = {
   },
   /* OpenAI, Grok (xAI) and Groq all speak the same chat format */
   async callCompat(pv, key, messages, o = {}) {
-    const P = PROVIDERS[pv]; if (o.search && pv !== 'groq') throw aiErr('nosearch', 'This service cannot search the web.');
+    const P = PROVIDERS[pv], nm = isPx(key) ? 'The AI' : P.name;      /* the shared/default key is our own Worker, which picks from several engines on its own: never name a specific one to the player */
+    if (o.search && pv !== 'groq') throw aiErr('nosearch', 'This service cannot search the web.');
     let models = o.model && pv === 'groq' ? [o.model] : await this.modelsFor(pv, key);
     if (pv === 'groq' && isPx(key) && !o.model && !o.search && o.feature !== 'scan') models = ['nvidia/nemotron-3-ultra-550b-a55b'].concat(models);      /* games and fixes: the Worker tries NVIDIA's big models first (when it has an NVIDIA key) and falls back to Groq on its own */ { const pm = o.feature === 'scan' || o.model ? '' : PMODEL.get(pv); if (pm) models = [pm].concat(models.filter(x => x !== pm)); }
      let lastErr, json = !!o.json, tokKey = 'max_tokens', temp = true;
@@ -2152,21 +2150,21 @@ const AI = {
       if (oaiThink) body.reasoning_effort = o.feature === 'scan' ? 'minimal' : (o.effort === 'medium' || o.effort === 'high' ? 'high' : (o.effort || 'medium'));      /* ChatGPT thinks hard when it writes or plans a game, and barely at all for safety scans */
       if (json) body.response_format = { type: 'json_object' };
       if (o.fix && isPx(key) && pv === 'groq') body.fix = o.fix;      /* tells the Worker this is a bug fix: next attempt uses the other big model, never Groq */
-      let r; try { r = await fetchT(isPx(key) ? GGW + '/ai/chat/completions' : P.base + '/chat/completions', { method: 'POST', headers: isPx(key) ? { 'Content-Type': 'application/json' } : { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, o.timeout || 30000); } catch (e) { throw aiErr('net', e.name === 'AbortError' ? 'The AI took too long to answer.' : 'Could not reach ' + P.name + '.'); }
-      if (r.ok) { const mh = r.headers.get('x-ai-model'); if (mh && o.feature !== 'scan' && o.feature !== 'rec') aiNote(mh, r.headers.get('x-ai-fallback') === '1'); const j = await r.json(); return String((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim(); }
+      let r; try { r = await fetchT(isPx(key) ? GGW + '/ai/chat/completions' : P.base + '/chat/completions', { method: 'POST', headers: isPx(key) ? { 'Content-Type': 'application/json' } : { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, o.timeout || 30000); } catch (e) { throw aiErr('net', e.name === 'AbortError' ? 'The AI took too long to answer.' : 'Could not reach ' + nm + '.'); }
+      if (r.ok) { const mh = r.headers.get('x-ai-model'); if (mh && o.feature !== 'scan' && o.feature !== 'rec') noteModel(mh); const j = await r.json(); return String((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim(); }
       const t = await r.text().catch(() => '');
-      if (r.status === 401 || r.status === 403) throw aiErr('auth', P.name + ' rejected the key.');
+      if (r.status === 401 || r.status === 403) throw aiErr('auth', nm + ' rejected the key.');
       if (r.status === 429) {
         const ra = +(r.headers.get('retry-after') || 0) || +((/try again in ([\d.]+)\s*(ms|s)/i.exec(t) || [])[1] || 0) * (/ms/i.test((/try again in [\d.]+\s*(ms|s)/i.exec(t) || [])[1] || '') ? 0.001 : 1);
         o.tries = (o.tries || 0) + 1; if (o.tries <= 3 && ra > 0 && ra <= 40) { o.onwait && o.onwait(ra); await sleep(ra * 1000 + 600); i--; continue; }
-        throw aiErr('rate', P.name + ' is busy (rate limit). Try again in a moment.');
+        throw aiErr('rate', nm + ' is busy (rate limit). Try again in a moment.');
       }
-      if (r.status >= 500) { if (!o.fast && !o.t5) { o.t5 = 1; await sleep(1500); i--; continue; } throw aiErr('busy', 'The AI is very busy right now (' + P.name + ' error ' + r.status + '). Try again in a minute.'); }      /* overloaded: try once more, then the next key answers */
+      if (r.status >= 500) { if (!o.fast && !o.t5) { o.t5 = 1; await sleep(1500); i--; continue; } throw aiErr('busy', 'The AI is very busy right now' + (isPx(key) ? '' : ' (' + nm + ' error ' + r.status + ')') + '. Try again in a minute.'); }      /* overloaded: try once more, then the next key answers */
       if (r.status === 400 && json && /response_format|json/i.test(t)) { json = false; i--; continue; }
       if (r.status === 400 && tokKey === 'max_tokens' && /max_completion_tokens/i.test(t)) { tokKey = 'max_completion_tokens'; i--; continue; }
       if (r.status === 400 && temp && /temperature/i.test(t)) { temp = false; i--; continue; }
       if ([400, 404].includes(r.status) && /model|decommission/i.test(t)) { lastErr = aiErr('model', 'Model unavailable'); Store.del('gg.models.' + pv); continue; }
-      throw aiErr('http', P.name + ' error ' + r.status + (t ? ': ' + t.slice(0, 120) : ''));
+      throw aiErr('http', isPx(key) ? 'The AI had an error (' + r.status + ')' + (t ? ': ' + t.slice(0, 120) : '') : nm + ' error ' + r.status + (t ? ': ' + t.slice(0, 120) : ''));
     }
     throw lastErr || aiErr('model', 'No AI model available');
   },
