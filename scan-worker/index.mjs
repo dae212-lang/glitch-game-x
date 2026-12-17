@@ -123,7 +123,6 @@ async function ai(req, u, env, cors) {
     }
     throw new Error('failed');
   };
-  if (u.searchParams.get('_dbg')) return json({ ownAI, hedge, hasEnvAI: !!env.AI, off: [...off], chain: chain.map(l => l.ai ? 'own:' + l.model : (l.nv ? 'nv:' + l.model : 'groq:' + l.model)) }, 200, cors);
   try {
     const w = await Promise.any(chain.slice(0, 3).map(link => run(link, link.ai ? 0 : hedge)));
     master.abort();
